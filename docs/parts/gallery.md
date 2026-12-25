@@ -299,10 +299,10 @@ the app writes src, alt and href; the library sends `partchange`
 
 **In the changelog**
 
-- Version 0.1.0, not published yet (2026-12-25)
+- Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
 
 https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/gallery.js`, and `index.html`:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the part choice, the whole set is the part sheet: the gallery has no choice and no dialog of its own
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).

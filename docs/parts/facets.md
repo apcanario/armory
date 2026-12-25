@@ -534,10 +534,10 @@ no: the library draws the state. An app that keeps it for itself calls `preventD
 
 **In the changelog**
 
-- Version 0.1.0, not published yet (2026-12-25)
+- Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
 
 wado-ryu `site/index.html`, KumiteDrillsLibrary, FilterPill and FilterSummaryPill at 5b5b03a: the groups with a count at each choice, what is on as chips, clear all, how many are left. New here: several choices in a group, a search, the sheet, the place beside the list, a choice that leads to nothing says so, the state for an address, keys
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).

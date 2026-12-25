@@ -2,7 +2,7 @@
 
 You copy the parts into your project, and a lock file says which version they are. There is no package, no build step and no account. The files are plain JavaScript and CSS, under the MIT licence.
 
-**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.1.0`. They work when that version is published.
+**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.1.0`.
 
 ## The first part, in two minutes
 
@@ -342,4 +342,4 @@ One person, Pedro Canário, who uses it in his own apps. There is no company and
 - One number for the whole library, `ui-v0.x.y`, not one for each part. A tag never moves.
 - Version 1 comes when a person outside has used a part and it worked, when the access table has no empty column for the instruments, and when the contracts did not break for two months.
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).

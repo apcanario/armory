@@ -4,7 +4,7 @@ What came into the library, the newest first.
 
 ## 2026-12-25
 
-**Version 0.1.0, not published yet**
+**Version 0.1.0**
 
 - **36 standard parts.** To do and to choose: `button`, `link`, `choice`, `switch`, `slider`, `tabs`, `pager`, `disclosure`, `long-press`. For a form: `field`, `checkbox`, `radio`, `select`, `search`, `danger`. To say something: `alert`, `toast`, `sheet`. For lists and facts: `row`, `card`, `table`, `grouped-list`, `edit-list`, `tick-row`, `tiles`, `gallery`. For reading: `drawer`, `contents`, `reader`, `continue`, `wide`, `copy`, `theme`, `questions`. And `fit` and `hidden-controls`.
 - **30 parts that few kits have.** To play: `handpan`, `touch-pad`, `bands`, `dial`, `meter`, `step-grid`, `queued-switch`, `radar`, `bloom`, `strip`. To look at and to walk through: `sphere`, `sphere-swap`, `picked-card`, `thread`, `scenes`, `breath-ring`. To find and to read: `filter-rail`, `facets`, `find-all`, `glossary`, `picture-dictionary`, `trail-reader`, `cited-answer`, `line-in-place`, `language`, `film`. To do things in order: `task-cards`, `role-rows`, `ladder`, `work-steps`.
@@ -22,4 +22,4 @@ What came into the library, the newest first.
 - Known limits: There are no types for TypeScript.
 - Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).

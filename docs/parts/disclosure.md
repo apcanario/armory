@@ -275,6 +275,6 @@ the app writes `open`; with a button `aria-expanded`, `data-open` and inert
 
 **In the changelog**
 
-- Version 0.1.0, not published yet (2026-12-25)
+- Version 0.1.0 (2026-12-25)
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).

@@ -333,10 +333,10 @@ no: the library draws the state
 
 **In the changelog**
 
-- Version 0.1.0, not published yet (2026-12-25)
+- Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
 
 wado-ryu `site/index.html`, GlossaryView at 5b5b03a: the groups, the search in a term and its meaning, how many there are, the words when nothing is found. New here: the search in view, a jump that hides nothing, A to Z, the reading, marks, a word with a hyphen or with a space too few, the place that stays, keys
 
-Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
+Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
