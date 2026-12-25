@@ -1,0 +1,308 @@
+// The board: one grid of live parts in one shadow root, and the switches that dress it.
+// A swap replaces the front end's style sheet and stamps its markup. The live elements are the same nodes all the time:
+// they move into the new places, so value, typed text, focus and an open sheet stay.
+// A look is in the page, or it comes when its switch is touched: globalThis.switchboard.load, see board_files.js.
+import './button.js';
+import './choice.js';
+import './switch.js';
+import './slider.js';
+import './tabs.js';
+import './sheet.js';
+import './disclosure.js';
+import './pager.js';
+import './field.js';
+import './toast.js';
+import './select.js';
+import './checkbox.js';
+import './search.js';
+import './table.js';
+import { mount } from './core.js';
+
+const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
+const { lib, frame, fronts, played } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
+const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes'), items = bar.getElementsByClassName('switch');
+const names = Object.keys(fronts);
+/** What the address asked for, before the board writes its own. */
+export const asked = new URLSearchParams(location.search);
+const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
+const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
+const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
+// while the look changes nothing moves: the grid cuts in one frame
+const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
+
+// ---- chance: one seed for the page, in the address and in view (#seed) while a look throws by it. A new one, and the way back
+const read = text => /^[0-9a-f]{1,4}-?[0-9a-f]{0,4}$/i.test(text ?? '') ? parseInt(text.replace('-', ''), 16) >>> 0 : null, chance = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const said = seed => seed.toString(16).toUpperCase().padStart(8, '0').replace(/^(....)/, '$1-'), seeds = [];
+/** The seed of now, as the address and `data-seed` have it. Other files read now.seed: in one file with all scripts an exported `let` is a copy of the first value. */
+let seed = said(read(asked.get('seed')) ?? chance());
+const throws = name => !!fronts[name].own?.draw, later = globalThis.requestIdleCallback ?? (f => setTimeout(f, 60));
+function throwOf(front) { for (const one of Object.values(front.markup)) front.own.draw(one.content, read(seed)); }
+host.dataset.seed = seed;
+/** Another throw: each look that throws draws what it has on, for `data-seed` is another one. */
+function another(next, back = false) {
+  if (!back) seeds.push(seed);
+  seed = now.seed = next;
+  // what is on first, and with it the frame of the tap; the markup that waits for the next change of look after it
+  for (const at of [host, ...marked()]) at.dataset.seed = seed;
+  later(() => { for (const front of Object.values(fronts)) if (front.markup && front.own?.draw) throwOf(front); });
+  seedShown();
+  stay();
+  // what is on a canvas takes its colours from the prints, and those are drawn when this task is over
+  queueMicrotask(() => { for (const follow of after) follow(false); });
+}
+/** Hosts of other groups that show the look too (the instruments, the tiles of one part). */
+export const hosts = [];
+const marked = () => hosts.flatMap(f => f());
+/** Starts the script of a look in a root that is dressed. Gives back what stops it. */
+export const starts = (root, name) => fronts[name].own?.start(root) ?? (() => {});
+function seedShown() {
+  const bar = document.getElementById('seed');
+  if (!bar) return;
+  const on = throws(now.theme);
+  page.toggleAttribute('data-throws', on);
+  bar.hidden = !on;
+  bar.querySelector('output').textContent = `#${seed}`;
+  bar.querySelector('[value="back"]').disabled = !seeds.length;
+}
+
+// ---- the looks
+// the page comes dressed: this is the CSS of that look, and what the page has when there is no script
+const still = grid.querySelector('[data-look]'), dressed = still.dataset.look;
+/** The instruments of the library: their CSS, and the bare markup of each. */
+export const instruments = played ?? { css: '', bare: {} };
+/** The place of a field is for each field but the one in the centre, that of a lane for each lane and that of a finger for each finger, so the markup of a look has it as often as the part has them: also not at all.
+    The place of a step is for each step of a row, and then the place of the row, with its steps, for each row.
+    What a look has of its own (a canvas) is no place. */
+function spread(html, bare) {
+  const own = template(html), live = template(bare).content;
+  for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel', 'mark', 'entry', 'sphere'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
+    const one = own.content.querySelector(at);
+    if (at.includes('"mark"') && one?.closest('[data-el="sphere"]')) continue; // the ring of a ball is one, and comes with its ball
+    const many = (at.includes('"step"') && live.querySelector('[data-el="row"]') || live).querySelectorAll(at).length;
+    for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
+    if (!many) one?.remove();
+  }
+  for (const el of own.content.querySelectorAll('[data-el]')) if (!live.querySelector(`[data-el="${el.dataset.el}"]`)) el.removeAttribute('data-el');
+  return own;
+}
+function take(name, { css, markup, under, instruments: own }) {
+  const front = fronts[name];
+  front.markup = Object.fromEntries(Object.entries(markup).map(([part, html]) => [part, template(html)]));
+  front.under = under;
+  front.worn = {};
+  // parts that a look draws in one file (the dials, the parts of a book) share one sheet
+  const made = new Map(), once = css => made.get(css) ?? made.set(css, sheetOf(css)).get(css);
+  for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = once(css); }
+  // the plain set of a form is a quarter of the CSS of a look: a grid without it changes its look about a tenth sooner
+  [front.sheet, front.form] = css.split('/*form*/').map(sheetOf);
+  // a look that draws with a script (front.js), and by chance: its markup gets the throw of the seed here, so a change of look has nothing to draw
+  front.own = globalThis.switchboardFronts?.[name];
+  if (front.own?.draw) later(() => throwOf(front));
+}
+for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
+
+const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { late = setTimeout(no, ms, new Error('too late')); })]).finally(() => clearTimeout(late)); };
+const faces = name => Promise.all([...document.fonts].filter(f => f.family.replace(/["']/g, '').startsWith(`${name}/`)).map(f => f.load().catch(() => {})));
+const loads = {};
+/** A promise that a look is in the page, with its faces. One request for each look; one that failed can be asked for again. */
+export const load = name => fronts[name].sheet ? Promise.resolve() : loads[name] ??= (async () => {
+  const look = await within(LATE, hook.load(name));
+  await within(FACES, faces(name)).catch(() => {});
+  take(name, look);
+})().catch(e => { delete loads[name]; throw e; });
+// a hand that comes near, or the focus: not yet a wish
+const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () => {}); };
+
+// ---- the cells
+// the live elements of each cell, by name, in the order of the bare markup; and what a look put there
+// what a look put there and that stands in nothing else that it put there: with it goes all that is in it
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !('own' in el.dataset)); // the options and the rows are the app's, and what says so (data-own): no look stamps them
+export const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
+  const live = {};
+  for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
+  return { cell, part: cell.dataset.cell, live, stamped: outer(cell, cell.querySelectorAll('[data-el]')) };
+});
+const cells = cellsOf(grid);
+// moveBefore keeps the focus and the state of a node that moves; Safari does not have it
+const move = 'moveBefore' in Element.prototype ? (to, el, before) => to.moveBefore(el, before) : (to, el, before) => to.insertBefore(el, before);
+
+export function dress(one, name) {
+  const { cell, live, stamped } = one, stamp = fronts[name].markup[one.part].content.cloneNode(true), places = [...stamp.querySelectorAll('[data-el]')], used = {};
+  one.stamped = outer(stamp, places);
+  cell.append(stamp);
+  for (const place of places) {
+    const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
+    el.className = place.className;
+    // what is in the top layer is not moved, only its children are: a move that is not atomic would close it
+    if (!el.matches('dialog, [popover], [data-part="toast"]')) move(place.parentNode, el, place);
+    el.append(...place.childNodes);
+    place.remove();
+  }
+  for (const old of stamped) old.remove();
+}
+/** `form`: with the sheet of the plain set (the group "Form"). */
+export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
+/** The sheets of an instrument in a look, or nothing when the look does not draw it. */
+export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
+/** Does a look draw this part, or this tile of the group "Form"? A look that is not here yet: nobody knows, so yes. */
+export const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
+export const invented = name => !!fronts[name].invented;
+const scripts = new WeakMap(); // root -> what stops the script of the look in it
+/** A root in another look. The live elements move to their new places; the focus and the caret stay. Nothing moves in the frame of the change: settled() ends that. */
+export function wear(root, cells, name, form) {
+  const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
+  root.adoptedStyleSheets = [...sheets(name, form), CUT];
+  for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
+  scripts.get(root)?.();
+  for (const one of cells) dress(one, name);
+  scripts.set(root, starts(root, name));
+  if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
+}
+export const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
+/** The same for the mode alone. */
+export function atOnce(root) {
+  const put = (...cut) => { root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), ...cut]; };
+  put(CUT);
+  requestAnimationFrame(() => setTimeout(put));
+}
+/** The page does not scroll behind an open sheet of this root. */
+export const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
+
+// ---- the swap
+const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};
+/** What is on: the look, the mode, and the part that is shown in all looks (board_compare.js). */
+export const now = { theme: dressed, mode: host.dataset.mode, part: null, seed };
+/** Called after each show(), with true when the look is another one. */
+export const after = [];
+// a look opens in the mode that its app has; with both, in the mode of the system. The mode that a person picks for a look stays with it
+const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name].new.modes.includes(m)); return picked[name] ?? (has.length === 1 ? has[0] : system); };
+export const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
+export const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
+
+let turn = 0, rest, below = dressed, fresh = true;
+function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
+  const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
+  // the first mode does not fade in
+  if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
+  fresh = false;
+  host.dataset.mode = page.dataset.mode = mode;
+  if (swap) wear(grid, cells, theme);
+  Object.assign(now, { theme, mode });
+  for (const item of items) item.setAttribute('aria-checked', item.value === theme);
+  // the place of the plate, in the group that has the look
+  for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }
+  document.getElementById('mode').setAttribute('aria-pressed', mode === 'dark');
+  seedShown();
+  stay();
+  for (const follow of after) follow(other);
+  hook.shown?.({ theme, mode });
+  // what makes the browser work out all styles again waits for the frame that shows the new look: the end of the cut, and the colour of the browser's bar
+  const mine = ++turn;
+  requestAnimationFrame(() => setTimeout(() => {
+    if (turn !== mine) return;
+    // the colour is read first: after a change of the sheets the same read makes the browser work out all styles at once, 10 to 40 ms on a slow phone
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
+    settled(grid, theme);
+  }));
+  // what is under the grid costs as much as half a swap, so it waits until no other swap comes
+  clearTimeout(rest);
+  rest = setTimeout(() => {
+    const under = document.getElementById('under');
+    if (under && front.under && below !== theme) { under.innerHTML = front.under; below = theme; }
+  }, PAUSE);
+}
+
+let wanted = null, words = 0;
+function tell(text) {
+  clearTimeout(words);
+  const said = document.getElementById('said');
+  if (said && said.textContent !== text) said.textContent = text;
+}
+function settle() {
+  wanted = null;
+  tell('');
+  for (const item of items) item.removeAttribute('aria-busy');
+}
+/** Show a look, now or when it is here. The last one that a person asked for wins; one that does not come leaves the board as it is. */
+export function want(name, mode) {
+  settle();
+  if (fronts[name].sheet || name === now.theme) return show(name, mode);
+  wanted = name;
+  for (const item of items) if (item.value === name) item.setAttribute('aria-busy', 'true');
+  words = setTimeout(() => tell(`Loading ${fronts[name].name}`), SLOW);
+  load(name).then(() => { if (wanted === name) { settle(); show(name, mode); } }, error => {
+    if (wanted !== name) return;
+    settle();
+    if (!hook.failed?.(name, error)) { tell(`${fronts[name].name} did not load. Try it again.`); words = setTimeout(() => tell(''), READ); }
+  });
+}
+
+// with no script each switch is a link to the page of its look
+for (const a of bar.querySelectorAll('a')) {
+  const item = Object.assign(document.createElement('button'), { className: a.className, type: 'button', value: a.dataset.value });
+  item.dataset.el = 'item';
+  item.append(...a.childNodes);
+  a.replaceWith(item);
+}
+bar.dataset.part = 'choice';
+
+const first = names.includes(asked.get('theme')) ? asked.get('theme') : names[0];
+if (['light', 'dark'].includes(asked.get('mode'))) picked[first] = asked.get('mode');
+// the page has a look, so its switch is on while another one is on its way
+if (first !== dressed && !fronts[first].sheet) show(dressed);
+want(first);
+mount(grid);
+mount(document);
+lock(grid);
+
+bar.addEventListener('partchange', e => { e.preventDefault(); want(e.detail.value); });
+// the look that is on sends no change: a tap on it takes back what was asked for before
+bar.addEventListener('click', e => { if (wanted && e.target.closest('.switch')?.value === now.theme) settle(); });
+for (const type of ['pointerover', 'pointerdown', 'focusin']) bar.addEventListener(type, e => near(e.target.closest('.switch')?.value));
+document.getElementById('seed')?.addEventListener('click', e => { const button = e.target.closest('button'); if (button?.value === 'new') another(said(chance())); else if (button && seeds.length) another(seeds.pop(), true); });
+document.getElementById('mode').addEventListener('partchange', e => { e.preventDefault(); picked[now.theme] = e.detail.on ? 'dark' : 'light'; show(now.theme, picked[now.theme]); });
+// the keys 1 to 9 are the first looks, but not while a person types
+document.addEventListener('keydown', e => {
+  const at = e.composedPath()[0], name = names[e.key - 1];
+  if (!name || e.ctrlKey || e.metaKey || e.altKey || at.matches?.('input:not([type="range"]), textarea, select, [contenteditable]')) return;
+  want(name);
+});
+// the switches are behind an open sheet, so the sheet has one of its own
+const next = e => e.target.closest?.('[data-el="next"]') && names[(names.indexOf(wanted ?? now.theme) + 1) % names.length];
+grid.addEventListener('click', e => { const name = next(e); if (name) want(name); });
+for (const type of ['pointerover', 'focusin']) grid.addEventListener(type, e => { const name = next(e); if (name) near(name); });
+// iOS shows :active only when the page listens for touches
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+// Each face is ready before the first tap needs it, and so is each look. A browser pays one time for each new kind of paint (letters cut by a
+// gradient, a dashed line, a blur), and the first tap would wait for it: so the page draws a look one time on a copy that nobody sees or reaches.
+// Its light is under half a step of a screen (.001 of 255), and it lies over the page: under it, the browser gives each tile a layer of its own as long as the copy is there, and a
+// gradient is a step of colour another. With .01 and under the page all tiles changed a second after the load.
+const drawn = () => new Promise(done => requestAnimationFrame(() => setTimeout(done))), warmed = new Set([dressed]);
+async function warm(list) {
+  list = list.filter(name => !warmed.has(name) && name !== now.theme);
+  if (!list.length || !host.clientWidth) return;
+  for (const name of list) warmed.add(name);
+  const away = document.createElement('div'), root = away.attachShadow({ mode: 'closed' });
+  away.inert = true;
+  away.ariaHidden = 'true';
+  away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
+  root.append(grid.querySelector('[data-grid]').cloneNode(true));
+  const copies = cellsOf(root);
+  document.body.append(away);
+  for (const name of list) {
+    away.dataset.mode = modeOf(name);
+    root.adoptedStyleSheets = [...sheets(name), CUT];
+    for (const one of copies) dress(one, name);
+    await drawn();
+    await drawn();
+  }
+  away.remove();
+}
+const here = names.filter(name => fronts[name].sheet);
+Promise.all(here.map(faces)).then(() => warm(here));
+// the look that the page came with, as data: a swap back to it needs no network
+load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
+// the page stands: from here on the look moves (BEGIN in board_build.py). The size is asked for first: with it the browser has worked out the styles that the scripts changed
+function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) { const root = document.getElementById(id)?.shadowRoot; if (root?.host.getBoundingClientRect()) root.querySelector('[data-begin]')?.remove(); } })); }
+if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });

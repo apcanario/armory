@@ -1,0 +1,35 @@
+[hidden] { display: none !important; }
+:where(html:has([data-part="sheet"]:modal)) { overflow: hidden; }
+:where(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select) { font-size: max(16px, 1em); }
+[data-part="search"] input::-webkit-search-cancel-button { display: none; }
+:where([data-part="table"]) { overflow: auto; max-width: 100%; }
+:where([data-part="table"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }
+:where([data-part="table"]) :where(th, td) { text-align: start; white-space: nowrap; }
+:where([data-part="table"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }
+:where([data-part="table"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }
+:where([data-part="table"] thead th) { position: sticky; top: 0; z-index: 1; }
+:where([data-part="table"] tr > :first-child) { position: sticky; inset-inline-start: 0; }
+:where([data-part="table"] thead tr > :first-child) { z-index: 2; }
+:host { all: initial; display: block; }
+[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }
+[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }
+[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+[data-cell] > [data-part="toast"] { order: 1; }
+[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }
+:host([data-mode="dark"]) [data-cell] [type="date"] { color-scheme: dark; }
+:host([data-mode="light"]) [data-cell] { color-scheme: light; }
+@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }
+@media (min-width: 1000px) { [data-form] { grid-template: "a b c" 220px "a b d" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item="table"] { grid-column: span 2; } }
+@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }
+@media (min-width: 720px) {
+[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }
+}
+@media (min-width: 1000px) {
+[data-grid] { grid-template-areas: "button choice switch slider slider" "tabs tabs sheet disclosure pager" "field card sheet row toast"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+[data-item]:where(:not(button)) { grid-area: var(--item); }
+}
+@media (min-width: 1700px) {
+[data-grid] { gap: 12px 20px; grid-template-areas: "button choice switch slider slider tabs" "sheet disclosure disclosure pager field field" "sheet card card row row toast"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+[data-item="button"]{--item:button}[data-item="choice"]{--item:choice}[data-item="switch"]{--item:switch}[data-item="slider"]{--item:slider}[data-item="tabs"]{--item:tabs}[data-item="sheet"]{--item:sheet}[data-item="disclosure"]{--item:disclosure}[data-item="pager"]{--item:pager}[data-item="field"]{--item:field}[data-item="card"]{--item:card}[data-item="row"]{--item:row}[data-item="toast"]{--item:toast}:where([data-part="slider"]){--at:0.7}
+[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell="drawer"]{contain:layout paint}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Scenes · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="scenes.md">
+<link rel="stylesheet" href="../site.css">
+<script src="../js/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="../index.html">armory</a><nav aria-label="Site"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><a href="../which.html" class="find" data-opens="find">Search</a></header>
+<div class="page">
+<nav class="side" aria-label="Parts"><h2>Instruments</h2><ul><li><a href="../parts/handpan.html">Handpan</a></li><li><a href="../parts/touch-pad.html">Touch pad</a></li><li><a href="../parts/dial.html">Dial</a></li><li><a href="../parts/step-grid.html">Step grid</a></li><li><a href="../parts/queued-switch.html">Queued switch</a></li><li><a href="../parts/radar.html">Radar</a></li><li><a href="../parts/bloom.html">Bloom</a></li><li><a href="../parts/strip.html">Strip</a></li><li><a href="../parts/sphere.html">Sphere</a></li><li><a href="../parts/picked-card.html">Picked card</a></li><li><a href="../parts/thread.html">Thread</a></li><li><a href="../parts/filter-rail.html">Filter rail</a></li><li><a href="../parts/sphere-swap.html">Sphere swap</a></li><li><a href="../parts/task-cards.html">Task cards</a></li><li><a href="../parts/role-rows.html">Role rows</a></li><li><a href="../parts/facets.html">Facets</a></li><li><a href="../parts/ladder.html">Ladder</a></li><li><a href="../parts/glossary.html">Glossary</a></li><li><a href="../parts/picture-dictionary.html">Picture dictionary</a></li><li><a href="../parts/film.html">Film</a></li><li><a href="../parts/language.html">Language</a></li><li><a href="../parts/trail-reader.html">Trail reader</a></li><li><a href="../parts/find-all.html">Find all</a></li><li><a href="../parts/cited-answer.html">Cited answer</a></li><li><a href="../parts/line-in-place.html">Line in place</a></li><li><a href="../parts/work-steps.html">Work steps</a></li><li><a href="../parts/bands.html">Bands</a></li><li><a href="../parts/breath-ring.html">Breath ring</a></li><li><a href="../parts/meter.html">Meter</a></li><li><a href="../parts/scenes.html" aria-current="page">Scenes</a><ul><li><a href="#use-it-when">Use it when</a></li><li><a href="#not-when">Not when</a></li><li><a href="#examples">Examples</a></li><li><a href="#take-it">Take it</a></li><li><a href="#your-app-gives">Your app gives</a></li><li><a href="#words">Words</a></li><li><a href="#keys-and-access">Keys and access</a></li><li><a href="#contract">What it is made of</a></li><li><a href="#limits">Limits</a></li><li><a href="#status">Status</a></li></ul></li></ul><h2>Standard parts</h2><ul><li><a href="../parts/button.html">Button</a></li><li><a href="../parts/choice.html">Choice</a></li><li><a href="../parts/switch.html">Switch</a></li><li><a href="../parts/slider.html">Slider</a></li><li><a href="../parts/tabs.html">Tabs</a></li><li><a href="../parts/sheet.html">Sheet</a></li><li><a href="../parts/disclosure.html">Disclosure</a></li><li><a href="../parts/pager.html">Pager</a></li><li><a href="../parts/field.html">Field</a></li><li><a href="../parts/card.html">Card</a></li><li><a href="../parts/row.html">Row</a></li><li><a href="../parts/toast.html">Toast</a></li><li><a href="../parts/alert.html">Alert</a></li><li><a href="../parts/checkbox.html">Checkbox</a></li><li><a href="../parts/contents.html">Contents</a></li><li><a href="../parts/continue.html">Continue</a></li><li><a href="../parts/copy.html">Copy</a></li><li><a href="../parts/danger.html">Danger</a></li><li><a href="../parts/drawer.html">Drawer</a></li><li><a href="../parts/edit-list.html">Edit list</a></li><li><a href="../parts/fit.html">Fit</a></li><li><a href="../parts/gallery.html">Gallery</a></li><li><a href="../parts/grouped-list.html">Grouped list</a></li><li><a href="../parts/hidden-controls.html">Hidden controls</a></li><li><a href="../parts/link.html">Link</a></li><li><a href="../parts/long-press.html">Long press</a></li><li><a href="../parts/questions.html">Questions</a></li><li><a href="../parts/radio.html">Radio</a></li><li><a href="../parts/reader.html">Reader</a></li><li><a href="../parts/search.html">Search</a></li><li><a href="../parts/select.html">Select</a></li><li><a href="../parts/table.html">Table</a></li><li><a href="../parts/theme.html">Theme</a></li><li><a href="../parts/tick-row.html">Tick row</a></li><li><a href="../parts/tiles.html">Tiles</a></li><li><a href="../parts/wide.html">Wide</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<div class="title"><h1 id="scenes">Scenes</h1>
+<p class="state trial">Trial</p></div>
+<p class="is">One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.</p>
+<div class="two"><div class="use"><h2 id="use-it-when">Use it when</h2>
+<ul><li>A picture fills the screen behind or in place of the controls, and the app has more than one <small>Seen in <a href="https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js">esc engine/visual.js</a>: Visual</small></li><li>The colours change with a setting, and the change must not jump <small>Seen in <a href="https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js">esc engine/visual.js</a>: <code>colours()</code></small></li><li>A fault in one picture must never stop what the app is for <small>Seen in <a href="https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js">esc engine/visual.js</a>: <code>draw()</code>, the set <code>failed</code></small></li></ul></div>
+<div class="not"><h2 id="not-when">Not when</h2>
+<ul><li><p>The picture shows data that a person must read</p>
+<p class="then"><strong>Then: Nothing here</strong>. A scene says nothing to a screen reader; a chart is a part with words and numbers in the page.</p></li><li><p>It is the drawing of an instrument under its fields</p>
+<p class="then"><strong>Then: <a href="../parts/handpan.html">Handpan</a></strong>. An instrument has its own loop of frames, which sleeps with its part.</p></li><li><p>It is a level that moves with the sound</p>
+<p class="then"><strong>Then: <a href="../parts/meter.html">Meter</a></strong>. A meter costs no canvas and has a value that a screen reader finds.</p></li><li><p>One number of a breath is all that is shown</p>
+<p class="then"><strong>Then: <a href="../parts/breath-ring.html">Breath ring</a></strong>. A ring is one element and one custom property.</p></li></ul></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Other parts send you here when</summary><div data-el="body"><ul><li>The drawing of the breath is a picture on a canvas <small>Rather than <a href="breath-ring.html">Breath ring</a>: a scene takes the same number from the app, and draws what it likes</small></li></ul></div></details>
+<h2 id="examples">Examples</h2>
+<p>Each one runs as you copy it: alone in an empty page, with <code>lib/</code> beside it and no look.</p>
+<section class="example"><h3 id="a-canvas-behind-the-page">A canvas behind the page</h3>
+<p class="mark"><strong>Good. </strong>A picture to look at, with nothing to read in it.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/scenes.behind.html">Open it alone</a></figcaption><iframe src="../try/scenes.behind.html" title="Live: a canvas behind the page" loading="lazy" height="380"></iframe><p class="left" role="status"></p></figure>
+<figure class="code long"><figcaption><span>scenes.behind.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: scenes.behind.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="scenes.behind.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;div style="height: 240px"&gt;
+&lt;canvas style="width: 100%; height: 100%" data-part="scenes" data-el="scenes" aria-hidden="true"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import { scenes } from './lib/instruments/scenes.js';
+import { mount } from './lib/core.js';
+
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+const stage = (canvas, { draw }) =&gt; { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () =&gt; { asked ||= requestAnimationFrame(t =&gt; { asked = 0; draw(g, t, !on); if (on) poke(); }); };
+  return g &amp;&amp; { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
+const css = c =&gt; `rgb(${c.map(Math.round)})`;
+const drawings = {
+  rings(g, f) { for (let i = 0; i &lt; 5; i++) { g.strokeStyle = css(f.c[i % f.c.length]); g.beginPath(); g.arc(f.w / 2, f.h / 2, 20 + 18 * i + 8 * Math.sin(f.t + i), 0, 7); g.stroke(); } },
+  bars(g, f) { for (let i = 0; i &lt; 8; i++) { g.fillStyle = css(f.c[i % f.c.length]); g.fillRect(i * f.w / 8, f.h / 2, f.w / 10, 40 * Math.sin(f.t + i)); } },
+};
+let name = 'rings', colours = [[42, 127, 208], [53, 196, 142]];
+const show = scenes(document.querySelector('[data-part="scenes"]'), { stage, drawings, read: () =&gt; ({ name, colours, t: performance.now() / 1000 }) });
+show?.run(true);
+// each four seconds the other drawing, in other colours: the colours fade, the drawing changes at once
+setInterval(() =&gt; { name = name === 'rings' ? 'bars' : 'rings'; colours = name === 'rings' ? [[42, 127, 208], [53, 196, 142]] : [[255, 154, 74], [232, 69, 122]]; }, 4000);
+mount(document);
+&lt;/script&gt;</code></pre><button type="button" class="more" aria-expanded="false">Show all, 25 lines</button></figure></div></section>
+<section class="example bad"><h3 id="a-chart-as-a-scene">A chart as a scene</h3>
+<p class="mark"><strong>Not so. </strong>Its numbers are lost for a screen reader: <code>aria-hidden</code> and a name do not go together.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/scenes.bad-chart.html">Open it alone</a></figcaption><iframe src="../try/scenes.bad-chart.html" title="Live: a chart as a scene" loading="lazy" height="380"></iframe><p class="left" role="status"></p></figure>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Show the code</summary><div data-el="body"><figure class="code"><figcaption><span>scenes.bad-chart.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: scenes.bad-chart.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="scenes.bad-chart.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;div style="height: 240px"&gt;
+&lt;canvas data-part="scenes" data-el="scenes" aria-hidden="true" style="width: 100%; height: 100%"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import { scenes } from './lib/instruments/scenes.js';
+import { mount } from './lib/core.js';
+
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+const stage = (canvas, { draw }) =&gt; { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () =&gt; { asked ||= requestAnimationFrame(t =&gt; { asked = 0; draw(g, t, !on); if (on) poke(); }); };
+  return g &amp;&amp; { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
+// the sales of four months as bars on a canvas: a screen reader gets no number of them
+const sales = [12, 30, 22, 41];
+const show = scenes(document.querySelector('[data-part="scenes"]'), { stage, drawings: { chart(g, f) { g.fillStyle = `rgb(${f.c[0]})`; sales.forEach((v, i) =&gt; g.fillRect(20 + i * 60, f.h - 20 - v * 4, 40, v * 4)); } }, read: () =&gt; ({ name: 'chart', colours: [[42, 127, 208]] }) });
+show?.run(true, false);
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></details></div></section>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">The markup alone, with no script</summary><div data-el="body"><figure class="code"><figcaption><span>scenes.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: scenes.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="scenes.html"><code>&lt;canvas data-part="scenes" data-el="scenes" aria-hidden="true"&gt;&lt;/canvas&gt;</code></pre></figure></div></details>
+<h2 id="take-it">Take it</h2>
+<p>In the folder of your app, with Git and Python 3.9 or newer. The files come into <code>lib/</code> with a lock that names their commit. Name all parts of your app in one call.</p>
+<figure class="code"><figcaption><span>Take it</span><button type="button" data-part="button" class="copy" aria-label="Copy: Take it">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Take it"><code>git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py scenes --into lib</code></pre></figure>
+<p>Or copy these files by hand into <code>lib/</code>, those of instruments/ into <code>lib/instruments/</code>. Then you have no lock.</p>
+<ul class="files"><li><a href="../try/lib/core.js"><code>core.js</code></a></li><li><a href="../try/lib/instruments/frames.js"><code>instruments/frames.js</code></a></li><li><a href="../try/lib/instruments/scenes.js"><code>instruments/scenes.js</code></a></li><li><a href="../try/lib/lib.css"><code>lib.css</code></a></li><li><a href="../try/lib/instruments/instruments.css"><code>instruments/instruments.css</code></a></li></ul>
+<p>Then put an example into an empty page beside <code>lib/</code>, and serve the folder: <code>python3 -m http.server</code>. A browser loads no module from a file that is opened by itself.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: index.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;A page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- the example --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<div class="two"><div><h2 id="your-app-gives">Your app gives</h2>
+<ul><li>The engine <code>stage</code></li><li>The drawings, each a function of one frame that keeps no memory</li><li>In each frame: which drawing, the colours as numbers, and what the drawings need</li><li>When it is shown and when it is live</li><li>A way to see it: the part hides nothing and shows nothing</li></ul></div>
+<div><h2 id="words">Words</h2>
+<ul><li>None: a scene has no word</li></ul></div></div>
+<h2 id="keys-and-access">Keys and access</h2>
+<ul><li>A screen reader passes it: nothing in it may be needed</li><li>Less motion is a number that the app gives to its drawings; the part has none</li><li>It never draws while it is not shown, so it costs nothing behind the controls</li></ul>
+<h2 id="contract">What it is made of</h2>
+<div class="views"><div data-part="tabs" data-el="tabs" aria-label="Contract"><button type="button" data-el="tab" value="contract-elements" aria-controls="contract-elements" aria-selected="true">Elements</button><button type="button" data-el="tab" value="contract-states" aria-controls="contract-states" aria-selected="false">States</button><button type="button" data-el="tab" value="contract-events" aria-controls="contract-events" aria-selected="false">Events</button><button type="button" data-el="tab" value="contract-rules" aria-controls="contract-rules" aria-selected="false">Rules</button></div><div data-el="panel" id="contract-elements"><h3 class="view-name">Elements</h3><dl><div><dt>scenes</dt><dd>a canvas with a size from CSS, or with a box that the app gives; it is the part</dd></div></dl>
+<h4 id="layout">Layout</h4>
+<p>none of the library: the place and the size of the canvas are the app's. Mostly it fills the screen behind the page</p></div><div data-el="panel" id="contract-states" hidden><h3 class="view-name">States</h3><dl><div><dt>not shown</dt><dd>it draws nothing; the last frame stays, and a look can fade it</dd></div><div><dt>shown, live</dt><dd>it draws as often as the stage allows</dd></div><div><dt>shown, not live</dt><dd>one still frame, and one more at each new size of the window</dd></div><div><dt>a drawing was dropped</dt><dd>its name is in <code>failed</code> of the result; what lies under the scenes is still drawn</dd></div></dl></div><div data-el="panel" id="contract-events" hidden><h3 class="view-name">Events</h3><p>None.</p>
+<h4 id="calls">Calls</h4>
+<dl><div><dt>scenes(canvas, how)</dt><dd>how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine <code>stage</code> of the toolkit, which the app gives. <code>read()</code>: a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. drawings: { name: (g, frame) =&gt; … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, stats, failed }, or null where there is no canvas to draw on</dd></div><div><dt>run(shown, live)</dt><dd>what the canvas does now</dd></div><div><dt><code>draw(now)</code></dt><dd>one frame at once: for a tool that records</dd></div><div><dt><code>cut()</code></dt><dd>the next colours come at once</dd></div><div><dt>stats</dt><dd>{ frames, ms, times }: the script time of the frames, for a measure</dd></div></dl>
+<figure class="code"><figcaption><span></span><button type="button" data-part="button" class="copy" aria-label="Copy: The code">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="The code"><code>import { scenes } from './lib/instruments/scenes.js';</code></pre></figure></div><div data-el="panel" id="contract-rules" hidden><h3 class="view-name">Rules</h3><h4 id="the-library-never">The library never</h4>
+<ul><li>has a drawing, a colour or a clock</li><li>lets one drawing that throws stop the others, the page or the sound</li><li>draws while it is not shown</li><li>says anything to a screen reader</li></ul>
+<h4 id="the-library-writes">The library writes</h4>
+<ul><li><code>aria-hidden="true"</code>, when the app wrote none</li><li>w, h and c into the object of <code>read()</code>: the box in CSS pixels, and the colours of this frame</li></ul>
+<h4 id="when-your-app-draws-the-state-data-controlled">When your app draws the state (data-controlled)</h4>
+<p><code>data-controlled</code> changes nothing</p>
+<h4 id="a-look-draws">A look draws</h4>
+<ul><li>the drawings themselves: they are of one look, or of the app</li><li>how the canvas comes and goes: a fade of its opacity</li></ul></div></div>
+<div class="two"><div><h2 id="limits">Limits</h2>
+<ul><li>Esc alone has it</li><li>The fade is in sRGB numbers, each one on its own</li><li>One canvas, one drawing at a time: no fade from one drawing to the next</li><li>The object of <code>read()</code> is written into: the app must give a new one for each frame</li></ul></div>
+<div><h2 id="status">Status</h2>
+<dl><div><dt>State</dt><dd>trial</dd></div><div><dt>Since</dt><dd><a href="https://github.com/apcanario/toolkit/commit/014954e"><code>014954e</code></a>, 2026-12-25</dd></div><div><dt>Tested by a person with a screen reader</dt><dd>Not yet</dd></div><div><dt>Beside it</dt><dd><a href="../parts/breath-ring.html">Breath ring</a>, <a href="../parts/hidden-controls.html">Hidden controls</a>, <a href="../parts/meter.html">Meter</a></dd></div></dl></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">In the changelog</summary><div data-el="body"><ul><li>Version 0.1.0, not published yet <small>2026-12-25</small></li></ul></div></details>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Where it comes from</summary><div data-el="body"><p>https://github.com/apcanario/esc at 070c8f4, <code>engine/visual.js</code>: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app</p></div></details>
+</main>
+</div>
+<footer><nav aria-label="Foot"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><p>Version 0.1.0. Commit <a href="https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c">8279f4d</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="scenes.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short"><a href="../index.html#parts" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../which.html" data-opens="find">Search</a><details class="here" data-part="disclosure" data-el="disclosure"><summary data-el="summary">Sections</summary><div data-el="body"><a href="#use-it-when">Use it when</a><a href="#not-when">Not when</a><a href="#examples">Examples</a><a href="#take-it">Take it</a><a href="#your-app-gives">Your app gives</a><a href="#words">Words</a><a href="#keys-and-access">Keys and access</a><a href="#contract">What it is made of</a><a href="#limits">Limits</a><a href="#status">Status</a></div></details></nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="../">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+</dialog>
+</body>
+</html>

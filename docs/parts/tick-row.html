@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Tick row · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="tick-row.md">
+<link rel="stylesheet" href="../site.css">
+<script src="../js/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="../index.html">armory</a><nav aria-label="Site"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><a href="../which.html" class="find" data-opens="find">Search</a></header>
+<div class="page">
+<nav class="side" aria-label="Parts"><h2>Instruments</h2><ul><li><a href="../parts/handpan.html">Handpan</a></li><li><a href="../parts/touch-pad.html">Touch pad</a></li><li><a href="../parts/dial.html">Dial</a></li><li><a href="../parts/step-grid.html">Step grid</a></li><li><a href="../parts/queued-switch.html">Queued switch</a></li><li><a href="../parts/radar.html">Radar</a></li><li><a href="../parts/bloom.html">Bloom</a></li><li><a href="../parts/strip.html">Strip</a></li><li><a href="../parts/sphere.html">Sphere</a></li><li><a href="../parts/picked-card.html">Picked card</a></li><li><a href="../parts/thread.html">Thread</a></li><li><a href="../parts/filter-rail.html">Filter rail</a></li><li><a href="../parts/sphere-swap.html">Sphere swap</a></li><li><a href="../parts/task-cards.html">Task cards</a></li><li><a href="../parts/role-rows.html">Role rows</a></li><li><a href="../parts/facets.html">Facets</a></li><li><a href="../parts/ladder.html">Ladder</a></li><li><a href="../parts/glossary.html">Glossary</a></li><li><a href="../parts/picture-dictionary.html">Picture dictionary</a></li><li><a href="../parts/film.html">Film</a></li><li><a href="../parts/language.html">Language</a></li><li><a href="../parts/trail-reader.html">Trail reader</a></li><li><a href="../parts/find-all.html">Find all</a></li><li><a href="../parts/cited-answer.html">Cited answer</a></li><li><a href="../parts/line-in-place.html">Line in place</a></li><li><a href="../parts/work-steps.html">Work steps</a></li><li><a href="../parts/bands.html">Bands</a></li><li><a href="../parts/breath-ring.html">Breath ring</a></li><li><a href="../parts/meter.html">Meter</a></li><li><a href="../parts/scenes.html">Scenes</a></li></ul><h2>Standard parts</h2><ul><li><a href="../parts/button.html">Button</a></li><li><a href="../parts/choice.html">Choice</a></li><li><a href="../parts/switch.html">Switch</a></li><li><a href="../parts/slider.html">Slider</a></li><li><a href="../parts/tabs.html">Tabs</a></li><li><a href="../parts/sheet.html">Sheet</a></li><li><a href="../parts/disclosure.html">Disclosure</a></li><li><a href="../parts/pager.html">Pager</a></li><li><a href="../parts/field.html">Field</a></li><li><a href="../parts/card.html">Card</a></li><li><a href="../parts/row.html">Row</a></li><li><a href="../parts/toast.html">Toast</a></li><li><a href="../parts/alert.html">Alert</a></li><li><a href="../parts/checkbox.html">Checkbox</a></li><li><a href="../parts/contents.html">Contents</a></li><li><a href="../parts/continue.html">Continue</a></li><li><a href="../parts/copy.html">Copy</a></li><li><a href="../parts/danger.html">Danger</a></li><li><a href="../parts/drawer.html">Drawer</a></li><li><a href="../parts/edit-list.html">Edit list</a></li><li><a href="../parts/fit.html">Fit</a></li><li><a href="../parts/gallery.html">Gallery</a></li><li><a href="../parts/grouped-list.html">Grouped list</a></li><li><a href="../parts/hidden-controls.html">Hidden controls</a></li><li><a href="../parts/link.html">Link</a></li><li><a href="../parts/long-press.html">Long press</a></li><li><a href="../parts/questions.html">Questions</a></li><li><a href="../parts/radio.html">Radio</a></li><li><a href="../parts/reader.html">Reader</a></li><li><a href="../parts/search.html">Search</a></li><li><a href="../parts/select.html">Select</a></li><li><a href="../parts/table.html">Table</a></li><li><a href="../parts/theme.html">Theme</a></li><li><a href="../parts/tick-row.html" aria-current="page">Tick row</a><ul><li><a href="#use-it-when">Use it when</a></li><li><a href="#not-when">Not when</a></li><li><a href="#examples">Examples</a></li><li><a href="#take-it">Take it</a></li><li><a href="#your-app-gives">Your app gives</a></li><li><a href="#words">Words</a></li><li><a href="#keys-and-access">Keys and access</a></li><li><a href="#contract">What it is made of</a></li><li><a href="#limits">Limits</a></li><li><a href="#status">Status</a></li></ul></li><li><a href="../parts/tiles.html">Tiles</a></li><li><a href="../parts/wide.html">Wide</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<div class="title"><h1 id="tick-row">Tick row</h1>
+<p class="state trial">Trial</p></div>
+<p class="is">One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.</p>
+<div class="two"><div class="use"><h2 id="use-it-when">Use it when</h2>
+<ul><li>A person ticks things off through the day and must never wait <small>Seen in <a href="https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js">ram www/js/app.js</a>: <code>ticker()</code>, for the items and the daily chips</small></li><li>The list is the work and not a setting <small>Seen in <a href="https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md">2026-12-23-components.md</a>, part 1, "tick row, habit chips"</small></li></ul></div>
+<div class="not"><h2 id="not-when">Not when</h2>
+<ul><li><p>It turns something on that works from then on</p>
+<p class="then"><strong>Then: <a href="../parts/switch.html">Switch</a></strong>. A switch says on and off; a line through the words says that it is over.</p></li><li><p>It picks some things for a next step</p>
+<p class="then"><strong>Then: <a href="../parts/choice.html">Choice</a></strong>. Many of a set that a button then uses are choices.</p></li><li><p>The write needs a yes first</p>
+<p class="then"><strong>Then: <a href="../parts/sheet.html">Sheet</a></strong>. This row changes before the write.</p></li><li><p>A person changes the words or the order of the rows</p>
+<p class="then"><strong>Then: <a href="../parts/edit-list.html">Edit list</a></strong>. A tick is the only thing that a tap can do here.</p></li></ul></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Other parts send you here when</summary><div data-el="body"><ul><li>It is a thing to do, and then it is over <small>Rather than <a href="switch.html">Switch</a>: "on" says that something works from now; a tick says that it is done</small></li><li>A tap on the line says that it is done <small>Rather than <a href="row.html">Row</a>: a row is read; that part is a button that changes at once, and goes back when the app cannot write it</small></li><li>A person does the rows and does not change them <small>Rather than <a href="edit-list.html">Edit list</a>: a tick is one tap; a row of fields and buttons is in its way</small></li></ul></div></details>
+<h2 id="examples">Examples</h2>
+<p>Each one runs as you copy it: alone in an empty page, with <code>lib/</code> beside it and no look.</p>
+<section class="example"><h3 id="three-things-of-a-day">Three things of a day</h3>
+<p class="mark"><strong>Good. </strong>Each is done one time, and a tap says so.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/tick-row.day.html">Open it alone</a></figcaption><iframe src="../try/tick-row.day.html" title="Live: three things of a day" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<figure class="code"><figcaption><span>tick-row.day.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: tick-row.day.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="tick-row.day.html"><code>&lt;style&gt;
+[data-el="tick-row"] { display: block }
+[aria-pressed="true"] [data-el="label"] { text-decoration: line-through }
+[aria-pressed="true"] [data-el="box"]::before { content: "✓ " }
+&lt;/style&gt;
+
+&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false"&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Water the plants&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="true"&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Send the letter&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" disabled&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Buy bread&lt;/span&gt;&lt;/button&gt;
+
+&lt;script type="module"&gt;
+import './lib/tick-row.js';
+import { mount } from './lib/core.js';
+
+// the write of the app. It is refused here for one row, and that row goes back
+const save = row =&gt; new Promise((done, refused) =&gt; setTimeout(row.textContent.includes('letter') ? refused : done, 400));
+document.addEventListener('partchange', e =&gt; { if (e.detail.phase === 'turn') e.detail.until = save(e.target); });
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></section>
+<section class="example bad"><h3 id="a-setting">A setting</h3>
+<p class="mark"><strong>Not so. </strong>Messages are on or off and never done: a switch.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/tick-row.bad-setting.html">Open it alone</a></figcaption><iframe src="../try/tick-row.bad-setting.html" title="Live: a setting" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Show the code</summary><div data-el="body"><figure class="code"><figcaption><span>tick-row.bad-setting.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: tick-row.bad-setting.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="tick-row.bad-setting.html"><code>&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false"&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Send me messages&lt;/span&gt;&lt;/button&gt;
+
+&lt;script type="module"&gt;
+import './lib/tick-row.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></details></div></section>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">The markup alone, with no script</summary><div data-el="body"><figure class="code"><figcaption><span>tick-row.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: tick-row.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="tick-row.html"><code>&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false"&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Water the plants&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="true"&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Send the letter&lt;/span&gt;&lt;/button&gt;
+&lt;button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" disabled&gt;&lt;i data-el="box" aria-hidden="true"&gt;&lt;/i&gt;&lt;span data-el="label"&gt;Buy bread&lt;/span&gt;&lt;/button&gt;</code></pre></figure></div></details>
+<h2 id="take-it">Take it</h2>
+<p>In the folder of your app, with Git and Python 3.9 or newer. The files come into <code>lib/</code> with a lock that names their commit. Name all parts of your app in one call.</p>
+<figure class="code"><figcaption><span>Take it</span><button type="button" data-part="button" class="copy" aria-label="Copy: Take it">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Take it"><code>git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py tick-row --into lib</code></pre></figure>
+<p>Or copy these files by hand into <code>lib/</code>, those of instruments/ into <code>lib/instruments/</code>. Then you have no lock.</p>
+<ul class="files"><li><a href="../try/lib/core.js"><code>core.js</code></a></li><li><a href="../try/lib/tick-row.js"><code>tick-row.js</code></a></li><li><a href="../try/lib/lib.css"><code>lib.css</code></a></li></ul>
+<p>Then put an example into an empty page beside <code>lib/</code>, and serve the folder: <code>python3 -m http.server</code>. A browser loads no module from a file that is opened by itself.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: index.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;A page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- the example --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<div class="two"><div><h2 id="your-app-gives">Your app gives</h2>
+<ul><li>The words</li><li>The write, as a promise in <code>e.detail.until</code></li><li>What is drawn in the box, when it is not CSS</li><li>A message when a write is refused: the row goes back in silence</li></ul></div>
+<div><h2 id="words">Words</h2>
+<ul><li>Begin with the verb: "Water the plants"</li><li>No count and no date in the words</li></ul></div></div>
+<h2 id="keys-and-access">Keys and access</h2>
+<div class="table pairs" tabindex="0" role="region" aria-label="Key, What it does"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>Enter, Space</code></td><td>as a tap: native</td></tr></tbody></table></div>
+<ul><li>A screen reader hears a button that is pressed or not</li><li>The line through the words is not the only sign: the state is told</li><li>A row that goes back is not told by itself: the app says why in a live region</li></ul>
+<h2 id="contract">What it is made of</h2>
+<div class="views"><div data-part="tabs" data-el="tabs" aria-label="Contract"><button type="button" data-el="tab" value="contract-elements" aria-controls="contract-elements" aria-selected="true">Elements</button><button type="button" data-el="tab" value="contract-states" aria-controls="contract-states" aria-selected="false">States</button><button type="button" data-el="tab" value="contract-events" aria-controls="contract-events" aria-selected="false">Events</button><button type="button" data-el="tab" value="contract-rules" aria-controls="contract-rules" aria-selected="false">Rules</button></div><div data-el="panel" id="contract-elements"><h3 class="view-name">Elements</h3><dl><div><dt>tick-row</dt><dd>a native button; it is the part, and the whole row is the target</dd></div><div><dt>label</dt><dd>the words</dd></div><div><dt>box</dt><dd>optional, <code>aria-hidden</code>: where the look draws the tick</dd></div></dl></div><div data-el="panel" id="contract-states" hidden><h3 class="view-name">States</h3><dl><div><dt>to do</dt><dd><code>[aria-pressed="false"]</code></dd></div><div><dt>done</dt><dd><code>[aria-pressed="true"]</code></dd></div><div><dt>hover</dt><dd><code>:hover</code></dd></div><div><dt>focus</dt><dd><code>:focus-visible</code></dd></div><div><dt>pressed</dt><dd><code>:active</code></dd></div><div><dt>disabled</dt><dd><code>:disabled</code>, <code>[aria-disabled="true"]</code></dd></div></dl></div><div data-el="panel" id="contract-events" hidden><h3 class="view-name">Events</h3><dl><div><dt><code>partchange</code></dt><dd>{ on, phase, until } before each change; <code>preventDefault()</code> keeps it as it is. phase: turn (a person did it), back (the write was refused, and the row goes back to what is written). The listener of a turn sets <code>e.detail.until</code> to the promise of its write: refused is one that fails, or that gives false</dd></div></dl></div><div data-el="panel" id="contract-rules" hidden><h3 class="view-name">Rules</h3><h4 id="the-library-never">The library never</h4>
+<ul><li>waits for the write before it draws</li><li>says why a write was refused</li><li>counts</li><li>moves a row that is done</li></ul>
+<h4 id="the-library-writes">The library writes</h4>
+<ul><li><code>aria-pressed</code></li></ul>
+<h4 id="when-your-app-draws-the-state-data-controlled">When your app draws the state (data-controlled)</h4>
+<p>the app writes <code>aria-pressed</code>, also the way back</p>
+<h4 id="a-look-draws">A look draws</h4>
+<ul><li>to do and done, which differ in more than their colour: a line, a box</li><li>the words when they are done: they can still be read</li><li>a focus mark with 3:1 against the ground</li><li>a hit area of 44 by 44 px or more</li><li>text at 4.5:1</li><li>no motion with prefers-reduced-motion other than opacity</li></ul></div></div>
+<div class="two"><div><h2 id="limits">Limits</h2>
+<ul><li>The way back has no motion of its own</li><li>A tap during a write counts: the last one decides, and the writes of the app must end in their order</li></ul></div>
+<div><h2 id="status">Status</h2>
+<dl><div><dt>State</dt><dd>trial</dd></div><div><dt>Since</dt><dd><a href="https://github.com/apcanario/toolkit/commit/014954e"><code>014954e</code></a>, 2026-12-25</dd></div><div><dt>Tested by a person with a screen reader</dt><dd>Not yet</dd></div><div><dt>Beside it</dt><dd><a href="../parts/button.html">Button</a>, <a href="../parts/switch.html">Switch</a>, <a href="../parts/choice.html">Choice</a>, <a href="../parts/long-press.html">Long press</a>, <a href="../parts/edit-list.html">Edit list</a>, <a href="../parts/fit.html">Fit</a></dd></div></dl></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">In the changelog</summary><div data-el="body"><ul><li>Version 0.1.0, not published yet <small>2026-12-25</small></li></ul></div></details>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Where it comes from</summary><div data-el="body"><p>https://github.com/apcanario/ram at 95a79eb: <code>www/js/app.js</code>:188 (ticker), :201 (an item), :210 (a chip). Of the library: the way back when a write is refused</p></div></details>
+</main>
+</div>
+<footer><nav aria-label="Foot"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><p>Version 0.1.0. Commit <a href="https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c">8279f4d</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="tick-row.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short"><a href="../index.html#parts" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../which.html" data-opens="find">Search</a><details class="here" data-part="disclosure" data-el="disclosure"><summary data-el="summary">Sections</summary><div data-el="body"><a href="#use-it-when">Use it when</a><a href="#not-when">Not when</a><a href="#examples">Examples</a><a href="#take-it">Take it</a><a href="#your-app-gives">Your app gives</a><a href="#words">Words</a><a href="#keys-and-access">Keys and access</a><a href="#contract">What it is made of</a><a href="#limits">Limits</a><a href="#status">Status</a></div></details></nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="../">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+</dialog>
+</body>
+</html>

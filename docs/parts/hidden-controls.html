@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A surface whose controls go away so that a person sees what is under them, and come back at a touch.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Hidden controls · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="hidden-controls.md">
+<link rel="stylesheet" href="../site.css">
+<script src="../js/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="../index.html">armory</a><nav aria-label="Site"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><a href="../which.html" class="find" data-opens="find">Search</a></header>
+<div class="page">
+<nav class="side" aria-label="Parts"><h2>Instruments</h2><ul><li><a href="../parts/handpan.html">Handpan</a></li><li><a href="../parts/touch-pad.html">Touch pad</a></li><li><a href="../parts/dial.html">Dial</a></li><li><a href="../parts/step-grid.html">Step grid</a></li><li><a href="../parts/queued-switch.html">Queued switch</a></li><li><a href="../parts/radar.html">Radar</a></li><li><a href="../parts/bloom.html">Bloom</a></li><li><a href="../parts/strip.html">Strip</a></li><li><a href="../parts/sphere.html">Sphere</a></li><li><a href="../parts/picked-card.html">Picked card</a></li><li><a href="../parts/thread.html">Thread</a></li><li><a href="../parts/filter-rail.html">Filter rail</a></li><li><a href="../parts/sphere-swap.html">Sphere swap</a></li><li><a href="../parts/task-cards.html">Task cards</a></li><li><a href="../parts/role-rows.html">Role rows</a></li><li><a href="../parts/facets.html">Facets</a></li><li><a href="../parts/ladder.html">Ladder</a></li><li><a href="../parts/glossary.html">Glossary</a></li><li><a href="../parts/picture-dictionary.html">Picture dictionary</a></li><li><a href="../parts/film.html">Film</a></li><li><a href="../parts/language.html">Language</a></li><li><a href="../parts/trail-reader.html">Trail reader</a></li><li><a href="../parts/find-all.html">Find all</a></li><li><a href="../parts/cited-answer.html">Cited answer</a></li><li><a href="../parts/line-in-place.html">Line in place</a></li><li><a href="../parts/work-steps.html">Work steps</a></li><li><a href="../parts/bands.html">Bands</a></li><li><a href="../parts/breath-ring.html">Breath ring</a></li><li><a href="../parts/meter.html">Meter</a></li><li><a href="../parts/scenes.html">Scenes</a></li></ul><h2>Standard parts</h2><ul><li><a href="../parts/button.html">Button</a></li><li><a href="../parts/choice.html">Choice</a></li><li><a href="../parts/switch.html">Switch</a></li><li><a href="../parts/slider.html">Slider</a></li><li><a href="../parts/tabs.html">Tabs</a></li><li><a href="../parts/sheet.html">Sheet</a></li><li><a href="../parts/disclosure.html">Disclosure</a></li><li><a href="../parts/pager.html">Pager</a></li><li><a href="../parts/field.html">Field</a></li><li><a href="../parts/card.html">Card</a></li><li><a href="../parts/row.html">Row</a></li><li><a href="../parts/toast.html">Toast</a></li><li><a href="../parts/alert.html">Alert</a></li><li><a href="../parts/checkbox.html">Checkbox</a></li><li><a href="../parts/contents.html">Contents</a></li><li><a href="../parts/continue.html">Continue</a></li><li><a href="../parts/copy.html">Copy</a></li><li><a href="../parts/danger.html">Danger</a></li><li><a href="../parts/drawer.html">Drawer</a></li><li><a href="../parts/edit-list.html">Edit list</a></li><li><a href="../parts/fit.html">Fit</a></li><li><a href="../parts/gallery.html">Gallery</a></li><li><a href="../parts/grouped-list.html">Grouped list</a></li><li><a href="../parts/hidden-controls.html" aria-current="page">Hidden controls</a><ul><li><a href="#use-it-when">Use it when</a></li><li><a href="#not-when">Not when</a></li><li><a href="#examples">Examples</a></li><li><a href="#take-it">Take it</a></li><li><a href="#your-app-gives">Your app gives</a></li><li><a href="#words">Words</a></li><li><a href="#keys-and-access">Keys and access</a></li><li><a href="#contract">What it is made of</a></li><li><a href="#limits">Limits</a></li><li><a href="#status">Status</a></li></ul></li><li><a href="../parts/link.html">Link</a></li><li><a href="../parts/long-press.html">Long press</a></li><li><a href="../parts/questions.html">Questions</a></li><li><a href="../parts/radio.html">Radio</a></li><li><a href="../parts/reader.html">Reader</a></li><li><a href="../parts/search.html">Search</a></li><li><a href="../parts/select.html">Select</a></li><li><a href="../parts/table.html">Table</a></li><li><a href="../parts/theme.html">Theme</a></li><li><a href="../parts/tick-row.html">Tick row</a></li><li><a href="../parts/tiles.html">Tiles</a></li><li><a href="../parts/wide.html">Wide</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<div class="title"><h1 id="hidden-controls">Hidden controls</h1>
+<p class="state trial">Trial</p></div>
+<p class="is">A surface whose controls go away so that a person sees what is under them, and come back at a touch.</p>
+<div class="two"><div class="use"><h2 id="use-it-when">Use it when</h2>
+<ul><li>The thing to look at fills the screen and the controls lie over it: a scene, a video, a photo, a page to read <small>Seen in <a href="https://github.com/apcanario/esc/blob/070c8f4/engine/main.js">esc engine/main.js</a>: <code>see()</code> and the listener of pointerdown in <code>init()</code></small></li><li>The controls go by themselves after some seconds with no touch, and the app can say not now <small>Seen in <a href="https://github.com/apcanario/esc/blob/070c8f4/engine/main.js">esc engine/main.js</a>: <code>arm()</code></small></li></ul></div>
+<div class="not"><h2 id="not-when">Not when</h2>
+<ul><li><p>One block opens and closes at its own button</p>
+<p class="then"><strong>Then: <a href="../parts/disclosure.html">Disclosure</a></strong>. There the button stays and says what it does; here a touch anywhere acts.</p></li><li><p>The controls lie over the page for one task and then leave</p>
+<p class="then"><strong>Then: <a href="../parts/sheet.html">Sheet</a></strong>. A sheet holds the focus and has a way out that a person can see.</p></li><li><p>A note shows and goes after a time</p>
+<p class="then"><strong>Then: <a href="../parts/toast.html">Toast</a></strong>. A toast is read, not touched.</p></li><li><p>The page has a form or a thing that must be found at once</p>
+<p class="then"><strong>Then: Nothing here</strong>. What is away must be found by a touch that says nothing: only for a person who chose that mode.</p></li></ul></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Other parts send you here when</summary><div data-el="body"><ul><li>The controls lie over a picture, and go away while nobody touches them <small>Rather than <a href="sheet.html">Sheet</a>: a sheet lies over the page for one task, and waits until it is closed</small></li><li>All controls go away so that a person sees what is under them <small>Rather than <a href="disclosure.html">Disclosure</a>: here the button stays, and one block opens at it</small></li></ul></div></details>
+<h2 id="examples">Examples</h2>
+<p>Each one runs as you copy it: alone in an empty page, with <code>lib/</code> beside it and no look.</p>
+<section class="example"><h3 id="controls-over-a-place-to-read-away-after-five-seconds">Controls over a place to read, away after five seconds</h3>
+<p class="mark"><strong>Good. </strong>One mode that the person chose; a touch brings all back.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/hidden-controls.reading.html">Open it alone</a></figcaption><iframe src="../try/hidden-controls.reading.html" title="Live: controls over a place to read, away after five seconds" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<figure class="code"><figcaption><span>hidden-controls.reading.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: hidden-controls.reading.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="hidden-controls.reading.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;style&gt;[data-part="hidden-controls"] { min-height: 240px; padding: 16px; } [data-part="hidden-controls"] button { transition: opacity .3s, visibility 0s; } [data-part="hidden-controls"][data-hidden] button { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }&lt;/style&gt;
+&lt;div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5"&gt;
+&lt;button type="button"&gt;Next&lt;/button&gt;
+&lt;div data-keep&gt;A place that is read or played&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import './lib/hidden-controls.js';
+import { mount } from './lib/core.js';
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></section>
+<section class="example bad"><h3 id="a-form-whose-fields-go-away">A form whose fields go away</h3>
+<p class="mark"><strong>Not so. </strong>A person who writes needs the fields: nothing here is looked at.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/hidden-controls.bad-form.html">Open it alone</a></figcaption><iframe src="../try/hidden-controls.bad-form.html" title="Live: a form whose fields go away" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Show the code</summary><div data-el="body"><figure class="code"><figcaption><span>hidden-controls.bad-form.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: hidden-controls.bad-form.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="hidden-controls.bad-form.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;style&gt;[data-part="hidden-controls"] { min-height: 240px; padding: 16px; } [data-part="hidden-controls"] input, [data-part="hidden-controls"] button { transition: opacity .3s, visibility 0s; } [data-part="hidden-controls"][data-hidden] :is(input, button) { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }&lt;/style&gt;
+&lt;form data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5"&gt;
+&lt;label&gt;Name &lt;input name="name"&gt;&lt;/label&gt;
+&lt;button type="button"&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script type="module"&gt;
+import './lib/hidden-controls.js';
+import { mount } from './lib/core.js';
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></details></div></section>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">The markup alone, with no script</summary><div data-el="body"><figure class="code"><figcaption><span>hidden-controls.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: hidden-controls.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="hidden-controls.html"><code>&lt;div data-part="hidden-controls" data-el="hidden-controls" data-armed data-after="5"&gt;
+&lt;button type="button"&gt;Next&lt;/button&gt;
+&lt;div data-keep&gt;A place that is read or played&lt;/div&gt;
+&lt;/div&gt;</code></pre></figure></div></details>
+<h2 id="take-it">Take it</h2>
+<p>In the folder of your app, with Git and Python 3.9 or newer. The files come into <code>lib/</code> with a lock that names their commit. Name all parts of your app in one call.</p>
+<figure class="code"><figcaption><span>Take it</span><button type="button" data-part="button" class="copy" aria-label="Copy: Take it">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Take it"><code>git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py hidden-controls --into lib</code></pre></figure>
+<p>Or copy these files by hand into <code>lib/</code>, those of instruments/ into <code>lib/instruments/</code>. Then you have no lock.</p>
+<ul class="files"><li><a href="../try/lib/core.js"><code>core.js</code></a></li><li><a href="../try/lib/hidden-controls.js"><code>hidden-controls.js</code></a></li><li><a href="../try/lib/lib.css"><code>lib.css</code></a></li></ul>
+<p>Then put an example into an empty page beside <code>lib/</code>, and serve the folder: <code>python3 -m http.server</code>. A browser loads no module from a file that is opened by itself.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: index.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;A page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- the example --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<div class="two"><div><h2 id="your-app-gives">Your app gives</h2>
+<ul><li>A control that turns the mode on and off, in the surface, with its state in <code>aria-pressed</code></li><li><code>data-armed</code> while the mode is on</li><li><code>data-keep</code> on each place that is played or read and is no native control</li><li>The seconds, or none</li><li>A no to <code>time</code> while something of its own is open</li></ul></div>
+<div><h2 id="words">Words</h2>
+<ul><li>None of its own</li><li>The control that turns it on says what it does, not what it is: "See", "Full screen"</li></ul></div></div>
+<h2 id="keys-and-access">Keys and access</h2>
+<div class="table pairs" tabindex="0" role="region" aria-label="Key, What it does"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>any key but one with Control, Alt or Meta, a function key and a key of the machine (volume, media)</code></td><td>while the controls are away: it brings them back, and the focus goes back to the control that had it. Enter, Space, Escape and Tab do nothing else then. While they are shown: the seconds begin again</td></tr></tbody></table></div>
+<ul><li>The mode is a choice of the person, never the state at the start</li><li>A person with a keyboard gets out as one with a finger: a key brings the controls back, and the focus is where it was</li><li>Nothing goes away under a finger that is down, and the touch that brings the controls back presses none of them</li><li>While the controls are away they take no touch and no focus: the look must do that with visibility, not with opacity alone</li><li>A person who wants less motion gets a fade and no move</li></ul>
+<h2 id="contract">What it is made of</h2>
+<div class="views"><div data-part="tabs" data-el="tabs" aria-label="Contract"><button type="button" data-el="tab" value="contract-elements" aria-controls="contract-elements" aria-selected="true">Elements</button><button type="button" data-el="tab" value="contract-states" aria-controls="contract-states" aria-selected="false">States</button><button type="button" data-el="tab" value="contract-events" aria-controls="contract-events" aria-selected="false">Events</button><button type="button" data-el="tab" value="contract-rules" aria-controls="contract-rules" aria-selected="false">Rules</button></div><div data-el="panel" id="contract-elements"><h3 class="view-name">Elements</h3><dl><div><dt>hidden-controls</dt><dd>the surface: an element that holds the controls and all that a touch can reach, often the body; it is the part. <code>data-armed</code>: the app turned it on. <code>data-after</code>: seconds with no finger on it and no key after which the controls go; none: they stay until a touch on a free place</dd></div><div><dt>keep</dt><dd>optional, and no <code>data-el</code>: <code>data-keep</code> on a place that is played or read and is no native control (an instrument, a sheet, its scrim). A touch on it never sends the controls away</dd></div></dl></div><div data-el="panel" id="contract-states" hidden><h3 class="view-name">States</h3><dl><div><dt>off</dt><dd>no <code>data-armed</code>: the part does nothing</dd></div><div><dt>shown</dt><dd><code>data-armed</code></dd></div><div><dt>hidden</dt><dd><code>data-armed</code> and <code>data-hidden</code>: the controls are away</dd></div></dl></div><div data-el="panel" id="contract-events" hidden><h3 class="view-name">Events</h3><dl><div><dt><code>partchange</code></dt><dd>{ hidden, by } before the change, in the task of the touch or of the timer; <code>preventDefault()</code> keeps it as it is. by: touch, key, or time (<code>data-after</code>). After a no to <code>time</code> the app is asked again after the same seconds</dd></div></dl>
+<h4 id="calls">Calls</h4>
+<dl><div><dt><code>stay(part)</code></dt><dd>the seconds begin again now: when something of the app ends that held the controls</dd></div></dl>
+<figure class="code"><figcaption><span></span><button type="button" data-part="button" class="copy" aria-label="Copy: The code">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="The code"><code>import { stay } from './lib/hidden-controls.js';</code></pre></figure></div><div data-el="panel" id="contract-rules" hidden><h3 class="view-name">Rules</h3><h4 id="the-library-never">The library never</h4>
+<ul><li>hides an element itself: it writes one attribute</li><li>decides when it is on: the app writes <code>data-armed</code></li><li>sends the controls away under a finger that is on a control</li></ul>
+<h4 id="the-library-writes">The library writes</h4>
+<ul><li><code>data-hidden</code></li><li>the focus, after a key brought the controls back</li></ul>
+<h4 id="when-your-app-draws-the-state-data-controlled">When your app draws the state (data-controlled)</h4>
+<p><code>data-controlled</code>: the app writes <code>data-hidden</code> in its listener; the library still counts the seconds and reads the attribute</p>
+<h4 id="a-look-draws">A look draws</h4>
+<ul><li>the controls as they go and come: a fade, with no move for a person who wants less motion</li><li>while they are away the controls take no touch (pointer-events). The part stops the click of the touch that brings them back, so that touch presses none of them</li><li>what stays: the thing that the person looks at</li></ul></div></div>
+<div class="two"><div><h2 id="limits">Limits</h2>
+<ul><li>Esc alone has it: the entry rule of a standard part asks for two apps</li></ul></div>
+<div><h2 id="status">Status</h2>
+<dl><div><dt>State</dt><dd>trial</dd></div><div><dt>Since</dt><dd><a href="https://github.com/apcanario/toolkit/commit/014954e"><code>014954e</code></a>, 2026-12-25</dd></div><div><dt>Tested by a person with a screen reader</dt><dd>Not yet</dd></div><div><dt>Beside it</dt><dd><a href="../parts/disclosure.html">Disclosure</a>, <a href="../parts/sheet.html">Sheet</a>, <a href="../parts/toast.html">Toast</a>, <a href="../parts/scenes.html">Scenes</a></dd></div></dl></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">In the changelog</summary><div data-el="body"><ul><li>Version 0.1.0, not published yet <small>2026-12-25</small></li></ul></div></details>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Where it comes from</summary><div data-el="body"><p>https://github.com/apcanario/esc at 070c8f4, <code>engine/main.js</code>: <code>arm()</code>, <code>see()</code>, and the listener of pointerdown in <code>init()</code>; <code>style.css</code>: body.see.hush</p></div></details>
+</main>
+</div>
+<footer><nav aria-label="Foot"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><p>Version 0.1.0. Commit <a href="https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c">8279f4d</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="hidden-controls.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short"><a href="../index.html#parts" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../which.html" data-opens="find">Search</a><details class="here" data-part="disclosure" data-el="disclosure"><summary data-el="summary">Sections</summary><div data-el="body"><a href="#use-it-when">Use it when</a><a href="#not-when">Not when</a><a href="#examples">Examples</a><a href="#take-it">Take it</a><a href="#your-app-gives">Your app gives</a><a href="#words">Words</a><a href="#keys-and-access">Keys and access</a><a href="#contract">What it is made of</a><a href="#limits">Limits</a><a href="#status">Status</a></div></details></nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="../">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+</dialog>
+</body>
+</html>

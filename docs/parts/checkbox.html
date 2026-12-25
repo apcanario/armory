@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A thing in a form that is on or off, or some of a few things. It counts when the form is sent.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Checkbox · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="checkbox.md">
+<link rel="stylesheet" href="../site.css">
+<script src="../js/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="../index.html">armory</a><nav aria-label="Site"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><a href="../which.html" class="find" data-opens="find">Search</a></header>
+<div class="page">
+<nav class="side" aria-label="Parts"><h2>Instruments</h2><ul><li><a href="../parts/handpan.html">Handpan</a></li><li><a href="../parts/touch-pad.html">Touch pad</a></li><li><a href="../parts/dial.html">Dial</a></li><li><a href="../parts/step-grid.html">Step grid</a></li><li><a href="../parts/queued-switch.html">Queued switch</a></li><li><a href="../parts/radar.html">Radar</a></li><li><a href="../parts/bloom.html">Bloom</a></li><li><a href="../parts/strip.html">Strip</a></li><li><a href="../parts/sphere.html">Sphere</a></li><li><a href="../parts/picked-card.html">Picked card</a></li><li><a href="../parts/thread.html">Thread</a></li><li><a href="../parts/filter-rail.html">Filter rail</a></li><li><a href="../parts/sphere-swap.html">Sphere swap</a></li><li><a href="../parts/task-cards.html">Task cards</a></li><li><a href="../parts/role-rows.html">Role rows</a></li><li><a href="../parts/facets.html">Facets</a></li><li><a href="../parts/ladder.html">Ladder</a></li><li><a href="../parts/glossary.html">Glossary</a></li><li><a href="../parts/picture-dictionary.html">Picture dictionary</a></li><li><a href="../parts/film.html">Film</a></li><li><a href="../parts/language.html">Language</a></li><li><a href="../parts/trail-reader.html">Trail reader</a></li><li><a href="../parts/find-all.html">Find all</a></li><li><a href="../parts/cited-answer.html">Cited answer</a></li><li><a href="../parts/line-in-place.html">Line in place</a></li><li><a href="../parts/work-steps.html">Work steps</a></li><li><a href="../parts/bands.html">Bands</a></li><li><a href="../parts/breath-ring.html">Breath ring</a></li><li><a href="../parts/meter.html">Meter</a></li><li><a href="../parts/scenes.html">Scenes</a></li></ul><h2>Standard parts</h2><ul><li><a href="../parts/button.html">Button</a></li><li><a href="../parts/choice.html">Choice</a></li><li><a href="../parts/switch.html">Switch</a></li><li><a href="../parts/slider.html">Slider</a></li><li><a href="../parts/tabs.html">Tabs</a></li><li><a href="../parts/sheet.html">Sheet</a></li><li><a href="../parts/disclosure.html">Disclosure</a></li><li><a href="../parts/pager.html">Pager</a></li><li><a href="../parts/field.html">Field</a></li><li><a href="../parts/card.html">Card</a></li><li><a href="../parts/row.html">Row</a></li><li><a href="../parts/toast.html">Toast</a></li><li><a href="../parts/alert.html">Alert</a></li><li><a href="../parts/checkbox.html" aria-current="page">Checkbox</a><ul><li><a href="#use-it-when">Use it when</a></li><li><a href="#not-when">Not when</a></li><li><a href="#examples">Examples</a></li><li><a href="#take-it">Take it</a></li><li><a href="#your-app-gives">Your app gives</a></li><li><a href="#words">Words</a></li><li><a href="#keys-and-access">Keys and access</a></li><li><a href="#contract">What it is made of</a></li><li><a href="#limits">Limits</a></li><li><a href="#status">Status</a></li></ul></li><li><a href="../parts/contents.html">Contents</a></li><li><a href="../parts/continue.html">Continue</a></li><li><a href="../parts/copy.html">Copy</a></li><li><a href="../parts/danger.html">Danger</a></li><li><a href="../parts/drawer.html">Drawer</a></li><li><a href="../parts/edit-list.html">Edit list</a></li><li><a href="../parts/fit.html">Fit</a></li><li><a href="../parts/gallery.html">Gallery</a></li><li><a href="../parts/grouped-list.html">Grouped list</a></li><li><a href="../parts/hidden-controls.html">Hidden controls</a></li><li><a href="../parts/link.html">Link</a></li><li><a href="../parts/long-press.html">Long press</a></li><li><a href="../parts/questions.html">Questions</a></li><li><a href="../parts/radio.html">Radio</a></li><li><a href="../parts/reader.html">Reader</a></li><li><a href="../parts/search.html">Search</a></li><li><a href="../parts/select.html">Select</a></li><li><a href="../parts/table.html">Table</a></li><li><a href="../parts/theme.html">Theme</a></li><li><a href="../parts/tick-row.html">Tick row</a></li><li><a href="../parts/tiles.html">Tiles</a></li><li><a href="../parts/wide.html">Wide</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<div class="title"><h1 id="checkbox">Checkbox</h1>
+<p class="state trial">Trial</p></div>
+<p class="is">A thing in a form that is on or off, or some of a few things. It counts when the form is sent.</p>
+<div class="two"><div class="use"><h2 id="use-it-when">Use it when</h2>
+<ul><li>A person picks some of a few things, and a form sends them <small>A pattern of <a href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/">WAI-ARIA: checkbox</a></small></li><li>A person ticks what is done in a list <small>Seen in <a href="https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md">2026-12-23-components.md</a>, tick row: ram ticks a task and a line goes through it</small></li></ul></div>
+<div class="not"><h2 id="not-when">Not when</h2>
+<ul><li><p>It acts at once, with no form to send</p>
+<p class="then"><strong>Then: <a href="../parts/switch.html">Switch</a></strong>. A person who ticks a box looks for the button that saves it.</p></li><li><p>Only one of them can be on</p>
+<p class="then"><strong>Then: <a href="../parts/radio.html">Radio</a></strong>. Two boxes that turn each other off do what nobody expects of a box.</p></li><li><p>A few short values stand beside each other, and each acts at once</p>
+<p class="then"><strong>Then: <a href="../parts/choice.html">Choice</a></strong>. A box and its words need a line of their own.</p></li><li><p>There are more than about ten</p>
+<p class="then"><strong>Then: Nothing here</strong>. No part has a list where one looks for many and picks them. Put them in groups first.</p></li></ul></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Other parts send you here when</summary><div data-el="body"><ul><li>One wrong step does harm, as in a plan of medicines <small>Rather than <a href="step-grid.html">Step grid</a>: one stroke turns many steps, and nothing asks</small></li><li>It waits for a person who taps Save <small>Rather than <a href="queued-switch.html">Queued switch</a>: nobody knows when that is: a bar comes by itself, and soon</small></li><li>A form sends some of them, or each needs a line of words <small>Rather than <a href="choice.html">Choice</a>: a pressed button sends nothing</small></li><li>It counts only after a tap on Save, or a form sends it <small>Rather than <a href="switch.html">Switch</a>: a switch acts at once and sends nothing with a form</small></li><li>More than one can be on <small>Rather than <a href="radio.html">Radio</a>: a radio that is on goes off only when another one goes on</small></li><li>It is one thing that is on or off <small>Rather than <a href="radio.html">Radio</a>: two radios with yes and no are one box</small></li><li>A person picks some of them, not one <small>Rather than <a href="select.html">Select</a>: a list where one picks many needs a key that is held, and nobody finds it</small></li></ul></div></details>
+<h2 id="examples">Examples</h2>
+<p>Each one runs as you copy it: alone in an empty page, with <code>lib/</code> beside it and no look.</p>
+<section class="example"><h3 id="some-of-four-days">Some of four days</h3>
+<p class="mark"><strong>Good. </strong>All are in sight, a tap on the words counts, and the first box shows when only some are on.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/checkbox.days.html">Open it alone</a></figcaption><iframe src="../try/checkbox.days.html" title="Live: some of four days" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<figure class="code"><figcaption><span>checkbox.days.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: checkbox.days.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="checkbox.days.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;fieldset data-part="checkbox" data-el="set"&gt;
+&lt;legend data-el="label"&gt;Water the plants on&lt;/legend&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" data-all&gt;&lt;span data-el="words"&gt;All four days&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="day" value="mon" checked&gt;&lt;span data-el="words"&gt;Monday&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="day" value="wed"&gt;&lt;span data-el="words"&gt;Wednesday&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="day" value="fri" checked&gt;&lt;span data-el="words"&gt;Friday&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="day" value="sun"&gt;&lt;span data-el="words"&gt;Sunday&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;script type="module"&gt;
+import './lib/checkbox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></section>
+<section class="example bad"><h3 id="a-box-that-says-no">A box that says no</h3>
+<p class="mark"><strong>Not so. </strong>To be off means yes here: nobody knows what they agree to.</p>
+<div class="beside"><figure class="live"><figcaption><span>Live</span><a href="../try/checkbox.bad-not.html">Open it alone</a></figcaption><iframe src="../try/checkbox.bad-not.html" title="Live: a box that says no" loading="lazy" height="170"></iframe><p class="left" role="status"></p></figure>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">Show the code</summary><div data-el="body"><figure class="code"><figcaption><span>checkbox.bad-not.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: checkbox.bad-not.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="checkbox.bad-not.html"><code>&lt;link rel="stylesheet" href="./lib/lib.css"&gt;
+
+&lt;div data-part="checkbox" data-el="set"&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="no-news"&gt;&lt;span data-el="words"&gt;Do not send me no news&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import './lib/checkbox.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+&lt;/script&gt;</code></pre></figure></div></details></div></section>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">The markup alone, with no script</summary><div data-el="body"><figure class="code"><figcaption><span>checkbox.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: checkbox.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="checkbox.html"><code>&lt;fieldset data-part="checkbox" data-el="set"&gt;
+&lt;legend data-el="label"&gt;Remind me of&lt;/legend&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" data-all&gt;&lt;span data-el="words"&gt;All three&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="remind" value="stretch" checked&gt;&lt;span data-el="words"&gt;Stretch&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="remind" value="write"&gt;&lt;span data-el="words"&gt;Write&lt;/span&gt;&lt;/label&gt;
+&lt;label data-el="item"&gt;&lt;input data-el="box" type="checkbox" name="remind" value="run" checked&gt;&lt;span data-el="words"&gt;Long run&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></figure></div></details>
+<h2 id="take-it">Take it</h2>
+<p>In the folder of your app, with Git and Python 3.9 or newer. The files come into <code>lib/</code> with a lock that names their commit. Name all parts of your app in one call.</p>
+<figure class="code"><figcaption><span>Take it</span><button type="button" data-part="button" class="copy" aria-label="Copy: Take it">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Take it"><code>git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py checkbox --into lib</code></pre></figure>
+<p>Or copy these files by hand into <code>lib/</code>, those of instruments/ into <code>lib/instruments/</code>. Then you have no lock.</p>
+<ul class="files"><li><a href="../try/lib/core.js"><code>core.js</code></a></li><li><a href="../try/lib/checkbox.js"><code>checkbox.js</code></a></li><li><a href="../try/lib/lib.css"><code>lib.css</code></a></li></ul>
+<p>Then put an example into an empty page beside <code>lib/</code>, and serve the folder: <code>python3 -m http.server</code>. A browser loads no module from a file that is opened by itself.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" data-part="button" class="copy" aria-label="Copy: index.html">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="index.html"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;A page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- the example --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<div class="two"><div><h2 id="your-app-gives">Your app gives</h2>
+<ul><li>A native input in a label, with its words: a tap on the words counts too</li><li>A fieldset with a legend, for two boxes or more</li><li>Name and value on each box: a form sends no box that is off</li><li><code>data-all</code> on a box that leads the others, when there are four or more of them</li></ul></div>
+<div><h2 id="words">Words</h2>
+<ul><li>Say what is so when it is on: "Send me news", and not "Do not send me news"</li><li>One line for each, and all of one set in the same form</li><li>The legend asks or names them: "Remind me of"</li><li>The leader says what it takes: "All four"</li></ul></div></div>
+<h2 id="keys-and-access">Keys and access</h2>
+<div class="table pairs" tabindex="0" role="region" aria-label="Key, What it does"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>Space</code></td><td>turns it (native)</td></tr></tbody></table></div>
+<ul><li>It is heard as a checkbox with its words, on, off, or partly</li><li>The legend is read with the first box that a person comes to</li><li>Each box is a stop of the keyboard</li></ul>
+<h2 id="contract">What it is made of</h2>
+<div class="views"><div data-part="tabs" data-el="tabs" aria-label="Contract"><button type="button" data-el="tab" value="contract-elements" aria-controls="contract-elements" aria-selected="true">Elements</button><button type="button" data-el="tab" value="contract-states" aria-controls="contract-states" aria-selected="false">States</button><button type="button" data-el="tab" value="contract-events" aria-controls="contract-events" aria-selected="false">Events</button><button type="button" data-el="tab" value="contract-rules" aria-controls="contract-rules" aria-selected="false">Rules</button></div><div data-el="panel" id="contract-elements"><h3 class="view-name">Elements</h3><dl><div><dt>set</dt><dd>a fieldset; it is the part. For one box alone any element</dd></div><div><dt>label</dt><dd>optional: the legend, for two boxes or more</dd></div><div><dt>item</dt><dd>a label: it holds the box and its words, and all of it can be tapped</dd></div><div><dt>box</dt><dd>an input of the type checkbox. One with <code>data-all</code> leads the others</dd></div><div><dt>words</dt><dd>the name of the box</dd></div></dl>
+<h4 id="group">Group</h4>
+<p>form</p></div><div data-el="panel" id="contract-states" hidden><h3 class="view-name">States</h3><dl><div><dt>rest</dt><dd>as it is</dd></div><div><dt>on</dt><dd><code>input:checked</code></dd></div><div><dt>some of them</dt><dd>input:indeterminate</dd></div><div><dt>hover</dt><dd><code>item:hover</code></dd></div><div><dt>focus</dt><dd><code>input:focus-visible</code></dd></div><div><dt>pressed</dt><dd><code>item:active</code></dd></div><div><dt>disabled</dt><dd><code>input:disabled</code></dd></div></dl></div><div data-el="panel" id="contract-events" hidden><h3 class="view-name">Events</h3><dl><div><dt>change</dt><dd>native</dd></div><div><dt><code>partchange</code></dt><dd>{on}, after a tap on the leader and before the others turn. <code>preventDefault()</code> leaves them as they are</dd></div></dl></div><div data-el="panel" id="contract-rules" hidden><h3 class="view-name">Rules</h3><h4 id="the-library-never">The library never</h4>
+<ul><li>acts at once on what the box means: a form sends it. For what acts at once: switch</li><li>has code for a set with no leader</li></ul>
+<h4 id="the-library-writes">The library writes</h4>
+<ul><li>checked on the others, after a tap on the leader</li><li>checked and indeterminate on the leader. A box that is off does not count</li></ul>
+<h4 id="when-your-app-draws-the-state-data-controlled">When your app draws the state (data-controlled)</h4>
+<p>the app writes checked and indeterminate</p>
+<h4 id="a-look-draws">A look draws</h4>
+<ul><li>on, off and some of them, so that one sees which is which without colour</li><li>a mark of 24 to 28 px, and an edge with 3:1</li><li>a focus mark with 3:1 against the ground</li><li>a height of 44 px or more for each item</li><li>text at 4.5:1</li><li>no motion with prefers-reduced-motion other than opacity</li></ul></div></div>
+<div class="two"><div><h2 id="limits">Limits</h2>
+<ul><li>No public app runs on this part yet: so it is a trial</li><li>The leader is off until the script runs: the page cannot say "some of them" in its markup</li><li>No error of its own: with required the browser shows one, in its own words</li><li>One level: a leader does not lead another one</li><li>The looks are not tested from right to left</li><li>No person has tested it with a screen reader</li></ul></div>
+<div><h2 id="status">Status</h2>
+<dl><div><dt>State</dt><dd>trial</dd></div><div><dt>Since</dt><dd><a href="https://github.com/apcanario/toolkit/commit/ffec0da"><code>ffec0da</code></a>, 2026-12-25</dd></div><div><dt>Tested by a person with a screen reader</dt><dd>Not yet</dd></div><div><dt>Beside it</dt><dd><a href="../parts/radio.html">Radio</a>, <a href="../parts/switch.html">Switch</a>, <a href="../parts/choice.html">Choice</a></dd></div></dl></div></div>
+<details data-part="disclosure" data-el="disclosure"><summary data-el="summary">In the changelog</summary><div data-el="body"><ul><li>Version 0.1.0, not published yet <small>2026-12-25</small></li></ul></div></details>
+</main>
+</div>
+<footer><nav aria-label="Foot"><a href="../index.html" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../foundations.html">Foundations</a><a href="../install.html">Install</a><a href="../make-a-look.html">Make a look</a><a href="../changes.html">Changes</a></nav><p>Version 0.1.0. Commit <a href="https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c">8279f4d</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="checkbox.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short"><a href="../index.html#parts" aria-current="true">Parts</a><a href="../which.html">Which part?</a><a href="../which.html" data-opens="find">Search</a><details class="here" data-part="disclosure" data-el="disclosure"><summary data-el="summary">Sections</summary><div data-el="body"><a href="#use-it-when">Use it when</a><a href="#not-when">Not when</a><a href="#examples">Examples</a><a href="#take-it">Take it</a><a href="#your-app-gives">Your app gives</a><a href="#words">Words</a><a href="#keys-and-access">Keys and access</a><a href="#contract">What it is made of</a><a href="#limits">Limits</a><a href="#status">Status</a></div></details></nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="../">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+</dialog>
+</body>
+</html>
