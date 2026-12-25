@@ -236,4 +236,4 @@ import { scenes } from './lib/instruments/scenes.js';
 
 https://github.com/apcanario/esc at 070c8f4, `engine/visual.js`: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

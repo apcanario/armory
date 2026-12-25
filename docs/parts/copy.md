@@ -221,4 +221,4 @@ the app copies and says it; the library sends `partchange`
 
 https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:347 to :353. Of the library: the live region
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

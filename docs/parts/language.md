@@ -326,4 +326,4 @@ no: the library draws the state
 
 wado-ryu `site/index.html`, LanguageToggle and setLang at 5b5b03a: one tap, and the page is in the other language with no new load. New here: each language by its own name, lang and dir of the page, the line that stays, the words for a screen reader, words that come later, keys
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

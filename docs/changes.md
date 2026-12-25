@@ -22,4 +22,4 @@ What came into the library, the newest first.
 - Known limits: There are no types for TypeScript.
 - Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

@@ -2,7 +2,7 @@
  "form": 1,
  "repo": "apcanario/armory",
  "tag": "ui-v0.1.0",
- "commit": "a162ccde6c6fd508701f3bc19a84a533af6ca721",
+ "commit": "897c0871c9715dc68b2e75c032e6af0115cb5408",
  "files": {
   "LICENSE": "d786b8002fd654da3150067d14f5178f25361f7df80e4566ab75585f76dd7523",
   "engines/clock/clock.js": "650883821c854419a3a88c4e55d439782729c8d88632157484db77200a12955b",

@@ -361,4 +361,4 @@ no: the library draws the state
 
 wado-ryu `site/index.html`, WkfGesturesView at 5b5b03a: small pictures in groups, each with its name. New here: the large view with the way back and on, the search, also in what one sees, the strip, one sign with some pictures, keys, a finger to the side
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

@@ -311,4 +311,4 @@ import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instrume
 
 https://github.com/apcanario/rdr at db0bd61: `main.js`:156 (the tap), `screen.js`:37-78 (six stages across, the playhead in the middle, a line within 14 px, played and to come). Of the library: the two ranges, the keys, the words, and the data
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

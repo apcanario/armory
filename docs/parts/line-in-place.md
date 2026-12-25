@@ -273,4 +273,4 @@ no
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: the found line stays under the eye, a line at its side and not a colour alone, what a screen reader hears
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

@@ -71,4 +71,4 @@ You can begin with another look of this repo in place of the starter. Then its n
 
 **Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three parts with no words can tell your sentence. The check does not see everything: look at the row of states in its page for a focus mark that your shadow covers, and for words that left their plate.
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).

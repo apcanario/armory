@@ -254,4 +254,4 @@ the app writes `data-at`, `aria-disabled` and the words
 
 - Version 0.1.0, not published yet (2026-12-25)
 
-Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).
+Version 0.1.0. Commit [897c087](https://github.com/apcanario/toolkit/commit/897c0871c9715dc68b2e75c032e6af0115cb5408).
