@@ -290,4 +290,4 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 
 https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `guide()` (the ring, the word, the time left, the vibration of a phase) and `breathe()` (the halo); `style.css`:93-109 and :46-48. The maths of the breath are `engine/breath.js` there, and stay in the app
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

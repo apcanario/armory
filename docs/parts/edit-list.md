@@ -260,4 +260,4 @@ the app draws the rows and `aria-disabled`; the library sends `partchange`, and 
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:963 (labelList: rename in place, up, down, remove with an undo, add with Enter). Of the library: the rows stay, the focus stays with the hand, a refused write goes back
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

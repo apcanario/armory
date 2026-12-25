@@ -280,4 +280,4 @@ the app writes `aria-expanded`, hidden and `data-open`; the library sends `partc
 
 https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/tiles.js`, and `index.html`:570 (#produtos: four tiles, one place for four products). Of the library: only a motion that runs and ends is a fold; one press of Escape closes one thing; a panel whose tile is gone closes; the focus stays when a panel opens another one
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

@@ -291,4 +291,4 @@ the app writes `data-open`, `aria-hidden` and `aria-expanded`, and inert on the 
 
 https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:42 to :73 (openDrawer, closeDrawer, syncWide, openGroup). Of the library: the layout, the sides from right to left
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

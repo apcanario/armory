@@ -305,4 +305,4 @@ the app writes src, alt and href; the library sends `partchange`
 
 https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/gallery.js`, and `index.html`:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the part choice, the whole set is the part sheet: the gallery has no choice and no dialog of its own
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

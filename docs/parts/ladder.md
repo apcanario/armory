@@ -360,4 +360,4 @@ import { fill, stand, opened, open, close } from './lib/instruments/ladder.js';
 
 wado-ryu `site/index.html`, ExamListView and ExamDetailView at 5b5b03a: the grades in their order with the bar of the belts, and a page with what one grade asks. New here: where one stands, what the next one asks is seen at once, a stage opens in its place, the way to the one before and after, the state in form and word
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

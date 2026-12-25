@@ -347,4 +347,4 @@ import { fill, set, chosen, close } from './lib/instruments/filter-rail.js';
 
 An app of the same person that is not public: the marks, the list with its counts, all and none, the order that turns round. New here: one event with the whole set, the place of the list, the names for a screen reader. Used of the library: `arrows()` of `core.js`, as choice with `data-many`; the list is a native popover, as the note of toast. disclosure and switch do not fit: a disclosure pushes the page down and stays open when one taps beside it, and a switch has no count and no "all"
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

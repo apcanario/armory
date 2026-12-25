@@ -293,4 +293,4 @@ no: the calls are the state
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: a screen reader hears a step in five seconds at most and then the answer, a step that failed has a word, a line of 44 px in which nothing moves
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

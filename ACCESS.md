@@ -1,6 +1,6 @@
 # What was tested
 
-"yes": a test holds it, in all looks. "no": no test holds it, or nobody looked. The tests are in `ui/tests/` and `ui/` of [the source](https://github.com/apcanario/toolkit/tree/main/ui), and the name of each one is in `ui/docs/data/access.json`.
+"yes": a test holds it, in all looks. "no": no test holds it, or nobody looked. "partly": a test holds some of it, or in some looks. "not needed": the part has nothing of this kind. The tests are in `ui/tests/` and `ui/` of [the source](https://github.com/apcanario/toolkit/tree/main/ui), and the name of each one is in `ui/docs/data/access.json`.
 
 - **contrast**: Words 4.5:1, or 3:1 when they are large; a mark, the edge of a field 3:1
 - **focus**: A mark of the focus that is seen: 3:1

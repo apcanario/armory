@@ -317,4 +317,4 @@ import { now } from './lib/instruments/step-grid.js';
 
 https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx:193 (DrumBeat: a tap turns a step, the mark of the step that plays), src/ui/tabs/DeskPads.tsx:70 (DeskGrid: rows with their names). Of the library: the stroke that draws over many, the arrows, one tab stop, the names
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

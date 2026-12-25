@@ -213,4 +213,4 @@ the app writes `aria-pressed`, also the way back
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:188 (ticker), :201 (an item), :210 (a chip). Of the library: the way back when a write is refused
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

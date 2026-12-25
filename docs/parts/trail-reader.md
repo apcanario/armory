@@ -307,4 +307,4 @@ no: the library keeps the way. `preventDefault()` keeps a page
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: Back leads to the place where a page was left, a page that comes late, the keys, a name for a screen reader, the reader from the side in a wide place
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

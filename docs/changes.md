@@ -15,11 +15,11 @@ What came into the library, the newest first.
 - **The documentation:** a page for each part, live in each look, with a way from a need to a part, and the same as Markdown, JSON and `SKILL.md` for a coding agent.
 - **Each look as one `DESIGN.md`,** the open format for agents: its colours, sizes and times, and how to use them.
 - **A check for a look of your own,** with a recipe: `ui/front-check.mjs` finds words with too little contrast, a state that looks like another one, a target that is too small, and more, and it makes a page with a picture of each fault.
-- Known limits: No person has tested a part with a screen reader. The names, roles and states are tested by a machine.
+- Known limits: No person has tested a part with a screen reader. For most parts a machine tests the names, roles and states: [ACCESS.md](https://github.com/apcanario/armory/blob/main/ACCESS.md) says for which.
 - Known limits: Not tested: Firefox, a real phone, Safari itself. The tests run in Chromium, and for the parts and looks also in WebKit, on which Safari is built.
 - Known limits: `choice` and `switch` send nothing with a form. In a form take `radio` or `checkbox`.
 - Known limits: A look is drawn for the number of things in its demo. A fourth tab breaks the row of three.
 - Known limits: There are no types for TypeScript.
-- Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/armory) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
+- Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

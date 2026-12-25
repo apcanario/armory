@@ -250,4 +250,4 @@ A playground look is drawn for the library, and yours to take. The look of an ap
 - [SKILL.md](SKILL.md): how to choose, take, draw and check
 - Each page as Markdown: the same address with `.md`
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

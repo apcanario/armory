@@ -146,7 +146,7 @@ python3 take.py --into lib                         # all again, at the version t
 - **An update** writes all files or none. Your version control shows which files are other ones. The markup in your page is yours, so no update touches it: when the markup of a part is another one, `take.py` says so. So commit `lib/` before you update, and look with `git diff lib/look/markup` what is new, often one class, and write that into your page. The [changelog](changes.md) says what else you must do.
 - **One less** needs a hand in your page: take its markup and its `import` out too. An `import` of a file that is gone stops the whole script.
 - **A file that was edited** stops everything: an update, one more part, another look. `take.py` says its name. Delete that file and give the command again, or the last one of the list: then you have the file of the library.
-- **The check** belongs in your tests, for example `"test": "python3 take.py --check lib"` in `package.json`, with `take.py` beside it: exit 1 when a file is another one. With no Python in your tests, [taken.mjs](https://github.com/apcanario/toolkit/blob/main/gate/adopt/taken.mjs) does the same in Node.
+- **The check** belongs in your tests, for example `"test": "python3 take.py --check lib"` in `package.json`, with `take.py` beside it: exit 1 when a file is another one.
 - **Commit `lib/`** with your app. Keep your formatter and your linter out of it. On Windows write `lib/** -text` in `.gitattributes`, or Git changes the bytes.
 
 **Another look** is another drawing, so it has other markup:
@@ -302,7 +302,7 @@ git clone https://github.com/apcanario/armory
 python3 armory/ui/take.py tabs --look minimal --into my-app/lib
 ```
 
-The same command with no `--tag`. It takes the files of the newest commit, or of `--at <commit>`, and the lock names that commit. This is the way for a change that is not in a version yet.
+The same command with no `--tag`. It takes the files of the newest commit, or of `--at <commit>`, and the lock names that commit.
 
 ## What `take.py` does on the network
 
@@ -342,4 +342,4 @@ One person, Pedro Canário, who uses it in his own apps. There is no company and
 - One number for the whole library, `ui-v0.x.y`, not one for each part. A tag never moves.
 - Version 1 comes when a person outside has used a part and it worked, when the access table has no empty column for the instruments, and when the contracts did not break for two months.
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

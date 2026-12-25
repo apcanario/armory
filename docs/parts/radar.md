@@ -326,4 +326,4 @@ import { isStill, marksOf, wear, feed, draw } from './lib/instruments/radar.js';
 
 https://github.com/apcanario/rdr at db0bd61: `main.js`:153 (a tap takes the nearest mark, the middle does nothing), `screen.js`:91-140 (the places; a hit that dies with its note). Of the library: the keys, the names, one tab stop, and the data
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

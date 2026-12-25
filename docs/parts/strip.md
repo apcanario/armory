@@ -271,4 +271,4 @@ import { isStill, wear, feed, draw } from './lib/instruments/strip.js';
 
 https://github.com/apcanario/rdr at db0bd61: `screen.js`:141-147 (the ruler, the taller marks of the chord, a mark for each voice). Of the library: the words, and the data
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

@@ -427,4 +427,4 @@ import { fill, open, close, opened, show } from './lib/instruments/task-cards.js
 
 wado-ryu `site/index.html`, SKDrillCard and ExpandableCard at 5b5b03a: the closed card with its length and its tags, the open one with who does what. New here: a key opens it, many are open, what the finger is on does not move, the address of a card, the print, the steps with who and how long, the warnings before them
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

@@ -315,4 +315,4 @@ import { sync } from './lib/core.js';
 
 https://github.com/apcanario/groovebox at 762b969: src/ui/components.tsx:398 (Toggle: on, off, and "Next bar" while it waits), src/ui/desk.ts:58 (padLabel: a screen reader hears the state and that it waits). Of the library: some switches that share one bar, the live words
 
-Version 0.1.0. Commit [8279f4d](https://github.com/apcanario/toolkit/commit/8279f4d073fb7ce43e01cc2cc2d24f034f5e496c).
+Version 0.1.0. Commit [a162ccd](https://github.com/apcanario/toolkit/commit/a162ccde6c6fd508701f3bc19a84a533af6ca721).

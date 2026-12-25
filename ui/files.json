@@ -2,7 +2,7 @@
  "form": 1,
  "repo": "apcanario/armory",
  "tag": "ui-v0.1.0",
- "commit": "8279f4d073fb7ce43e01cc2cc2d24f034f5e496c",
+ "commit": "a162ccde6c6fd508701f3bc19a84a533af6ca721",
  "files": {
   "LICENSE": "d786b8002fd654da3150067d14f5178f25361f7df80e4566ab75585f76dd7523",
   "engines/clock/clock.js": "650883821c854419a3a88c4e55d439782729c8d88632157484db77200a12955b",
@@ -1009,6 +1009,6 @@
   "ui/lib/toast.js": "b2cfe869c8652bf171cf12273b40d5975682a64d3e576e739ce5e31061d31b55",
   "ui/lib/wide.css": "990af28900424b87b38ba35059c72187fc6e91871853a887cdac6976a10847cd",
   "ui/lib/wide.js": "8739c6a34f576ee6a0864e2c2e22b4030db4993dc6cceea00fc6b8dcdd79e398",
-  "ui/take.py": "61e46b157eb2403032d75d83d9af3eea461687f289f3a4d85786ecc42cf5310c"
+  "ui/take.py": "cae490f64d133a971a45f6518709118400afdd48a9c689597afe113a7d69ba9d"
  }
 }
