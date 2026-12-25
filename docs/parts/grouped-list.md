@@ -216,4 +216,4 @@ the app draws the rows that are in view, more and its words: a long list is not 
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

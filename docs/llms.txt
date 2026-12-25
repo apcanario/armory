@@ -11,7 +11,7 @@ Begin with the need: “Which part do I need?”. Then open the page of the part
 - [Install](install.md): the first part, in two minutes, make it yours, what a part tells you, what you have now, which parts there are, more parts, an update, a check, in an app with vite and typescript, in an app that draws its own state: react, preact, an instrument, by hand, with no python, with a clone, what take.py does on the network, browsers, access, what the licence asks, who maintains it, what version 0 means
 - [Make a look](make-a-look.md): level 1: a tint, level 2: a look
 - [SKILL.md](SKILL.md): how to choose, take, draw and check, in one file
-- [parts.json](parts.json): all contracts, guides and examples as data, 752 kB. One part alone is `parts/<part>.json`
+- [parts.json](parts.json): all contracts, guides and examples as data, 753 kB. One part alone is `parts/<part>.json`
 
 ## Instruments
 

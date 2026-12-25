@@ -306,4 +306,4 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 
 An app of the same person that is not public: the line, the stem and its length, the disc as large as the year is full, the small points that go round it, the opening of a year in its place, the days that come in one after the other, the order that turns round. New here: the arrows, the words for a date that is not exact, the years with nothing, the words of the app
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

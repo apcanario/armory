@@ -314,4 +314,4 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 
 ticks and held: https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `bind()` (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

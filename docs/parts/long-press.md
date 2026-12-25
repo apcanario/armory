@@ -199,4 +199,4 @@ no difference: there is no state
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:97 (longPress). Of the library: the key, and one press at a time
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

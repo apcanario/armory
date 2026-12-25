@@ -442,4 +442,4 @@ import { fill, select, focus, groups, chosen, wear, place } from './lib/instrume
 
 An app of the same person that is not public: the ball that runs on after the finger, the zoom, the flight to a chosen point, the links that grow out of it, the two rings, the names that never lie over each other, the first show. New here, for the app has none of it: the list for the keys and a screen reader, the arrows and the mark, the groups as buttons, the bow of a link over the ball, the wheel that needs the focus, the tap that stops the ball. Of step I8, from the same app: the arcs with their words, the state of a point as its form, the size by a log scale. New: the point under the mouse, and the event sphereplace
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

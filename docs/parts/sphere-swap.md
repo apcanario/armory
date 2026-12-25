@@ -432,4 +432,4 @@ import { to, large } from './lib/instruments/sphere-swap.js';
 
 An app of the same person that is not public: two worlds in one place, the small ball in the corner, the 1.8 s in which they pass each other, the names at the end. New here: the way back from the middle, the two ways that do not touch, the name of the other world, the button for keys and a screen reader
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

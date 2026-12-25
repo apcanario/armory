@@ -1,0 +1,10 @@
+@font-face { font-family: "esc/Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "esc/Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #19b3b0; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #35c48e; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #2a7fd0; }
+@property --b1 { syntax: "<color>"; inherits: true; initial-value: #0b3558; }
+@property --b2 { syntax: "<color>"; inherits: true; initial-value: #0f5a4c; }

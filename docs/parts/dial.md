@@ -370,4 +370,4 @@ import { sync } from './lib/core.js';
 
 https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:13 (the drag), :193 (Dial), :360 (Fader); src/ui/App.tsx:483 and :617 (the tempo). A drag from anywhere, up is more, a touch alone changes nothing: from there. Of the library: the slop of 3 px, the fine drag, the standard value, the wheel, the keys, the typing. groovebox has no turn, and there is none here
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

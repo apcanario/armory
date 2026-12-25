@@ -425,4 +425,4 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 
 https://github.com/apcanario/rdr at 95e9adf, `index.html`:261-288, `screen.js`:75 (up to four fingers, the nearest note); https://github.com/apcanario/groovebox at 807c215, src/ui/components.tsx:259 (XYPad: one finger, the value stays), src/ui/harmony.tsx:53 and src/ui/harmonyPad.ts (lanes, a finger that is held when the chord changes, the end of a pad that goes away)
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

@@ -38,7 +38,7 @@ You can begin with another look of this repo in place of the starter. Then its n
 
 **First one sentence:** what is it made of, and what does that thing do when you press it? "The departures board of a harbour: a flap turns." Write it as `line` in `app.toml`. If two of your answers below do not follow from it, the sentence is wrong.
 
-**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`. Take tokens out and add your own: a token `glow` is `var(--glow)` in the CSS, a value that is no colour and no length has the type `string`, and `dark` holds only what is another one there. Names that the library uses are taken (`--size`, `--at`, `--to`, `--x`, `--y`, `--down`, `--turn`): the check says so. `roles.json` names your four. 10 to 12 are drawings. The examples are folders in `https://github.com/apcanario/toolkit/tree/main/ui/fronts/` and `<armory>/ui/concepts/`.
+**Then twelve decisions, in this order.** 1 to 9 are values in `design/tokens.json`. Take tokens out and add your own: a token `glow` is `var(--glow)` in the CSS, a value that is no colour and no length has the type `string`, and `dark` holds only what is another one there. Names that the library uses are taken (`--size`, `--at`, `--to`, `--x`, `--y`, `--down`, `--turn`): the check says so. `roles.json` names your four. 10 to 12 are drawings. The examples are folders in `<armory>/ui/fronts/` and `<armory>/ui/concepts/`.
 
 |  | Decision | One look | Another look | The check |
 |---|---|---|---|---|
@@ -71,4 +71,4 @@ You can begin with another look of this repo in place of the starter. Then its n
 
 **Done when:** the check says 0 faults, also in WebKit; it does not say `tint`; and a person who sees three parts with no words can tell your sentence. The check does not see everything: look at the row of states in its page for a focus mark that your shadow covers, and for words that left their plate.
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

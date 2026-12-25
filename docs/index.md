@@ -2,7 +2,7 @@
 
 Parts that no standard kit has, each in many looks.
 
-Version 0: 30 instruments and 36 standard parts, 5 looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.
+Version 0: 30 instruments and 36 standard parts, 15 looks, light and dark. Behaviour on native HTML, for a finger, a key and a screen reader.
 
 ## Instruments
 
@@ -225,7 +225,7 @@ Version 0: 30 instruments and 36 standard parts, 5 looks, light and dark. Behavi
 
 ## Looks
 
-A playground look is drawn for the library, and yours to take. The look of an app is an example.
+A playground look is drawn for the library, and yours to take. The look of an app is yours to take too.
 
 - minimal (playground)
   
@@ -242,6 +242,36 @@ A playground look is drawn for the library, and yours to take. The look of an ap
 - tube (playground)
   
   A small tube with one beam: all is wire in space, what counts is near and bright, and the rest is far.
+- esc (an app)
+  
+  A generative handpan that plays slow music for a break.
+- ram (an app)
+  
+  A planner for one day with four slots and no more.
+- wado (an app)
+  
+  The handbook of a karate student: grades, kata, terms and drills.
+- rdr (an app)
+  
+  An instrument of turning rings and gliding chords that plays itself.
+- academy (an app)
+  
+  A course site where each unit is a hill, each object a relief and each idea a figure.
+- rstr (an app)
+  
+  A phone app that makes posters inside the rules of design movements.
+- rlx (an app)
+  
+  An arcade by the sea with no words: two pixel games and a sunset.
+- grv (an app)
+  
+  A phone groovebox: pick a vibe, switch sections, turn knobs while it plays.
+- portfolio (an app)
+  
+  The site that shows the work: one peak per project, one orange.
+- rcl (an app)
+  
+  A map of linked notes: flat dots, thin lines and one red point.
 
 ## For agents
 
@@ -250,4 +280,4 @@ A playground look is drawn for the library, and yours to take. The look of an ap
 - [SKILL.md](SKILL.md): how to choose, take, draw and check
 - Each page as Markdown: the same address with `.md`
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

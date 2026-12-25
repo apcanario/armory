@@ -4,6 +4,13 @@ What came into the library, the newest first.
 
 ## 2026-12-25
 
+**Version 0.2.0**
+
+- **Ten more looks to take,** each in light and dark: `academy`, `esc`, `grv`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `rstr`, `wado`. Each one is the look of a real app of the maintainer. There are 15 looks now, and `starter`.
+- **A script for the posters of `rstr`:** `lib/look/front.js`. The markup has one drawing already. With the script each value and each state is printed anew: [Change the look](https://github.com/apcanario/armory/blob/main/README.md#change-the-look).
+- **The `DESIGN.md`** of each of the ten looks.
+- Changed: `wado` is not the same here as in its app: the emblem and the written name of a style of karate are not in it. A ring with a sun over water is in their place, and the signs for high, middle and low.
+
 **Version 0.1.0**
 
 - **36 standard parts.** To do and to choose: `button`, `link`, `choice`, `switch`, `slider`, `tabs`, `pager`, `disclosure`, `long-press`. For a form: `field`, `checkbox`, `radio`, `select`, `search`, `danger`. To say something: `alert`, `toast`, `sheet`. For lists and facts: `row`, `card`, `table`, `grouped-list`, `edit-list`, `tick-row`, `tiles`, `gallery`. For reading: `drawer`, `contents`, `reader`, `continue`, `wide`, `copy`, `theme`, `questions`. And `fit` and `hidden-controls`.
@@ -22,4 +29,4 @@ What came into the library, the newest first.
 - Known limits: There are no types for TypeScript.
 - Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

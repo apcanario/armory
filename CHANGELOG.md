@@ -4,6 +4,18 @@ What is new for a person who uses the library, the newest version first. The for
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- **Ten more looks to take,** each in light and dark: `academy`, `esc`, `grv`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `rstr`, `wado`. Each one is the look of a real app of the maintainer. There are 15 looks now, and `starter`.
+- **A script for the posters of `rstr`:** `lib/look/front.js`. The markup has one drawing already. With the script each value and each state is printed anew: [Change the look](README.md#change-the-look).
+- **The `DESIGN.md`** of each of the ten looks.
+
+### Changed
+
+- `wado` is not the same here as in its app: the emblem and the written name of a style of karate are not in it. A ring with a sun over water is in their place, and the signs for high, middle and low.
+
 ## [0.1.0] - 2026-12-25
 
 The first version with a number.

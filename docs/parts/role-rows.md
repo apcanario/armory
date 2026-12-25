@@ -319,4 +319,4 @@ import { mark, fill, build } from './lib/instruments/role-rows.js';
 
 wado-ryu `site/index.html`, SKRoleRow, SK_RI and RIScaleLegend at 5b5b03a: a role, a word for how hard, what to do, and the key of the scale. New here: the marks, so that it is no colour alone; the words for a screen reader; a layout that holds long names at 320 px; the key that folds
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

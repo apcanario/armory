@@ -187,6 +187,26 @@ footer { padding-inline: max(var(--side), (100vw - 1360px) / 2 + var(--side)); }
 @media print { .thumb, .top, .side, #bar, .copy { display: none; } }
 [data-of="minimal"] i:nth-child(1){background:#ffffff}[data-of="minimal"] i:nth-child(2){background:#0a0a0a}[data-of="minimal"] i:nth-child(3){background:#dc1f17}
 :root[data-mode="dark"] [data-of="minimal"] i:nth-child(1){background:#000000}:root[data-mode="dark"] [data-of="minimal"] i:nth-child(2){background:#ededea}:root[data-mode="dark"] [data-of="minimal"] i:nth-child(3){background:#ff5a4a}
+[data-of="esc"] i:nth-child(1){background:#7fdcd8}[data-of="esc"] i:nth-child(2){background:#07303f}[data-of="esc"] i:nth-child(3){background:#00594c}
+:root[data-mode="dark"] [data-of="esc"] i:nth-child(1){background:#19b3b0}:root[data-mode="dark"] [data-of="esc"] i:nth-child(2){background:#ffffff}:root[data-mode="dark"] [data-of="esc"] i:nth-child(3){background:#c6ffee}
+[data-of="ram"] i:nth-child(1){background:#F1E9DA}[data-of="ram"] i:nth-child(2){background:#0b0b0b}[data-of="ram"] i:nth-child(3){background:#B6DB3F}
+:root[data-mode="dark"] [data-of="ram"] i:nth-child(1){background:#0b0b0b}:root[data-mode="dark"] [data-of="ram"] i:nth-child(2){background:#F1E9DA}:root[data-mode="dark"] [data-of="ram"] i:nth-child(3){background:#B6DB3F}
+[data-of="wado"] i:nth-child(1){background:#f7f5f0}[data-of="wado"] i:nth-child(2){background:#1a1a1a}[data-of="wado"] i:nth-child(3){background:#c41230}
+:root[data-mode="dark"] [data-of="wado"] i:nth-child(1){background:#0a0d0e}:root[data-mode="dark"] [data-of="wado"] i:nth-child(2){background:#f0eeeb}:root[data-mode="dark"] [data-of="wado"] i:nth-child(3){background:#FF1943}
+[data-of="rdr"] i:nth-child(1){background:#f3f3ef}[data-of="rdr"] i:nth-child(2){background:#17171c}[data-of="rdr"] i:nth-child(3){background:#ad2430}
+:root[data-mode="dark"] [data-of="rdr"] i:nth-child(1){background:#0a0a0c}:root[data-mode="dark"] [data-of="rdr"] i:nth-child(2){background:#ececf1}:root[data-mode="dark"] [data-of="rdr"] i:nth-child(3){background:#ff6b6b}
+[data-of="academy"] i:nth-child(1){background:#e8e4dc}[data-of="academy"] i:nth-child(2){background:#1b1915}[data-of="academy"] i:nth-child(3){background:#bd0000}
+:root[data-mode="dark"] [data-of="academy"] i:nth-child(1){background:#0a0a0c}:root[data-mode="dark"] [data-of="academy"] i:nth-child(2){background:#ececf1}:root[data-mode="dark"] [data-of="academy"] i:nth-child(3){background:#ff6b6b}
+[data-of="rstr"] i:nth-child(1){background:#d9d5ca}[data-of="rstr"] i:nth-child(2){background:#141417}[data-of="rstr"] i:nth-child(3){background:#FF3B00}
+:root[data-mode="dark"] [data-of="rstr"] i:nth-child(1){background:#0a0a0c}:root[data-mode="dark"] [data-of="rstr"] i:nth-child(2){background:#f1efe9}:root[data-mode="dark"] [data-of="rstr"] i:nth-child(3){background:#FF3B00}
+[data-of="rlx"] i:nth-child(1){background:#FFF7EC}[data-of="rlx"] i:nth-child(2){background:#30486B}[data-of="rlx"] i:nth-child(3){background:#F05A68}
+:root[data-mode="dark"] [data-of="rlx"] i:nth-child(1){background:#141026}:root[data-mode="dark"] [data-of="rlx"] i:nth-child(2){background:#CDD6FF}:root[data-mode="dark"] [data-of="rlx"] i:nth-child(3){background:#FF7385}
+[data-of="grv"] i:nth-child(1){background:#d0cdc5}[data-of="grv"] i:nth-child(2){background:#2b2a27}[data-of="grv"] i:nth-child(3){background:#e67d45}
+:root[data-mode="dark"] [data-of="grv"] i:nth-child(1){background:#2f2e2a}:root[data-mode="dark"] [data-of="grv"] i:nth-child(2){background:#eeebe4}:root[data-mode="dark"] [data-of="grv"] i:nth-child(3){background:#e67d45}
+[data-of="portfolio"] i:nth-child(1){background:#EFECE3}[data-of="portfolio"] i:nth-child(2){background:#161614}[data-of="portfolio"] i:nth-child(3){background:#FF5A1F}
+:root[data-mode="dark"] [data-of="portfolio"] i:nth-child(1){background:#131311}:root[data-mode="dark"] [data-of="portfolio"] i:nth-child(2){background:#ECE8DE}:root[data-mode="dark"] [data-of="portfolio"] i:nth-child(3){background:#FF5A1F}
+[data-of="rcl"] i:nth-child(1){background:#efeee9}[data-of="rcl"] i:nth-child(2){background:#101014}[data-of="rcl"] i:nth-child(3){background:#d8433f}
+:root[data-mode="dark"] [data-of="rcl"] i:nth-child(1){background:#0c0c11}:root[data-mode="dark"] [data-of="rcl"] i:nth-child(2){background:#eeede8}:root[data-mode="dark"] [data-of="rcl"] i:nth-child(3){background:#ff6b6b}
 [data-of="fantasy"] i:nth-child(1){background:#cfc6b2}[data-of="fantasy"] i:nth-child(2){background:#26252a}[data-of="fantasy"] i:nth-child(3){background:#d99a4e}
 :root[data-mode="dark"] [data-of="fantasy"] i:nth-child(1){background:#1e1e22}:root[data-mode="dark"] [data-of="fantasy"] i:nth-child(2){background:#d8d0be}:root[data-mode="dark"] [data-of="fantasy"] i:nth-child(3){background:#dca45c}
 [data-of="scifi"] i:nth-child(1){background:#f6f9fd}[data-of="scifi"] i:nth-child(2){background:#16386f}[data-of="scifi"] i:nth-child(3){background:#c20e27}

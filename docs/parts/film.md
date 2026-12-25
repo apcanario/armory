@@ -311,4 +311,4 @@ no: the library draws the state. An app that refuses the event can play the film
 
 wado-ryu `site/index.html`, KataDetailView and KumiteFormDetailView at 5b5b03a: a frame of a video host under the text, in a place of 16 by 9. New here: the still, nothing from another host before a tap, the words, no network, one film at a time, the text beside it
 
-Version 0.1.0. Commit [6d91758](https://github.com/apcanario/toolkit/commit/6d9175890713c66352fd5dfff8cb59964ba3bd2a).
+Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).

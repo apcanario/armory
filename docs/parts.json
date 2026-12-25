@@ -8,6 +8,56 @@
    "kind": "playground"
   },
   {
+   "name": "esc",
+   "line": "A generative handpan that plays slow music for a break.",
+   "kind": "app"
+  },
+  {
+   "name": "ram",
+   "line": "A planner for one day with four slots and no more.",
+   "kind": "app"
+  },
+  {
+   "name": "wado",
+   "line": "The handbook of a karate student: grades, kata, terms and drills.",
+   "kind": "app"
+  },
+  {
+   "name": "rdr",
+   "line": "An instrument of turning rings and gliding chords that plays itself.",
+   "kind": "app"
+  },
+  {
+   "name": "academy",
+   "line": "A course site where each unit is a hill, each object a relief and each idea a figure.",
+   "kind": "app"
+  },
+  {
+   "name": "rstr",
+   "line": "A phone app that makes posters inside the rules of design movements.",
+   "kind": "app"
+  },
+  {
+   "name": "rlx",
+   "line": "An arcade by the sea with no words: two pixel games and a sunset.",
+   "kind": "app"
+  },
+  {
+   "name": "grv",
+   "line": "A phone groovebox: pick a vibe, switch sections, turn knobs while it plays.",
+   "kind": "app"
+  },
+  {
+   "name": "portfolio",
+   "line": "The site that shows the work: one peak per project, one orange.",
+   "kind": "app"
+  },
+  {
+   "name": "rcl",
+   "line": "A map of linked notes: flat dots, thin lines and one red point.",
+   "kind": "app"
+  },
+  {
    "name": "fantasy",
    "line": "One heavy sheet, and a press with no ink: the forms are only relief and one fine line, and what is on is a cut with a lamp behind it.",
    "kind": "playground"

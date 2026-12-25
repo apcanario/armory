@@ -1,6 +1,6 @@
 # Versions
 
-There is one number for the whole library: parts, looks, engines and `take.py`. This is version 0.1.0. Its tag is `ui-v0.1.0`. A tag never moves. The library is built from the folder `ui/` of [apcanario/toolkit](https://github.com/apcanario/toolkit): the commit in `ui/files.json`, and in your `lock.json` when you took a download or a tag, is a commit there.
+There is one number for the whole library: parts, looks, engines and `take.py`. This is version 0.2.0. Its tag is `ui-v0.2.0`. A tag never moves. The library is built from the folder `ui/` of [apcanario/toolkit](https://github.com/apcanario/toolkit): the commit in `ui/files.json`, and in your `lock.json` when you took a download or a tag, is a commit there.
 
 The form is [Semantic Versioning](https://semver.org/). While the first number is 0:
 
