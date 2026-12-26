@@ -1,6 +1,6 @@
 {
  "part": "bands",
- "group": "instruments",
+ "group": "music",
  "page": "parts/bands.md",
  "take": [
   "bands"
@@ -17,6 +17,7 @@
  "import": "import { fieldsOf, isStill, wear, play } from './lib/instruments/bands.js';",
  "contract": {
   "part": "bands",
+  "group": "music",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: buildPan() (the nine bands of the slide view and their listeners), flash(); style.css:55-57, :70",
   "elements": {
    "bands": "any element with an aria-label; it is the part. data-still: less motion. data-ring: how long a hit is seen, in seconds",

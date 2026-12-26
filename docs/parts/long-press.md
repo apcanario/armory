@@ -1,3 +1,5 @@
+[Actions](../index.md#actions)
+
 # Long press
 
 Trial
@@ -85,7 +87,7 @@ long-press.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -199,4 +201,4 @@ no difference: there is no state
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:97 (longPress). Of the library: the key, and one press at a time
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

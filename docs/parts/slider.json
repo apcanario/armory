@@ -1,6 +1,6 @@
 {
  "part": "slider",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/slider.md",
  "take": [
   "slider"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "slider",
+  "group": "inputs",
   "also": "ticks: the same part with data-ticks. slider-ticks.html is its bare markup",
   "source": "ticks and held: https://github.com/apcanario/esc at 070c8f4, engine/main.js: bind() (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)",
   "elements": {

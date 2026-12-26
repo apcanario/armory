@@ -1,5 +1,5 @@
 {
-  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-item]:where(:not(button)) { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
+  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
   const names = [...live.querySelectorAll('.played-cap')].map(cap => cap.slot);
   if (names.length) data.played.bare = Object.fromEntries(names.map(name => [name, data.played.bare[name]])); else delete data.played;
   document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'fronts', textContent: JSON.stringify(data) }));
@@ -922,7 +922,7 @@ const { mount } = $core;
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
 const { lib, frame, fronts, played } = JSON.parse(document.getElementById('fronts').textContent), hook = globalThis.switchboard ?? {};
 const page = document.documentElement, host = document.getElementById('grid'), grid = host.shadowRoot, bar = document.getElementById('themes'), items = bar.getElementsByClassName('switch');
-const names = Object.keys(fronts);
+const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]'); // whole: all parts by their groups in this one root (groups() of board_build.py), those of a form too
 const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
@@ -1016,17 +1016,39 @@ function dress(one, name) {
   }
   for (const old of stamped) old.remove();
 }
+const plain = part => whole && !!grid.querySelector(`[data-board-plain] > [data-cell="${part}"]`);
 const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
 const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
 const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 const invented = name => !!fronts[name].invented;
 const scripts = new WeakMap(); // root -> what stops the script of the look in it
+const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
+function overtake(list) {
+  if (!list.length) return;
+  atOnce(grid);
+  for (const one of list) { late.delete(one); dress(one, now.theme); one.cell.style.contentVisibility = ''; }
+  scripts.get(grid)?.();
+  scripts.set(grid, starts(grid, now.theme));
+}
+if (whole) {
+  const seen = new IntersectionObserver(list => {
+    for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) far.delete(target); else far.add(target);
+    overtake([...late].filter(one => !far.has(one.cell.parentElement)));
+  }, { rootMargin: '10% 0px' });
+  for (const { cell } of cells) seen.observe(cell.parentElement);
+}
 function wear(root, cells, name, form) {
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
   root.adoptedStyleSheets = [...sheets(name, form), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   scripts.get(root)?.();
-  for (const one of cells) dress(one, name);
+  const all = whole && root === grid;
+  if (all) late.clear();
+  for (const one of cells) {
+    const { cell, part } = one, has = draws(name, part), wait = all && has && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+    if (all) { cell.parentElement.style.display = has ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : ''; }
+    if (wait) late.add(one); else if (has) dress(one, name);
+  }
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
@@ -1051,7 +1073,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
   fresh = false;
   host.dataset.mode = page.dataset.mode = mode;
-  if (swap) wear(grid, cells, theme);
+  if (swap) wear(grid, cells, theme, whole);
   Object.assign(now, { theme, mode });
   for (const item of items) item.setAttribute('aria-checked', item.value === theme);
   for (const group of bar.children) { const at = [...group.querySelectorAll('.switch')].findIndex(item => item.value === theme); group.toggleAttribute('data-on', at >= 0); if (at >= 0) group.style.setProperty('--i', at); }
@@ -1064,10 +1086,11 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   requestAnimationFrame(() => setTimeout(() => {
     if (turn !== mine) return;
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
-    settled(grid, theme);
+    settled(grid, theme, whole);
   }));
   clearTimeout(rest);
   rest = setTimeout(() => {
+    overtake([...late]);
     const under = document.getElementById('under');
     if (under && front.under && below !== theme) { under.innerHTML = front.under; below = theme; }
   }, PAUSE);
@@ -1137,13 +1160,13 @@ async function warm(list) {
   away.inert = true;
   away.ariaHidden = 'true';
   away.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9;width:${host.clientWidth}px;height:100%;overflow:hidden;opacity:.001;pointer-events:none`;
-  root.append(grid.querySelector('[data-grid]').cloneNode(true));
+  root.append(grid.querySelector('[data-board], [data-grid]').cloneNode(true));
   const copies = cellsOf(root);
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);
-    root.adoptedStyleSheets = [...sheets(name), CUT];
-    for (const one of copies) dress(one, name);
+    root.adoptedStyleSheets = [...sheets(name, whole), CUT];
+    for (const one of copies) if (draws(name, one.part)) dress(one, name);
     await drawn();
     await drawn();
   }
@@ -1154,7 +1177,7 @@ Promise.all(here.map(faces)).then(() => warm(here));
 load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
 function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) { const root = document.getElementById(id)?.shadowRoot; if (root?.host.getBoundingClientRect()) root.querySelector('[data-begin]')?.remove(); } })); }
 if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });
-return { asked, hosts, starts, instruments, load, cellsOf, dress, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
+return { asked, hosts, starts, instruments, load, cellsOf, dress, plain, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
 })();
 const $beside = (() => {
 
@@ -1234,7 +1257,7 @@ const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 &
 const find = document.getElementById('find'), query = document.getElementById('query'), results = document.getElementById('results'), count = document.getElementById('count');
 let pages;
 const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
-  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
+  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.group ?? ''), 3], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
 }))).catch(e => { pages = undefined; throw e; });
 function rank(list, text) {
   const want = asked(text);
@@ -1244,17 +1267,17 @@ function rank(list, text) {
     const needs = page.said.map(([need, set]) => [need, want.reduce((sum, w, i) => sum + has(set, w) * worth[i], 0)]).sort((a, b) => b[1] - a[1]);
     let hit = 0, score = 0;
     want.forEach((w, i) => {
-      const best = Math.max(...page.sets.map(([set, weight]) => has(set, w) * weight), ...page.said.map(([, set]) => has(set, w) * 5));
+      const all = [...page.sets.map(([set, weight]) => has(set, w) * weight), ...page.said.map(([, set]) => has(set, w) * 5)], best = Math.max(...all);
       if (best) hit += 1;
-      score += best * worth[i];
+      score += (best + new Set(all).size / 100) * worth[i];
     });
     if (hit * 2 < want.length) return { score: 0 };
     return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || a.need.length - b.need.length).slice(0, 6);
 }
 const rows = (list, text) => {
   const want = asked(text).filter(w => w.length > 3), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
-  return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
+  return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.group ? [make('small', { textContent: page.group })] : [], ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
 };
 async function answer() {
   const text = query.value;
@@ -1262,7 +1285,7 @@ async function answer() {
   try { list = rank(await read(), text); } catch { count.textContent = 'The list did not load. Try it again.'; return; }
   if (text !== query.value) return;
   if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
-  results.replaceChildren(...rows(list, text));
+  results.replaceChildren(...rows(list, text).flatMap((row, i) => { const { group } = list[i].page; if (text.trim()) return [row]; row.querySelector('small')?.remove(); return group === list[i - 1]?.page.group ? [row] : [make('li', { className: 'of', textContent: group }), row]; }));
   count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
   if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
 }

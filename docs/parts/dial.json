@@ -1,6 +1,6 @@
 {
  "part": "dial",
- "group": "instruments",
+ "group": "inputs",
  "page": "parts/dial.md",
  "take": [
   "dial",
@@ -22,6 +22,7 @@
  "import": "import { sync } from './lib/core.js';",
  "contract": {
   "part": "dial",
+  "group": "inputs",
   "source": "https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:13 (the drag), :193 (Dial), :360 (Fader); src/ui/App.tsx:483 and :617 (the tempo). A drag from anywhere, up is more, a touch alone changes nothing: from there. Of the library: the slop of 3 px, the fine drag, the standard value, the wheel, the keys, the typing. groovebox has no turn, and there is none here",
   "elements": {
    "dial": "any element; it is the part. data-form: none is the dial, \"number\", \"fader\". data-text: \"{value} %\", the words. data-way: px from one end to the other, when 220 (a number 400, a fader its track) is not right; \"surface\": the height of the surface, for a fader with no thumb. data-plain: the bare drag of groovebox: the first px counts, no fine drag, and a tap never changes a value, for a control that is played on a stage. data-last: a second finger on the same one takes it. data-hue: 1 to 6, for a look that has a colour for each voice",

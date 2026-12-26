@@ -1,6 +1,6 @@
 {
  "part": "breath-ring",
- "group": "instruments",
+ "group": "feedback",
  "page": "parts/breath-ring.md",
  "take": [
   "breath-ring"
@@ -16,6 +16,7 @@
  "import": "import { follow, phase } from './lib/instruments/breath-ring.js';",
  "contract": {
   "part": "breath-ring",
+  "group": "feedback",
   "also": "halo: the same part with data-form=\"halo\". halo.html is its bare markup",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: guide() (the ring, the word, the time left, the vibration of a phase) and breathe() (the halo); style.css:93-109 and :46-48. The maths of the breath are engine/breath.js there, and stay in the app",
   "elements": {

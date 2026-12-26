@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Task cards
 
 Trial
@@ -27,9 +29,9 @@ A list of things to do: closed, a card says what it is and how long it takes; op
 
 **Other parts send you here when**
 
+- What opens has steps, a length and a level, and there are many of them (Rather than [Disclosure](disclosure.md): a card says how long and how hard while it is closed)
 - The thing has steps in time and not people (Rather than [Role rows](role-rows.md): a role is there from the start to the end; a step comes after another one)
 - Any order is right (Rather than [Ladder](ladder.md): the ladder says that one comes after the other)
-- What opens has steps, a length and a level, and there are many of them (Rather than [Disclosure](disclosure.md): a card says how long and how hard while it is closed)
 
 ## Examples
 
@@ -252,7 +254,7 @@ task-cards.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -427,4 +429,4 @@ import { fill, open, close, opened, show } from './lib/instruments/task-cards.js
 
 wado-ryu `site/index.html`, SKDrillCard and ExpandableCard at 5b5b03a: the closed card with its length and its tags, the open one with who does what. New here: a key opens it, many are open, what the finger is on does not move, the address of a card, the print, the steps with who and how long, the warnings before them
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

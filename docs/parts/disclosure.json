@@ -1,6 +1,6 @@
 {
  "part": "disclosure",
- "group": "parts",
+ "group": "layout",
  "page": "parts/disclosure.md",
  "take": [
   "disclosure"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "disclosure",
+  "group": "layout",
   "elements": {
    "disclosure": "a native details; it is the part. The same `name` on some of them: one is open at a time",
    "summary": "its first child",

@@ -1,3 +1,5 @@
+[Music](../index.md#music)
+
 # Strip
 
 Trial
@@ -23,8 +25,8 @@ A low ruler that shows which notes, or other values on one scale, are held now.
 
 **Other parts send you here when**
 
-- Only the values of this moment count (Rather than [Bloom](bloom.md): a strip has no time)
 - It is some notes on one scale (Rather than [Meter](meter.md): a meter has one level, and a strip has a place for each note)
+- Only the values of this moment count (Rather than [Bloom](bloom.md): a strip has no time)
 
 ## Examples
 
@@ -128,7 +130,7 @@ strip.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -271,4 +273,4 @@ import { isStill, wear, feed, draw } from './lib/instruments/strip.js';
 
 https://github.com/apcanario/rdr at db0bd61: `screen.js`:141-147 (the ruler, the taller marks of the chord, a mark for each voice). Of the library: the words, and the data
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

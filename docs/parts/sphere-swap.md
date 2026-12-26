@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Sphere swap
 
 Trial
@@ -283,7 +285,7 @@ sphere-swap.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Sphere comes too: the examples have it. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Sphere comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -426,10 +428,11 @@ import { to, large } from './lib/instruments/sphere-swap.js';
 
 **In the changelog**
 
+- Version 0.3.0 (2026-12-26)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
 
 An app of the same person that is not public: two worlds in one place, the small ball in the corner, the 1.8 s in which they pass each other, the names at the end. New here: the way back from the middle, the two ways that do not touch, the name of the other world, the button for keys and a screen reader
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

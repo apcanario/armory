@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Row
 
 Stable
@@ -39,14 +41,14 @@ One line of a list: a name, and one small fact at the other side. The eye goes d
 
 **Other parts send you here when**
 
-- There are less than 30 things (Rather than [Sphere](sphere.md): all of them can be read in a list)
-- All is in one month or one day (Rather than [Thread](thread.md): one year is one disc: there is nothing to compare)
-- Each row has one value and no scale (Rather than [Role rows](role-rows.md): with no scale the marks and the key say nothing)
-- Each thing has more than a line, and opens (Rather than [Glossary](glossary.md): here nothing opens: all that one reads is in the list)
 - There are many, and a person looks for one by its name or its number (Rather than [Card](card.md): in lines the names stand under each other, and the eye goes down; cards make it jump)
 - The rows are there to be read (Rather than [Edit list](edit-list.md): a field says that the words can change)
 - All rows have the same weight (Rather than [Grouped list](grouped-list.md): steps or an index must not hide their end)
+- Each row has one value and no scale (Rather than [Role rows](role-rows.md): with no scale the marks and the key say nothing)
+- There are less than 30 things (Rather than [Sphere](sphere.md): all of them can be read in a list)
 - There is one fact for each thing (Rather than [Table](table.md): a list is read faster, and it fits on a phone)
+- All is in one month or one day (Rather than [Thread](thread.md): one year is one disc: there is nothing to compare)
+- Each thing has more than a line, and opens (Rather than [Glossary](glossary.md): here nothing opens: all that one reads is in the list)
 
 ## Examples
 
@@ -193,4 +195,4 @@ None.
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

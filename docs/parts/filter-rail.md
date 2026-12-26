@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Filter rail
 
 Trial
@@ -187,7 +189,7 @@ filter-rail.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -347,4 +349,4 @@ import { fill, set, chosen, close } from './lib/instruments/filter-rail.js';
 
 An app of the same person that is not public: the marks, the list with its counts, all and none, the order that turns round. New here: one event with the whole set, the place of the list, the names for a screen reader. Used of the library: `arrows()` of `core.js`, as choice with `data-many`; the list is a native popover, as the note of toast. disclosure and switch do not fit: a disclosure pushes the page down and stays open when one taps beside it, and a switch has no count and no "all"
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

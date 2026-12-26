@@ -1,6 +1,6 @@
 {
  "part": "ladder",
- "group": "instruments",
+ "group": "feedback",
  "page": "parts/ladder.md",
  "take": [
   "ladder"
@@ -19,6 +19,7 @@
  "import": "import { fill, stand, opened, open, close } from './lib/instruments/ladder.js';",
  "contract": {
   "part": "ladder",
+  "group": "feedback",
   "source": "wado-ryu site/index.html, ExamListView and ExamDetailView at 5b5b03a: the grades in their order with the bar of the belts, and a page with what one grade asks. New here: where one stands, what the next one asks is seen at once, a stage opens in its place, the way to the one before and after, the state in form and word",
   "drawn_in": "tasks",
   "elements": {

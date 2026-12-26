@@ -1,6 +1,6 @@
 {
  "part": "handpan",
- "group": "instruments",
+ "group": "music",
  "page": "parts/handpan.md",
  "take": [
   "handpan"
@@ -17,6 +17,7 @@
  "import": "import { isStill, wear, play } from './lib/instruments/handpan.js';",
  "contract": {
   "part": "handpan",
+  "group": "music",
   "source": "https://github.com/apcanario/esc at 93614ef, engine/main.js: buildPan(), flash(), and the listeners that set `down`",
   "elements": {
    "handpan": "any element with an aria-label; it is the part",

@@ -1,6 +1,6 @@
 {
  "part": "reader",
- "group": "parts",
+ "group": "reading",
  "page": "parts/reader.md",
  "take": [
   "reader"
@@ -16,6 +16,7 @@
  "import": "import { reveal } from './lib/reader.js';",
  "contract": {
   "part": "reader",
+  "group": "reading",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:107 to :169 (initSteps, setStep, barState, setWhole, inView). Of the library: the focus goes to the heading of the new step",
   "elements": {
    "reader": "any element round the text and its bar; it is the part",

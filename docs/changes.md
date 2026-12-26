@@ -2,6 +2,16 @@
 
 What came into the library, the newest first.
 
+## 2026-12-26
+
+**Version 0.3.0**
+
+- **[Make your kit](https://github.com/apcanario/armory/blob/main/docs/make-your-kit.html),** a page of the documentation: take one of the 15 looks, change its colours, corners, lines, spaces and typeface, put effects on it, and download it with the parts that you choose. All of it happens in your browser. With no effect a kit has the rules of the look, one for one.
+- Changed: **The parts are in eight groups by what a person does with them,** in the documentation and in each contract: Actions, Inputs and selection, Navigation, Layout and overlays, Lists and data, Feedback and status, Reading and media, Music. No file moved, and no name of a part changed. The field `group` of a contract has a new value; if a program of yours reads `"group": "form"`, read `"tile": "form"` now.
+- Changed: The board of all parts in all looks (`ui/gallery/`) has the same eight groups.
+- Changed: `sphere-swap` gives its balls their places one frame after a new size. In the same call, Safari could report an error of the page.
+- Changed: The page Install says to get `take.py` of the new version first when you update. The one of 0.1.0 does not bring `front.js` of the look `rstr`.
+
 ## 2026-12-25
 
 **Version 0.2.0**
@@ -29,4 +39,4 @@ What came into the library, the newest first.
 - Known limits: There are no types for TypeScript.
 - Breaks: Only if you copied parts from [apcanario/toolkit](https://github.com/apcanario/toolkit) before there was a version: `noThrow` is in `strokes.js` and not in `core.js`. Write `import { noThrow } from './strokes.js'`, and take `strokes`. `entry` is in `entry.js`, which comes with `field` and `select`. Take all your parts again in one call, so that they are of one version.
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

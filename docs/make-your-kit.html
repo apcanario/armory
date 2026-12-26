@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Parts that no standard kit has, each in many looks.">
+<meta name="theme-color" content="#f4f4f4">
+<title>Make your kit · armory</title>
+<link rel="icon" href="data:,">
+<link rel="alternate" type="text/markdown" href="make-your-kit.md">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="make/maker.css">
+<script src="make/data.js" defer></script>
+<script src="js/make.js" defer></script>
+</head>
+<body class="making">
+<a class="skip" href="#main">To the text</a>
+<header class="top"><a class="home" href="index.html">armory</a><nav aria-label="Site"><a href="index.html">Parts</a><a href="which.html">Which part?</a><a href="make-your-kit.html" aria-current="page">Make your kit</a><a href="foundations.html">Foundations</a><a href="install.html">Install</a><a href="make-a-look.html">Make a look</a><a href="changes.html">Changes</a></nav><a href="which.html" class="find" data-opens="find">Search</a></header>
+<div class="page">
+<nav class="side" aria-label="Parts"><h2>Actions</h2><ul><li><a href="parts/button.html">Button</a></li><li><a href="parts/copy.html">Copy</a></li><li><a href="parts/danger.html">Danger</a></li><li><a href="parts/long-press.html">Long press</a></li></ul><h2>Inputs and selection</h2><ul><li><a href="parts/checkbox.html">Checkbox</a></li><li><a href="parts/choice.html">Choice</a></li><li><a href="parts/dial.html">Dial</a></li><li><a href="parts/facets.html">Facets</a></li><li><a href="parts/field.html">Field</a></li><li><a href="parts/filter-rail.html">Filter rail</a></li><li><a href="parts/find-all.html">Find all</a></li><li><a href="parts/language.html">Language</a></li><li><a href="parts/queued-switch.html">Queued switch</a></li><li><a href="parts/radio.html">Radio</a></li><li><a href="parts/search.html">Search</a></li><li><a href="parts/select.html">Select</a></li><li><a href="parts/slider.html">Slider</a></li><li><a href="parts/switch.html">Switch</a></li><li><a href="parts/theme.html">Theme</a></li></ul><h2>Navigation</h2><ul><li><a href="parts/contents.html">Contents</a></li><li><a href="parts/continue.html">Continue</a></li><li><a href="parts/drawer.html">Drawer</a></li><li><a href="parts/link.html">Link</a></li><li><a href="parts/pager.html">Pager</a></li><li><a href="parts/tabs.html">Tabs</a></li><li><a href="parts/trail-reader.html">Trail reader</a></li></ul><h2>Layout and overlays</h2><ul><li><a href="parts/card.html">Card</a></li><li><a href="parts/disclosure.html">Disclosure</a></li><li><a href="parts/fit.html">Fit</a></li><li><a href="parts/hidden-controls.html">Hidden controls</a></li><li><a href="parts/picked-card.html">Picked card</a></li><li><a href="parts/sheet.html">Sheet</a></li><li><a href="parts/tiles.html">Tiles</a></li><li><a href="parts/wide.html">Wide</a></li></ul><h2>Lists and data</h2><ul><li><a href="parts/edit-list.html">Edit list</a></li><li><a href="parts/grouped-list.html">Grouped list</a></li><li><a href="parts/line-in-place.html">Line in place</a></li><li><a href="parts/role-rows.html">Role rows</a></li><li><a href="parts/row.html">Row</a></li><li><a href="parts/sphere.html">Sphere</a></li><li><a href="parts/sphere-swap.html">Sphere swap</a></li><li><a href="parts/table.html">Table</a></li><li><a href="parts/task-cards.html">Task cards</a></li><li><a href="parts/thread.html">Thread</a></li><li><a href="parts/tick-row.html">Tick row</a></li></ul><h2>Feedback and status</h2><ul><li><a href="parts/alert.html">Alert</a></li><li><a href="parts/breath-ring.html">Breath ring</a></li><li><a href="parts/ladder.html">Ladder</a></li><li><a href="parts/meter.html">Meter</a></li><li><a href="parts/toast.html">Toast</a></li><li><a href="parts/work-steps.html">Work steps</a></li></ul><h2>Reading and media</h2><ul><li><a href="parts/cited-answer.html">Cited answer</a></li><li><a href="parts/film.html">Film</a></li><li><a href="parts/gallery.html">Gallery</a></li><li><a href="parts/glossary.html">Glossary</a></li><li><a href="parts/picture-dictionary.html">Picture dictionary</a></li><li><a href="parts/questions.html">Questions</a></li><li><a href="parts/reader.html">Reader</a></li><li><a href="parts/scenes.html">Scenes</a></li></ul><h2>Music</h2><ul><li><a href="parts/bands.html">Bands</a></li><li><a href="parts/bloom.html">Bloom</a></li><li><a href="parts/handpan.html">Handpan</a></li><li><a href="parts/radar.html">Radar</a></li><li><a href="parts/step-grid.html">Step grid</a></li><li><a href="parts/strip.html">Strip</a></li><li><a href="parts/touch-pad.html">Touch pad</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<div class="maker" data-show="light">
+<header id="k-head"><h1>Make your kit</h1><p id="k-seed" hidden></p><button type="button" id="k-undo" data-part="button" disabled>Undo</button></header>
+
+<section id="k-stage" aria-label="The parts in your look" tabindex="-1">
+<div id="k-turn" data-part="choice" aria-label="Show"><button type="button" data-el="item" value="light" aria-checked="true">Light</button><button type="button" data-el="item" value="dark">Dark</button></div>
+<section data-of="light" aria-label="Light"><h2 class="cap">Light</h2><div class="host"></div></section>
+<section data-of="dark" aria-label="Dark"><h2 class="cap">Dark</h2><div class="host"></div></section>
+</section>
+
+<section id="k-desk" aria-label="Change the look" tabindex="-1">
+<div data-part="tabs" data-el="tabs" aria-label="What to change">
+<button type="button" data-el="tab" value="look" aria-controls="p-look" aria-selected="true">Look</button>
+<button type="button" data-el="tab" value="colour" aria-controls="p-colour">Colour</button>
+<button type="button" data-el="tab" value="shape" aria-controls="p-shape">Shape</button>
+<button type="button" data-el="tab" value="effects" aria-controls="p-effects">Effects</button>
+</div>
+<div class="panels">
+<div data-el="panel" id="p-look">
+<div class="ask-one"><span id="n-start">Start from</span><div data-part="choice" id="k-start" aria-labelledby="n-start"></div><p id="k-line"></p></div>
+<div class="with"><button type="button" class="plain" id="k-again">Back to the look as drawn</button><button type="button" class="plain" data-link>Copy the address of this kit</button></div>
+<form id="k-open" class="ask-one"><label for="k-text">Or open a seed or the address of a kit</label><div class="with"><input id="k-text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="k7f3q"><button type="submit" class="plain">Open</button></div></form>
+</div>
+<div data-el="panel" id="p-colour" hidden>
+<div class="ask-one"><label for="k-main">Main colour</label><div class="with"><input id="k-main" data-colour="main" type="color"><input id="k-hex" type="text" aria-label="Main colour as a number" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+<div data-pick="turn" data-name="The other colours" data-words="Turn with it|Stay"></div>
+<div data-pick="lead" data-name="First button" data-words="As the words|Main colour"></div>
+<div data-range="ground" data-name="Ground" data-ends="Cool|Warm"></div>
+<div data-range="contrast" data-name="Contrast" data-ends="As drawn|Strong"></div>
+</div>
+<div data-el="panel" id="p-shape" hidden>
+<div data-range="corner" data-name="Corner" data-ends="Square|Round"></div>
+<div data-pick="knob" data-name="Switches and knobs" data-words="Round|As the corner"></div>
+<div data-range="line" data-name="Line" data-ends="Thin|Thick"></div>
+<div data-range="space" data-name="Space" data-ends="Close|Wide"></div>
+<div data-range="size" data-name="Size" data-ends="As drawn|Larger"></div>
+<div data-pick="title" data-name="Titles"></div>
+<div data-pick="face" data-name="Typeface"></div>
+</div>
+<div data-el="panel" id="p-effects" hidden>
+<div data-pick="depth" data-name="Depth"></div>
+<div data-range="height" data-name="How high" data-ends="A little|A lot" data-if="depth"></div>
+<div data-pick="shadow" data-name="Shadow"></div>
+<div data-range="strength" data-name="How strong" data-ends="Weak|Strong" data-if="shadow"></div>
+<div data-wheel="light" data-name="The light comes from" data-if="depth shadow"></div>
+<div data-range="thick" data-name="Thickness" data-ends="Flat|Thick"></div>
+<div data-range="tilt" data-name="Tilt under a finger" data-ends="None|A lot"></div>
+<div data-range="lean" data-name="Perspective" data-ends="Straight|Steep"></div>
+<div data-pick="surface" data-name="Surface" data-words="Matt|Gloss|Glass|Metal|Paper|Scan lines"></div>
+<div data-pick="blend" data-name="Two colours" data-words="No|Yes"></div>
+<div class="ask-one" data-if="blend"><label for="k-second">Second colour</label><div class="with"><input id="k-second" data-colour="second" type="color"></div></div>
+<div data-wheel="angle" data-name="The second colour is at" data-if="blend"></div>
+<div data-range="edge" data-name="Edge that glows" data-ends="None|Bright"></div>
+<div data-pick="motion" data-name="How it moves" data-words="As drawn|Still|Springy|Slow"></div>
+</div>
+</div>
+<p id="k-said" role="status"></p>
+<div class="acts"><button type="button" class="plain" id="k-surprise">Surprise me</button><button type="button" class="full" data-opens="k-take" data-part="button">Take it</button></div>
+</section>
+
+<dialog id="k-take" data-part="sheet" data-el="sheet">
+<header><h2 data-el="heading">Take it</h2><button type="button" data-part="button" data-el="close">Close</button></header>
+<div data-el="body">
+<p>One zip: the parts, your look, the typeface with its licence, a page that opens, and a DESIGN.md. No account, and nothing leaves this page.</p>
+<p class="with"><button type="button" class="plain" value="shown">Those on the page</button><button type="button" class="plain" value="all">All</button><button type="button" class="plain" value="none">None</button></p>
+<p><button type="button" class="plain" data-link>Copy the address, to send this kit</button></p>
+<fieldset id="k-standard"><legend>Standard parts</legend></fieldset>
+<fieldset id="k-instruments-list"><legend>Instruments</legend></fieldset>
+</div>
+<footer class="acts"><p id="k-sum" role="status"></p><button type="button" class="full" id="k-zip">Take the zip</button></footer>
+</dialog>
+</div>
+</main>
+</div>
+<footer><nav aria-label="Foot"><a href="index.html">Parts</a><a href="which.html">Which part?</a><a href="make-your-kit.html" aria-current="page">Make your kit</a><a href="foundations.html">Foundations</a><a href="install.html">Install</a><a href="make-a-look.html">Make a look</a><a href="changes.html">Changes</a></nav><p>Version 0.3.0. Commit <a href="https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d">29442da</a>.</p><p>MIT licence. <a href="https://github.com/apcanario/armory">The code</a>. <a href="make-your-kit.md">This page as Markdown</a>.</p></footer>
+<nav class="thumb" aria-label="Site, short"><a href="index.html#parts">Parts</a><a href="which.html">Which part?</a><a href="which.html" data-opens="find">Search</a></nav>
+<dialog id="find" data-part="sheet" data-el="sheet" data-from="">
+<header><h2 data-el="heading">Search</h2><button type="button" data-part="button" data-el="close">Done</button></header>
+<div data-el="body"><div data-part="field" data-el="field"><label data-el="label" for="query">A name, a need or a word</label><input data-el="input" id="query" type="search" autocomplete="off" enterkeyhint="go" autofocus></div><p id="count" role="status"></p><ul id="results" class="results"></ul></div>
+</dialog>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
  "part": "step-grid",
- "group": "instruments",
+ "group": "music",
  "page": "parts/step-grid.md",
  "take": [
   "step-grid",
@@ -19,6 +19,7 @@
  "import": "import { now } from './lib/instruments/step-grid.js';",
  "contract": {
   "part": "step-grid",
+  "group": "music",
   "source": "https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx:193 (DrumBeat: a tap turns a step, the mark of the step that plays), src/ui/tabs/DeskPads.tsx:70 (DeskGrid: rows with their names). Of the library: the stroke that draws over many, the arrows, one tab stop, the names",
   "elements": {
    "step-grid": "any element; it is the part. aria-label: its name. data-beat: how many steps are one beat, 4 when it is not there; a week is 5, so the weekend stands apart. data-text: the name of a step for a screen reader, \"{row}, step {step}\". data-names=\"over\": the name of a row stands over it and not at its left",

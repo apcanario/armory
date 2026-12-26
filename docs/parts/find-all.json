@@ -1,6 +1,6 @@
 {
  "part": "find-all",
- "group": "instruments",
+ "group": "inputs",
  "page": "parts/find-all.md",
  "take": [
   "find-all"
@@ -20,6 +20,7 @@
  "import": "import { terms, fits, fill, ready, seek, state, back } from './lib/instruments/find-all.js';",
  "contract": {
   "part": "find-all",
+  "group": "inputs",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: arrows from row to row, what one word alone finds, the counts for a screen reader after a rest, the same row after the way back, quotes of a phone",
   "drawn_in": "reading",
   "elements": {

@@ -41,7 +41,7 @@ The keyboard stops one time at a group, and moves in it from there. The mark of 
 
 ## What the library does not have
 
-It has no table, no menu, no list that filters while you type, no date picker, and no words in any language. When you need these, take Carbon, Primer or React Aria. The standard parts are here so that an instrument has a page to live in.
+It has no menu with levels, no tree, no date picker of its own, no table for thousands of rows, and no words in any language. When you need these, take Carbon, Primer or React Aria. The parts that each kit has are here so that the others have a page to live in.
 
 ## Engines
 
@@ -57,4 +57,4 @@ Small modules with no look, for the work behind a part. An app takes them by cop
 - [storage](https://github.com/apcanario/armory/tree/main/engines/storage): One database of the app in IndexedDB, with its versions, and work in whole transactions.
 - [wake-lock](https://github.com/apcanario/armory/tree/main/engines/wake-lock): Keeps the screen on.
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

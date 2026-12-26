@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Facets
 
 Trial
@@ -30,8 +32,8 @@ A filter over a list: several groups at once, with how many things are left at e
 
 **Other parts send you here when**
 
-- The things are of one kind, and differ in several ways (Rather than [Find all](find-all.md): a person who has no word can still choose; and each choice says how many are left)
 - A long list gets short with some groups of choices at the same time (Rather than [Choice](choice.md): it says at each choice how many are left, before the tap)
+- The things are of one kind, and differ in several ways (Rather than [Find all](find-all.md): a person who has no word can still choose; and each choice says how many are left)
 
 ## Examples
 
@@ -350,7 +352,7 @@ facets.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -540,4 +542,4 @@ no: the library draws the state. An app that keeps it for itself calls `preventD
 
 wado-ryu `site/index.html`, KumiteDrillsLibrary, FilterPill and FilterSummaryPill at 5b5b03a: the groups with a count at each choice, what is on as chips, clear all, how many are left. New here: several choices in a group, a search, the sheet, the place beside the list, a choice that leads to nothing says so, the state for an address, keys
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

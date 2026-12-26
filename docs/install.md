@@ -2,15 +2,15 @@
 
 You copy the parts into your project, and a lock file says which version they are. There is no package, no build step and no account. The files are plain JavaScript and CSS, under the MIT licence.
 
-**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.2.0`.
+**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.3.0`.
 
 ## The first part, in two minutes
 
 You need Python 3.9 or newer and a browser. In an empty folder:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.2.0/ui/take.py
-python3 take.py tabs --look minimal --tag ui-v0.2.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.3.0/ui/take.py
+python3 take.py tabs --look minimal --tag ui-v0.3.0 --into lib
 ```
 
 The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one part, `tabs`, and one look, `minimal`.
@@ -119,9 +119,16 @@ A part sends `partchange` before it changes. Read `e.detail`, not the element: t
 
 ## Which parts there are
 
-Standard parts: `alert`, `button`, `card`, `checkbox`, `choice`, `contents`, `continue`, `copy`, `danger`, `disclosure`, `drawer`, `edit-list`, `field`, `fit`, `gallery`, `grouped-list`, `hidden-controls`, `link`, `long-press`, `pager`, `questions`, `radio`, `reader`, `row`, `search`, `select`, `sheet`, `slider`, `switch`, `table`, `tabs`, `theme`, `tick-row`, `tiles`, `toast`, `wide`. `alert`, `card`, `danger`, `link`, `questions`, `radio` and `row` have no script.
+- **Actions**: `button`, `copy`, `danger`, `long-press`.
+- **Inputs and selection**: `checkbox`, `choice`, `dial`, `facets`, `field`, `filter-rail`, `find-all`, `language`, `queued-switch`, `radio`, `search`, `select`, `slider`, `switch`, `theme`.
+- **Navigation**: `contents`, `continue`, `drawer`, `link`, `pager`, `tabs`, `trail-reader`.
+- **Layout and overlays**: `card`, `disclosure`, `fit`, `hidden-controls`, `picked-card`, `sheet`, `tiles`, `wide`.
+- **Lists and data**: `edit-list`, `grouped-list`, `line-in-place`, `role-rows`, `row`, `sphere`, `sphere-swap`, `table`, `task-cards`, `thread`, `tick-row`.
+- **Feedback and status**: `alert`, `breath-ring`, `ladder`, `meter`, `toast`, `work-steps`.
+- **Reading and media**: `cited-answer`, `film`, `gallery`, `glossary`, `picture-dictionary`, `questions`, `reader`, `scenes`.
+- **Music**: `bands`, `bloom`, `handpan`, `radar`, `step-grid`, `strip`, `touch-pad`.
 
-Instruments: `bands`, `bloom`, `breath-ring`, `cited-answer`, `dial`, `facets`, `film`, `filter-rail`, `find-all`, `glossary`, `handpan`, `ladder`, `language`, `line-in-place`, `meter`, `picked-card`, `picture-dictionary`, `queued-switch`, `radar`, `role-rows`, `scenes`, `sphere`, `sphere-swap`, `step-grid`, `strip`, `task-cards`, `thread`, `touch-pad`, `trail-reader`, `work-steps`.
+`alert`, `card`, `danger`, `link`, `questions`, `radio` and `row` have no script.
 
 Looks to take: `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `rstr`, `scifi`, `tube`, `wado`.
 
@@ -150,10 +157,16 @@ A wrong name gets the list of that version as its answer.
 
 ```sh
 python3 take.py slider sheet --into lib            # two more, at the version that you have
-python3 take.py --tag ui-v0.2.0 --into lib         # an update: all that you have, at another version
 python3 take.py --drop slider --into lib           # one less
 python3 take.py --check lib                        # is each file the one of the lock? No network
 python3 take.py --into lib                         # all again, at the version that you have
+```
+
+**An update.** Get `take.py` of the new version first: an old one does not know the files that a new version brings. Then all that you have comes at that version:
+
+```sh
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.3.0/ui/take.py
+python3 take.py --tag ui-v0.3.0 --into lib
 ```
 
 - **An update** writes all files or none. Your version control shows which files are other ones. The markup in your page is yours, so no update touches it: when the markup of a part is another one, `take.py` says so. So commit `lib/` before you update, and look with `git diff lib/look/markup` what is new, often one class, and write that into your page. The [changelog](changes.md) says what else you must do.
@@ -289,7 +302,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 
 It works, and **there is no lock**: nothing tells you later which version you have, or that a file was changed. Write the version down yourself.
 
-Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.2.0/`. `tabs` and `handpan` stand for the part that you want:
+Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.3.0/`. `tabs` and `handpan` stand for the part that you want:
 
 1. `LICENSE`, `ui/lib/core.js` and `ui/lib/lib.css` to `lib/`.
 2. For a standard part: `ui/lib/tabs.js` and its contract `ui/lib/parts/tabs.json` to `lib/`.
@@ -355,4 +368,4 @@ One person, Pedro Canário, who uses it in his own apps. There is no company and
 - One number for the whole library, `ui-v0.x.y`, not one for each part. A tag never moves.
 - Version 1 comes when a person outside has used a part and it worked, when the access table has no empty column for the instruments, and when the contracts did not break for two months.
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

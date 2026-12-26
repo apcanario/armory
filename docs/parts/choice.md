@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Choice
 
 Stable
@@ -58,32 +60,32 @@ A few named values, all in sight: a person picks one of them, or some of them, a
 
 **Other parts send you here when**
 
-- The fields are choices of a form (Rather than [Handpan](handpan.md): a hit is not a choice: nothing stays chosen)
-- The lanes are commands or answers (Rather than [Touch pad](touch-pad.md): a lane hears a finger that slides through; a command wants one clear tap)
-- There are two to five steps, and each has a name (Rather than [Dial](dial.md): a knob hides the names of the places that it is not on)
-- It is one group of things with no order in time (Rather than [Step grid](step-grid.md): a grid of one row says that the third one comes after the second)
-- It is one of some named values, and it can count at once (Rather than [Queued switch](queued-switch.md): this part knows on and off only)
-- The places are answers of a form (Rather than [Radar](radar.md): a ring round a list of answers says that they repeat, and they do not)
-- There are three or four groups and nothing else to filter (Rather than [Filter rail](filter-rail.md): all of them have room as buttons, and one tap less)
-- There is one group with two to five choices (Rather than [Facets](facets.md): a sheet, chips and a line with a number are too much for one tap)
-- One picks one of the pictures, and it stays chosen (Rather than [Picture dictionary](picture-dictionary.md): here a tap shows a sign and chooses nothing)
-- It is about units, a currency or a country (Rather than [Language](language.md): the words stay in the same language, and nothing has to hold the place)
-- The fields are choices that stay (Rather than [Bands](bands.md): a hit is not a choice: nothing stays chosen)
 - One of some buttons stays chosen (Rather than [Button](button.md): a person must hear how many there are and which one it is)
-- The two values have names of their own (Rather than [Switch](switch.md): "Light" and "Dark": nobody can say which of them is "on")
-- There are two to five steps, and each has a name (Rather than [Slider](slider.md): then all names are in sight, and one tap is enough)
-- It sets a value and shows no panel (Rather than [Tabs](tabs.md): one of many with no panel is a radio group)
-- All good answers are known, and there are up to about seven (Rather than [Field](field.md): to pick is faster than to type, and nobody can write it wrong)
-- One of them stays chosen (Rather than [Card](card.md): a card has no state that says which of them it is. The items of a choice can hold a picture)
-- One of the lines is chosen, as a setting (Rather than [Row](row.md): `aria-current` says where a person is, and not what they picked)
 - A few short values stand beside each other, and each acts at once (Rather than [Checkbox](checkbox.md): a box and its words need a line of their own)
-- The choice sets a colour or a size of the thing (Rather than [Gallery](gallery.md): that is a value; let the listener change the picture)
-- The page says right or wrong (Rather than [Questions](questions.md): a person must choose an answer then, and the app must know the right one)
+- There are two to five steps, and each has a name (Rather than [Dial](dial.md): a knob hides the names of the places that it is not on)
+- There is one group with two to five choices (Rather than [Facets](facets.md): a sheet, chips and a line with a number are too much for one tap)
+- All good answers are known, and there are up to about seven (Rather than [Field](field.md): to pick is faster than to type, and nobody can write it wrong)
+- There are three or four groups and nothing else to filter (Rather than [Filter rail](filter-rail.md): all of them have room as buttons, and one tap less)
+- It is about units, a currency or a country (Rather than [Language](language.md): the words stay in the same language, and nothing has to hold the place)
+- It is one of some named values, and it can count at once (Rather than [Queued switch](queued-switch.md): this part knows on and off only)
 - The values are short, stand beside each other and act at once (Rather than [Radio](radio.md): it is the same group with less place, and it acts now; radios are sent with a form)
 - There are two to about seven answers, and they fit on the page (Rather than [Select](select.md): all of them are in sight, and one tap is enough)
+- There are two to five steps, and each has a name (Rather than [Slider](slider.md): then all names are in sight, and one tap is enough)
+- The two values have names of their own (Rather than [Switch](switch.md): "Light" and "Dark": nobody can say which of them is "on")
 - A person can also choose "as the system" (Rather than [Theme](theme.md): three answers do not fit in a button that turns)
-- It picks some things for a next step (Rather than [Tick row](tick-row.md): many of a set that a button then uses are choices)
+- It sets a value and shows no panel (Rather than [Tabs](tabs.md): one of many with no panel is a radio group)
+- One of them stays chosen (Rather than [Card](card.md): a card has no state that says which of them it is. The items of a choice can hold a picture)
 - It sets a value (Rather than [Tiles](tiles.md): an open panel is no value, and a value that a second tap takes away surprises)
+- One of the lines is chosen, as a setting (Rather than [Row](row.md): `aria-current` says where a person is, and not what they picked)
+- It picks some things for a next step (Rather than [Tick row](tick-row.md): many of a set that a button then uses are choices)
+- The choice sets a colour or a size of the thing (Rather than [Gallery](gallery.md): that is a value; let the listener change the picture)
+- One picks one of the pictures, and it stays chosen (Rather than [Picture dictionary](picture-dictionary.md): here a tap shows a sign and chooses nothing)
+- The page says right or wrong (Rather than [Questions](questions.md): a person must choose an answer then, and the app must know the right one)
+- The fields are choices that stay (Rather than [Bands](bands.md): a hit is not a choice: nothing stays chosen)
+- The fields are choices of a form (Rather than [Handpan](handpan.md): a hit is not a choice: nothing stays chosen)
+- The places are answers of a form (Rather than [Radar](radar.md): a ring round a list of answers says that they repeat, and they do not)
+- It is one group of things with no order in time (Rather than [Step grid](step-grid.md): a grid of one row says that the third one comes after the second)
+- The lanes are commands or answers (Rather than [Touch pad](touch-pad.md): a lane hears a finger that slides through; a command wants one clear tap)
 
 ## Examples
 
@@ -175,7 +177,7 @@ choice.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -305,4 +307,4 @@ the app writes the roles, `aria-checked` or `aria-pressed`, and tabindex; the li
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

@@ -1,6 +1,6 @@
 {
  "part": "row",
- "group": "parts",
+ "group": "lists",
  "page": "parts/row.md",
  "take": [],
  "files": [
@@ -9,6 +9,7 @@
  "import": "",
  "contract": {
   "part": "row",
+  "group": "lists",
   "elements": {
    "list": "ul or ol",
    "row": "li; it is the part. One that acts has one a or button in it",

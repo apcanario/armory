@@ -1,6 +1,6 @@
 {
  "part": "meter",
- "group": "instruments",
+ "group": "feedback",
  "page": "parts/meter.md",
  "take": [
   "meter",
@@ -22,6 +22,7 @@
  "import": "import { level } from './lib/instruments/meter.js';",
  "contract": {
   "part": "meter",
+  "group": "feedback",
   "source": "https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts. The held peak that falls is of the library",
   "elements": {
    "meter": "any element with an aria-label; it is the part. data-still: less motion",

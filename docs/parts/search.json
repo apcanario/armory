@@ -1,6 +1,6 @@
 {
  "part": "search",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/search.md",
  "take": [
   "search"
@@ -13,7 +13,8 @@
  "import": "",
  "contract": {
   "part": "search",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {
    "search": "a form with the role search, or a search element; it is the part",
    "input": "an input of the type search",

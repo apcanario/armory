@@ -10,80 +10,99 @@ Begin with the need: “Which part do I need?”. Then open the page of the part
 - [Foundations](foundations.md): three things, and each knows its own, the use is the same always, the drawing adapts, tokens and the four roles, motion, focus, access, what the library does not have, engines
 - [Install](install.md): the first part, in two minutes, make it yours, what a part tells you, what you have now, which parts there are, more parts, an update, a check, in an app with vite and typescript, in an app that draws its own state: react, preact, an instrument, by hand, with no python, with a clone, what take.py does on the network, browsers, access, what the licence asks, who maintains it, what version 0 means
 - [Make a look](make-a-look.md): level 1: a tint, level 2: a look
+- [Make your kit](make-your-kit.md): a page for a person; what an agent does in its place
 - [SKILL.md](SKILL.md): how to choose, take, draw and check, in one file
-- [parts.json](parts.json): all contracts, guides and examples as data, 753 kB. One part alone is `parts/<part>.json`
+- [parts.json](parts.json): all contracts, guides and examples as data, 756 kB. One part alone is `parts/<part>.json`
 
-## Instruments
-
-- [Handpan](parts/handpan.md): A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
-- [Touch pad](parts/touch-pad.md): A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note. Forms: pad, harmony-pad.
-- [Dial](parts/dial.md): One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader. Forms: dial, number, fader.
-- [Step grid](parts/step-grid.md): Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
-- [Queued switch](parts/queued-switch.md): On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
-- [Radar](parts/radar.md): A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
-- [Bloom](parts/bloom.md): Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
-- [Strip](parts/strip.md): A low ruler that shows which notes, or other values on one scale, are held now.
-- [Sphere](parts/sphere.md): A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
-- [Picked card](parts/picked-card.md): What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.
-- [Thread](parts/thread.md): A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
-- [Filter rail](parts/filter-rail.md): Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.
-- [Sphere swap](parts/sphere-swap.md): Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
-- [Task cards](parts/task-cards.md): A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.
-- [Role rows](parts/role-rows.md): Who does what in a thing that people do together, and how hard each one works, on one scale for all.
-- [Facets](parts/facets.md): A filter over a list: several groups at once, with how many things are left at each choice before one taps it.
-- [Ladder](parts/ladder.md): Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
-- [Glossary](parts/glossary.md): Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
-- [Picture dictionary](parts/picture-dictionary.md): Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
-- [Film](parts/film.md): A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
-- [Language](parts/language.md): Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
-- [Trail reader](parts/trail-reader.md): One place to read a page, go on by its links and come back, beside a list or a map that stays.
-- [Find all](parts/find-all.md): One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.
-- [Cited answer](parts/cited-answer.md): A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
-- [Line in place](parts/line-in-place.md): One found line of a long record with its lines round it, and a button that brings more while it stays in view.
-- [Work steps](parts/work-steps.md): One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
-- [Bands](parts/bands.md): The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
-- [Breath ring](parts/breath-ring.md): A ring that grows and shrinks with a breath, with the word of the phase in its middle. Forms: halo.
-- [Meter](parts/meter.md): How loud it is now, and how loud it was a moment ago: a column that only the app moves.
-- [Scenes](parts/scenes.md): One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
-
-## Standard parts
+## Actions
 
 - [Button](parts/button.md): Something to do here and now, or a tool that stays on while a person works with it.
-- [Choice](parts/choice.md): A few named values, all in sight: a person picks one of them, or some of them, and it counts at once.
-- [Switch](parts/switch.md): One setting with a name that is on or off, and that acts at once.
-- [Slider](parts/slider.md): One amount between a least and a most, which a person sets on a line, in a list of settings. Forms: plain, ticks.
-- [Tabs](parts/tabs.md): Two or more views of the same thing, one at a time, in one place of the page.
-- [Sheet](parts/sheet.md): One task or one question over the page, which waits under it until a person is done.
-- [Disclosure](parts/disclosure.md): A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
-- [Pager](parts/pager.md): One on, one back: a person goes through things in their order and sees at which one they are.
-- [Field](parts/field.md): Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
-- [Card](parts/card.md): One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
-- [Row](parts/row.md): One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
-- [Toast](parts/toast.md): A short note that something is done, over the page for some seconds, with one button that can take it back.
-- [Alert](parts/alert.md): A short message that stays in the page: good to know, done, be careful, or it failed.
-- [Checkbox](parts/checkbox.md): A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
-- [Contents](parts/contents.md): A list of links to the places of one page, that marks the place where a person reads.
-- [Continue](parts/continue.md): A link back to the last page that a person read, or a way to begin when there is none.
 - [Copy](parts/copy.md): A text with a button that puts all of it on the clipboard.
 - [Danger](parts/danger.md): The button for what cannot be taken back, with what goes away and the way back beside it.
-- [Drawer](parts/drawer.md): The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
-- [Edit list](parts/edit-list.md): A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
-- [Fit](parts/fit.md): A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
-- [Gallery](parts/gallery.md): Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
-- [Grouped list](parts/grouped-list.md): Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
-- [Hidden controls](parts/hidden-controls.md): A surface whose controls go away so that a person sees what is under them, and come back at a touch.
-- [Link](parts/link.md): Words that take a person to another place: a page, a part of a page, another site.
 - [Long press](parts/long-press.md): Hold a thing for half a second to get what else can be done with it; a key does the same.
-- [Questions](parts/questions.md): Questions that a person answers in their head, and then opens the answer.
+
+## Inputs and selection
+
+- [Checkbox](parts/checkbox.md): A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
+- [Choice](parts/choice.md): A few named values, all in sight: a person picks one of them, or some of them, and it counts at once.
+- [Dial](parts/dial.md): One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader. Forms: dial, number, fader.
+- [Facets](parts/facets.md): A filter over a list: several groups at once, with how many things are left at each choice before one taps it.
+- [Field](parts/field.md): Words or a number that a person types, with its name, a hint, and an error that says how to repair it.
+- [Filter rail](parts/filter-rail.md): Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.
+- [Find all](parts/find-all.md): One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.
+- [Language](parts/language.md): Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
+- [Queued switch](parts/queued-switch.md): On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
 - [Radio](parts/radio.md): One of a few answers, with all of them in sight and words beside each.
-- [Reader](parts/reader.md): A long text that a person reads one step at a time, or whole, with a bar that says where they are.
 - [Search](parts/search.md): Words that a person looks for in a list or a site, with a button that takes them away again.
 - [Select](parts/select.md): One of many known answers, from a list that the browser opens.
-- [Table](parts/table.md): Facts about some things in columns, so that a person can compare them.
+- [Slider](parts/slider.md): One amount between a least and a most, which a person sets on a line, in a list of settings. Forms: plain, ticks.
+- [Switch](parts/switch.md): One setting with a name that is on or off, and that acts at once.
 - [Theme](parts/theme.md): A button that turns a page from dark to light and back, and begins at what the system asks for.
-- [Tick row](parts/tick-row.md): One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
+
+## Navigation
+
+- [Contents](parts/contents.md): A list of links to the places of one page, that marks the place where a person reads.
+- [Continue](parts/continue.md): A link back to the last page that a person read, or a way to begin when there is none.
+- [Drawer](parts/drawer.md): The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
+- [Link](parts/link.md): Words that take a person to another place: a page, a part of a page, another site.
+- [Pager](parts/pager.md): One on, one back: a person goes through things in their order and sees at which one they are.
+- [Tabs](parts/tabs.md): Two or more views of the same thing, one at a time, in one place of the page.
+- [Trail reader](parts/trail-reader.md): One place to read a page, go on by its links and come back, beside a list or a map that stays.
+
+## Layout and overlays
+
+- [Card](parts/card.md): One thing on a ground of its own: a title, some words, one small fact. It is looked at by itself.
+- [Disclosure](parts/disclosure.md): A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
+- [Fit](parts/fit.md): A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- [Hidden controls](parts/hidden-controls.md): A surface whose controls go away so that a person sees what is under them, and come back at a touch.
+- [Picked card](parts/picked-card.md): What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.
+- [Sheet](parts/sheet.md): One task or one question over the page, which waits under it until a person is done.
 - [Tiles](parts/tiles.md): A few things side by side; one tap opens the whole of one in the same page, under all of them.
 - [Wide](parts/wide.md): A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
+
+## Lists and data
+
+- [Edit list](parts/edit-list.md): A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- [Grouped list](parts/grouped-list.md): Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
+- [Line in place](parts/line-in-place.md): One found line of a long record with its lines round it, and a button that brings more while it stays in view.
+- [Role rows](parts/role-rows.md): Who does what in a thing that people do together, and how hard each one works, on one scale for all.
+- [Row](parts/row.md): One line of a list: a name, and one small fact at the other side. The eye goes down the names to find one.
+- [Sphere](parts/sphere.md): A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
+- [Sphere swap](parts/sphere-swap.md): Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
+- [Table](parts/table.md): Facts about some things in columns, so that a person can compare them.
+- [Task cards](parts/task-cards.md): A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.
+- [Thread](parts/thread.md): A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
+- [Tick row](parts/tick-row.md): One thing to do: a tap crosses it out at once, and it goes back by itself when the app cannot write it.
+
+## Feedback and status
+
+- [Alert](parts/alert.md): A short message that stays in the page: good to know, done, be careful, or it failed.
+- [Breath ring](parts/breath-ring.md): A ring that grows and shrinks with a breath, with the word of the phase in its middle. Forms: halo.
+- [Ladder](parts/ladder.md): Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
+- [Meter](parts/meter.md): How loud it is now, and how loud it was a moment ago: a column that only the app moves.
+- [Toast](parts/toast.md): A short note that something is done, over the page for some seconds, with one button that can take it back.
+- [Work steps](parts/work-steps.md): One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
+
+## Reading and media
+
+- [Cited answer](parts/cited-answer.md): A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
+- [Film](parts/film.md): A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
+- [Gallery](parts/gallery.md): Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
+- [Glossary](parts/glossary.md): Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
+- [Picture dictionary](parts/picture-dictionary.md): Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
+- [Questions](parts/questions.md): Questions that a person answers in their head, and then opens the answer.
+- [Reader](parts/reader.md): A long text that a person reads one step at a time, or whole, with a bar that says where they are.
+- [Scenes](parts/scenes.md): One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
+
+## Music
+
+- [Bands](parts/bands.md): The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
+- [Bloom](parts/bloom.md): Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
+- [Handpan](parts/handpan.md): A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
+- [Radar](parts/radar.md): A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
+- [Step grid](parts/step-grid.md): Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
+- [Strip](parts/strip.md): A low ruler that shows which notes, or other values on one scale, are held now.
+- [Touch pad](parts/touch-pad.md): A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note. Forms: pad, harmony-pad.
 
 ## Optional
 

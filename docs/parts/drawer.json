@@ -1,6 +1,6 @@
 {
  "part": "drawer",
- "group": "parts",
+ "group": "navigation",
  "page": "parts/drawer.md",
  "take": [
   "drawer"
@@ -14,6 +14,7 @@
  "import": "import { shut, unfold } from './lib/drawer.js';",
  "contract": {
   "part": "drawer",
+  "group": "navigation",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:42 to :73 (openDrawer, closeDrawer, syncWide, openGroup). Of the library: the layout, the sides from right to left",
   "elements": {
    "drawer": "any element with an id, best an aside with a name; it is the part",

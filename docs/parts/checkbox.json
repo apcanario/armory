@@ -1,6 +1,6 @@
 {
  "part": "checkbox",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/checkbox.md",
  "take": [
   "checkbox"
@@ -13,7 +13,8 @@
  "import": "",
  "contract": {
   "part": "checkbox",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {
    "set": "a fieldset; it is the part. For one box alone any element",
    "label": "optional: the legend, for two boxes or more",

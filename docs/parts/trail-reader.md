@@ -1,3 +1,5 @@
+[Navigation](../index.md#navigation)
+
 # Trail reader
 
 Trial
@@ -26,9 +28,9 @@ One place to read a page, go on by its links and come back, beside a list or a m
 
 **Other parts send you here when**
 
-- A person goes on from the source to others, page after page (Rather than [Cited answer](cited-answer.md): here each source opens and closes, and there is no way through them)
-- A person reads page after page, and the list behind it must stay in use (Rather than [Sheet](sheet.md): the reader holds nobody, and knows the way back)
 - The pages point to each other, in no order (Rather than [Pager](pager.md): it goes on by the links in a page, and back through what was read)
+- A person reads page after page, and the list behind it must stay in use (Rather than [Sheet](sheet.md): the reader holds nobody, and knows the way back)
+- A person goes on from the source to others, page after page (Rather than [Cited answer](cited-answer.md): here each source opens and closes, and there is no way through them)
 
 ## Examples
 
@@ -135,7 +137,7 @@ trail-reader.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -307,4 +309,4 @@ no: the library keeps the way. `preventDefault()` keeps a page
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: Back leads to the place where a page was left, a page that comes late, the keys, a name for a screen reader, the reader from the side in a wide place
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

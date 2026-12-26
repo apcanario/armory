@@ -1,6 +1,6 @@
 {
  "part": "role-rows",
- "group": "instruments",
+ "group": "lists",
  "page": "parts/role-rows.md",
  "take": [
   "role-rows"
@@ -19,6 +19,7 @@
  "import": "import { mark, fill, build } from './lib/instruments/role-rows.js';",
  "contract": {
   "part": "role-rows",
+  "group": "lists",
   "source": "wado-ryu site/index.html, SKRoleRow, SK_RI and RIScaleLegend at 5b5b03a: a role, a word for how hard, what to do, and the key of the scale. New here: the marks, so that it is no colour alone; the words for a screen reader; a layout that holds long names at 320 px; the key that folds",
   "drawn_in": "tasks",
   "elements": {

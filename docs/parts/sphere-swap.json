@@ -1,6 +1,6 @@
 {
  "part": "sphere-swap",
- "group": "instruments",
+ "group": "lists",
  "page": "parts/sphere-swap.md",
  "take": [
   "sphere-swap",
@@ -20,6 +20,7 @@
  "import": "import { to, large } from './lib/instruments/sphere-swap.js';",
  "contract": {
   "part": "sphere-swap",
+  "group": "lists",
   "source": "An app of the same person that is not public: two worlds in one place, the small ball in the corner, the 1.8 s in which they pass each other, the names at the end. New here: the way back from the middle, the two ways that do not touch, the name of the other world, the button for keys and a screen reader",
   "elements": {
    "sphere-swap": "any element; it is the part, and holds two spheres. data-at: the data-value of the one that is large at the start. data-text=\"Go to {name}\": what the button says",

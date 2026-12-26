@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Select
 
 Trial
@@ -29,10 +31,10 @@ One of many known answers, from a list that the browser opens.
 **Other parts send you here when**
 
 - There are more than about seven, or the list grows (Rather than [Choice](choice.md): the part shows all of them and has no way to fold or scroll)
-- The names do not fit in one row at 320 px (Rather than [Tabs](tabs.md): the part has no way to scroll or fold a row, so words are cut)
 - All good answers are known, there are many, and one list with all of them is enough (Rather than [Field](field.md): the browser shows the list, and goes to the letters that one types)
 - There are more than about seven, or the list grows (Rather than [Radio](radio.md): a long column of circles pushes the rest of the form away)
 - A person picks one of many known answers (Rather than [Search](search.md): a search can find nothing, and a list cannot)
+- The names do not fit in one row at 320 px (Rather than [Tabs](tabs.md): the part has no way to scroll or fold a row, so words are cut)
 
 ## Examples
 
@@ -115,7 +117,7 @@ select.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -182,10 +184,6 @@ index.html:
 - **label**: a label
 - **hint**: optional: words that are always there
 - **error**: optional: the app's words, hidden while the value is valid
-
-#### Group
-
-form
 
 #### Order
 
@@ -257,4 +255,4 @@ the app writes all of these
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

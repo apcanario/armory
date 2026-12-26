@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Card
 
 Stable
@@ -36,14 +38,14 @@ One thing on a ground of its own: a title, some words, one small fact. It is loo
 
 **Other parts send you here when**
 
-- Nobody chose it: it is one of many cards in a grid (Rather than [Picked card](picked-card.md): this one takes the focus and has a way back)
-- A tap goes to a page of its own (Rather than [Task cards](task-cards.md): a task card opens in the list and stays there)
-- Some films stand side by side to be chosen (Rather than [Film](film.md): a wall of stills with a button on each asks for a choice, and a card opens the page of one)
 - A tap opens the thing or starts it (Rather than [Choice](choice.md): nothing stays chosen then: it is a link or a button on a card)
-- There are a few things, and each needs a sentence (Rather than [Row](row.md): a row has place for a name and one fact)
-- It is a thing in a list with a title and some words (Rather than [Alert](alert.md): a sign says "look here", and after three of them nobody does)
-- Each thing needs a sentence or a picture (Rather than [Table](table.md): a sentence makes a column that nobody can read)
+- Nobody chose it: it is one of many cards in a grid (Rather than [Picked card](picked-card.md): this one takes the focus and has a way back)
 - A tap leads to a page of its own, or starts something (Rather than [Tiles](tiles.md): nothing opens here then, and a card can be a link)
+- There are a few things, and each needs a sentence (Rather than [Row](row.md): a row has place for a name and one fact)
+- Each thing needs a sentence or a picture (Rather than [Table](table.md): a sentence makes a column that nobody can read)
+- A tap goes to a page of its own (Rather than [Task cards](task-cards.md): a task card opens in the list and stays there)
+- It is a thing in a list with a title and some words (Rather than [Alert](alert.md): a sign says "look here", and after three of them nobody does)
+- Some films stand side by side to be chosen (Rather than [Film](film.md): a wall of stills with a button on each asks for a choice, and a card opens the page of one)
 
 ## Examples
 
@@ -115,7 +117,7 @@ card.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -215,4 +217,4 @@ None.
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

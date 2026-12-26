@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Sheet
 
 Stable
@@ -40,17 +42,17 @@ One task or one question over the page, which waits under it until a person is d
 
 **Other parts send you here when**
 
-- The thing has more than a line: a text, a picture, a form (Rather than [Picked card](picked-card.md): the card is as high as its few words; a sheet has room, and a page behind it)
-- A person must be done with it before the page goes on (Rather than [Trail reader](trail-reader.md): the reader holds nobody: what is behind it goes on working)
-- The page must wait until a person is done with it (Rather than [Disclosure](disclosure.md): a disclosure has no end: nobody has to finish or to close it)
-- A person must answer before anything goes on (Rather than [Toast](toast.md): a toast goes away by itself, and no answer is an answer then)
-- The person must answer before anything goes on (Rather than [Alert](alert.md): an alert can be passed by)
 - The person stands in the middle of other work, and must answer now (Rather than [Danger](danger.md): the page waits then; put this part into the sheet)
 - A person must answer before they go on (Rather than [Drawer](drawer.md): a sheet holds the focus and the page behind it is dead; a drawer is a way round)
 - Settings of the page open for a moment, on each screen (Rather than [Drawer](drawer.md): there is nothing to stand at the side, and a sheet is what the other settings use)
+- A person must be done with it before the page goes on (Rather than [Trail reader](trail-reader.md): the reader holds nobody: what is behind it goes on working)
+- The page must wait until a person is done with it (Rather than [Disclosure](disclosure.md): a disclosure has no end: nobody has to finish or to close it)
 - The controls lie over the page for one task and then leave (Rather than [Hidden controls](hidden-controls.md): a sheet holds the focus and has a way out that a person can see)
-- The write needs a yes first (Rather than [Tick row](tick-row.md): this row changes before the write)
+- The thing has more than a line: a text, a picture, a form (Rather than [Picked card](picked-card.md): the card is as high as its few words; a sheet has room, and a page behind it)
 - A person must finish something before the page goes on (Rather than [Tiles](tiles.md): the page stays in reach here, and the focus is not held)
+- The write needs a yes first (Rather than [Tick row](tick-row.md): this row changes before the write)
+- The person must answer before anything goes on (Rather than [Alert](alert.md): an alert can be passed by)
+- A person must answer before anything goes on (Rather than [Toast](toast.md): a toast goes away by itself, and no answer is an answer then)
 
 ## Examples
 
@@ -134,7 +136,7 @@ sheet.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Facets and Cited answer come too: the examples have them. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Facets and Cited answer come too: the examples have them. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -277,4 +279,4 @@ the app opens and closes the dialog; the library sends `partchange` {open} for t
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

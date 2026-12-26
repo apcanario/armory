@@ -1,3 +1,5 @@
+[Music](../index.md#music)
+
 # Handpan
 
 Trial
@@ -32,12 +34,12 @@ A round instrument, one field in the middle and a ring of fields round it, that 
 
 **Other parts send you here when**
 
-- Each place is one note with a name, and a hit is short (Rather than [Touch pad](touch-pad.md): there each note is a button that a screen reader finds by its name)
 - A hit makes a note, and nothing stays (Rather than [Dial](dial.md): a dial keeps its value)
-- It must sound when the hand comes, and nothing stays (Rather than [Step grid](step-grid.md): a step stays on, and it sounds when the clock comes there)
-- A person hits a thing and it sounds (Rather than [Radar](radar.md): a mark is on or off and makes no sound itself)
-- Each note is hit on its own, as on the instrument (Rather than [Bands](bands.md): the round pan has the places of the real one; the strip is for a slide)
 - It is the drawing of an instrument under its fields (Rather than [Scenes](scenes.md): an instrument has its own loop of frames, which sleeps with its part)
+- Each note is hit on its own, as on the instrument (Rather than [Bands](bands.md): the round pan has the places of the real one; the strip is for a slide)
+- A person hits a thing and it sounds (Rather than [Radar](radar.md): a mark is on or off and makes no sound itself)
+- It must sound when the hand comes, and nothing stays (Rather than [Step grid](step-grid.md): a step stays on, and it sounds when the clock comes there)
+- Each place is one note with a name, and a hit is short (Rather than [Touch pad](touch-pad.md): there each note is a button that a screen reader finds by its name)
 
 ## Examples
 
@@ -152,7 +154,7 @@ handpan.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -302,4 +304,4 @@ import { isStill, wear, play } from './lib/instruments/handpan.js';
 
 https://github.com/apcanario/esc at 93614ef, `engine/main.js`: `buildPan()`, `flash()`, and the listeners that set `down`
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

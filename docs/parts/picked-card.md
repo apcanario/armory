@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Picked card
 
 Trial
@@ -173,7 +175,7 @@ picked-card.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -336,4 +338,4 @@ import { show, close, shown } from './lib/instruments/picked-card.js';
 
 An app of the same person that is not public: the kind, the name, one line, the near things as tags, the actions. New here: where the focus goes and comes back to, and that a screen reader hears it one time
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

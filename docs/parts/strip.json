@@ -1,6 +1,6 @@
 {
  "part": "strip",
- "group": "instruments",
+ "group": "music",
  "page": "parts/strip.md",
  "take": [
   "strip"
@@ -16,6 +16,7 @@
  "import": "import { isStill, wear, feed, draw } from './lib/instruments/strip.js';",
  "contract": {
   "part": "strip",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: screen.js:141-147 (the ruler, the taller marks of the chord, a mark for each voice). Of the library: the words, and the data",
   "elements": {
    "strip": "any element with an aria-label; it is the part",

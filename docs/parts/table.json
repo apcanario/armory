@@ -1,6 +1,6 @@
 {
  "part": "table",
- "group": "parts",
+ "group": "lists",
  "page": "parts/table.md",
  "take": [
   "table"
@@ -14,7 +14,8 @@
  "import": "",
  "contract": {
   "part": "table",
-  "group": "form",
+  "group": "lists",
+  "tile": "form",
   "elements": {
    "table": "the box that scrolls; it is the part",
    "grid": "a native table in it"

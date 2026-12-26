@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Field
 
 Stable
@@ -46,22 +48,22 @@ Words or a number that a person types, with its name, a hint, and an error that 
 
 **Other parts send you here when**
 
-- A person types a number (Rather than [Handpan](handpan.md): a form wants a value that one can read and correct)
-- The two amounts are exact numbers, such as a width and a height (Rather than [Touch pad](touch-pad.md): a finger is about 40 px wide)
+- A person changes the text first (Rather than [Copy](copy.md): then it is a field; the copy part can stand round it)
 - A person knows the number and writes it, in a form (Rather than [Dial](dial.md): a field has a hint and an error, and nobody has to find out that one can drag)
-- A person looks for one thing by its name (Rather than [Sphere](sphere.md): a search is faster; the ball shows ten names at a time)
-- A person looks for one thing by its name (Rather than [Thread](thread.md): a closed year does not show what is in it)
-- A person looks for one thing by its name (Rather than [Filter rail](filter-rail.md): a search is faster than a filter)
 - A person knows the name of the thing (Rather than [Facets](facets.md): one word is quicker than groups; a field can also be one of the groups here)
+- A person looks for one thing by its name (Rather than [Filter rail](filter-rail.md): a search is faster than a filter)
 - It is one short list, under about 30 lines (Rather than [Find all](find-all.md): all of it is in view: a field over the list makes it shorter)
 - A person writes a value, and nothing is looked for (Rather than [Find all](find-all.md): nothing has to stand under it)
-- A person knows the number (Rather than [Slider](slider.md): to hit 1987 on a line of 300 px takes luck)
-- A value is not right (Rather than [Toast](toast.md): the error must stay, beside the value, until it is repaired)
-- One value is wrong (Rather than [Alert](alert.md): the words belong to the input: there they are read with it)
-- A person changes the text first (Rather than [Copy](copy.md): then it is a field; the copy part can stand round it)
-- The answer is written (Rather than [Questions](questions.md): a text needs a field)
 - The words are the answer, and they are kept (Rather than [Search](search.md): a sign that empties it stands too near to what a person wrote)
 - A person knows the value and writes it faster than they find it (Rather than [Select](select.md): a year of birth is four keys, and a list of a hundred lines)
+- A person knows the number (Rather than [Slider](slider.md): to hit 1987 on a line of 300 px takes luck)
+- A person looks for one thing by its name (Rather than [Sphere](sphere.md): a search is faster; the ball shows ten names at a time)
+- A person looks for one thing by its name (Rather than [Thread](thread.md): a closed year does not show what is in it)
+- One value is wrong (Rather than [Alert](alert.md): the words belong to the input: there they are read with it)
+- A value is not right (Rather than [Toast](toast.md): the error must stay, beside the value, until it is repaired)
+- The answer is written (Rather than [Questions](questions.md): a text needs a field)
+- A person types a number (Rather than [Handpan](handpan.md): a form wants a value that one can read and correct)
+- The two amounts are exact numbers, such as a width and a height (Rather than [Touch pad](touch-pad.md): a finger is about 40 px wide)
 
 ## Examples
 
@@ -156,7 +158,7 @@ field.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -296,4 +298,4 @@ the app writes all of these
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

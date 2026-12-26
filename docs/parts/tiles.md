@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Tiles
 
 Trial
@@ -33,8 +35,8 @@ A few things side by side; one tap opens the whole of one in the same page, unde
 **Other parts send you here when**
 
 - All panels can be closed, and a person sees the things first and then opens one (Rather than [Tabs](tabs.md): one tab is always chosen, and its panel always shows)
-- Some things stand side by side, and what opens needs the whole width under all of them (Rather than [Disclosure](disclosure.md): a disclosure opens under its own heading, and pushes its neighbours out of their row)
 - A few of them stand in a row, and the whole of one opens under the row (Rather than [Card](card.md): the row stays as it is, and one place serves all of them)
+- Some things stand side by side, and what opens needs the whole width under all of them (Rather than [Disclosure](disclosure.md): a disclosure opens under its own heading, and pushes its neighbours out of their row)
 
 ## Examples
 
@@ -130,7 +132,7 @@ tiles.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -280,4 +282,4 @@ the app writes `aria-expanded`, hidden and `data-open`; the library sends `partc
 
 https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/tiles.js`, and `index.html`:570 (#produtos: four tiles, one place for four products). Of the library: only a motion that runs and ends is a fold; one press of Escape closes one thing; a panel whose tile is gone closes; the focus stays when a panel opens another one
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

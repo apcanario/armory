@@ -1,6 +1,6 @@
 {
  "part": "continue",
- "group": "parts",
+ "group": "navigation",
  "page": "parts/continue.md",
  "take": [
   "continue"
@@ -13,6 +13,7 @@
  "import": "import { resume } from './lib/continue.js';",
  "contract": {
   "part": "continue",
+  "group": "navigation",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:247 to :260 (updateContinue)",
   "elements": {
    "continue": "any element round the links; it is the part",

@@ -1,6 +1,6 @@
 {
  "part": "wide",
- "group": "parts",
+ "group": "layout",
  "page": "parts/wide.md",
  "take": [
   "wide"
@@ -14,6 +14,7 @@
  "import": "",
  "contract": {
   "part": "wide",
+  "group": "layout",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:75 to :106 (vizFrames, vizEdge). Of the library: the stop for the keyboard",
   "elements": {
    "wide": "any element; it is the part. Give it a name (aria-label): then it is a stop for the keyboard when there is more",

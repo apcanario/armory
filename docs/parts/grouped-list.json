@@ -1,6 +1,6 @@
 {
  "part": "grouped-list",
- "group": "parts",
+ "group": "lists",
  "page": "parts/grouped-list.md",
  "take": [
   "grouped-list"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "grouped-list",
+  "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes",
   "elements": {
    "grouped-list": "any element; it is the part. data-show: how many rows of a group are in view, 5 when it says nothing",

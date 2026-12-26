@@ -1,3 +1,5 @@
+[Actions](../index.md#actions)
+
 # Button
 
 Stable
@@ -42,11 +44,11 @@ Something to do here and now, or a tool that stays on while a person works with 
 
 **Other parts send you here when**
 
+- It is the usual end of a task (Rather than [Danger](danger.md): a form that means danger each day means nothing after a week)
+- It is the only way to something that a person needs (Rather than [Long press](long-press.md): nobody sees that a thing can be held)
 - It waits for a server (Rather than [Queued switch](queued-switch.md): a button has `aria-busy` for work that takes a time that nobody knows)
 - It is a tool in a row of tools, and a person puts it away after the work (Rather than [Switch](switch.md): a button with `aria-pressed` is a tool in the hand; a switch is a setting that is still there tomorrow)
-- It is the usual end of a task (Rather than [Danger](danger.md): a form that means danger each day means nothing after a week)
 - It does something and the address stays (Rather than [Link](link.md): a person opens a link in a new window, copies it and sends it: nothing of that works with "Save")
-- It is the only way to something that a person needs (Rather than [Long press](long-press.md): nobody sees that a thing can be held)
 
 ## Examples
 
@@ -116,7 +118,7 @@ button.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -235,4 +237,4 @@ the app writes `aria-pressed`
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

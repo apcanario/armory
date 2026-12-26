@@ -1,6 +1,6 @@
 {
  "part": "danger",
- "group": "parts",
+ "group": "actions",
  "page": "parts/danger.md",
  "take": [
   "button"
@@ -13,7 +13,8 @@
  "import": "",
  "contract": {
   "part": "danger",
-  "group": "form",
+  "group": "actions",
+  "tile": "form",
   "elements": {
    "danger": "any element; it is the part",
    "text": "optional: what goes away, and if it can come back. Without it the button stands alone",

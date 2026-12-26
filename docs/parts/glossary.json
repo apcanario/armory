@@ -1,6 +1,6 @@
 {
  "part": "glossary",
- "group": "instruments",
+ "group": "reading",
  "page": "parts/glossary.md",
  "take": [
   "glossary"
@@ -19,6 +19,7 @@
  "import": "import { fill, show, choose } from './lib/instruments/glossary.js';",
  "contract": {
   "part": "glossary",
+  "group": "reading",
   "source": "wado-ryu site/index.html, GlossaryView at 5b5b03a: the groups, the search in a term and its meaning, how many there are, the words when nothing is found. New here: the search in view, a jump that hides nothing, A to Z, the reading, marks, a word with a hyphen or with a space too few, the place that stays, keys",
   "drawn_in": "book",
   "elements": {

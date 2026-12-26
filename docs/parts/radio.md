@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Radio
 
 Trial
@@ -25,8 +27,8 @@ One of a few answers, with all of them in sight and words beside each.
 
 **Other parts send you here when**
 
-- A form sends the value to a server (Rather than [Choice](choice.md): the items are buttons, and a form does not send them)
 - Only one of them can be on (Rather than [Checkbox](checkbox.md): two boxes that turn each other off do what nobody expects of a box)
+- A form sends the value to a server (Rather than [Choice](choice.md): the items are buttons, and a form does not send them)
 - Each answer needs some words before one can pick it (Rather than [Select](select.md): an option has one short line, and it is out of sight until one opens the list)
 
 ## Examples
@@ -117,10 +119,6 @@ This part has no script: it is markup, and a look draws it. It needs one file, [
 - **box**: an input of the type radio; all of one set have one name
 - **words**: the name of the answer
 
-#### Group
-
-form
-
 ### States
 
 - **rest**: as it is
@@ -169,4 +167,4 @@ form
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

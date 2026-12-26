@@ -1,6 +1,6 @@
 {
  "part": "choice",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/choice.md",
  "take": [
   "choice"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "choice",
+  "group": "inputs",
   "elements": {
    "choice": "any element; it is the part, named by aria-label or aria-labelledby. data-many: many of the items",
    "item": "a button, 2 or more; its value is `value`, data-value, id or its words"

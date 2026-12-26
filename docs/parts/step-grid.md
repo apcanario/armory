@@ -1,3 +1,5 @@
+[Music](../index.md#music)
+
 # Step grid
 
 Trial
@@ -35,10 +37,10 @@ Rows of the same steps in the order of time: a person taps or draws what comes w
 
 **Other parts send you here when**
 
-- An instrument sounds on some steps of the bar only (Rather than [Queued switch](queued-switch.md): a switch is for the whole instrument)
-- Each row has its own steps (Rather than [Radar](radar.md): a mark is for all rings; a grid has a step for each row)
-- Things are on or off at a time, with nothing between (Rather than [Bloom](bloom.md): a line says that there is a way from one value to the next)
 - The things come in the order of time, in rows of the same steps (Rather than [Choice](choice.md): there one stroke draws over many, and a mark shows what plays now)
+- An instrument sounds on some steps of the bar only (Rather than [Queued switch](queued-switch.md): a switch is for the whole instrument)
+- Things are on or off at a time, with nothing between (Rather than [Bloom](bloom.md): a line says that there is a way from one value to the next)
+- Each row has its own steps (Rather than [Radar](radar.md): a mark is for all rings; a grid has a step for each row)
 
 ## Examples
 
@@ -153,7 +155,7 @@ step-grid.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -317,4 +319,4 @@ import { now } from './lib/instruments/step-grid.js';
 
 https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx:193 (DrumBeat: a tap turns a step, the mark of the step that plays), src/ui/tabs/DeskPads.tsx:70 (DeskGrid: rows with their names). Of the library: the stroke that draws over many, the arrows, one tab stop, the names
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

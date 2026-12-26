@@ -1,6 +1,6 @@
 {
  "part": "copy",
- "group": "parts",
+ "group": "actions",
  "page": "parts/copy.md",
  "take": [
   "copy"
@@ -14,6 +14,7 @@
  "import": "",
  "contract": {
   "part": "copy",
+  "group": "actions",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:347 to :353. Of the library: the live region",
   "elements": {
    "copy": "any element round the two; it is the part",

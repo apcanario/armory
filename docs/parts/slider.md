@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Slider
 
 Stable
@@ -46,12 +48,12 @@ One amount between a least and a most, which a person sets on a line, in a list 
 
 **Other parts send you here when**
 
+- The values are steps of one amount, from less to more, and there are more than five (Rather than [Choice](choice.md): a person drags to a place and does not read ten words)
 - It stands in a list of settings, one to a line (Rather than [Dial](dial.md): a line shows both its ends, a tap goes there, and each person knows it)
+- More or less of something, with no exact number (Rather than [Field](field.md): nobody knows that a sound is at 43)
+- There are more than about thirty, or a person goes to the middle at once (Rather than [Pager](pager.md): one tap is one step here)
 - A person sets how hard it is (Rather than [Role rows](role-rows.md): the rows are read: no step can be chosen)
 - A person sets the value (Rather than [Meter](meter.md): a meter takes no finger and no key)
-- The values are steps of one amount, from less to more, and there are more than five (Rather than [Choice](choice.md): a person drags to a place and does not read ten words)
-- There are more than about thirty, or a person goes to the middle at once (Rather than [Pager](pager.md): one tap is one step here)
-- More or less of something, with no exact number (Rather than [Field](field.md): nobody knows that a sound is at 43)
 
 ## Examples
 
@@ -172,7 +174,7 @@ slider.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -314,4 +316,4 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 
 ticks and held: https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `bind()` (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

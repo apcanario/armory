@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Dial
 
 Trial
@@ -41,17 +43,17 @@ Fader, with its code: [a voice, its fader and its meter](../parts/meter.md#a-voi
 
 **Other parts send you here when**
 
-- A person sets a value (Rather than [Handpan](handpan.md): a hit has no value that stays)
-- It is one amount, or two that are set one after the other (Rather than [Touch pad](touch-pad.md): on a pad nobody can hold one amount still while the other one moves)
-- A person sets one value on a round scale (Rather than [Radar](radar.md): a radar holds a set of marks and no value)
-- A person sets the values (Rather than [Strip](strip.md): nobody can touch a strip)
-- One value is set by a drag up and down (Rather than [Bands](bands.md): a fader keeps its value; a band sounds and is gone)
-- A person sets a value by turning (Rather than [Breath ring](breath-ring.md): nothing here is set: the ring is read)
-- A person sets it and sees it sound (Rather than [Meter](meter.md): the fader has a place for this meter beside its track)
+- A number is found by ear or by eye, and not known before (Rather than [Field](field.md): a drag tries many values in one move)
 - Some of them stand side by side and are turned while it sounds (Rather than [Slider](slider.md): a dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps)
 - It stands up, with the level of a sound beside it (Rather than [Slider](slider.md): the fader has a place for the meter, and its track is as long as the drag)
 - It sets a number: how many, how fast (Rather than [Pager](pager.md): a drag goes far, and after a tap one can type the number; a pager says at which one a person is)
-- A number is found by ear or by eye, and not known before (Rather than [Field](field.md): a drag tries many values in one move)
+- A person sets a value by turning (Rather than [Breath ring](breath-ring.md): nothing here is set: the ring is read)
+- A person sets it and sees it sound (Rather than [Meter](meter.md): the fader has a place for this meter beside its track)
+- One value is set by a drag up and down (Rather than [Bands](bands.md): a fader keeps its value; a band sounds and is gone)
+- A person sets a value (Rather than [Handpan](handpan.md): a hit has no value that stays)
+- A person sets one value on a round scale (Rather than [Radar](radar.md): a radar holds a set of marks and no value)
+- A person sets the values (Rather than [Strip](strip.md): nobody can touch a strip)
+- It is one amount, or two that are set one after the other (Rather than [Touch pad](touch-pad.md): on a pad nobody can hold one amount still while the other one moves)
 
 ## Examples
 
@@ -194,7 +196,7 @@ dial.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Meter come too: the examples have them. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Meter come too: the examples have them. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -370,4 +372,4 @@ import { sync } from './lib/core.js';
 
 https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:13 (the drag), :193 (Dial), :360 (Fader); src/ui/App.tsx:483 and :617 (the tempo). A drag from anywhere, up is more, a touch alone changes nothing: from there. Of the library: the slop of 3 px, the fine drag, the standard value, the wheel, the keys, the typing. groovebox has no turn, and there is none here
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

@@ -1,6 +1,6 @@
 {
  "part": "thread",
- "group": "instruments",
+ "group": "lists",
  "page": "parts/thread.md",
  "take": [
   "thread"
@@ -16,6 +16,7 @@
  "import": "import { fill, open, select, order, opened } from './lib/instruments/thread.js';",
  "contract": {
   "part": "thread",
+  "group": "lists",
   "source": "An app of the same person that is not public: the line, the stem and its length, the disc as large as the year is full, the small points that go round it, the opening of a year in its place, the days that come in one after the other, the order that turns round. New here: the arrows, the words for a date that is not exact, the years with nothing, the words of the app",
   "elements": {
    "thread": "any element with an aria-label; it is the part. data-gaps: years with nothing between two others are shown, as high as they are long. data-still: less motion",

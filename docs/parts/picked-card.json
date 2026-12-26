@@ -1,6 +1,6 @@
 {
  "part": "picked-card",
- "group": "instruments",
+ "group": "layout",
  "page": "parts/picked-card.md",
  "take": [
   "picked-card"
@@ -16,6 +16,7 @@
  "import": "import { show, close, shown } from './lib/instruments/picked-card.js';",
  "contract": {
   "part": "picked-card",
+  "group": "layout",
   "source": "An app of the same person that is not public: the kind, the name, one line, the near things as tags, the actions. New here: where the focus goes and comes back to, and that a screen reader hears it one time",
   "elements": {
    "picked-card": "any element; it is the part, and the place in which the card stands",

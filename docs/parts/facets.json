@@ -1,6 +1,6 @@
 {
  "part": "facets",
- "group": "instruments",
+ "group": "inputs",
  "page": "parts/facets.md",
  "take": [
   "facets"
@@ -20,6 +20,7 @@
  "import": "import { write, read, state, fill, choose, count, ids } from './lib/instruments/facets.js';",
  "contract": {
   "part": "facets",
+  "group": "inputs",
   "source": "wado-ryu site/index.html, KumiteDrillsLibrary, FilterPill and FilterSummaryPill at 5b5b03a: the groups with a count at each choice, what is on as chips, clear all, how many are left. New here: several choices in a group, a search, the sheet, the place beside the list, a choice that leads to nothing says so, the state for an address, keys",
   "drawn_in": "tasks",
   "elements": {

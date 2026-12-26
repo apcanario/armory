@@ -1,3 +1,5 @@
+[Feedback and status](../index.md#feedback-and-status)
+
 # Meter
 
 Trial
@@ -36,10 +38,10 @@ How loud it is now, and how loud it was a moment ago: a column that only the app
 **Other parts send you here when**
 
 - It shows how loud something is, and nobody sets it (Rather than [Dial](dial.md): a dial asks for a finger)
-- It is one level (Rather than [Strip](strip.md): a meter has a peak and a word for the level)
+- It shows how loud something is, and nobody sets it (Rather than [Slider](slider.md): a line with a thumb asks for a finger)
 - It shows a level of sound (Rather than [Breath ring](breath-ring.md): a meter holds a peak and is never said aloud)
 - It is a level that moves with the sound (Rather than [Scenes](scenes.md): a meter costs no canvas and has a value that a screen reader finds)
-- It shows how loud something is, and nobody sets it (Rather than [Slider](slider.md): a line with a thumb asks for a finger)
+- It is one level (Rather than [Strip](strip.md): a meter has a peak and a word for the level)
 
 ## Examples
 
@@ -158,7 +160,7 @@ meter.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Dial come too: the examples have them. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button and Dial come too: the examples have them. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -294,4 +296,4 @@ import { level } from './lib/instruments/meter.js';
 
 https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and :578, src/ui/motion.ts. The held peak that falls is of the library
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

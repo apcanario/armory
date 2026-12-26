@@ -1,3 +1,5 @@
+[Music](../index.md#music)
+
 # Touch pad
 
 Trial
@@ -35,11 +37,11 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 
 **Other parts send you here when**
 
-- A person drags for two values at once (Rather than [Handpan](handpan.md): a field says where a hit landed; it holds no value that stays)
 - One finger sets two amounts at the same time (Rather than [Dial](dial.md): two dials need two fingers)
-- A person draws or drags the lines (Rather than [Bloom](bloom.md): a tap here only picks; it moves nothing)
-- The height of the finger sets a value with no steps (Rather than [Bands](bands.md): a pad gives each place; the bands give nine notes)
 - One finger sets two amounts at the same time (Rather than [Slider](slider.md): two lines need two drags)
+- The height of the finger sets a value with no steps (Rather than [Bands](bands.md): a pad gives each place; the bands give nine notes)
+- A person draws or drags the lines (Rather than [Bloom](bloom.md): a tap here only picks; it moves nothing)
+- A person drags for two values at once (Rather than [Handpan](handpan.md): a field says where a hit landed; it holds no value that stays)
 
 ## Examples
 
@@ -251,7 +253,7 @@ touch-pad.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -425,4 +427,4 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 
 https://github.com/apcanario/rdr at 95e9adf, `index.html`:261-288, `screen.js`:75 (up to four fingers, the nearest note); https://github.com/apcanario/groovebox at 807c215, src/ui/components.tsx:259 (XYPad: one finger, the value stays), src/ui/harmony.tsx:53 and src/ui/harmonyPad.ts (lanes, a finger that is held when the chord changes, the end of a pad that goes away)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

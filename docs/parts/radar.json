@@ -1,6 +1,6 @@
 {
  "part": "radar",
- "group": "instruments",
+ "group": "music",
  "page": "parts/radar.md",
  "take": [
   "radar"
@@ -17,6 +17,7 @@
  "import": "import { isStill, marksOf, wear, feed, draw } from './lib/instruments/radar.js';",
  "contract": {
   "part": "radar",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: main.js:153 (a tap takes the nearest mark, the middle does nothing), screen.js:91-140 (the places; a hit that dies with its note). Of the library: the keys, the names, one tab stop, and the data",
   "elements": {
    "radar": "any element with an aria-label; it is the part. data-swipe=\"page\": it stands in a page that scrolls, so a swipe is of the page (gestures)",

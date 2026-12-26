@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Disclosure
 
 Stable
@@ -51,23 +53,23 @@ A heading that opens more under it, in the place where it is, while the rest of 
 
 **Other parts send you here when**
 
-- It is one text that folds, with no steps, no length and no level (Rather than [Task cards](task-cards.md): the card has places that would stay empty)
-- One word in a text needs a line of help, there and now (Rather than [Glossary](glossary.md): a person who has to leave the sentence does not come back to it)
-- It is a note of the writer, and no source (Rather than [Cited answer](cited-answer.md): a note opens in its place and is read with the text)
-- The line is one thing of a list, and opens to show more of itself (Rather than [Line in place](line-in-place.md): what comes here is what stands round it)
-- It is a text that a person opens, and nothing works (Rather than [Work steps](work-steps.md): the line of now and the count would never be used)
-- It only opens more settings under it (Rather than [Switch](switch.md): to open a place is not to turn a thing on. When it does both, take a switch and a disclosure)
-- One block opens and closes (Rather than [Tabs](tabs.md): tabs always show one panel)
-- A person needs to see or use the page meanwhile (Rather than [Sheet](sheet.md): the sheet covers the page and holds the focus; a disclosure opens beside the rest)
-- More of it opens in the same place (Rather than [Card](card.md): a card has no part that is folded)
-- A line opens and shows more under it (Rather than [Row](row.md): a row has no body and does not say that it is open)
-- One block of a page opens and closes (Rather than [Drawer](drawer.md): a drawer is for the way through a site)
-- Each group must open and close (Rather than [Grouped list](grouped-list.md): here a heading is no button, and the first rows are always in view)
-- One block opens and closes at its own button (Rather than [Hidden controls](hidden-controls.md): there the button stays and says what it does; here a touch anywhere acts)
-- It opens more in the place where it is (Rather than [Link](link.md): a link goes away from here)
 - There is room for a button in the row (Rather than [Long press](long-press.md): a row that opens shows what can be done)
-- They are questions of visitors with the answers of the site (Rather than [Questions](questions.md): the question itself opens then; here it stays in view and the answer is what one waits for)
+- It only opens more settings under it (Rather than [Switch](switch.md): to open a place is not to turn a thing on. When it does both, take a switch and a disclosure)
+- One block of a page opens and closes (Rather than [Drawer](drawer.md): a drawer is for the way through a site)
+- It opens more in the place where it is (Rather than [Link](link.md): a link goes away from here)
+- One block opens and closes (Rather than [Tabs](tabs.md): tabs always show one panel)
+- More of it opens in the same place (Rather than [Card](card.md): a card has no part that is folded)
+- One block opens and closes at its own button (Rather than [Hidden controls](hidden-controls.md): there the button stays and says what it does; here a touch anywhere acts)
+- A person needs to see or use the page meanwhile (Rather than [Sheet](sheet.md): the sheet covers the page and holds the focus; a disclosure opens beside the rest)
 - The panel comes right under its own button (Rather than [Tiles](tiles.md): the browser has that part, and it works with no script)
+- Each group must open and close (Rather than [Grouped list](grouped-list.md): here a heading is no button, and the first rows are always in view)
+- The line is one thing of a list, and opens to show more of itself (Rather than [Line in place](line-in-place.md): what comes here is what stands round it)
+- A line opens and shows more under it (Rather than [Row](row.md): a row has no body and does not say that it is open)
+- It is one text that folds, with no steps, no length and no level (Rather than [Task cards](task-cards.md): the card has places that would stay empty)
+- It is a text that a person opens, and nothing works (Rather than [Work steps](work-steps.md): the line of now and the count would never be used)
+- It is a note of the writer, and no source (Rather than [Cited answer](cited-answer.md): a note opens in its place and is read with the text)
+- One word in a text needs a line of help, there and now (Rather than [Glossary](glossary.md): a person who has to leave the sentence does not come back to it)
+- They are questions of visitors with the answers of the site (Rather than [Questions](questions.md): the question itself opens then; here it stays in view and the answer is what one waits for)
 
 ## Examples
 
@@ -147,7 +149,7 @@ disclosure.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -277,4 +279,4 @@ the app writes `open`; with a button `aria-expanded`, `data-open` and inert
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

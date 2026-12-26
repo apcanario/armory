@@ -1,6 +1,6 @@
 {
  "part": "picture-dictionary",
- "group": "instruments",
+ "group": "reading",
  "page": "parts/picture-dictionary.md",
  "take": [
   "picture-dictionary"
@@ -20,6 +20,7 @@
  "import": "import { fill, show, choose } from './lib/instruments/picture-dictionary.js';",
  "contract": {
   "part": "picture-dictionary",
+  "group": "reading",
   "source": "wado-ryu site/index.html, WkfGesturesView at 5b5b03a: small pictures in groups, each with its name. New here: the large view with the way back and on, the search, also in what one sees, the strip, one sign with some pictures, keys, a finger to the side",
   "drawn_in": "book",
   "elements": {

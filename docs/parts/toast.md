@@ -1,3 +1,5 @@
+[Feedback and status](../index.md#feedback-and-status)
+
 # Toast
 
 Trial
@@ -29,13 +31,13 @@ A short note that something is done, over the page for some seconds, with one bu
 
 **Other parts send you here when**
 
+- A person can take it back (Rather than [Danger](danger.md): let it go away at one tap and offer "Undo": that is faster, and nobody taps yes without reading)
+- A note shows and goes after a time (Rather than [Hidden controls](hidden-controls.md): a toast is read, not touched)
 - It says that something happened (Rather than [Picked card](picked-card.md): the card stays until a person closes it)
-- Something is done, and there is no answer (Rather than [Work steps](work-steps.md): it says so one time and goes away)
 - It only says that something is done (Rather than [Sheet](sheet.md): a person who has to close each message stops to read them)
 - A small thing goes away, and it can come back (Rather than [Sheet](sheet.md): do it, and give a button that takes it back: no question before each tap)
 - It can go away by itself after some seconds (Rather than [Alert](alert.md): an alert keeps its place, and the page is longer for it)
-- A person can take it back (Rather than [Danger](danger.md): let it go away at one tap and offer "Undo": that is faster, and nobody taps yes without reading)
-- A note shows and goes after a time (Rather than [Hidden controls](hidden-controls.md): a toast is read, not touched)
+- Something is done, and there is no answer (Rather than [Work steps](work-steps.md): it says so one time and goes away)
 
 ## Examples
 
@@ -136,7 +138,7 @@ toast.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -276,4 +278,4 @@ the app shows and closes the note and has the time; the library sends `partchang
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

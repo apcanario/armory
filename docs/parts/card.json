@@ -1,6 +1,6 @@
 {
  "part": "card",
- "group": "parts",
+ "group": "layout",
  "page": "parts/card.md",
  "take": [
   "button"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "card",
+  "group": "layout",
   "elements": {
    "card": "any element; it is the part. One that acts is an a or a button (then data-part=\"button\" on it, or in it)",
    "title": "optional: a heading",

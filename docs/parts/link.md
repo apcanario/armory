@@ -1,3 +1,5 @@
+[Navigation](../index.md#navigation)
+
 # Link
 
 Trial
@@ -27,10 +29,10 @@ Words that take a person to another place: a page, a part of a page, another sit
 **Other parts send you here when**
 
 - A tap goes to another page or another address (Rather than [Button](button.md): a link can be opened in a new window, copied and sent; a button cannot)
-- Each view is a page with its own address (Rather than [Tabs](tabs.md): the library never changes the address; a row of links in a nav does)
-- It is long, or somebody sends its address to another person (Rather than [Sheet](sheet.md): a page has an address, and the way back of the browser goes to the place before)
-- A tap goes to a page with the details (Rather than [Disclosure](disclosure.md): a page has an address and room for a long text)
 - Each page has its own address (Rather than [Pager](pager.md): two links do it with no script, and can be opened in a new window)
+- Each view is a page with its own address (Rather than [Tabs](tabs.md): the library never changes the address; a row of links in a nav does)
+- A tap goes to a page with the details (Rather than [Disclosure](disclosure.md): a page has an address and room for a long text)
+- It is long, or somebody sends its address to another person (Rather than [Sheet](sheet.md): a page has an address, and the way back of the browser goes to the place before)
 
 ## Examples
 
@@ -111,10 +113,6 @@ This part has no script: it is markup, and a look draws it. It needs one file, [
 - **text**: optional: a line of text with a link in it
 - **group**: optional: what holds them
 
-#### Group
-
-form
-
 #### Visited
 
 a browser lets :visited change a colour and no more, and it does not say what it is. An app that knows itself what was read writes `data-visited`
@@ -167,4 +165,4 @@ a browser lets :visited change a colour and no more, and it does not say what it
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

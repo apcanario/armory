@@ -1,6 +1,6 @@
 {
  "part": "language",
- "group": "instruments",
+ "group": "inputs",
  "page": "parts/language.md",
  "take": [
   "language"
@@ -16,6 +16,7 @@
  "import": "import { best, fill, at, change } from './lib/instruments/language.js';",
  "contract": {
   "part": "language",
+  "group": "inputs",
   "source": "wado-ryu site/index.html, LanguageToggle and setLang at 5b5b03a: one tap, and the page is in the other language with no new load. New here: each language by its own name, lang and dir of the page, the line that stays, the words for a screen reader, words that come later, keys",
   "drawn_in": "book",
   "elements": {

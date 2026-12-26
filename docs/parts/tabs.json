@@ -1,6 +1,6 @@
 {
  "part": "tabs",
- "group": "parts",
+ "group": "navigation",
  "page": "parts/tabs.md",
  "take": [
   "tabs"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "tabs",
+  "group": "navigation",
   "elements": {
    "tabs": "any element; it is the part, named by aria-label",
    "tab": "a button, 2 or more, with aria-controls=\"<id of a panel>\"",

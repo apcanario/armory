@@ -1,6 +1,6 @@
 {
  "part": "bloom",
- "group": "instruments",
+ "group": "music",
  "page": "parts/bloom.md",
  "take": [
   "bloom"
@@ -17,6 +17,7 @@
  "import": "import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instruments/bloom.js';",
  "contract": {
   "part": "bloom",
+  "group": "music",
   "source": "https://github.com/apcanario/rdr at db0bd61: main.js:156 (the tap), screen.js:37-78 (six stages across, the playhead in the middle, a line within 14 px, played and to come). Of the library: the two ranges, the keys, the words, and the data",
   "elements": {
    "bloom": "any element with an aria-label; it is the part. data-swipe=\"page\": it stands in a page that scrolls, so a swipe is of the page (gestures)",

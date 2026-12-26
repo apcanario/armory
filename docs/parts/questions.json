@@ -1,6 +1,6 @@
 {
  "part": "questions",
- "group": "parts",
+ "group": "reading",
  "page": "parts/questions.md",
  "take": [],
  "files": [
@@ -9,6 +9,7 @@
  "import": "",
  "contract": {
   "part": "questions",
+  "group": "reading",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/mdcourse.py, ol.quiz with a details for each answer",
   "elements": {
    "questions": "an ol; it is the part",

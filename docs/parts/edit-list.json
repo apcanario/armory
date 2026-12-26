@@ -1,6 +1,6 @@
 {
  "part": "edit-list",
- "group": "parts",
+ "group": "lists",
  "page": "parts/edit-list.md",
  "take": [
   "edit-list"
@@ -13,6 +13,7 @@
  "import": "import { read, unsent, undo, commit, wrote } from './lib/edit-list.js';",
  "contract": {
   "part": "edit-list",
+  "group": "lists",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/app.js:963 (labelList: rename in place, up, down, remove with an undo, add with Enter). Of the library: the rows stay, the focus stays with the hand, a refused write goes back",
   "elements": {
    "edit-list": "any element, named by aria-label; it is the part",

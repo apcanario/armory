@@ -1,6 +1,6 @@
 {
  "part": "film",
- "group": "instruments",
+ "group": "reading",
  "page": "parts/film.md",
  "take": [
   "film"
@@ -16,6 +16,7 @@
  "import": "import { fill, play, stop, state } from './lib/instruments/film.js';",
  "contract": {
   "part": "film",
+  "group": "reading",
   "source": "wado-ryu site/index.html, KataDetailView and KumiteFormDetailView at 5b5b03a: a frame of a video host under the text, in a place of 16 by 9. New here: the still, nothing from another host before a tap, the words, no network, one film at a time, the text beside it",
   "drawn_in": "book",
   "elements": {

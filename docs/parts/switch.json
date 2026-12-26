@@ -1,6 +1,6 @@
 {
  "part": "switch",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/switch.md",
  "take": [
   "switch"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "switch",
+  "group": "inputs",
   "elements": {
    "switch": "a button; it is the part, named by its words or aria-label"
   },

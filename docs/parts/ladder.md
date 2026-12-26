@@ -1,3 +1,5 @@
+[Feedback and status](../index.md#feedback-and-status)
+
 # Ladder
 
 Trial
@@ -26,8 +28,8 @@ Stages in a fixed order: one sees all of them, where one stands, and what the ne
 
 **Other parts send you here when**
 
-- The things come one after the other, and one stands at one of them (Rather than [Task cards](task-cards.md): the cards have no order that counts, and do not know where a person is)
 - The pages are stages of a long way, and a person stands on one of them (Rather than [Pager](pager.md): a ladder shows all stages, and what the next one asks)
+- The things come one after the other, and one stands at one of them (Rather than [Task cards](task-cards.md): the cards have no order that counts, and do not know where a person is)
 
 ## Examples
 
@@ -189,7 +191,7 @@ ladder.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -360,4 +362,4 @@ import { fill, stand, opened, open, close } from './lib/instruments/ladder.js';
 
 wado-ryu `site/index.html`, ExamListView and ExamDetailView at 5b5b03a: the grades in their order with the bar of the belts, and a page with what one grade asks. New here: where one stands, what the next one asks is seen at once, a stage opens in its place, the way to the one before and after, the state in form and word
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

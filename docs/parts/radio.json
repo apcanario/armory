@@ -1,6 +1,6 @@
 {
  "part": "radio",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/radio.md",
  "take": [],
  "files": [
@@ -9,7 +9,8 @@
  "import": "",
  "contract": {
   "part": "radio",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {
    "set": "a fieldset; it is the part",
    "label": "the legend: the question",

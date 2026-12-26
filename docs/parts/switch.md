@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Switch
 
 Trial
@@ -36,13 +38,13 @@ One setting with a name that is on or off, and that acts at once.
 
 **Other parts send you here when**
 
-- It can turn at once (Rather than [Queued switch](queued-switch.md): a wait with no reason looks like a fault)
-- It is one setting that is on or off (Rather than [Filter rail](filter-rail.md): a rail of one mark says nothing)
 - It is a setting that has a name and is on or off (Rather than [Button](button.md): a switch shows both states and says "on" or "off"; a pressed button looks like a tool in the hand)
-- It is only on or off (Rather than [Choice](choice.md): "On" and "Off" as two buttons take two places to say one thing)
-- It turns a thing on (Rather than [Disclosure](disclosure.md): to open a place is not to turn a thing on)
 - It acts at once, with no form to send (Rather than [Checkbox](checkbox.md): a person who ticks a box looks for the button that saves it)
+- It is only on or off (Rather than [Choice](choice.md): "On" and "Off" as two buttons take two places to say one thing)
+- It is one setting that is on or off (Rather than [Filter rail](filter-rail.md): a rail of one mark says nothing)
+- It can turn at once (Rather than [Queued switch](queued-switch.md): a wait with no reason looks like a fault)
 - It stands in a list of settings (Rather than [Theme](theme.md): a switch says on and off beside its name)
+- It turns a thing on (Rather than [Disclosure](disclosure.md): to open a place is not to turn a thing on)
 - It turns something on that works from then on (Rather than [Tick row](tick-row.md): a switch says on and off; a line through the words says that it is over)
 
 ## Examples
@@ -118,7 +120,7 @@ switch.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -237,4 +239,4 @@ the app writes the role and `aria-checked`
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

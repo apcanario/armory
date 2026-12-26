@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Table
 
 Trial
@@ -28,10 +30,10 @@ Facts about some things in columns, so that a person can compare them.
 
 **Other parts send you here when**
 
-- A cell holds words or a number (Rather than [Step grid](step-grid.md): a step has place for one short sign)
 - The numbers of some things are compared (Rather than [Card](card.md): in cards no two numbers stand in one column)
-- There are two facts or more for each, and a person compares them (Rather than [Row](row.md): a table says which number is what, and a screen reader reads the head of the column)
 - It is a table (Rather than [Wide](wide.md): there the head and the names stay in view while the rows go under them; a frame moves all of it away)
+- There are two facts or more for each, and a person compares them (Rather than [Row](row.md): a table says which number is what, and a screen reader reads the head of the column)
+- A cell holds words or a number (Rather than [Step grid](step-grid.md): a step has place for one short sign)
 
 ## Examples
 
@@ -133,7 +135,7 @@ table.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -201,10 +203,6 @@ index.html:
 
 - **table**: the box that scrolls; it is the part
 - **grid**: a native table in it
-
-#### Group
-
-form
 
 #### Inside
 
@@ -285,4 +283,4 @@ the app writes `aria-sort` and the rows
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

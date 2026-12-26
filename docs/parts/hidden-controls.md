@@ -1,3 +1,5 @@
+[Layout and overlays](../index.md#layout-and-overlays)
+
 # Hidden controls
 
 Trial
@@ -26,8 +28,8 @@ A surface whose controls go away so that a person sees what is under them, and c
 
 **Other parts send you here when**
 
-- The controls lie over a picture, and go away while nobody touches them (Rather than [Sheet](sheet.md): a sheet lies over the page for one task, and waits until it is closed)
 - All controls go away so that a person sees what is under them (Rather than [Disclosure](disclosure.md): here the button stays, and one block opens at it)
+- The controls lie over a picture, and go away while nobody touches them (Rather than [Sheet](sheet.md): a sheet lies over the page for one task, and waits until it is closed)
 
 ## Examples
 
@@ -90,7 +92,7 @@ hidden-controls.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -215,4 +217,4 @@ import { stay } from './lib/hidden-controls.js';
 
 https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `arm()`, `see()`, and the listener of pointerdown in `init()`; `style.css`: body.see.hush
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

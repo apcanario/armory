@@ -1,6 +1,6 @@
 {
  "part": "select",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/select.md",
  "take": [
   "select"
@@ -14,7 +14,8 @@
  "import": "",
  "contract": {
   "part": "select",
-  "group": "form",
+  "group": "inputs",
+  "tile": "form",
   "elements": {
    "select": "any element; it is the part",
    "input": "a native select, with its options in it",

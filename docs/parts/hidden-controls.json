@@ -1,6 +1,6 @@
 {
  "part": "hidden-controls",
- "group": "parts",
+ "group": "layout",
  "page": "parts/hidden-controls.md",
  "take": [
   "hidden-controls"
@@ -13,6 +13,7 @@
  "import": "import { stay } from './lib/hidden-controls.js';",
  "contract": {
   "part": "hidden-controls",
+  "group": "layout",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/main.js: arm(), see(), and the listener of pointerdown in init(); style.css: body.see.hush",
   "elements": {
    "hidden-controls": "the surface: an element that holds the controls and all that a touch can reach, often the body; it is the part. data-armed: the app turned it on. data-after: seconds with no finger on it and no key after which the controls go; none: they stay until a touch on a free place",

@@ -1,6 +1,6 @@
 {
  "part": "sheet",
- "group": "parts",
+ "group": "layout",
  "page": "parts/sheet.md",
  "take": [
   "sheet",
@@ -26,6 +26,7 @@
  "import": "",
  "contract": {
   "part": "sheet",
+  "group": "layout",
   "elements": {
    "sheet": "a native dialog with an id; it is the part",
    "heading": "h1 to h3: it names the sheet",

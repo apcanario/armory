@@ -1,3 +1,5 @@
+[Navigation](../index.md#navigation)
+
 # Tabs
 
 Stable
@@ -36,19 +38,19 @@ Two or more views of the same thing, one at a time, in one place of the page.
 
 **Other parts send you here when**
 
-- One of the groups is seen at a time (Rather than [Filter rail](filter-rail.md): here several are on together)
-- There are three worlds or more (Rather than [Sphere swap](sphere-swap.md): one corner holds one ball. Tabs name all of them)
-- One of the two has no links and no groups (Rather than [Sphere swap](sphere-swap.md): only a ball can wait as a small ball)
-- Each choice shows another view of the same thing (Rather than [Facets](facets.md): a filter takes things away; it does not change what one sees of them)
 - A tap changes the panel under it (Rather than [Button](button.md): the panel then has the name of its tab, and the keyboard stops one time at the row)
 - A panel under it changes with it (Rather than [Choice](choice.md): with tabs a screen reader hears that there is a panel, and its name)
-- It has some groups, and a person goes back and forth between them and the page (Rather than [Sheet](sheet.md): a panel that stays in the page needs no opening and closing)
-- One of some panels always shows (Rather than [Disclosure](disclosure.md): here all can be closed, and an open one pushes the next heading down)
-- There are two to five views, each has a name, and any order is right (Rather than [Pager](pager.md): then all names are in sight, and a person goes to the one that they want with one tap)
+- Each choice shows another view of the same thing (Rather than [Facets](facets.md): a filter takes things away; it does not change what one sees of them)
+- One of the groups is seen at a time (Rather than [Filter rail](filter-rail.md): here several are on together)
 - One place is shown at a time (Rather than [Contents](contents.md): a scroll has nothing to follow then; for a text with an order take a reader)
 - It goes between views of one thing in one place (Rather than [Link](link.md): the views have no address)
-- The parts have no order (Rather than [Reader](reader.md): a reader says next and previous)
+- There are two to five views, each has a name, and any order is right (Rather than [Pager](pager.md): then all names are in sight, and a person goes to the one that they want with one tap)
+- One of some panels always shows (Rather than [Disclosure](disclosure.md): here all can be closed, and an open one pushes the next heading down)
+- It has some groups, and a person goes back and forth between them and the page (Rather than [Sheet](sheet.md): a panel that stays in the page needs no opening and closing)
 - One panel must always show (Rather than [Tiles](tiles.md): here a second tap closes it, and then nothing is open)
+- There are three worlds or more (Rather than [Sphere swap](sphere-swap.md): one corner holds one ball. Tabs name all of them)
+- One of the two has no links and no groups (Rather than [Sphere swap](sphere-swap.md): only a ball can wait as a small ball)
+- The parts have no order (Rather than [Reader](reader.md): a reader says next and previous)
 
 ## Examples
 
@@ -121,7 +123,7 @@ tabs.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -249,4 +251,4 @@ the app writes the roles, `aria-selected`, tabindex, and which panel is hidden
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

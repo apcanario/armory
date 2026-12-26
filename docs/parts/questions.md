@@ -1,3 +1,5 @@
+[Reading and media](../index.md#reading-and-media)
+
 # Questions
 
 Trial
@@ -172,4 +174,4 @@ index.html:
 
 https://github.com/apcanario/learning at 9daef92: `kit/mdcourse.py`, ol.quiz with a details for each answer
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

@@ -1,6 +1,6 @@
 {
  "part": "button",
- "group": "parts",
+ "group": "actions",
  "page": "parts/button.md",
  "take": [
   "button"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "button",
+  "group": "actions",
   "elements": {
    "button": "one button or a; it is the part. A variant (main, quiet, icon) is the front end's own class: the library does not read it"
   },

@@ -1,6 +1,6 @@
 {
  "part": "contents",
- "group": "parts",
+ "group": "navigation",
  "page": "parts/contents.md",
  "take": [
   "contents"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "contents",
+  "group": "navigation",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:121 (barState), :145 (inView) and :147",
   "elements": {
    "contents": "any element round the links, best a nav or an ol with a name; it is the part",

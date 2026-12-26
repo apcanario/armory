@@ -1,6 +1,6 @@
 {
  "part": "task-cards",
- "group": "instruments",
+ "group": "lists",
  "page": "parts/task-cards.md",
  "take": [
   "task-cards"
@@ -21,6 +21,7 @@
  "import": "import { fill, open, close, opened, show } from './lib/instruments/task-cards.js';",
  "contract": {
   "part": "task-cards",
+  "group": "lists",
   "source": "wado-ryu site/index.html, SKDrillCard and ExpandableCard at 5b5b03a: the closed card with its length and its tags, the open one with who does what. New here: a key opens it, many are open, what the finger is on does not move, the address of a card, the print, the steps with who and how long, the warnings before them",
   "drawn_in": "tasks",
   "elements": {

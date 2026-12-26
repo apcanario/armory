@@ -1,3 +1,5 @@
+[Actions](../index.md#actions)
+
 # Danger
 
 Trial
@@ -92,7 +94,7 @@ danger.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -152,10 +154,6 @@ index.html:
 - **keep**: optional: a button, the way back. It comes first
 - **act**: a button with a verb and the thing: "Delete 3 recordings"
 
-#### Group
-
-form
-
 #### Order
 
 - **keep, act**: as one reads: the way back first, the act last
@@ -205,4 +203,4 @@ form
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

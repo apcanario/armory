@@ -1,6 +1,6 @@
 {
  "part": "fit",
- "group": "parts",
+ "group": "layout",
  "page": "parts/fit.md",
  "take": [
   "fit"
@@ -13,6 +13,7 @@
  "import": "import { fit, fitAll } from './lib/fit.js';",
  "contract": {
   "part": "fit",
+  "group": "layout",
   "source": "https://github.com/apcanario/ram at 95a79eb: www/js/fit.js",
   "elements": {
    "words": "any element with words in one line, with data-part=\"fit\", or with data-fit when it is another part already. The number in data-fit is the smallest size in px; with none it is 12"

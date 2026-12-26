@@ -6,7 +6,7 @@ There are 36 standard parts, such as tabs, slider, switch and sheet, and 30 part
 
 Plain JavaScript and CSS. No package, no build step, no account, no request to a server. MIT licence.
 
-> **Version 0.2.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a part yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
+> **Version 0.3.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a part yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
 
 ## Put three parts in a page
 
@@ -122,6 +122,7 @@ Open `http://localhost:8001`. Each part has a page: it is live in each look, and
 |---|---|
 | find the right part for a need | [Which part do I need?](docs/which.md) |
 | know more about how to install: Vite, TypeScript, React, Preact, an update, a check | [Install](docs/install.md) |
+| change a look and download it | `docs/make-your-kit.html`: colours, corners, typeface, effects, and a zip that works |
 | draw a look of your own | [Make a look](docs/make-a-look.md). It begins with `ui/concepts/starter/` |
 | give the library to a coding agent | [SKILL.md](docs/SKILL.md), [llms.txt](docs/llms.txt) |
 | give an agent the colours, sizes and rules of one look | `design/md/`, one `DESIGN.md` for each look: copy it to the first folder of your project |

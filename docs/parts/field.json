@@ -1,6 +1,6 @@
 {
  "part": "field",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/field.md",
  "take": [
   "field"
@@ -14,6 +14,7 @@
  "import": "",
  "contract": {
   "part": "field",
+  "group": "inputs",
   "elements": {
    "field": "any element; it is the part",
    "input": "input or textarea",

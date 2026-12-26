@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Grouped list
 
 Trial
@@ -27,8 +29,8 @@ Rows under their headings, the first few of each group in view, and one button f
 **Other parts send you here when**
 
 - A list is long, and the first lines are always in sight (Rather than [Disclosure](disclosure.md): a closed disclosure shows nothing of the list)
-- The list is long, and only the newest lines of each group matter (Rather than [Row](row.md): rows alone are all in sight; that part shows the first of them and a button for the rest)
 - The list is long and only the newest rows matter (Rather than [Edit list](edit-list.md): this part shows all rows, each with its buttons)
+- The list is long, and only the newest lines of each group matter (Rather than [Row](row.md): rows alone are all in sight; that part shows the first of them and a button for the rest)
 
 ## Examples
 
@@ -90,7 +92,7 @@ grouped-list.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -216,4 +218,4 @@ the app draws the rows that are in view, more and its words: a long list is not 
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:672 (parkedGroup), :535 (lookInParked: one list with no groups). Of the library: the focus on the first row that comes
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

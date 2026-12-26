@@ -1,6 +1,6 @@
 {
  "part": "line-in-place",
- "group": "instruments",
+ "group": "lists",
  "page": "parts/line-in-place.md",
  "take": [
   "line-in-place"
@@ -18,6 +18,7 @@
  "import": "import { fill, more } from './lib/instruments/line-in-place.js';",
  "contract": {
   "part": "line-in-place",
+  "group": "lists",
   "source": "An app of the same person that is not public; docs/plans/i11/cases.md. New here: the found line stays under the eye, a line at its side and not a colour alone, what a screen reader hears",
   "drawn_in": "reading",
   "elements": {

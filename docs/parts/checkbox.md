@@ -1,3 +1,5 @@
+[Inputs and selection](../index.md#inputs-and-selection)
+
 # Checkbox
 
 Trial
@@ -26,13 +28,13 @@ A thing in a form that is on or off, or some of a few things. It counts when the
 
 **Other parts send you here when**
 
-- One wrong step does harm, as in a plan of medicines (Rather than [Step grid](step-grid.md): one stroke turns many steps, and nothing asks)
-- It waits for a person who taps Save (Rather than [Queued switch](queued-switch.md): nobody knows when that is: a bar comes by itself, and soon)
 - A form sends some of them, or each needs a line of words (Rather than [Choice](choice.md): a pressed button sends nothing)
-- It counts only after a tap on Save, or a form sends it (Rather than [Switch](switch.md): a switch acts at once and sends nothing with a form)
+- It waits for a person who taps Save (Rather than [Queued switch](queued-switch.md): nobody knows when that is: a bar comes by itself, and soon)
 - More than one can be on (Rather than [Radio](radio.md): a radio that is on goes off only when another one goes on)
 - It is one thing that is on or off (Rather than [Radio](radio.md): two radios with yes and no are one box)
 - A person picks some of them, not one (Rather than [Select](select.md): a list where one picks many needs a key that is held, and nobody finds it)
+- It counts only after a tap on Save, or a form sends it (Rather than [Switch](switch.md): a switch acts at once and sends nothing with a form)
+- One wrong step does harm, as in a plan of medicines (Rather than [Step grid](step-grid.md): one stroke turns many steps, and nothing asks)
 
 ## Examples
 
@@ -101,7 +103,7 @@ checkbox.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -168,10 +170,6 @@ index.html:
 - **box**: an input of the type checkbox. One with `data-all` leads the others
 - **words**: the name of the box
 
-#### Group
-
-form
-
 ### States
 
 - **rest**: as it is
@@ -232,4 +230,4 @@ the app writes checked and indeterminate
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

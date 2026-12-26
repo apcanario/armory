@@ -1,6 +1,6 @@
 {
  "part": "theme",
- "group": "parts",
+ "group": "inputs",
  "page": "parts/theme.md",
  "take": [
   "theme"
@@ -13,6 +13,7 @@
  "import": "",
  "contract": {
   "part": "theme",
+  "group": "inputs",
   "source": "https://github.com/apcanario/learning at 9daef92: kit/shell.js:343 to :345 (themeB, effTheme). Of the library: another attribute than data-theme",
   "elements": {
    "theme": "a button; it is the part",

@@ -1,3 +1,5 @@
+[Lists and data](../index.md#lists-and-data)
+
 # Sphere
 
 Trial
@@ -28,8 +30,8 @@ A ball of linked things in a few groups, that a person turns by hand to walk fro
 
 **Other parts send you here when**
 
-- What is linked to what is the point (Rather than [Thread](thread.md): the thread knows an order and no links)
 - A person looks at the links more than at the pages (Rather than [Trail reader](trail-reader.md): the reader shows one page and not what is round it)
+- What is linked to what is the point (Rather than [Thread](thread.md): the thread knows an order and no links)
 
 ## Examples
 
@@ -240,7 +242,7 @@ sphere.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -436,10 +438,11 @@ import { fill, select, focus, groups, chosen, wear, place } from './lib/instrume
 
 **In the changelog**
 
+- Version 0.3.0 (2026-12-26)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
 
 An app of the same person that is not public: the ball that runs on after the finger, the zoom, the flight to a chosen point, the links that grow out of it, the two rings, the names that never lie over each other, the first show. New here, for the app has none of it: the list for the keys and a screen reader, the arrows and the mark, the groups as buttons, the bow of a link over the ball, the wheel that needs the focus, the tap that stops the ball. Of step I8, from the same app: the arcs with their words, the state of a point as its form, the size by a log scale. New: the point under the mouse, and the event sphereplace
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

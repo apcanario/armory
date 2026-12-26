@@ -1,3 +1,5 @@
+[Navigation](../index.md#navigation)
+
 # Pager
 
 Stable
@@ -45,17 +47,17 @@ One on, one back: a person goes through things in their order and sees at which 
 
 **Other parts send you here when**
 
-- A person goes through pages one by one, now (Rather than [Ladder](ladder.md): the ladder shows a way of months; a pager turns a page)
-- It is one set of three to seven pictures in their order (Rather than [Picture dictionary](picture-dictionary.md): a search and groups are too much for what one sees with some taps)
-- The pages come in an order (Rather than [Trail reader](trail-reader.md): a link leads anywhere; nobody sees that there are five pages and that this is the second)
-- A person goes on page by page (Rather than [Line in place](line-in-place.md): here there is one line that counts, and no place in an order)
 - A person goes one on or one back, and looks at each (Rather than [Slider](slider.md): a drag passes over ten of them before one sees the first)
-- The views are steps that come in an order (Rather than [Tabs](tabs.md): tabs say that any order is right)
 - It goes to the next page of a row (Rather than [Continue](continue.md): next is not where one was)
-- The pictures come in an order, as the pages of a story (Rather than [Gallery](gallery.md): small pictures say that any order is right)
-- The rows come from a server, page after page (Rather than [Grouped list](grouped-list.md): the button shows all that is left, one time)
-- It turns through pictures or records (Rather than [Reader](reader.md): a pager counts and draws nothing)
+- The views are steps that come in an order (Rather than [Tabs](tabs.md): tabs say that any order is right)
+- The pages come in an order (Rather than [Trail reader](trail-reader.md): a link leads anywhere; nobody sees that there are five pages and that this is the second)
 - It holds many equal things that one turns through (Rather than [Wide](wide.md): a frame does not say how many there are)
+- The rows come from a server, page after page (Rather than [Grouped list](grouped-list.md): the button shows all that is left, one time)
+- A person goes on page by page (Rather than [Line in place](line-in-place.md): here there is one line that counts, and no place in an order)
+- A person goes through pages one by one, now (Rather than [Ladder](ladder.md): the ladder shows a way of months; a pager turns a page)
+- The pictures come in an order, as the pages of a story (Rather than [Gallery](gallery.md): small pictures say that any order is right)
+- It is one set of three to seven pictures in their order (Rather than [Picture dictionary](picture-dictionary.md): a search and groups are too much for what one sees with some taps)
+- It turns through pictures or records (Rather than [Reader](reader.md): a pager counts and draws nothing)
 
 ## Examples
 
@@ -126,7 +128,7 @@ pager.html:
 
 ## Take it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call.
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
 
 Take it:
 
@@ -254,4 +256,4 @@ the app writes `data-at`, `aria-disabled` and the words
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.2.0. Commit [c8fc4a8](https://github.com/apcanario/toolkit/commit/c8fc4a839fcc8a833c58106171ec8615e6a39a29).
+Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).

@@ -1,6 +1,6 @@
 {
  "part": "link",
- "group": "parts",
+ "group": "navigation",
  "page": "parts/link.md",
  "take": [],
  "files": [
@@ -9,7 +9,8 @@
  "import": "",
  "contract": {
   "part": "link",
-  "group": "form",
+  "group": "navigation",
+  "tile": "form",
   "elements": {
    "link": "an a with an href; it is the part",
    "text": "optional: a line of text with a link in it",

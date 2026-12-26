@@ -1,6 +1,6 @@
 {
  "part": "scenes",
- "group": "instruments",
+ "group": "reading",
  "page": "parts/scenes.md",
  "take": [
   "scenes"
@@ -15,6 +15,7 @@
  "import": "import { scenes } from './lib/instruments/scenes.js';",
  "contract": {
   "part": "scenes",
+  "group": "reading",
   "source": "https://github.com/apcanario/esc at 070c8f4, engine/visual.js: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app",
   "elements": {
    "scenes": "a canvas with a size from CSS, or with a box that the app gives; it is the part"
