@@ -33,6 +33,9 @@
 :where([data-part="breadcrumbs"][data-row] [data-el="open"]) { flex: none; }
 [data-part="breadcrumbs"][data-asks][data-asks][data-asks] [data-el="path"] :is([data-el="step"], [data-el="link"], [data-el="here"], [data-el="fold"]) { flex: none; min-width: max-content; }
 [data-part="breadcrumbs"] [data-away], [data-part="breadcrumbs"] [data-el="fold"][popover]:not(:popover-open) { display: none !important; }
+:where([data-part="button-group"]) { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); box-sizing: border-box; min-width: 0; max-width: 100%; }
+[data-part="button-group"]:is([data-under], [data-upright]) { grid-auto-flow: row; grid-auto-columns: minmax(0, 1fr); }
+[data-part="button-group"]:is([data-under], [data-upright]) > [data-el="button"] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 :where([data-part="cells-to-edit"]) { min-width: 0; }
 :where([data-part="cells-to-edit"]) :where(tbody td:has(> [data-field])) { position: relative; }
 :where([data-part="cells-to-edit"]) :where(tbody :has(> [data-field])) { z-index: 1; }
@@ -44,6 +47,15 @@
 [data-part="combobox"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
 :where([data-part="combobox"]) :where([data-el="list"]) { min-height: 0; max-height: var(--pick-high, 20em); overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
 :where([data-part="combobox"]) :where([data-el="option"]) { cursor: pointer; }
+[data-part="commands"] { --commands-top: min(14vh, 140px); --commands-air: 16px; box-sizing: border-box; position: fixed; inset: var(--commands-top) 0 auto; margin: 0 auto; padding: 0; width: min(var(--wide, 600px), 100vw - 2 * var(--commands-air)); max-width: none; height: fit-content; max-height: min(480px, 100vh - var(--commands-top) - var(--commands-air)); max-height: min(480px, 100dvh - var(--commands-top) - var(--commands-air)); overflow: hidden; }
+[data-part="commands"][open] { display: flex; flex-direction: column; }
+[data-part="commands"] > * { flex: none; }
+[data-part="commands"] > [data-el="list"] { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+:where([data-part="commands"]) :where([data-el="option"]) { box-sizing: border-box; width: 100%; text-align: start; }
+@media (max-width: 700px) { [data-part="commands"] { --commands-top: 8px; --commands-air: 8px; } }
+@media (max-width: 700px) and (pointer: coarse) { [data-part="commands"] { max-height: min(480px, 56vh); max-height: min(480px, 56dvh); } }
+@media (max-height: 360px) { [data-part="commands"] { --commands-top: 8px; --commands-air: 8px; overflow: auto; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); } [data-part="commands"] > [data-el="list"] { flex-shrink: 0; overflow: visible; } }
+:where(html:has([data-part="commands"]:modal)) { overflow: hidden; }
 [data-part="copy"] [data-el="said"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="copy"]) { position: relative; }
 :where([data-part="count"]) { display: inline-grid; place-items: center; flex: none; white-space: nowrap; vertical-align: middle; }
@@ -94,6 +106,11 @@
 :where([data-part="edit-in-place"]) :where([data-el="edit"]) { display: flex; align-items: stretch; min-width: 0; }
 :where([data-part="edit-in-place"]) :where([data-el="input"]) { flex: 1; min-width: 0; width: 100%; }
 :where([data-part="edit-in-place"]) :where(textarea) { field-sizing: content; }
+:where([data-part="error-page"]) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; overflow-wrap: anywhere; }
+:where([data-part="error-page"] [data-el="ways"]) { display: flex; flex-wrap: wrap; }
+:where([data-part="error-page"] [data-el="ways"] > *) { max-width: 100%; }
+:where([data-part="error-page"]) :where([data-el="title"], [data-el="text"], [data-el="again"], [data-el="trace"]) { margin: 0; }
+:where([data-part="error-page"] [data-el="number"]) { user-select: all; -webkit-user-select: all; }
 :where([data-part="field-extras"]) { display: flex; align-items: stretch; min-width: 0; }
 :where([data-part="field-extras"]) :where([data-el="input"]) { flex: 1; min-width: 0; width: 100%; }
 :where([data-part="field-extras"]) :where([data-el="before"], [data-el="after"], [data-el="show"]) { flex: none; display: flex; align-items: center; }
@@ -234,6 +251,23 @@
 :where([data-el="group"]:has([data-part="person"]) [data-el="rest"]) { direction: ltr; unicode-bidi: isolate; }
 [data-part="person"][data-is="picture"] [data-el="letters"], [data-part="person"][data-is="letters"] [data-el="picture"] { visibility: hidden; }
 [data-part="person"][data-alone] { position: relative; } [data-part="person"][data-alone] [data-el="text"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where([data-part="pick-in-levels"]) { position: relative; min-width: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="opener"]) { box-sizing: border-box; width: 100%; text-align: start; }
+:where([data-part="pick-in-levels"]) :where([data-el="way"], [data-el="last"]) { unicode-bidi: isolate; }
+[data-part="pick-in-levels"] > [data-el="input"] { position: absolute; bottom: 0; inset-inline-start: 0; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+[data-part="pick-in-levels"] [data-el="box"]:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+:where([data-part="pick-in-levels"]) :where([data-el="list"]) { display: flex; min-height: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="level"]) { box-sizing: border-box; flex: none; width: calc(var(--level-wide, 220) * 1px); max-height: var(--level-high, 20em); overflow: auto; overscroll-behavior: contain; }
+:where([data-part="pick-in-levels"]) :where([data-el="box"][data-one]) { width: max(var(--hang-at, 100%), min(220px, var(--hang-wide, 100vw))); }
+:where([data-part="pick-in-levels"]) :where([data-el="box"][data-one] [data-el="level"]) { flex: 1; width: auto; min-width: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="head"]) { position: sticky; z-index: 1; top: 0; margin: 0; }
+:where([data-part="pick-in-levels"]) :where([data-el="option"], [data-el="back"]) { box-sizing: border-box; width: 100%; text-align: start; }
+:where([data-part="pick-in-levels"]) :where([data-el="back"], [data-el="said"]) { flex: none; }
+[data-part="pick-in-levels"] :is([data-el="level"], [data-el="back"])[hidden] { display: none; }
+:where([data-part="product-menu"]) { display: flex; flex: none; }
+:where([data-part="product-menu"]) :where([data-el="list"], [data-el="rest"]) { display: grid; grid-template-columns: repeat(var(--products, 1), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+:where([data-part="product-menu"]) :where([data-el="link"]) { box-sizing: border-box; display: grid; align-content: center; min-width: 0; height: 100%; overflow-wrap: anywhere; }
+[data-part="product-menu"] :is([data-el="rest"], [data-el="more"])[hidden] { display: none; }
 :where([data-part="range-slider"]) { --thumb: 16px; }
 :where([data-part="range-slider"]) :where([data-el="track"]) { display: grid; align-items: center; cursor: pointer; }
 :where([data-part="range-slider"]) :where([data-el="low"], [data-el="high"]) { grid-area: 1 / 1; width: 100%; min-width: 0; margin: 0; }
@@ -315,6 +349,12 @@
 :where([data-part="tag-field"]) > :where([data-el="open"]) { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
 [data-part="tag-field"] > [data-el="count"] { display: none; }
 [data-part="tag-field"] > [data-el="told"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where([data-part="time-field"]) { display: flex; align-items: stretch; min-width: 0; }
+:where([data-part="time-field"]) :where([data-el="input"]) { box-sizing: border-box; flex: 1; width: 100%; min-width: 0; }
+:where([data-part="time-field"]) :where([data-el="opener"]) { flex: none; }
+:where([data-part="time-field"]) :where([data-el="list"]) { display: grid; grid-template-columns: repeat(var(--times, 4), minmax(max-content, 1fr)); }
+:where([data-part="time-field"]) :where([data-el="option"]) { unicode-bidi: plaintext; }
+[data-part="time-field"] [data-el="input"]::-webkit-calendar-picker-indicator { display: none; }
 :where([data-part="toolbar"]) { display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
 :where([data-part="toolbar"][data-row]) { flex-wrap: nowrap; }
 :where([data-part="toolbar"] > *) { flex: none; }
@@ -331,6 +371,8 @@
 :where([data-part="top-bar"]) :where([data-el="skip"]) { position: absolute; z-index: 1; inset-inline-start: 0; top: 0; }
 [data-part="top-bar"] [data-el="skip"]:not(:focus, :active) { opacity: 0; clip-path: inset(50%); }
 :where(html:has(> body > [data-part="top-bar"])) { scroll-padding-top: calc(var(--top-bar-high, 4.5em) + var(--app-message, 0px)); }
+[data-part="tour"] { box-sizing: border-box; width: min(var(--wide, 320px), 100vw - 16px); height: fit-content; padding: 0; }
+[data-part="tour"][data-lit]::backdrop { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--tour-x) var(--tour-y), var(--tour-x) calc(var(--tour-y) + var(--tour-h)), calc(var(--tour-x) + var(--tour-w)) calc(var(--tour-y) + var(--tour-h)), calc(var(--tour-x) + var(--tour-w)) var(--tour-y), var(--tour-x) var(--tour-y)); }
 :where([data-part="tree"], [data-part="tree"] [data-el="group"]) { margin: 0; padding: 0; list-style: none; }
 :where([data-part="tree"] [data-el="line"]) { display: flex; align-items: center; cursor: default; -webkit-user-select: none; user-select: none; }
 :where([data-part="tree"] [data-el="turn"]) { flex: none; }
@@ -362,6 +404,19 @@
 :where([data-part="upload"]) :where([data-el="label"], [data-el="why"]) { min-width: 0; overflow-wrap: anywhere; }
 [data-part="upload"] [data-el="row"] :is([data-el="label"], [data-el="size"]) { unicode-bidi: plaintext; }
 [data-part="upload"] [data-el="row"] [data-el="of"] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where([data-part="used-space"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-width: 0; }
+:where([data-part="used-space"]) > * { min-width: 0; }
+:where([data-part="used-space"]) > :where([data-el="bar"], [data-el="said"]) { grid-column: 1 / -1; }
+:where([data-part="used-space"]) > :where([data-el="bar"]) { display: block; width: 100%; }
+:where([data-part="used-space"]) > :where([data-el="said"]) { margin: 0; overflow-wrap: anywhere; }
+:where([data-part="used-space"]) > :where([data-el="offer"]) { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+:where([data-part="used-space"]) > :where([data-el="label"]) { overflow-wrap: anywhere; }
+:where([data-part="used-space"]) > :where([data-el="value"]) { unicode-bidi: plaintext; }
+:where([data-part="used-space"][data-small]) { grid-template-columns: auto minmax(3em, 1fr); align-items: center; }
+:where([data-part="used-space"][data-small]) > :where([data-el="value"]) { grid-area: 1 / 1; white-space: nowrap; }
+:where([data-part="used-space"][data-small]) > :where([data-el="bar"]) { grid-area: 1 / 2; }
+[data-part="used-space"][data-small] { position: relative; } [data-part="used-space"][data-small] > [data-el="label"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-part="used-space"][data-small] > [data-el="said"] { display: none; }
 :where([data-part="waiting"]) { position: relative; }
 [data-part="waiting"] [data-el="done"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-part="wide"]) { overflow-x: auto; max-width: 100%; }
@@ -1115,7 +1170,7 @@ div:where([data-cell]) .state:active { background: color-mix(in srgb, var(--c) 4
 div:where([data-cell]) .then { flex: none; align-self: center; width: 9px; height: 20px; margin: 2px 0; background: var(--muted); clip-path: polygon(3.7px 0, 5.3px 0, 5.3px 13px, 9px 13px, 4.5px 20px, 0 13px, 3.7px 13px); }
 div:where([data-cell]) .end { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; background: var(--bg); border: 1.5px dashed var(--muted); border-radius: 12px; transition: border-color .3s, background-color .3s; }
 div:where([data-cell]) .end::after { content: ""; position: absolute; inset: 3px; border: 1.25px solid var(--c); border-radius: 8px; opacity: 0; transition: opacity .3s .15s; }
-div:where([data-cell]) .end .relief { height: calc(100cqh - 39px - max(52px, min(27cqh, 76px)) - 4px); }
+div:where([data-cell]) .end .relief { height: calc(100cqh - 39px - max(52px, min(27cqh, 76px)) - 4px); max-width: calc(100% - 16px); }
 div:where([data-cell]) .end path { opacity: 0; transform: scale(calc(1 - var(--d) * .25)); transition: transform .6s, opacity .3s; } div:where([data-cell]) .end path:nth-child(3) { opacity: 1; stroke: var(--muted); stroke-width: 1.6; transform: none; }
 div:where([data-cell]) [data-el="toast"]:has(:popover-open) ~ .states .end { border: 1.5px solid var(--c); background: var(--tint); }
 div:where([data-cell]) [data-el="toast"]:has(:popover-open) ~ .states .end::after { opacity: 1; }

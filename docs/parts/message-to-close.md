@@ -116,8 +116,10 @@ index.html:
 
 **Other components send you here when**
 
+- It is news, or something to buy (Rather than [Tour](tour.md): it stops nobody, and stays until it is closed)
 - A person may close it, or can try again right there (Rather than [Alert](alert.md): it has a cross and a button, and gives the focus on when it goes)
 - It is about one record or one part of the page (Rather than [App message](app-message.md): over the whole app nobody knows which thing is meant)
+- One thing in the page did not work, and the rest is there (Rather than [Error page](error-page.md): a person keeps the page, and reads the words beside the thing)
 
 ## How to use it
 
@@ -182,7 +184,7 @@ message-to-close.bad-late.html:
 
 ### Beside it
 
-[Alert](../parts/alert.md), [App message](../parts/app-message.md), [Toast](../parts/toast.md), [Nothing here](../parts/nothing-here.md)
+[Error page](../parts/error-page.md), [Alert](../parts/alert.md), [App message](../parts/app-message.md), [Toast](../parts/toast.md), [Nothing here](../parts/nothing-here.md)
 
 ## Keys and access
 
@@ -277,6 +279,7 @@ the app writes hidden and `aria-busy`. The library sends `partchange`, and moves
 
 **In the changelog**
 
+- Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -288,4 +291,4 @@ The line "Message in the page" of docs/plans/ar-17/README.md, the pattern alert 
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

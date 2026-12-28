@@ -1,5 +1,5 @@
 {
-  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }\n[data-board-tiles] > [data-item=\"popover\"], [data-board-tiles] > [data-item=\"menu\"], [data-board-tiles] > [data-item=\"tooltip\"], [data-board-tiles] > [data-item=\"toolbar\"], [data-board-tiles] > [data-item=\"tag\"], [data-board-tiles] > [data-item=\"top-bar\"], [data-board-tiles] > [data-item=\"breadcrumbs\"], [data-board-tiles] > [data-item=\"many-tabs\"], [data-board-tiles] > [data-item=\"dialog\"] { min-height: 172px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"], [data-item=\"combobox\"], [data-item=\"multiselect\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"waiting\"] { min-height: 246px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"form\"] { min-height: 550px; } [data-board-tiles] > [data-item=\"side-nav\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"pagination\"] { min-height: 282px; } [data-board-tiles] > [data-item=\"nothing-here\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"work-table\"] { min-height: 506px; } [data-board-tiles] > [data-item=\"pick-rows\"] { min-height: 516px; } [data-board-tiles] > [data-item=\"side-panel\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"table-bar\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"record-facts\"] { min-height: 530px; } [data-board-tiles] > [data-item=\"right-click\"] { min-height: 206px; } [data-board-tiles] > [data-item=\"field-extras\"] { min-height: 360px; } [data-board-tiles] > [data-item=\"date-range\"] { min-height: 226px; } [data-board-tiles] > [data-item=\"range-slider\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"edit-in-place\"] { min-height: 256px; } [data-board-tiles] > [data-item=\"upload\"] { min-height: 520px; } [data-board-tiles] > [data-item=\"page-head\"] { min-height: 340px; } [data-board-tiles] > [data-item=\"form-steps\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"tree\"] { min-height: 280px; } [data-board-tiles] > [data-item=\"open-rows\"] { min-height: 440px; } [data-board-tiles] > [data-item=\"two-panes\"] { min-height: 230px; } [data-board-tiles] > [data-item=\"large-number\"] { min-height: 570px; } [data-board-tiles] > [data-item=\"history\"] { min-height: 590px; } [data-board-tiles] > [data-item=\"number-field\"] { min-height: 262px; } [data-board-tiles] > [data-item=\"switch-field\"] { min-height: 294px; } [data-board-tiles] > [data-item=\"tag-field\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"huge-table\"] { min-height: 430px; } [data-board-tiles] > [data-item=\"list-to-select\"] { min-height: 310px; } [data-board-tiles] > [data-item=\"person\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"grey-forms\"] { min-height: 296px; } [data-board-tiles] > [data-item=\"cut-words\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"message-to-close\"] { min-height: 596px; } [data-board-tiles] > [data-item=\"app-message\"] { min-height: 186px; } [data-board-tiles] > [data-item=\"move-by-hand\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"count\"] { min-height: 260px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item=\"toolbar\"] { min-height: 264px; } }\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
+  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }\n[data-board-tiles] > [data-item=\"popover\"], [data-board-tiles] > [data-item=\"menu\"], [data-board-tiles] > [data-item=\"tooltip\"], [data-board-tiles] > [data-item=\"toolbar\"], [data-board-tiles] > [data-item=\"tag\"], [data-board-tiles] > [data-item=\"top-bar\"], [data-board-tiles] > [data-item=\"breadcrumbs\"], [data-board-tiles] > [data-item=\"many-tabs\"], [data-board-tiles] > [data-item=\"dialog\"] { min-height: 172px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"], [data-item=\"combobox\"], [data-item=\"multiselect\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"waiting\"] { min-height: 246px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"form\"] { min-height: 550px; } [data-board-tiles] > [data-item=\"side-nav\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"pagination\"] { min-height: 282px; } [data-board-tiles] > [data-item=\"nothing-here\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"work-table\"] { min-height: 506px; } [data-board-tiles] > [data-item=\"pick-rows\"] { min-height: 516px; } [data-board-tiles] > [data-item=\"side-panel\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"table-bar\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"record-facts\"] { min-height: 530px; } [data-board-tiles] > [data-item=\"right-click\"] { min-height: 206px; } [data-board-tiles] > [data-item=\"field-extras\"] { min-height: 360px; } [data-board-tiles] > [data-item=\"date-range\"] { min-height: 226px; } [data-board-tiles] > [data-item=\"range-slider\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"edit-in-place\"] { min-height: 256px; } [data-board-tiles] > [data-item=\"upload\"] { min-height: 520px; } [data-board-tiles] > [data-item=\"page-head\"] { min-height: 340px; } [data-board-tiles] > [data-item=\"form-steps\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"tree\"] { min-height: 280px; } [data-board-tiles] > [data-item=\"open-rows\"] { min-height: 440px; } [data-board-tiles] > [data-item=\"two-panes\"] { min-height: 230px; } [data-board-tiles] > [data-item=\"large-number\"] { min-height: 570px; } [data-board-tiles] > [data-item=\"history\"] { min-height: 590px; } [data-board-tiles] > [data-item=\"number-field\"] { min-height: 262px; } [data-board-tiles] > [data-item=\"switch-field\"] { min-height: 294px; } [data-board-tiles] > [data-item=\"tag-field\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"huge-table\"] { min-height: 430px; } [data-board-tiles] > [data-item=\"list-to-select\"] { min-height: 310px; } [data-board-tiles] > [data-item=\"person\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"error-page\"] { min-height: 466px; } [data-board-tiles] > [data-item=\"used-space\"] { min-height: 576px; } [data-board-tiles] > [data-item=\"grey-forms\"] { min-height: 296px; } [data-board-tiles] > [data-item=\"button-group\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"pick-in-levels\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"time-field\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"cut-words\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"message-to-close\"] { min-height: 596px; } [data-board-tiles] > [data-item=\"app-message\"] { min-height: 186px; } [data-board-tiles] > [data-item=\"move-by-hand\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"count\"] { min-height: 260px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item=\"toolbar\"] { min-height: 264px; } }\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
   const names = [...live.querySelectorAll('.played-cap')].map(cap => cap.slot);
   if (names.length) data.played.bare = Object.fromEntries(names.map(name => [name, data.played.bare[name]])); else delete data.played;
   document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'fronts', textContent: JSON.stringify(data) }));
@@ -324,7 +324,7 @@ const listens = (name, refuses = () => false, more = _ => ({})) => ({
     for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
-return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
+return { openersOf, boxOf, isOpen, place, usedBy, hang, show, hide, listens };
 })();
 const $button = (() => {
 const { define, partOf, turn } = $core;
@@ -423,99 +423,6 @@ define('tabs', {
   },
 });
 return {  };
-})();
-const $sheet = (() => {
-const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
-
-const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
-const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
-const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
-const stopsIn = sheet => {
-  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && isSeen(x));
-  return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
-};
-const isModal = el => el.matches(MODAL);
-const onScrim = (e, name) => {
-  if (!e.target.matches?.(`[data-part="${name}"]${MODAL}`)) return false;
-  const r = e.target.getBoundingClientRect();
-  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-};
-const used = new WeakMap();
-const openerOf = (el, root) => { const was = used.get(el); return was && !was.isConnected ? was.id && root.getElementById(was.id) || null : was ?? null; };
-const openersOf = (el, root) => all(root, `[data-opens="${CSS.escape(el.id)}"]`);
-const listens = () => {};
-function begin(el, opener) {
-  if (!opener) return;
-  used.set(el, opener);
-  const root = el.getRootNode(), at = openerOf(el, root);
-  if (root.activeElement !== at) at?.focus({ preventScroll: true });
-}
-function back(el, root) {
-  const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
-  const opener = openerOf(el, root), menu = opener?.closest('[popover]');
-  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
-  all(root, 'dialog[open]').filter(other => other !== el).some(other => takes(named(other, 'heading')) || takes(stopsIn(other)[0]));
-}
-
-const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
-
-function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
-  const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
-  const shut = (el, root, value) => {
-    const now = drawnAgain(el, root);
-    if (!now) return;
-    if (now !== el && used.has(el)) used.set(now, used.get(el));
-    close(now, value);
-    if (now !== el && [null, document.body].includes(root.activeElement)) back(now, root);
-  };
-  const leave = (el, value) => { const root = el.getRootNode(); if (may(el, { open: false })) shut(el, root, value); };
-  const ask = el => { if (el.requestClose && !isControlled(el)) el.requestClose(); else leave(el); };
-  let down = false;
-  return {
-    may, leave,
-    sync(el, root) {
-      if (LIGHT) give(el, 'closedby', 'any');
-      const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
-      if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
-    },
-    opens(el) {
-      for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
-      for (const one of within(el, `[data-part="${name}"]`)) one.addEventListener('click', listens);
-    },
-    on: {
-      pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e, name) && (!tells || e.target.getAttribute('closedby') === 'any'); },
-      click(e, root) {
-        if (down && onScrim(e, name)) return ask(e.target);
-        const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
-        if (el?.dataset.part === name) {
-          if (el.open) again?.(el, opener, e);
-          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
-        }
-        const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');
-        if (own?.dataset.part === name) leave(own, button.value);
-      },
-      cancel(e, root) {
-        if (e.target.dataset?.part !== name) return;
-        if (!may(e.target, { open: false })) e.preventDefault(); else if (!e.target.isConnected) shut(e.target, root);
-      },
-      keydown(e, root) {
-        const el = partOf(e, name);
-        if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !el?.matches(MODAL) || e.target.closest('dialog') !== el) return;
-        const stops = stopsIn(el), at = root.activeElement;
-        if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === el)) return;
-        e.preventDefault();
-        (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
-      },
-      close(e, root) {
-        const el = e.target, at = root.activeElement;
-        if (el.dataset?.part === name && !el.open && (!at || at === document.body || el.contains(at))) back(el, root);
-      },
-    },
-  };
-}
-
-define('sheet', modal('sheet'));
-return { stopsIn, isModal, used, openerOf, openersOf, begin, back, drawnAgain, modal };
 })();
 const $disclosure = (() => {
 const { all, define, give, idOf, isOff, partOf, send, set } = $core;
@@ -1092,7 +999,7 @@ if (document.readyState === 'complete') begun(); else addEventListener('load', b
 return { asked, hosts, starts, instruments, load, cellsOf, dress, plain, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
 })();
 const $page = (() => {
-const { mount } = $core;
+const { isSeen, mount } = $core;
 
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
@@ -1144,18 +1051,46 @@ if (forms) {
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
 }
 
-const find = document.getElementById('find');
+const find = document.getElementById('find'), query = document.getElementById('query');
 let came = 'ready' in find.dataset;
-document.addEventListener('click', e => {
-  if (!e.target.closest('a[data-opens="find"]')) return;
-  e.preventDefault();
+const bring = () => {
   if (came || 'ready' in find.dataset) return;
   came = true;
-  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; find.dataset.open = ''; document.getElementById('found-now').textContent = 'The search did not load. Type again.'; } }));
+};
+query.addEventListener('focus', bring);
+query.addEventListener('input', bring);
+find.addEventListener('submit', e => { e.preventDefault(); if (!('ready' in find.dataset)) find.dataset.waits = 'go'; });
+query.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && !('ready' in find.dataset)) { e.preventDefault(); find.dataset.waits = 'open'; } });
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.composedPath()[0].closest?.('input, textarea, select, [contenteditable], [role="textbox"], dialog[open]')) return;
+  e.preventDefault();
+  query.focus();
+  query.select();
 });
+if (document.activeElement === query) bring();
 
 const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
-if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
+const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch { /* private: it stays for this page */ } };
+menu?.addEventListener('partchange', e => { if (e.target.dataset.el === 'body') keep(e.target.id, e.detail.open); });
+menu?.addEventListener('click', e => {
+  const link = e.target.closest('a[data-el="link"]');
+  if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  if (link !== own) return keep(`places-${link.pathname.split('/').at(-1).replace('.html', '')}`, true);
+  if (!own.hasAttribute('aria-controls')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const open = own.getAttribute('aria-expanded') !== 'true';
+  own.setAttribute('aria-expanded', open);
+  keep(own.getAttribute('aria-controls'), open);
+});
+own?.addEventListener('keydown', e => { if (e.key === ' ' && own.hasAttribute('aria-controls')) { e.preventDefault(); if (!e.repeat) own.click(); } });
+if (own && !menu.hasAttribute('popover')) {
+  const now = [...menu.querySelectorAll('[data-el="head"][aria-current]'), own].findLast(isSeen);
+  if (now) menu.scrollTop += now.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 3;
+  const name = menu.querySelector('h2'), foot = menu.getBoundingClientRect().top + name.offsetHeight + parseFloat(getComputedStyle(name).top), half = [...menu.querySelectorAll('a')].filter(isSeen).map(a => a.getBoundingClientRect()).find(r => r.top <= foot && r.bottom > foot);
+  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 4;
+}
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;

@@ -221,7 +221,8 @@
    "form",
    "help-button",
    "field-extras",
-   "number-field"
+   "number-field",
+   "time-field"
   ],
   "status": {
    "state": "done",

@@ -138,6 +138,7 @@ index.html:
 
 - There are seven pages or less (Rather than [Drawer](drawer.md): a row of links in the top bar is seen; a menu is not)
 - Each view is a page with its own address (Rather than [Many tabs](many-tabs.md): those are links; its pages fold too when there is no room)
+- The links lead to the pages of this app (Rather than [Product menu](product-menu.md): pages are seen all the time; what is behind a button is found by few)
 - There are seven main pages or less, and no groups (Rather than [Side nav](side-nav.md): a row takes no width from the page)
 - It is for the whole app: its name, its pages, the search (Rather than [Page head](page-head.md): that one is the same on each page, and stays in view)
 - The tools are for the whole app (Rather than [Table bar](table-bar.md): it stays on each page; this one goes with its table)
@@ -227,7 +228,7 @@ mount(document);
 
 ### Beside it
 
-[Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md)
+[Product menu](../parts/product-menu.md), [Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md)
 
 ## Keys and access
 
@@ -343,4 +344,4 @@ The line "Bar at the top of the app" of docs/plans/ar-17/README.md, and the land
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

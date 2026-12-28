@@ -1,0 +1,34 @@
+<div data-cell="commands">
+  <dialog data-part="commands" data-el="commands" id="commands" data-key="k" class="d-ask d-quick">
+    <div data-el="head" class="d-probe">
+      <label data-el="label" for="command" class="k">Find a command or a page</label>
+      <input data-el="input" id="command" type="text" class="q d-wish">
+      <button type="button" data-el="close" aria-label="Close" class="d-x"></button>
+    </div>
+    <div data-el="list" class="d-lots">
+      <div data-el="group" data-recent class="d-lot">
+        <p data-el="name" class="k">Used last</p>
+        <button type="button" data-el="option" value="invoice" class="d-do"> <span data-el="word">New invoice</span><kbd data-el="keys" class="d-press">Ctrl I</kbd></button>
+      </div>
+      <div data-el="group" class="d-lot">
+        <p data-el="name" class="k">Do</p>
+        <button type="button" data-el="option" value="order" data-words="add create" class="d-do"> <span data-el="word">New order</span><kbd data-el="keys" class="d-press">Ctrl O</kbd></button>
+        <button type="button" data-el="option" value="invoice" data-words="add create bill" class="d-do"> <span data-el="word">New invoice</span><kbd data-el="keys" class="d-press">Ctrl I</kbd></button>
+        <button type="button" data-el="option" value="send" aria-disabled="true" class="d-do"> <span data-el="word">Send the invoice</span><span data-el="why" class="d-press">No invoice is open</span></button>
+      </div>
+      <div data-el="group" class="d-lot">
+        <p data-el="name" class="k">Go to</p>
+        <a data-el="option" href="#orders" class="d-do"><span data-el="word">Orders</span></a>
+        <a data-el="option" href="#customers" class="d-do"><span data-el="word">Customers</span></a>
+      </div>
+    </div>
+    <div data-el="said" class="d-sumline">
+      <p data-el="wait" hidden>Looking for customers</p>
+      <p data-el="none" hidden>Nothing has these words</p>
+      <p data-el="found" data-one="{count} found" data-text="{count} found"></p>
+    </div>
+  </dialog>
+  <div class="tile d-tile">
+    <button type="button" data-part="button" data-el="opener" data-opens="commands" class="btn d-summon">Commands <kbd data-el="keys" class="d-press">Ctrl K</kbd></button>
+  </div>
+</div>

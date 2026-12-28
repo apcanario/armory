@@ -149,7 +149,8 @@
    "tooltip",
    "popover",
    "field",
-   "disclosure"
+   "disclosure",
+   "tour"
   ],
   "status": {
    "state": "progress",

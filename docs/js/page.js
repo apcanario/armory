@@ -296,7 +296,7 @@ const listens = (name, refuses = () => false, more = _ => ({})) => ({
     for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
   },
 });
-return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
+return { openersOf, boxOf, isOpen, place, usedBy, hang, show, hide, listens };
 })();
 const $button = (() => {
 const { define, partOf, turn } = $core;
@@ -339,99 +339,6 @@ define('tabs', {
   },
 });
 return {  };
-})();
-const $sheet = (() => {
-const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
-
-const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
-const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
-const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
-const stopsIn = sheet => {
-  const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && isSeen(x));
-  return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
-};
-const isModal = el => el.matches(MODAL);
-const onScrim = (e, name) => {
-  if (!e.target.matches?.(`[data-part="${name}"]${MODAL}`)) return false;
-  const r = e.target.getBoundingClientRect();
-  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-};
-const used = new WeakMap();
-const openerOf = (el, root) => { const was = used.get(el); return was && !was.isConnected ? was.id && root.getElementById(was.id) || null : was ?? null; };
-const openersOf = (el, root) => all(root, `[data-opens="${CSS.escape(el.id)}"]`);
-const listens = () => {};
-function begin(el, opener) {
-  if (!opener) return;
-  used.set(el, opener);
-  const root = el.getRootNode(), at = openerOf(el, root);
-  if (root.activeElement !== at) at?.focus({ preventScroll: true });
-}
-function back(el, root) {
-  const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
-  const opener = openerOf(el, root), menu = opener?.closest('[popover]');
-  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
-  all(root, 'dialog[open]').filter(other => other !== el).some(other => takes(named(other, 'heading')) || takes(stopsIn(other)[0]));
-}
-
-const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
-
-function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
-  const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
-  const shut = (el, root, value) => {
-    const now = drawnAgain(el, root);
-    if (!now) return;
-    if (now !== el && used.has(el)) used.set(now, used.get(el));
-    close(now, value);
-    if (now !== el && [null, document.body].includes(root.activeElement)) back(now, root);
-  };
-  const leave = (el, value) => { const root = el.getRootNode(); if (may(el, { open: false })) shut(el, root, value); };
-  const ask = el => { if (el.requestClose && !isControlled(el)) el.requestClose(); else leave(el); };
-  let down = false;
-  return {
-    may, leave,
-    sync(el, root) {
-      if (LIGHT) give(el, 'closedby', 'any');
-      const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
-      if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
-    },
-    opens(el) {
-      for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
-      for (const one of within(el, `[data-part="${name}"]`)) one.addEventListener('click', listens);
-    },
-    on: {
-      pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e, name) && (!tells || e.target.getAttribute('closedby') === 'any'); },
-      click(e, root) {
-        if (down && onScrim(e, name)) return ask(e.target);
-        const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
-        if (el?.dataset.part === name) {
-          if (el.open) again?.(el, opener, e);
-          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
-        }
-        const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');
-        if (own?.dataset.part === name) leave(own, button.value);
-      },
-      cancel(e, root) {
-        if (e.target.dataset?.part !== name) return;
-        if (!may(e.target, { open: false })) e.preventDefault(); else if (!e.target.isConnected) shut(e.target, root);
-      },
-      keydown(e, root) {
-        const el = partOf(e, name);
-        if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !el?.matches(MODAL) || e.target.closest('dialog') !== el) return;
-        const stops = stopsIn(el), at = root.activeElement;
-        if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === el)) return;
-        e.preventDefault();
-        (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
-      },
-      close(e, root) {
-        const el = e.target, at = root.activeElement;
-        if (el.dataset?.part === name && !el.open && (!at || at === document.body || el.contains(at))) back(el, root);
-      },
-    },
-  };
-}
-
-define('sheet', modal('sheet'));
-return { stopsIn, isModal, used, openerOf, openersOf, begin, back, drawnAgain, modal };
 })();
 const $disclosure = (() => {
 const { all, define, give, idOf, isOff, partOf, send, set } = $core;
@@ -740,7 +647,7 @@ define(PART, {
 return {  };
 })();
 const $page = (() => {
-const { mount } = $core;
+const { isSeen, mount } = $core;
 
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
@@ -792,18 +699,46 @@ if (forms) {
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
 }
 
-const find = document.getElementById('find');
+const find = document.getElementById('find'), query = document.getElementById('query');
 let came = 'ready' in find.dataset;
-document.addEventListener('click', e => {
-  if (!e.target.closest('a[data-opens="find"]')) return;
-  e.preventDefault();
+const bring = () => {
   if (came || 'ready' in find.dataset) return;
   came = true;
-  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; find.dataset.open = ''; document.getElementById('found-now').textContent = 'The search did not load. Type again.'; } }));
+};
+query.addEventListener('focus', bring);
+query.addEventListener('input', bring);
+find.addEventListener('submit', e => { e.preventDefault(); if (!('ready' in find.dataset)) find.dataset.waits = 'go'; });
+query.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && !('ready' in find.dataset)) { e.preventDefault(); find.dataset.waits = 'open'; } });
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.composedPath()[0].closest?.('input, textarea, select, [contenteditable], [role="textbox"], dialog[open]')) return;
+  e.preventDefault();
+  query.focus();
+  query.select();
 });
+if (document.activeElement === query) bring();
 
 const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
-if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
+const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch { /* private: it stays for this page */ } };
+menu?.addEventListener('partchange', e => { if (e.target.dataset.el === 'body') keep(e.target.id, e.detail.open); });
+menu?.addEventListener('click', e => {
+  const link = e.target.closest('a[data-el="link"]');
+  if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  if (link !== own) return keep(`places-${link.pathname.split('/').at(-1).replace('.html', '')}`, true);
+  if (!own.hasAttribute('aria-controls')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const open = own.getAttribute('aria-expanded') !== 'true';
+  own.setAttribute('aria-expanded', open);
+  keep(own.getAttribute('aria-controls'), open);
+});
+own?.addEventListener('keydown', e => { if (e.key === ' ' && own.hasAttribute('aria-controls')) { e.preventDefault(); if (!e.repeat) own.click(); } });
+if (own && !menu.hasAttribute('popover')) {
+  const now = [...menu.querySelectorAll('[data-el="head"][aria-current]'), own].findLast(isSeen);
+  if (now) menu.scrollTop += now.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 3;
+  const name = menu.querySelector('h2'), foot = menu.getBoundingClientRect().top + name.offsetHeight + parseFloat(getComputedStyle(name).top), half = [...menu.querySelectorAll('a')].filter(isSeen).map(a => a.getBoundingClientRect()).find(r => r.top <= foot && r.bottom > foot);
+  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 4;
+}
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;

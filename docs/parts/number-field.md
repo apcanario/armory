@@ -137,6 +137,7 @@ index.html:
 - It is how many of a thing, and one more or one less is a likely answer (Rather than [Field](field.md): it has a minus and a plus, and stays between the least and the most)
 - It is a number that one changes a little with minus and plus (Rather than [Field extras](field-extras.md): it counts in steps between a least and a most; a unit is then in the label)
 - A person knows the two numbers (Rather than [Range slider](range-slider.md): to hit 1250 on a line of 300 px takes luck. Two fields, "From" and "To")
+- It is how long something takes (Rather than [Time field](time-field.md): 45 minutes is a number and not a time of the day)
 
 ## How to use it
 
@@ -328,4 +329,4 @@ The line "Number with minus and plus" of docs/plans/ar-17/README.md, and the pat
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

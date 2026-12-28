@@ -155,7 +155,7 @@ index.html:
   **Then: [Progress](../parts/progress.md)**. Work goes one way, to its end; a meter goes up and falls many times in a second.
 - It is a fact that seldom changes: how full a disk is
   
-  **Then: The native `<meter>`**. The element of the browser needs no script, and it is said when a person comes there.
+  **Then: [Used space](../parts/used-space.md)**. It has the number in words and says when it gets tight; a meter is never said aloud.
 - A person reads the exact number
   
   **Then: Nothing here**. Write the number in words: nobody reads a number from a column that moves.
@@ -171,7 +171,8 @@ index.html:
 - It shows how loud something is, and nobody sets it (Rather than [Dial](dial.md): a dial asks for a finger)
 - It shows how loud something is, and nobody sets it (Rather than [Slider](slider.md): a line with a thumb asks for a finger)
 - It shows a level of sound (Rather than [Breath ring](breath-ring.md): a meter holds a peak and is never said aloud)
-- It shows how loud a thing is, or how full (Rather than [Progress](progress.md): a job goes one way, to its end; a level goes up and falls)
+- It shows how loud a thing is (Rather than [Progress](progress.md): a job goes one way, to its end; a level goes up and falls)
+- It shows how loud it is now (Rather than [Used space](used-space.md): that one moves many times in a second and keeps the peak)
 - It is a level that moves with the sound (Rather than [Scenes](scenes.md): a meter costs no canvas and has a value that a screen reader finds)
 - It is one level (Rather than [Strip](strip.md): a meter has a peak and a word for the level)
 
@@ -240,7 +241,7 @@ const load = setInterval(() => { level(document.querySelector('[data-part="meter
 
 ### Beside it
 
-[Dial](../parts/dial.md), [Slider](../parts/slider.md)
+[Dial](../parts/dial.md), [Slider](../parts/slider.md), [Used space](../parts/used-space.md)
 
 ## Keys and access
 
@@ -316,4 +317,4 @@ https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

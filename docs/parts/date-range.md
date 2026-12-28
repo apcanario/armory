@@ -161,6 +161,7 @@ index.html:
 
 - It is a first and a last day (Rather than [Field](field.md): one calendar picks both, and the last day is not before the first)
 - The two are days (Rather than [Range slider](range-slider.md): a day has a name and a place in a week, and a line shows neither)
+- A first and a last day belong together (Rather than [Time field](time-field.md): it holds the last one behind the first one)
 
 ## How to use it
 
@@ -310,7 +311,7 @@ document.querySelector('form').addEventListener('submit', e => {
 
 ### Beside it
 
-[Field](../parts/field.md), [Form](../parts/form.md), [Range slider](../parts/range-slider.md), [Popover](../parts/popover.md)
+[Time field](../parts/time-field.md), [Field](../parts/field.md), [Form](../parts/form.md), [Range slider](../parts/range-slider.md), [Popover](../parts/popover.md)
 
 ## Keys and access
 
@@ -445,6 +446,7 @@ with `data-controlled` on the component the app writes the values, the roles, th
 
 **In the changelog**
 
+- Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -456,4 +458,4 @@ The line "From date to date" of docs/plans/ar-17/README.md, and the date picker 
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

@@ -1,0 +1,72 @@
+<div data-cell="pick-in-levels">
+  <div class="tile d-seek">
+    <div data-part="field" data-el="field" class="d-field">
+      <label data-el="label" for="street" class="k">Street</label>
+      <div data-part="pick-in-levels" data-el="pick-in-levels">
+        <div data-el="box" popover class="d-box d-stairs">
+          <button type="button" data-el="back" hidden class="d-ascend">Back from <span data-el="up">Porto</span></button>
+          <div data-el="list">
+            <div data-el="level" class="d-tier">
+              <p data-el="head" class="d-tier-name">Country</p>
+              <button type="button" data-el="option" value="pt" class="d-tread-in">Portugal</button>
+              <button type="button" data-el="option" value="es" class="d-tread-in">Spain</button>
+              <button type="button" data-el="option" value="fr" class="d-tread-in">France</button>
+            </div>
+            <div data-el="level" data-of="pt" class="d-tier">
+              <p data-el="head" class="d-tier-name">Town</p>
+              <button type="button" data-el="option" value="lis" class="d-tread-in">Lisbon</button>
+              <button type="button" data-el="option" value="opo" class="d-tread-in">Porto</button>
+              <button type="button" data-el="option" value="bga" class="d-tread-in">Braga</button>
+            </div>
+            <div data-el="level" data-of="es" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Town</p>
+              <button type="button" data-el="option" value="mad" class="d-tread-in">Madrid</button>
+              <button type="button" data-el="option" value="sev" class="d-tread-in">Seville</button>
+            </div>
+            <div data-el="level" data-of="fr" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Town</p>
+              <button type="button" data-el="option" value="par" class="d-tread-in">Paris</button>
+            </div>
+            <div data-el="level" data-of="lis" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="augusta" class="d-tread-in">Rua Augusta</button>
+              <button type="button" data-el="option" value="prata" class="d-tread-in">Rua da Prata</button>
+            </div>
+            <div data-el="level" data-of="opo" class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="almada" class="d-tread-in">Rua do Almada</button>
+              <button type="button" data-el="option" value="flores" class="d-tread-in">Rua das Flores</button>
+              <button type="button" data-el="option" value="miragaia" aria-disabled="true" class="d-tread-in">Rua de Miragaia</button>
+              <button type="button" data-el="option" value="santa-catarina" class="d-tread-in">Rua de Santa Catarina</button>
+            </div>
+            <div data-el="level" data-of="bga" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="souto" class="d-tread-in">Rua do Souto</button>
+            </div>
+            <div data-el="level" data-of="mad" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="alcala" class="d-tread-in">Calle de Alcalá</button>
+              <button type="button" data-el="option" value="mayor" class="d-tread-in">Calle Mayor</button>
+            </div>
+            <div data-el="level" data-of="sev" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="sierpes" class="d-tread-in">Calle Sierpes</button>
+            </div>
+            <div data-el="level" data-of="par" hidden class="d-tier">
+              <p data-el="head" class="d-tier-name">Street</p>
+              <button type="button" data-el="option" value="rivoli" class="d-tread-in">Rue de Rivoli</button>
+            </div>
+          </div>
+          <div data-el="said">
+            <p data-el="wait" hidden class="d-told">One moment</p>
+            <p data-el="fault" hidden class="d-told">They did not come. Go back and open it again</p>
+          </div>
+        </div>
+        <input data-el="input" id="street" name="street" type="text" value="flores" required>
+        <button type="button" data-el="opener" class="d-descent"> <span data-el="empty" hidden class="d-not-yet">Choose a street</span><span data-el="way" class="d-route">Portugal, Porto,</span> <span data-el="last" class="d-finish">Rua das Flores</span></button>
+      </div>
+      <p data-el="hint" class="k d-hint">Where we come to fetch it</p>
+      <p data-el="error" hidden class="k wrong d-foot">Choose a street</p>
+    </div>
+  </div>
+</div>

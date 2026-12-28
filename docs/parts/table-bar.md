@@ -159,6 +159,7 @@ index.html:
 
 **Other components send you here when**
 
+- A person looks for a record, and wants to compare what is found (Rather than [Commands](commands.md): the rows stay and get fewer, and here the list closes with the first choice)
 - A person wants to see fewer rows (Rather than [Own columns](own-columns.md): a search and filters take rows away, and not columns)
 
 ## How to use it
@@ -359,4 +360,4 @@ The line "Bar over the table" of docs/plans/ar-17/README.md; the actions that ta
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

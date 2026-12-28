@@ -129,7 +129,8 @@
    "field",
    "select",
    "row",
-   "table-bar"
+   "table-bar",
+   "commands"
   ],
   "status": {
    "state": "done",

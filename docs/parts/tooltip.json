@@ -136,7 +136,8 @@
   "related": [
    "button",
    "popover",
-   "help-button"
+   "help-button",
+   "tour"
   ],
   "status": {
    "state": "progress",

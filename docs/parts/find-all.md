@@ -130,7 +130,7 @@ index.html:
   **Then: [Field](../parts/field.md)**. Nothing has to stand under it.
 - A person looks for a command, as in a menu
   
-  **Then: Nothing here**. A row says where a thing is. The library has no list of commands that one searches; a few of them behind a button are a menu.
+  **Then: [Commands](../parts/commands.md)**. A row says where a thing is, and a command does something.
 - One of the found things becomes the value of a form
   
   **Then: [Combobox](../parts/combobox.md)**. A tap opens a row here and does not choose it.
@@ -357,4 +357,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

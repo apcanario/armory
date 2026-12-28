@@ -157,6 +157,7 @@ index.html:
 **Other components send you here when**
 
 - It is long because it has steps that come in an order (Rather than [Form](form.md): it stands round this component, shows one step at a time and asks for its answers before the next one)
+- A person fills in one step after another (Rather than [Tour](tour.md): a tour takes nothing in, and is gone when it is closed)
 - It is a form with some sections, done in five minutes (Rather than [Ladder](ladder.md): a form with steps holds what one types and says what is wrong)
 - A person fills in a form in steps (Rather than [Reader](reader.md): a form must hold a person back at a mistake)
 
@@ -417,4 +418,4 @@ The line "Form in steps (wizard)" of docs/plans/ar-17/README.md, and the page on
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

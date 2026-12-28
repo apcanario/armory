@@ -103,6 +103,7 @@ index.html:
 **Other components send you here when**
 
 - The number is what one came for (Rather than [Count](count.md): it is large, has a name, and says which way it goes)
+- There is no limit (Rather than [Used space](used-space.md): a bar needs an end)
 
 ## How to use it
 
@@ -172,7 +173,7 @@ mount(document);
 
 ### Beside it
 
-[Record facts](../parts/record-facts.md), [Table](../parts/table.md), [Progress](../parts/progress.md), [State](../parts/state.md), [Count](../parts/count.md)
+[Used space](../parts/used-space.md), [Record facts](../parts/record-facts.md), [Table](../parts/table.md), [Progress](../parts/progress.md), [State](../parts/state.md), [Count](../parts/count.md)
 
 ## Keys and access
 
@@ -267,4 +268,4 @@ The line "Large number with its trend" of docs/plans/ar-17/README.md. No app has
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

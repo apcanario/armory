@@ -32,4 +32,4 @@ A theme that is made for armory is yours to take. The theme of an app is yours t
 - **portfolio** (of an app): The site that shows the work: one peak per project, one orange. [DESIGN.md](https://github.com/apcanario/armory/blob/main/design/md/portfolio/DESIGN.md)
 - **rcl** (of an app): A map of linked notes: flat dots, thin lines and one red point. [DESIGN.md](https://github.com/apcanario/armory/blob/main/design/md/rcl/DESIGN.md)
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

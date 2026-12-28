@@ -30,7 +30,7 @@ A link in this file is relative to the address that you have it from. In the cod
 
 Each of these themes draws all components, but for these:
 
-- Drawn in `rcl` alone: `menu`, `right-click`, `split-button`, `toolbar`, `combobox`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `multiselect`, `number-field`, `range-slider`, `switch-field`, `tag-field`, `upload`, `breadcrumbs`, `many-tabs`, `pagination`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `two-panes`, `act-on-many`, `cells-to-edit`, `cut-words`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `person`, `pick-rows`, `record-facts`, `table-bar`, `tag`, `tree`, `work-table`, `app-message`, `count`, `grey-forms`, `message-to-close`, `nothing-here`, `progress`, `several-notes`, `state`, `waiting`.
+- Drawn in `rcl` alone: `button-group`, `menu`, `right-click`, `split-button`, `toolbar`, `combobox`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `multiselect`, `number-field`, `pick-in-levels`, `range-slider`, `switch-field`, `tag-field`, `time-field`, `upload`, `breadcrumbs`, `commands`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `cut-words`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `person`, `pick-rows`, `record-facts`, `table-bar`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `progress`, `several-notes`, `state`, `used-space`, `waiting`.
 
 **3. Take the files into `lib/`, beside your page.** With Python 3.9 or newer and Git, and the names of your components in one call. It writes a lock, which later says how to update them:
 
@@ -141,11 +141,12 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Build with AI](build-with-ai.md): what it finds there
 - [Make your kit](make-your-kit.md): a page for a person; what an agent does in its place
 - [SKILL.md](SKILL.md): how to choose, take, draw and check, in one file
-- [parts.json](parts.json): all contracts, guides and examples as data, 1552 kB. One component alone is `parts/<part>.json`
+- [parts.json](parts.json): all contracts, guides and examples as data, 1680 kB. One component alone is `parts/<part>.json`
 
 ## Actions
 
 - [Button](parts/button.md) (Done): Something to do here and now, or a tool that stays on while a person works with it.
+- [Button group](parts/button-group.md) (In progress): Two or three actions for one thing, side by side as one, and only one of them at a time.
 - [Copy](parts/copy.md) (Done): A text with a button that puts all of it on the clipboard.
 - [Danger](parts/danger.md) (Done): The button for what cannot be taken back, with what goes away and the way back beside it.
 - [Long press](parts/long-press.md) (Done): Hold a thing for half a second to get what else can be done with it; a key does the same.
@@ -172,6 +173,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Language](parts/language.md) (Done): Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
 - [Multiselect](parts/multiselect.md) (In progress): Some of many known answers in one field, each with a tick, found by typing some letters.
 - [Number field](parts/number-field.md) (In progress): A field for a number that a person types, or changes a little with minus and plus.
+- [Pick in levels](parts/pick-in-levels.md) (In progress): One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - [Queued switch](parts/queued-switch.md) (Done): On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
 - [Radio](parts/radio.md) (Done): One of a few answers, with all of them in sight and words beside each.
 - [Range slider](parts/range-slider.md) (In progress): A least and a most on one line, each with a thumb of its own.
@@ -182,11 +184,13 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Switch field](parts/switch-field.md) (In progress): A setting in a form that is on or off, and is saved when the form is sent.
 - [Tag field](parts/tag-field.md) (In progress): Some of many known answers in one field, each as a tag with a cross in the field itself.
 - [Theme](parts/theme.md) (Done): A button that turns a page from dark to light and back, and begins at what the system asks for.
+- [Time field](parts/time-field.md) (In progress): A time of the day: typed as in any field, or taken with one press from the times that are free.
 - [Upload](parts/upload.md) (In progress): A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
 
 ## Navigation
 
 - [Breadcrumbs](parts/breadcrumbs.md) (In progress): Where a page stands in an app, and the way back up, in one line over its heading.
+- [Commands](parts/commands.md) (In progress): One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - [Contents](parts/contents.md) (Done): A list of links to the places of one page, that marks the place where a person reads.
 - [Continue](parts/continue.md) (Done): A link back to the last page that a person read, or a way to begin when there is none.
 - [Drawer](parts/drawer.md) (Needs an update): The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
@@ -194,6 +198,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Many tabs](parts/many-tabs.md) (In progress): Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
 - [Pager](parts/pager.md) (Done): One on, one back: a person goes through things in their order and sees at which one they are.
 - [Pagination](parts/pagination.md) (In progress): The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- [Product menu](parts/product-menu.md) (In progress): A button in the head of an app that leads to the other products of the same firm.
 - [Side nav](parts/side-nav.md) (In progress): The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - [Tabs](parts/tabs.md) (Done): Two or more views of the same thing, one at a time, in one place of the page.
 - [Top bar](parts/top-bar.md) (In progress): The head of an app: its name, its main pages, a search and some tools, in one row that stays.
@@ -215,6 +220,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Small question](parts/small-question.md) (In progress): A small box beside the button that was pressed: it asks one time if a person means it.
 - [Tiles](parts/tiles.md) (Done): A few things side by side; one tap opens the whole of one in the same page, under all of them.
 - [Tooltip](parts/tooltip.md) (In progress): A few words about a control, while the mouse or the focus of the keyboard is on it.
+- [Tour](parts/tour.md) (In progress): Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
 - [Two panes](parts/two-panes.md) (In progress): Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
 - [Wide](parts/wide.md) (Done): A frame for a drawing that is wider than the screen: it scrolls sideways and says that there is more.
 
@@ -255,6 +261,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [App message](parts/app-message.md) (In progress): One strip over the whole app for a thing that touches everybody in it, such as "No network".
 - [Breath ring](parts/breath-ring.md) (Done): A ring that grows and shrinks with a breath, with the word of the phase in its middle. Forms: halo.
 - [Count](parts/count.md) (In progress): A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- [Error page](parts/error-page.md) (In progress): What stands in the place of a page that cannot be shown: what happened, and the way on.
 - [Grey forms](parts/grey-forms.md) (In progress): The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
 - [Ladder](parts/ladder.md) (Done): Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
 - [Message to close](parts/message-to-close.md) (In progress): A message in the page, near the thing it is about, that a person reads, acts on and closes.
@@ -264,6 +271,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Several notes](parts/several-notes.md) (In progress): Short notes over the page that something is done, one over the other, each with its own way back.
 - [State](parts/state.md) (In progress): How a thing stands, in one or two words with a sign: open, late, done.
 - [Toast](parts/toast.md) (Done): A short note that something is done, over the page for some seconds, with one button that can take it back.
+- [Used space](parts/used-space.md) (In progress): How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
 - [Waiting](parts/waiting.md) (In progress): The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - [Work steps](parts/work-steps.md) (Done): One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
 

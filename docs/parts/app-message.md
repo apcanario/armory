@@ -106,6 +106,7 @@ index.html:
 **Other components send you here when**
 
 - It is true for the whole app (Rather than [Alert](alert.md): one strip stands over all pages, and nobody asks which thing is meant)
+- There is no network (Rather than [Error page](error-page.md): it is so for each page, and the one that is open can still be read)
 - It is true for the whole app, such as "No network" (Rather than [Message to close](message-to-close.md): beside one order it looks as if only that order had the trouble)
 
 ## How to use it
@@ -170,7 +171,7 @@ app-message.bad-offer.html:
 
 ### Beside it
 
-[Message to close](../parts/message-to-close.md), [Alert](../parts/alert.md), [Toast](../parts/toast.md), [Top bar](../parts/top-bar.md)
+[Error page](../parts/error-page.md), [Message to close](../parts/message-to-close.md), [Alert](../parts/alert.md), [Toast](../parts/toast.md), [Top bar](../parts/top-bar.md)
 
 ## Keys and access
 
@@ -272,6 +273,7 @@ the app writes hidden and `aria-busy`, and hears the network itself. The library
 
 **In the changelog**
 
+- Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -283,4 +285,4 @@ The line "Message over the whole app" of docs/plans/ar-17/README.md, the pattern
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

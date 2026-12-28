@@ -144,6 +144,7 @@ index.html:
 
 - There are more than about ten (Rather than [Checkbox](checkbox.md): there some letters find each one, and the number stands at the field)
 - A person picks some of them (Rather than [Combobox](combobox.md): one value goes out here; there the list stays open and each has its tick)
+- Many things are chosen (Rather than [Pick in levels](pick-in-levels.md): here the box closes with the first one)
 - A person picks ten or more, and how many is what counts (Rather than [Tag field](tag-field.md): the field stays one line there, with the number in it; here it would grow over half the page)
 - A person picks some of a list of words, for a form (Rather than [Pick rows](pick-rows.md): it is one field, and it needs no table)
 
@@ -492,4 +493,4 @@ The line "Pick many from a list" of docs/plans/ar-17/README.md, and the patterns
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

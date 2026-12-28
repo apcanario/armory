@@ -144,8 +144,10 @@ index.html:
 - The sign opens a list or a calendar (Rather than [Field extras](field-extras.md): a list has its own keys and is heard as a list. A date is a native input)
 - One of the found things becomes the value of a form (Rather than [Find all](find-all.md): a tap opens a row here and does not choose it)
 - One answer is right (Rather than [Multiselect](multiselect.md): its words stand in the field, and the list closes when it is picked)
+- A person knows the name and can type it (Rather than [Pick in levels](pick-in-levels.md): three letters are quicker than three levels)
 - A person looks for one of hundreds by its letters (Rather than [Select](select.md): this list goes to the first letters and does not get shorter; that one does)
 - One answer is right (Rather than [Tag field](tag-field.md): its words stand in the field, and there is nothing to take away)
+- A value goes into a form (Rather than [Commands](commands.md): it stands in the form, says when it is wrong, and its value goes out)
 - A person looks for one of hundreds and knows its name (Rather than [Tree](tree.md): some letters find it wherever it lies; here one has to know the way)
 - One field finds no answer (Rather than [Nothing here](nothing-here.md): its list has a line for it)
 
@@ -307,7 +309,7 @@ mount(document);
 
 ### Beside it
 
-[Multiselect](../parts/multiselect.md), [Select](../parts/select.md), [Field](../parts/field.md), [Search](../parts/search.md), [Form](../parts/form.md)
+[Pick in levels](../parts/pick-in-levels.md), [Multiselect](../parts/multiselect.md), [Select](../parts/select.md), [Field](../parts/field.md), [Search](../parts/search.md), [Form](../parts/form.md), [Commands](../parts/commands.md)
 
 ## Keys and access
 
@@ -465,4 +467,4 @@ The line "Combobox: type and pick one" of docs/plans/ar-17/README.md, and the pa
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

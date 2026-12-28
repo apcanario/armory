@@ -7,6 +7,7 @@
    "name": "Actions",
    "parts": [
     "button",
+    "button-group",
     "copy",
     "danger",
     "long-press",
@@ -36,6 +37,7 @@
     "language",
     "multiselect",
     "number-field",
+    "pick-in-levels",
     "queued-switch",
     "radio",
     "range-slider",
@@ -46,6 +48,7 @@
     "switch-field",
     "tag-field",
     "theme",
+    "time-field",
     "upload"
    ]
   },
@@ -54,6 +57,7 @@
    "name": "Navigation",
    "parts": [
     "breadcrumbs",
+    "commands",
     "contents",
     "continue",
     "drawer",
@@ -61,6 +65,7 @@
     "many-tabs",
     "pager",
     "pagination",
+    "product-menu",
     "side-nav",
     "tabs",
     "top-bar",
@@ -85,6 +90,7 @@
     "small-question",
     "tiles",
     "tooltip",
+    "tour",
     "two-panes",
     "wide"
    ]
@@ -131,6 +137,7 @@
     "app-message",
     "breath-ring",
     "count",
+    "error-page",
     "grey-forms",
     "ladder",
     "message-to-close",
@@ -140,6 +147,7 @@
     "several-notes",
     "state",
     "toast",
+    "used-space",
     "waiting",
     "work-steps"
    ]
@@ -204,13 +212,6 @@
    "state": "todo",
    "is": "A day, drawn as the rest of the library.",
    "from": "date-picker"
-  },
-  {
-   "part": "error-page",
-   "group": "feedback",
-   "state": "todo",
-   "is": "Not found, or no right to see it.",
-   "from": "result-page"
   },
   {
    "part": "month",
@@ -420,6 +421,11 @@
       "why": "the keyboard passes them in one step, and what has no room goes into a menu"
      },
      {
+      "say": "two or three buttons answer one question, such as approve and decline",
+      "instead": "button-group",
+      "why": "while one of them works the others wait, and with no room all of them go under each other"
+     },
+     {
       "say": "one button stands for five actions",
       "instead": "menu",
       "why": "each action has its word there, and the row stays short"
@@ -465,7 +471,8 @@
      "switch",
      "choice",
      "sheet",
-     "split-button"
+     "split-button",
+     "button-group"
     ],
     "status": {
      "state": "done",
@@ -488,6 +495,188 @@
     }
    ],
    "markup": "<button type=\"button\" data-part=\"button\" data-el=\"button\">Start</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"true\">Repeat</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" disabled>Later</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"false\" aria-label=\"Play\"></button>"
+  },
+  {
+   "part": "button-group",
+   "group": "actions",
+   "page": "parts/button-group.md",
+   "take": [
+    "button-group",
+    "button"
+   ],
+   "files": [
+    "core.js",
+    "button-group.js",
+    "button.js",
+    "lib.css",
+    "button-group.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "button-group",
+    "group": "actions",
+    "source": "The line \"Group of buttons\" of docs/plans/ar-17/README.md, and the button groups of Carbon and of React Spectrum. No app has it yet",
+    "elements": {
+     "button-group": "any element with aria-label or aria-labelledby: what the buttons are about. It is the part. Optional: data-upright, for buttons that always stand under each other",
+     "button": "the part `button`, two or three of them, the main one first. They stand right in the group. In a form the app gives each its type"
+    },
+    "layout": "button-group.css: all buttons as wide as the widest, in one line. When their words have no room there, all of them stand under each other, and the main one is on top",
+    "states": {
+     "rest": "",
+     "hover": "button:hover",
+     "focus": "button:focus-visible",
+     "pressed": "button:active",
+     "disabled": "button:disabled, button[aria-disabled=\"true\"]",
+     "busy": "button[aria-busy=\"true\"]",
+     "the others wait": "button[data-waits], which has aria-disabled=\"true\" too",
+     "under each other": "[data-under], or [data-upright]",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "order": {
+     "button": "as one reads: the main one first, at the left or on top"
+    },
+    "events": {
+     "click": "native, at each button. While one is busy it does not reach the app, and no form is sent. Only a listener with capture: true above the group still hears it"
+    },
+    "keys": {
+     "Tab": "native: each button is a stop",
+     "Enter, Space": "native: presses the button"
+    },
+    "rule": "one thing at a time: while a button is busy the others are off, and a second press on the busy one does nothing. They come on again when it is done. A button that the app turned off before stays off; one that it turns off while another is busy comes on at the end, so turn that one off after it. The words are never cut to make room",
+    "sets": [
+     "role group on the part, when it is missing",
+     "aria-disabled and data-waits on the other buttons, while one is busy",
+     "data-under on the part"
+    ],
+    "controlled": "the app writes aria-disabled and data-under. A press while one is busy is stopped all the same",
+    "front_draws": [
+     "the buttons as one thing, and a line or a gap that tells them apart",
+     "the main one in more than its colour",
+     "each state above in each mode",
+     "a focus mark with 3:1 against the ground, whole at each button",
+     "a hit area of 44 by 44 px or more for each, 24 or more when dense",
+     "text at 4.5:1",
+     "no motion with prefers-reduced-motion other than opacity"
+    ],
+    "library_never": [
+     "makes a node, or writes a word",
+     "keeps one of them chosen: choice does",
+     "puts a button away into a menu: toolbar does",
+     "turns the busy one off, or on again: the app does"
+    ]
+   },
+   "guide": {
+    "part": "button-group",
+    "is": "Two or three actions for one thing, side by side as one, and only one of them at a time.",
+    "use_when": [
+     {
+      "say": "a person decides about one thing: approve it, send it back, or decline it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Group of buttons\": keeps buttons that belong together side by side"
+     },
+     {
+      "say": "a press takes a moment on the server, and a second press on its neighbour would do harm",
+      "seen": "docs/plans/ar-18/README.md, under AR-18.31: yes and no to the same order, both sent"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "one of them stays chosen",
+      "instead": "choice",
+      "why": "a person must hear which one it is, and its value can go out with a form"
+     },
+     {
+      "say": "there are four tools or more for one thing",
+      "instead": "toolbar",
+      "why": "the keyboard passes them in one step, and what has no room goes into a menu"
+     },
+     {
+      "say": "one is what most people want, and the others are ways to do the same",
+      "instead": "split-button",
+      "why": "one button is seen, and the rare ways are in its menu"
+     },
+     {
+      "say": "it is one action that cannot be taken back",
+      "instead": "danger",
+      "why": "it has a form and a place of its own, so nobody presses it by habit"
+     },
+     {
+      "say": "the buttons end a dialog",
+      "instead": "dialog",
+      "why": "it has its own foot for them, and closes with them"
+     },
+     {
+      "say": "each button goes to another page",
+      "instead": "link",
+      "why": "a page can be opened in a new window, and a button cannot"
+     }
+    ],
+    "app_gives": [
+     "a name that says what it is about: \"Your answer to order 1042\"",
+     "the main one first. It then stands at the left, and on top on a phone",
+     "aria-busy=\"true\" on the button that was pressed, from the press until the answer is there. That one word is what makes the others wait",
+     "aria-busy=\"false\" when it is done or has failed, and words for a failure beside the thing",
+     "data-upright, when the group stands in a narrow column at the side and must not change its form",
+     "type=\"button\" on each that does not send the form"
+    ],
+    "words": [
+     "one to three words, and a verb first: \"Send back\"",
+     "words of about the same length: all buttons get the width of the longest one",
+     "no \"Yes\" and \"No\": \"Approve\" and \"Decline\" can be read alone"
+    ],
+    "examples": [
+     {
+      "name": "an answer to an order",
+      "good": true,
+      "markup": "button-group.answer.html",
+      "why": "a press takes a second, the others wait for it, and the words under it say what became of the order"
+     },
+     {
+      "name": "a choice made of buttons",
+      "good": false,
+      "markup": "button-group.bad-choice.html",
+      "why": "one of the three stays pressed, but nobody hears that it is one of three. That is a choice"
+     }
+    ],
+    "access": [
+     "a screen reader says the name of the group before the first button",
+     "while one is busy the others are heard as off and keep their place, so the focus is never lost",
+     "under each other the way of the keyboard is the same as side by side",
+     "in a large type the buttons go under each other sooner, and no word is cut"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "before the script runs the buttons stand in one line, also where there is no room",
+     "when only a neighbour in the same line gets smaller, the group does not hear of the new room: call sync(group) after it",
+     "it does not say aloud that something is on its way: put `waiting` or a line with role=\"status\" beside it",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "button",
+     "choice",
+     "toolbar",
+     "split-button"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "f38344f6",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "an answer to an order",
+     "good": true,
+     "page": "try/button-group.answer.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/button-group.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"button-group\"] { gap: 1px; }\n[data-el=\"button\"] { min-height: 44px; padding: 0 16px; }\n</style>\n\n<p>Order 1042, Mill Bakery: 40 loaves for tomorrow</p>\n<div data-part=\"button-group\" data-el=\"button-group\" aria-label=\"Your answer to order 1042\">\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"approved\">Approve</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"sent back\">Send back</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"declined\">Decline</button>\n</div>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/button-group.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst said = document.querySelector('[role=\"status\"]');\n// your server answers here\nconst save = () => new Promise(done => setTimeout(done, 1500));\ndocument.querySelector('[data-part=\"button-group\"]').addEventListener('click', async e => {\n  const button = e.target.closest('button');\n  if (!button) return;\n  // this one word makes the others wait\n  button.setAttribute('aria-busy', 'true');\n  said.textContent = 'One moment';\n  try { await save(); said.textContent = `Order 1042 is ${button.value}`; } catch { said.textContent = 'That did not work. Press it again'; }\n  button.setAttribute('aria-busy', 'false');\n});\n</script>"
+    },
+    {
+     "name": "a choice made of buttons",
+     "good": false,
+     "page": "try/button-group.bad-choice.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/button-group.css\">\n<style>button { min-height: 44px; padding: 0 16px; } button[aria-pressed=\"true\"] { font-weight: bold; }</style>\n<div data-part=\"button-group\" data-el=\"button-group\" aria-label=\"Show\"><button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"true\">Day</button><button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"false\">Week</button><button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"false\">Month</button></div>\n<script type=\"module\">\n  import \"./lib/button.js\";\n  import \"./lib/button-group.js\";\n  import { mount } from \"./lib/core.js\";\n  mount(document);\n  // the page puts the others off by hand: `choice` does it, says \"one of three\", and keeps the value for a form\n  const all = [...document.querySelectorAll(\"button\")];\n  for (const one of all) one.addEventListener(\"click\", () => all.forEach(o => o.setAttribute(\"aria-pressed\", o === one)));\n</script>"
+    }
+   ],
+   "markup": "<div data-part=\"button-group\" data-el=\"button-group\" id=\"answer\" aria-label=\"Your answer\"><button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"yes\">Approve</button><button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"back\">Send back</button><button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"no\">Decline</button></div>"
   },
   {
    "part": "copy",
@@ -1058,8 +1247,8 @@
      },
      {
       "say": "there are more than about twelve, or a person looks for a command by typing",
-      "instead": "none",
-      "why": "the library has no list of commands that one searches"
+      "instead": "commands",
+      "why": "a few letters find it among all of them, with no mouse"
      }
     ],
     "app_gives": [
@@ -1107,11 +1296,13 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "product-menu",
      "popover",
      "button",
      "toolbar",
      "right-click",
-     "split-button"
+     "split-button",
+     "commands"
     ],
     "status": {
      "state": "progress",
@@ -1666,6 +1857,7 @@
     ],
     "related": [
      "button",
+     "button-group",
      "menu",
      "tooltip",
      "choice",
@@ -2333,11 +2525,13 @@
      "no person has tested it with a screen reader, and this component needs it most"
     ],
     "related": [
+     "pick-in-levels",
      "multiselect",
      "select",
      "field",
      "search",
-     "form"
+     "form",
+     "commands"
     ],
     "status": {
      "state": "progress",
@@ -2569,6 +2763,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "time-field",
      "field",
      "form",
      "range-slider",
@@ -3486,7 +3681,8 @@
      "form",
      "help-button",
      "field-extras",
-     "number-field"
+     "number-field",
+     "time-field"
     ],
     "status": {
      "state": "done",
@@ -4026,8 +4222,8 @@
      },
      {
       "say": "a person looks for a command, as in a menu",
-      "instead": "none",
-      "why": "a row says where a thing is. The library has no list of commands that one searches; a few of them behind a button are a menu"
+      "instead": "commands",
+      "why": "a row says where a thing is, and a command does something"
      },
      {
       "say": "one of the found things becomes the value of a form",
@@ -5178,6 +5374,231 @@
    "markup": "<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"boxes\">Boxes</label>\n<div data-part=\"number-field\" data-el=\"number-field\">\n<input data-el=\"input\" id=\"boxes\" name=\"boxes\" type=\"number\" min=\"1\" max=\"12\" required value=\"3\" autocomplete=\"off\">\n<button type=\"button\" data-el=\"less\" tabindex=\"-1\" aria-label=\"One box less\"></button>\n<button type=\"button\" data-el=\"more\" tabindex=\"-1\" aria-label=\"One box more\"></button>\n</div>\n<p data-el=\"hint\">1 to 12</p>\n<p data-el=\"error\" hidden>Write a whole number, 1 to 12</p>\n</div>\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"load\">Weight of one in kilograms</label>\n<div data-part=\"number-field\" data-el=\"number-field\">\n<input data-el=\"input\" id=\"load\" name=\"load\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"0.1\" data-by=\"0.5\" value=\"2.5\" autocomplete=\"off\">\n<button type=\"button\" data-el=\"less\" tabindex=\"-1\" aria-label=\"Half a kilogram less\"></button>\n<button type=\"button\" data-el=\"more\" tabindex=\"-1\" aria-label=\"Half a kilogram more\"></button>\n</div>\n</div>"
   },
   {
+   "part": "pick-in-levels",
+   "group": "inputs",
+   "page": "parts/pick-in-levels.md",
+   "take": [
+    "pick-in-levels",
+    "field"
+   ],
+   "files": [
+    "core.js",
+    "entry.js",
+    "field.js",
+    "hang.js",
+    "letters.js",
+    "pick-in-levels.js",
+    "lib.css",
+    "hang.css",
+    "pick-in-levels.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "pick-in-levels",
+    "group": "inputs",
+    "source": "The line \"Pick from a tree or in levels\" of docs/plans/ar-17/README.md, and the patterns tree view and combobox of WAI-ARIA. No app has it yet",
+    "elements": {
+     "field": "the part `field` round it: its label, its hint and its error, with all of its contract. The for of the label is the id of the input",
+     "pick-in-levels": "any element in the field, round the input, the button and the box; it is the part",
+     "input": "in it: a native text input with a name. Its value is that of the option that is taken. Nobody sees it, and a focus that comes to it goes on to the button",
+     "opener": "a native button with type=\"button\". The library ties it to the box",
+     "empty": "in the opener: the words while nothing is chosen",
+     "way": "in the opener: an empty element for the names of the levels above",
+     "last": "in the opener: an empty element for the name of what is taken. For a value whose level is not in the page yet, the app writes the words of way and last",
+     "box": "a native popover (the attribute popover) in the part",
+     "back": "first in the box: a native button with type=\"button\", for a box with room for one level",
+     "up": "in back: an element for the name of the branch whose level one sees",
+     "list": "in the box: what holds all levels. It takes the name of the label, or its own aria-label",
+     "level": "in the list, one for each branch, with data-of=\"<value of that branch>\"; the first one has no data-of. An empty one says that its options come later",
+     "head": "optional, first in a level: what stands in it, such as \"Town\". It names the level",
+     "option": "in a level: a native button with type=\"button\" and a value that no other option of the part has. With a level of its own it is a branch, with none it is an end. aria-disabled=\"true\" on one that cannot be taken",
+     "said": "optional, after the list: the place of the two lines below. It is heard when they change",
+     "wait": "in it: the words while a level is on its way",
+     "fault": "in it: the words when nothing came"
+    },
+    "takes": {
+     "--level-wide": "a CSS property on the list: how wide a level is, a number of px with no unit. 220 when it is missing",
+     "--level-high": "a CSS property on the list: how high a level is at the most, and then it scrolls. 20em when it is missing",
+     "data-levels": "how many levels there can be, when the app brings them later. Else the library counts those that are there",
+     "data-between": "what stands after each name of the way. A comma when it is missing",
+     "data-side, data-from": "on the box: as in `popover`"
+    },
+    "layout": "pick-in-levels.css: the levels side by side, or one alone, and each scrolls by itself. hang.css: the place of the box",
+    "states": {
+     "rest": "",
+     "hover": ":hover, of each control",
+     "focus": ":focus-visible, of each control",
+     "pressed": ":active, of a button",
+     "closed": "box:not(:popover-open)",
+     "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+     "opening": "@starting-style",
+     "closing": "transition-behavior: allow-discrete",
+     "empty": "no value: the element empty has no hidden",
+     "not valid": "opener[aria-invalid=\"true\"]",
+     "disabled": "opener[aria-disabled=\"true\"]: the input is off or read only, or its fieldset is off",
+     "branch open": "option[aria-expanded=\"true\"]: one sees its level",
+     "chosen": "option[aria-selected=\"true\"]: the value of the input",
+     "holds the chosen": "option[data-holds]: a branch on the way to it",
+     "off": "option[aria-disabled=\"true\"]",
+     "one level": "box[data-one]: no room for all levels side by side",
+     "on its way": "level[aria-busy=\"true\"], and wait has no hidden",
+     "did not come": "level[aria-busy=\"false\"], and fault has no hidden",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "events": {
+     "partchange": "{value, way, item}, before a new value is written: way has the values of the branches above it. preventDefault() leaves the field as it is. {into, way, item}, before a branch opens or one goes back: into is the value of the branch, \"\" for the first level; preventDefault() leaves the levels as they are. For an empty level the app brings the options, and can give its promise in detail.until: when it ends and nothing came, the words of fault show, and until then the app is not asked again. With no promise it is asked each time that a person opens the empty level. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+     "input, change": "native, and the same two after an option was taken",
+     "sync(part)": "the app calls it after it writes value or readOnly in code"
+    },
+    "keys": {
+     "Tab": "native: one stop for the field. In the box one stop for all options, and one for back where it is there; when the focus leaves the box, it closes",
+     "Enter, Space": "on the button: opens the box, with the focus on what is taken, or on the first one. On a branch: opens its level and goes in. On an end: takes it, and the box closes",
+     "ArrowDown, ArrowUp": "on the button: opens the box. In a level: the next option, or the one before; at the ends it stops",
+     "ArrowRight": "on a branch: opens its level and goes in. From right to left it is ArrowLeft",
+     "ArrowLeft": "back to the branch that it is under, and its level closes. From right to left it is ArrowRight",
+     "Home, End": "the first and the last option of the level",
+     "a letter": "the next option of the level that begins with it; letters that come soon after each other are one word",
+     "Escape": "closes the box, and the value stays as it was. The focus goes back to the button"
+    },
+    "rule": "only an end can be taken. For \"all of Porto\" the app writes an option with these words, first in the level of Porto. The value is that of the native input: it goes with the form under its name, and a reset brings the first one back. When the box opens, the levels on the way to the value are open. A branch that opens closes the one that was open beside it. Whether there is room for the levels is asked for all that there can be, so nothing changes its place on the way. A key that is held presses one time",
+    "sets": [
+     "value on the input, after an option was taken",
+     "tabindex, aria-hidden and autocomplete on the input",
+     "the words of way, last and up, and hidden on empty, back, wait, fault, the levels and a list with nothing to see",
+     "role combobox, popovertarget, aria-haspopup, aria-controls, aria-expanded, aria-labelledby, aria-required, aria-invalid, aria-describedby and aria-disabled on the opener",
+     "role tree and aria-labelledby on the list; role group, tabindex, aria-busy and aria-labelledby on the levels",
+     "role treeitem, aria-level, aria-expanded, aria-owns, aria-selected, data-holds and tabindex on the options; autofocus on one, while the box opens",
+     "role status on said",
+     "data-one on the box, and what hang.js sets on it: left, top, data-hangs"
+    ],
+    "controlled": "with data-controlled on the part the app writes all of these but tabindex and autofocus: which levels show, aria-expanded on the branches that are open, the value and the words. The library sends partchange, and moves the focus into the last level that shows in the next picture",
+    "front_draws": [
+     "what `field` asks for, at the opener",
+     "a sign on the opener that says that it opens",
+     "a sign on each branch, so that it is told from an end",
+     "the open branch, the chosen end and the branch that holds it, each in more than its colour",
+     "a ground under head: options scroll under it",
+     "a line or a gap between two levels",
+     "a focus mark with 3:1 against the ground",
+     "options of 44 px or more in height, 24 or more when dense",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "makes a node",
+     "opens a level because the mouse is over a branch",
+     "takes a branch",
+     "looks for words in all levels: `combobox` does it"
+    ]
+   },
+   "guide": {
+    "part": "pick-in-levels",
+    "is": "One thing that stands under others, such as a street in a town in a country: a person goes in level by level.",
+    "use_when": [
+     {
+      "say": "a person knows the way to the thing better than its name: country, town, street",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Pick in levels\": country, city, street"
+     },
+     {
+      "say": "the levels are large, and each one comes from the server when it is asked for",
+      "seen": "docs/plans/ar-17/README.md, the line \"Pick from a tree or in levels\": picks one or more things from a tree, in a drop-down or level by level in columns"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "a person knows the name and can type it",
+      "instead": "combobox",
+      "why": "three letters are quicker than three levels"
+     },
+     {
+      "say": "all of it is one short list",
+      "instead": "select",
+      "why": "with one level there is no way to go"
+     },
+     {
+      "say": "the tree stays on the page, and one works with what is chosen",
+      "instead": "tree",
+      "why": "it is always open, and one sees more branches at a time"
+     },
+     {
+      "say": "many things are chosen",
+      "instead": "multiselect",
+      "why": "here the box closes with the first one"
+     }
+    ],
+    "app_gives": [
+     "a value for each option that no other one has: \"lis\" for the town, and not \"1\" in each level",
+     "an empty level under each branch whose options come later, and its promise in detail.until, so the part can say that nothing came",
+     "data-levels when the levels come later: the part cannot know how deep it will be",
+     "the words of way and last for a value whose level is not in the page yet",
+     "an option \"All of Porto\" where the whole branch can be taken",
+     "a check on the server that the value is one of yours"
+    ],
+    "words": [
+     "the label names what one takes in the end: \"Street\", and not \"Place\"",
+     "the head of a level says what stands in it: \"Town\"",
+     "the words while nothing is chosen say what to do: \"Choose a street\"",
+     "the way back says from where: \"Back from Porto\""
+    ],
+    "examples": [
+     {
+      "name": "a team whose names come later",
+      "good": true,
+      "markup": "pick-in-levels.team.html",
+      "why": "the second level is asked for when it is opened, and a person hears that it is on its way"
+     },
+     {
+      "name": "four colours in two levels",
+      "good": false,
+      "markup": "pick-in-levels.bad-short.html",
+      "why": "four words fit in one list, and one press is enough. Here it takes three, and nobody sees blue before dark is open"
+     }
+    ],
+    "access": [
+     "the field is heard as a combobox with its name, and what is chosen with all of the way",
+     "the box is heard as a tree: each option says its level, and if it is open, closed or chosen",
+     "the whole of it goes by key, and the focus is back on the button when the box closes",
+     "an option that is off can be reached and is heard as off",
+     "on a phone there is one level at a time, with a button for the way back"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "one thing alone is taken, and only an end",
+     "no search in all levels: a letter looks in the level that one is in",
+     "with some thousand options in the page each step reads all of them again, and that was not measured. Let the levels come when they are asked for",
+     "with no script the button opens nothing, and nobody sees the input",
+     "Right opens a branch and goes in at once. In the pattern of the W3C that is two presses",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "tree",
+     "combobox",
+     "select",
+     "field",
+     "menu"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "196c249c",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "a team whose names come later",
+     "good": true,
+     "page": "try/pick-in-levels.team.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/pick-in-levels.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"field\"] { max-width: 420px; }\n[data-el=\"opener\"], [data-el=\"option\"], [data-el=\"back\"] { min-height: 44px; }\n[data-el=\"option\"], [data-el=\"back\"] { padding: 0 12px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"option\"][aria-expanded]::after { content: \" \\203A\"; }\n:is([data-el=\"option\"][aria-expanded=\"true\"], [data-el=\"option\"][aria-selected=\"true\"], [data-holds]) { border-color: currentColor; }\n[data-el=\"option\"][aria-disabled=\"true\"] { opacity: .6; }\n[data-el=\"head\"] { padding: 8px 12px; background: Canvas; }\n</style>\n\n<form>\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"team\">Team</label>\n<div data-part=\"pick-in-levels\" data-el=\"pick-in-levels\" data-levels=\"2\">\n<input data-el=\"input\" id=\"team\" name=\"team\" type=\"text\" required>\n<button type=\"button\" data-el=\"opener\"><span data-el=\"empty\">Choose a team</span><span data-el=\"way\"></span> <span data-el=\"last\"></span></button>\n<div data-el=\"box\" popover>\n<button type=\"button\" data-el=\"back\" hidden>Back from <span data-el=\"up\"></span></button>\n<div data-el=\"list\">\n<div data-el=\"level\"><p data-el=\"head\">Department</p><button type=\"button\" data-el=\"option\" value=\"sales\">Sales</button><button type=\"button\" data-el=\"option\" value=\"store\">Store</button></div>\n<div data-el=\"level\" data-of=\"sales\" hidden><p data-el=\"head\">Team</p></div>\n<div data-el=\"level\" data-of=\"store\" hidden><p data-el=\"head\">Team</p></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>One moment</p><p data-el=\"fault\" hidden>They did not come. Go back and open it again</p></div>\n</div>\n</div>\n<p data-el=\"hint\">Who looks after this customer</p>\n<p data-el=\"error\" hidden>Choose a team</p>\n</div>\n<button>Save</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/pick-in-levels.js';\nimport { mount } from './lib/core.js';\n\n// your server knows the teams\nconst TEAMS = { sales: [['north', 'North'], ['south', 'South']], store: [['day', 'Day'], ['night', 'Night']] };\nconst ask = of => new Promise(done => setTimeout(() => done(TEAMS[of]), 600));\ndocument.addEventListener('partchange', e => {\n  const { into, item } = e.detail;\n  if (!into) return;\n  const level = document.querySelector(`[data-el=\"level\"][data-of=\"${into}\"]`);\n  if (level.querySelector('button')) return;\n  // with this the part knows when it is over, also when nothing came\n  e.detail.until = ask(into).then(teams => level.insertAdjacentHTML('beforeend', teams.map(([value, name]) => `<button type=\"button\" data-el=\"option\" value=\"${value}\">${name}</button>`).join('')));\n});\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  document.querySelector('form + [role=\"status\"]').textContent = `Saved: ${new FormData(e.target).get('team')}`;\n});\n</script>"
+    },
+    {
+     "name": "four colours in two levels",
+     "good": false,
+     "page": "try/pick-in-levels.bad-short.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/pick-in-levels.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"field\"] { max-width: 420px; }\n[data-el=\"opener\"], [data-el=\"option\"], [data-el=\"back\"] { min-height: 44px; }\n[data-el=\"option\"], [data-el=\"back\"] { padding: 0 12px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"option\"][aria-expanded]::after { content: \" \\203A\"; }\n:is([data-el=\"option\"][aria-expanded=\"true\"], [data-el=\"option\"][aria-selected=\"true\"], [data-holds]) { border-color: currentColor; }\n[data-el=\"option\"][aria-disabled=\"true\"] { opacity: .6; }\n[data-el=\"head\"] { padding: 8px 12px; background: Canvas; }\n</style>\n\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"colour\">Colour</label>\n<div data-part=\"pick-in-levels\" data-el=\"pick-in-levels\">\n<input data-el=\"input\" id=\"colour\" name=\"colour\" type=\"text\" required>\n<button type=\"button\" data-el=\"opener\"><span data-el=\"empty\">Choose a colour</span><span data-el=\"way\"></span> <span data-el=\"last\"></span></button>\n<div data-el=\"box\" popover>\n<button type=\"button\" data-el=\"back\" hidden>Back from <span data-el=\"up\"></span></button>\n<div data-el=\"list\">\n<div data-el=\"level\"><p data-el=\"head\">Colour</p><button type=\"button\" data-el=\"option\" value=\"dark\">Dark</button><button type=\"button\" data-el=\"option\" value=\"light\">Light</button></div><div data-el=\"level\" data-of=\"dark\" hidden><p data-el=\"head\">Colour</p><button type=\"button\" data-el=\"option\" value=\"black\">Black</button><button type=\"button\" data-el=\"option\" value=\"blue\">Blue</button></div><div data-el=\"level\" data-of=\"light\" hidden><p data-el=\"head\">Colour</p><button type=\"button\" data-el=\"option\" value=\"white\">White</button></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>One moment</p><p data-el=\"fault\" hidden>They did not come. Go back and open it again</p></div>\n</div>\n</div>\n<p data-el=\"error\" hidden>Choose a colour</p>\n</div>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/pick-in-levels.js';\nimport { mount } from './lib/core.js';\nmount(document);\n</script>"
+    }
+   ],
+   "markup": "<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"street\">Street</label>\n<div data-part=\"pick-in-levels\" data-el=\"pick-in-levels\">\n<input data-el=\"input\" id=\"street\" name=\"street\" type=\"text\" value=\"flores\" required>\n<button type=\"button\" data-el=\"opener\"><span data-el=\"empty\" hidden>Choose a street</span><span data-el=\"way\">Portugal, Porto,</span> <span data-el=\"last\">Rua das Flores</span></button>\n<div data-el=\"box\" popover>\n<button type=\"button\" data-el=\"back\" hidden>Back from <span data-el=\"up\">Porto</span></button>\n<div data-el=\"list\">\n<div data-el=\"level\"><p data-el=\"head\">Country</p><button type=\"button\" data-el=\"option\" value=\"pt\">Portugal</button><button type=\"button\" data-el=\"option\" value=\"es\">Spain</button><button type=\"button\" data-el=\"option\" value=\"fr\">France</button></div>\n<div data-el=\"level\" data-of=\"pt\"><p data-el=\"head\">Town</p><button type=\"button\" data-el=\"option\" value=\"lis\">Lisbon</button><button type=\"button\" data-el=\"option\" value=\"opo\">Porto</button><button type=\"button\" data-el=\"option\" value=\"bga\">Braga</button></div>\n<div data-el=\"level\" data-of=\"es\" hidden><p data-el=\"head\">Town</p><button type=\"button\" data-el=\"option\" value=\"mad\">Madrid</button><button type=\"button\" data-el=\"option\" value=\"sev\">Seville</button></div>\n<div data-el=\"level\" data-of=\"fr\" hidden><p data-el=\"head\">Town</p><button type=\"button\" data-el=\"option\" value=\"par\">Paris</button></div>\n<div data-el=\"level\" data-of=\"lis\" hidden><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"augusta\">Rua Augusta</button><button type=\"button\" data-el=\"option\" value=\"prata\">Rua da Prata</button></div>\n<div data-el=\"level\" data-of=\"opo\"><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"almada\">Rua do Almada</button><button type=\"button\" data-el=\"option\" value=\"flores\">Rua das Flores</button><button type=\"button\" data-el=\"option\" value=\"miragaia\" aria-disabled=\"true\">Rua de Miragaia</button><button type=\"button\" data-el=\"option\" value=\"santa-catarina\">Rua de Santa Catarina</button></div>\n<div data-el=\"level\" data-of=\"bga\" hidden><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"souto\">Rua do Souto</button></div>\n<div data-el=\"level\" data-of=\"mad\" hidden><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"alcala\">Calle de Alcalá</button><button type=\"button\" data-el=\"option\" value=\"mayor\">Calle Mayor</button></div>\n<div data-el=\"level\" data-of=\"sev\" hidden><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"sierpes\">Calle Sierpes</button></div>\n<div data-el=\"level\" data-of=\"par\" hidden><p data-el=\"head\">Street</p><button type=\"button\" data-el=\"option\" value=\"rivoli\">Rue de Rivoli</button></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>One moment</p><p data-el=\"fault\" hidden>They did not come. Go back and open it again</p></div>\n</div>\n</div>\n<p data-el=\"hint\">Where we come to fetch it</p>\n<p data-el=\"error\" hidden>Choose a street</p>\n</div>"
+  },
+  {
    "part": "queued-switch",
    "group": "inputs",
    "page": "parts/queued-switch.md",
@@ -5834,7 +6255,8 @@
      "field",
      "select",
      "row",
-     "table-bar"
+     "table-bar",
+     "commands"
     ],
     "status": {
      "state": "done",
@@ -6972,6 +7394,215 @@
    "markup": "<button type=\"button\" data-part=\"theme\" data-el=\"theme\" aria-label=\"Switch theme\"><i data-el=\"sun\" aria-hidden=\"true\"></i><i data-el=\"moon\" aria-hidden=\"true\"></i></button>"
   },
   {
+   "part": "time-field",
+   "group": "inputs",
+   "page": "parts/time-field.md",
+   "take": [
+    "time-field",
+    "field"
+   ],
+   "files": [
+    "core.js",
+    "entry.js",
+    "field.js",
+    "hang.js",
+    "letters.js",
+    "time-field.js",
+    "lib.css",
+    "hang.css",
+    "time-field.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "time-field",
+    "group": "inputs",
+    "source": "The line \"Time\" of docs/plans/ar-17/README.md, and the pattern listbox of WAI-ARIA. No app has it yet",
+    "elements": {
+     "field": "the part `field` round it: its label, its hint and its error, with all of its contract",
+     "time-field": "any element in the field, round the input, the button and the box; it is the part",
+     "input": "in it: a native input with type=\"time\". min, max, step and required as in any such input; a step under 60 asks for seconds too. The browser counts the steps from min, or with no min from the first value",
+     "opener": "a native button with type=\"button\" and a name. The library ties it to the box",
+     "box": "a native popover (the attribute popover) in the part",
+     "list": "in the box: what holds the times. It takes the name of the label, or its own aria-label",
+     "option": "in the list: a native button with type=\"button\", one for each time that the app offers, from early to late. Its value is the time as \"14:30\". With no words the library writes them in the language of the browser: \"14:30\" or \"2:30 PM\". aria-disabled=\"true\" on one that is taken"
+    },
+    "takes": {
+     "--times": "a CSS property on the list: how many times stand in a line. 4 when it is missing; 2 or 4 keep the full hours under each other",
+     "data-from=\"end\"": "on the box, with data-side: as in `popover`"
+    },
+    "layout": "time-field.css: the input takes the room that the button leaves, and the times stand in lines of four. hang.css: the place of the box; with more times than room it scrolls",
+    "states": {
+     "rest": "",
+     "hover": ":hover, of each control",
+     "focus": ":focus-visible, of each control",
+     "pressed": ":active, of a button",
+     "closed": "box:not(:popover-open)",
+     "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+     "opening": "@starting-style",
+     "closing": "transition-behavior: allow-discrete",
+     "empty": "an input with no value",
+     "not valid": "input[aria-invalid=\"true\"]",
+     "disabled": "input:disabled; the opener has aria-disabled",
+     "read only": "input:read-only; the opener has aria-disabled",
+     "chosen": "option[aria-selected=\"true\"]: the time of the input",
+     "off": "option[aria-disabled=\"true\"]: taken, or not allowed by min, max and step",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "order": {
+     "input, opener": "as one reads: the button is after the time"
+    },
+    "events": {
+     "partchange": "{value}, the time as \"14:30\", before the box writes it. preventDefault() leaves the field as it is. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
+     "input, change": "native, and the same two after a time was taken from the box",
+     "sync(part)": "the app calls it after it writes value, min, max, step or readOnly in code"
+    },
+    "keys": {
+     "Tab": "native: through the hour and the minutes of the input, and to the button. In the box one stop; when the focus leaves the box, it closes",
+     "Enter, Space": "on the button: opens the box, with the focus on the time of the input, on the last one before it, or on the first that is free. On a time: takes it, and the box closes",
+     "Space, F4, Alt+ArrowDown": "in the input: opens the box, where the browser would open its own",
+     "ArrowRight, ArrowLeft": "in the box: the next time, or the one before; from right to left they change places",
+     "ArrowDown, ArrowUp": "in the box: a line down or up; at the ends it stops",
+     "Home, End": "in the box: the first and the last time",
+     "a digit": "in the box: the next time that begins with it; digits that come soon after each other are one word. \"9\" finds 09:00 too",
+     "Escape": "closes the box, and the time stays as it was. The focus goes back to the button, or to the input when a key in it opened the box"
+    },
+    "rule": "the value is that of the native input: it goes with the form under its name, a reset brings the first one back, and what a person types is judged and never changed. So a time that is not in the box can be typed, when min, max and step allow it. The box offers nothing that the input would refuse. min later than max is a night: from 22:00 to 06:00. With no time in the box it does not open",
+    "sets": [
+     "value on the input, after a time was taken",
+     "the words of an option that has none",
+     "role listbox and aria-labelledby on the list; role option, aria-selected, aria-disabled, data-out and tabindex on the options",
+     "autofocus on one option, while the box opens",
+     "popovertarget, aria-haspopup, aria-expanded and aria-disabled on the opener",
+     "what hang.js sets on the box: left, top, data-hangs"
+    ],
+    "controlled": "with data-controlled on the part the app writes the value, the words, the roles, aria-selected, aria-disabled and aria-expanded, and ties the button to the box. The library sends partchange, moves the focus and writes tabindex",
+    "front_draws": [
+     "what `field` asks for",
+     "a sign on the button",
+     "the chosen time in more than its colour",
+     "a time that is off, told from the others with no colour too",
+     "a focus mark with 3:1 against the ground, also on the chosen time",
+     "times of 44 px or more in height, 24 or more when dense",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "makes a node",
+     "changes or rounds a time that a person typed",
+     "chooses between 12 and 24 hours: the browser of the person does",
+     "knows which times are free",
+     "knows a time zone: write it in the hint"
+    ]
+   },
+   "guide": {
+    "part": "time-field",
+    "is": "A time of the day: typed as in any field, or taken with one press from the times that are free.",
+    "use_when": [
+     {
+      "say": "a person books a time, and only some times are offered: a pick-up, a visit, a call",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Time\": in our own look"
+     },
+     {
+      "say": "the times come in steps, such as each half hour, and typing them is slower than a press",
+      "seen": "docs/plans/ar-17/README.md, the line \"Time\": takes a time of day, typed or picked, with a step such as 30 minutes"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "each minute is as likely as the next one: when a train left, when a pain began",
+      "instead": "field",
+      "why": "the native time input alone is enough, and a list of 1,440 times helps nobody"
+     },
+     {
+      "say": "it is how long something takes",
+      "instead": "number-field",
+      "why": "45 minutes is a number and not a time of the day"
+     },
+     {
+      "say": "a day must be chosen, and not a time",
+      "instead": "native:input[type=date]",
+      "why": "a time has no day"
+     },
+     {
+      "say": "there are two or three times to choose from",
+      "instead": "choice",
+      "why": "all of them are seen, and one press is enough"
+     },
+     {
+      "say": "a first and a last day belong together",
+      "instead": "date-range",
+      "why": "it holds the last one behind the first one"
+     }
+    ],
+    "app_gives": [
+     "the times, as buttons with a value. Leave out what is never offered, and mark with aria-disabled=\"true\" what is taken: a person then sees that it exists, and tries another day",
+     "min, max and step on the input: they hold for what is typed. The box follows them by itself",
+     "new times when the day changes: write the buttons again, also while the box is open",
+     "a setCustomValidity() for a taken time that somebody types. The library does not know that it is taken",
+     "a check on the server: two people can take the same time in the same minute"
+    ],
+    "words": [
+     "the label says what happens then: \"Pick-up\", and not \"Time\"",
+     "the hint says from when to when, and the time zone when people are in more than one: \"We are open from 8:00 to 17:00, in Lisbon\"",
+     "the error says which times are right, and not \"Not valid\"",
+     "leave the buttons empty, and they are written in the language of the browser, as the field mostly is. Your own words stay as you write them"
+    ],
+    "examples": [
+     {
+      "name": "a pick-up on two days",
+      "good": true,
+      "markup": "time-field.pick-up.html",
+      "why": "the day changes which times are free, the taken ones are still seen, and a taken one that is typed is refused with words"
+     },
+     {
+      "name": "each minute of an hour",
+      "good": false,
+      "markup": "time-field.bad-minutes.html",
+      "why": "sixty times in the box: typing is quicker, and one has to look for a minute among all the others"
+     }
+    ],
+    "access": [
+     "the input is native: a phone shows its own wheel, and a screen reader says the hour and the minutes apart",
+     "the box is heard as a list with the name of the field, and each time says if it is chosen or off",
+     "a taken time can be reached by key, and does nothing when it is pressed",
+     "after a time is taken the focus is where it was before the box opened"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "the browser draws its field in 12 or 24 hours by its own settings, and a page cannot read them or change them. The times in the box go by the language of the browser. On a computer where the two are not the same, the box can say 14:30 and the field 2:30 PM",
+     "no time zone, and no change of summer time: the value is what one sees on a clock",
+     "the arrows go in lines and in steps, which a screen reader does not say",
+     "with no script the input works alone, and the button opens nothing",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "field",
+     "date-range",
+     "number-field",
+     "choice"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "f38344f6",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "a pick-up on two days",
+     "good": true,
+     "page": "try/time-field.pick-up.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/time-field.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"field\"] { max-width: 320px; }\n[data-el=\"input\"], [data-el=\"opener\"], [data-el=\"option\"] { min-height: 44px; }\n[data-el=\"opener\"] { width: 44px; }\n[data-el=\"option\"] { padding: 0 10px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"option\"][aria-selected=\"true\"] { border-color: currentColor; }\n[data-el=\"option\"][aria-disabled=\"true\"] { text-decoration: line-through; opacity: .6; }\n</style>\n\n<form>\n<p><label>Day <select id=\"day\"><option value=\"mon\">Monday</option><option value=\"tue\">Tuesday</option></select></label></p>\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"time\">Pick-up</label>\n<div data-part=\"time-field\" data-el=\"time-field\">\n<input data-el=\"input\" id=\"time\" name=\"time\" type=\"time\" min=\"08:00\" max=\"12:00\" required>\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the free times\">&#9662;</button>\n<div data-el=\"box\" popover data-from=\"end\"><div data-el=\"list\"></div></div>\n</div>\n<p data-el=\"hint\">The bakery is open from 8:00 to 12:00</p>\n<p data-el=\"error\" hidden>Choose a free time from 8:00 to 12:00</p>\n</div>\n<button>Book it</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/time-field.js';\nimport { mount } from './lib/core.js';\n\nconst day = document.getElementById('day'), time = document.getElementById('time');\n// your server says which ones are taken\nconst TIMES = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30'], TAKEN = { mon: ['08:30', '10:00'], tue: ['08:00', '09:00', '11:30'] };\nconst rule = () => time.setCustomValidity(TAKEN[day.value].includes(time.value) ? 'Somebody has this time' : '');\nfunction offer() {\n  document.querySelector('[data-el=\"list\"]').innerHTML = TIMES.map(value => `<button type=\"button\" data-el=\"option\" value=\"${value}\"${TAKEN[day.value].includes(value) ? ' aria-disabled=\"true\"' : ''}></button>`).join('');\n  rule();\n}\n// and the field looks again: the same time can be free on the other day\nday.addEventListener('change', () => { offer(); time.dispatchEvent(new Event('input', { bubbles: true })); });\n// on the way down: the rule is there before the field looks at it\ntime.addEventListener('input', rule, true);\noffer();\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  document.querySelector('form + [role=\"status\"]').textContent = `Booked: ${day.selectedOptions[0].text}, ${time.value}`;\n});\n</script>"
+    },
+    {
+     "name": "each minute of an hour",
+     "good": false,
+     "page": "try/time-field.bad-minutes.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/time-field.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"field\"] { max-width: 320px; }\n[data-el=\"input\"], [data-el=\"opener\"], [data-el=\"option\"] { min-height: 44px; }\n[data-el=\"opener\"] { width: 44px; }\n[data-el=\"option\"] { padding: 0 10px; border: 1px solid transparent; background: none; color: inherit; }\n[data-el=\"option\"][aria-selected=\"true\"] { border-color: currentColor; }\n[data-el=\"option\"][aria-disabled=\"true\"] { text-decoration: line-through; opacity: .6; }\n</style>\n\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"left\">The train left</label>\n<div data-part=\"time-field\" data-el=\"time-field\">\n<input data-el=\"input\" id=\"left\" type=\"time\">\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the times\">&#9662;</button>\n<div data-el=\"box\" popover><div data-el=\"list\"><button type=\"button\" data-el=\"option\" value=\"09:00\"></button><button type=\"button\" data-el=\"option\" value=\"09:01\"></button><button type=\"button\" data-el=\"option\" value=\"09:02\"></button><button type=\"button\" data-el=\"option\" value=\"09:03\"></button><button type=\"button\" data-el=\"option\" value=\"09:04\"></button><button type=\"button\" data-el=\"option\" value=\"09:05\"></button><button type=\"button\" data-el=\"option\" value=\"09:06\"></button><button type=\"button\" data-el=\"option\" value=\"09:07\"></button><button type=\"button\" data-el=\"option\" value=\"09:08\"></button><button type=\"button\" data-el=\"option\" value=\"09:09\"></button><button type=\"button\" data-el=\"option\" value=\"09:10\"></button><button type=\"button\" data-el=\"option\" value=\"09:11\"></button><button type=\"button\" data-el=\"option\" value=\"09:12\"></button><button type=\"button\" data-el=\"option\" value=\"09:13\"></button><button type=\"button\" data-el=\"option\" value=\"09:14\"></button><button type=\"button\" data-el=\"option\" value=\"09:15\"></button><button type=\"button\" data-el=\"option\" value=\"09:16\"></button><button type=\"button\" data-el=\"option\" value=\"09:17\"></button><button type=\"button\" data-el=\"option\" value=\"09:18\"></button><button type=\"button\" data-el=\"option\" value=\"09:19\"></button><button type=\"button\" data-el=\"option\" value=\"09:20\"></button><button type=\"button\" data-el=\"option\" value=\"09:21\"></button><button type=\"button\" data-el=\"option\" value=\"09:22\"></button><button type=\"button\" data-el=\"option\" value=\"09:23\"></button><button type=\"button\" data-el=\"option\" value=\"09:24\"></button><button type=\"button\" data-el=\"option\" value=\"09:25\"></button><button type=\"button\" data-el=\"option\" value=\"09:26\"></button><button type=\"button\" data-el=\"option\" value=\"09:27\"></button><button type=\"button\" data-el=\"option\" value=\"09:28\"></button><button type=\"button\" data-el=\"option\" value=\"09:29\"></button><button type=\"button\" data-el=\"option\" value=\"09:30\"></button><button type=\"button\" data-el=\"option\" value=\"09:31\"></button><button type=\"button\" data-el=\"option\" value=\"09:32\"></button><button type=\"button\" data-el=\"option\" value=\"09:33\"></button><button type=\"button\" data-el=\"option\" value=\"09:34\"></button><button type=\"button\" data-el=\"option\" value=\"09:35\"></button><button type=\"button\" data-el=\"option\" value=\"09:36\"></button><button type=\"button\" data-el=\"option\" value=\"09:37\"></button><button type=\"button\" data-el=\"option\" value=\"09:38\"></button><button type=\"button\" data-el=\"option\" value=\"09:39\"></button><button type=\"button\" data-el=\"option\" value=\"09:40\"></button><button type=\"button\" data-el=\"option\" value=\"09:41\"></button><button type=\"button\" data-el=\"option\" value=\"09:42\"></button><button type=\"button\" data-el=\"option\" value=\"09:43\"></button><button type=\"button\" data-el=\"option\" value=\"09:44\"></button><button type=\"button\" data-el=\"option\" value=\"09:45\"></button><button type=\"button\" data-el=\"option\" value=\"09:46\"></button><button type=\"button\" data-el=\"option\" value=\"09:47\"></button><button type=\"button\" data-el=\"option\" value=\"09:48\"></button><button type=\"button\" data-el=\"option\" value=\"09:49\"></button><button type=\"button\" data-el=\"option\" value=\"09:50\"></button><button type=\"button\" data-el=\"option\" value=\"09:51\"></button><button type=\"button\" data-el=\"option\" value=\"09:52\"></button><button type=\"button\" data-el=\"option\" value=\"09:53\"></button><button type=\"button\" data-el=\"option\" value=\"09:54\"></button><button type=\"button\" data-el=\"option\" value=\"09:55\"></button><button type=\"button\" data-el=\"option\" value=\"09:56\"></button><button type=\"button\" data-el=\"option\" value=\"09:57\"></button><button type=\"button\" data-el=\"option\" value=\"09:58\"></button><button type=\"button\" data-el=\"option\" value=\"09:59\"></button></div></div>\n</div>\n</div>\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/time-field.js';\nimport { mount } from './lib/core.js';\nmount(document);\n</script>"
+    }
+   ],
+   "markup": "<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"pick-up\">Pick-up</label>\n<div data-part=\"time-field\" data-el=\"time-field\">\n<input data-el=\"input\" id=\"pick-up\" name=\"pick-up\" type=\"time\" min=\"08:00\" max=\"17:00\" value=\"09:30\" required>\n<button type=\"button\" data-el=\"opener\" aria-label=\"Show the times\"></button>\n<div data-el=\"box\" popover data-from=\"end\">\n<div data-el=\"list\"><button type=\"button\" data-el=\"option\" value=\"08:00\">08:00</button><button type=\"button\" data-el=\"option\" value=\"08:30\">08:30</button><button type=\"button\" data-el=\"option\" value=\"09:00\">09:00</button><button type=\"button\" data-el=\"option\" value=\"09:30\">09:30</button><button type=\"button\" data-el=\"option\" value=\"10:00\">10:00</button><button type=\"button\" data-el=\"option\" value=\"10:30\" aria-disabled=\"true\">10:30</button><button type=\"button\" data-el=\"option\" value=\"11:00\">11:00</button><button type=\"button\" data-el=\"option\" value=\"11:30\">11:30</button><button type=\"button\" data-el=\"option\" value=\"12:00\">12:00</button><button type=\"button\" data-el=\"option\" value=\"12:30\">12:30</button><button type=\"button\" data-el=\"option\" value=\"13:00\">13:00</button><button type=\"button\" data-el=\"option\" value=\"13:30\">13:30</button><button type=\"button\" data-el=\"option\" value=\"14:00\">14:00</button><button type=\"button\" data-el=\"option\" value=\"14:30\">14:30</button><button type=\"button\" data-el=\"option\" value=\"15:00\">15:00</button><button type=\"button\" data-el=\"option\" value=\"15:30\">15:30</button><button type=\"button\" data-el=\"option\" value=\"16:00\">16:00</button><button type=\"button\" data-el=\"option\" value=\"16:30\">16:30</button><button type=\"button\" data-el=\"option\" value=\"17:00\">17:00</button><button type=\"button\" data-el=\"option\" value=\"17:30\">17:30</button></div>\n</div>\n</div>\n<p data-el=\"hint\">We are open from 8:00 to 17:00</p>\n<p data-el=\"error\" hidden>Choose a time from 8:00 to 17:00</p>\n</div>"
+  },
+  {
    "part": "upload",
    "group": "inputs",
    "page": "parts/upload.md",
@@ -7171,6 +7802,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "used-space",
      "field",
      "progress",
      "edit-list",
@@ -7374,6 +8006,238 @@
     }
    ],
    "markup": "<nav data-part=\"breadcrumbs\" data-el=\"breadcrumbs\" aria-label=\"Breadcrumb\">\n<ol data-el=\"path\">\n<li data-el=\"step\"><a data-el=\"link\" href=\"#tern\">Tern</a></li>\n<li data-el=\"step\"><button type=\"button\" data-el=\"open\" popovertarget=\"between\" aria-label=\"2 steps between\" aria-expanded=\"false\" data-away></button><ol data-el=\"fold\" id=\"between\">\n<li data-el=\"step\"><a data-el=\"link\" href=\"#customers\">Customers</a></li>\n<li data-el=\"step\"><a data-el=\"link\" href=\"#mill\">Mill Bakery</a></li>\n</ol></li>\n<li data-el=\"step\"><a data-el=\"link\" href=\"#invoices\">Invoices</a></li>\n<li data-el=\"step\"><span data-el=\"here\" aria-current=\"page\">1042</span></li>\n</ol>\n</nav>"
+  },
+  {
+   "part": "commands",
+   "group": "navigation",
+   "page": "parts/commands.md",
+   "take": [
+    "commands",
+    "button"
+   ],
+   "files": [
+    "core.js",
+    "button.js",
+    "commands.js",
+    "hang.js",
+    "pick-list.js",
+    "plural.js",
+    "sheet.js",
+    "lib.css",
+    "commands.css",
+    "hang.css"
+   ],
+   "import": "import { show, hide } from './lib/commands.js';",
+   "contract": {
+    "part": "commands",
+    "group": "navigation",
+    "source": "The line \"Command list on a key\" of docs/plans/ar-17/README.md, and the patterns combobox and dialog-modal of WAI-ARIA. No app has it yet",
+    "elements": {
+     "opener": "optional, for the app can open it in code, and needed by each person with no keyboard: a native button outside it with data-opens=\"<id of the list>\": for a finger, and for a person who does not know the key. More than one can open it",
+     "keys": "optional: a kbd in the opener or in an option: the keys as words, such as \"Ctrl K\". On a Mac the library writes ⌘ for Ctrl. It is told and not heard: the keys of a command are the app's work",
+     "commands": "a native dialog with an id; it is the part",
+     "head": "in it: label, input and close",
+     "label": "a label: what can be found. It names the dialog, the input and the list",
+     "input": "a native input with type=\"text\"",
+     "close": "a native button with a name: a phone has no Escape",
+     "list": "what holds the groups",
+     "group": "in the list: some options under one name",
+     "name": "in a group: its name",
+     "option": "in a group: one command, a native button with a value, or one page, a link with href. Its value is value, data-value, or its word. aria-disabled=\"true\" on one that is not possible now",
+     "word": "in an option: its name. It is what the letters find",
+     "why": "optional, in an option that is off: why it is off",
+     "said": "what holds the three lines below: a screen reader hears when one of them comes",
+     "wait": "optional, needed with data-asks: words for the time until the answers are there, with hidden in the markup",
+     "none": "words for no command with these letters, with hidden in the markup",
+     "found": "optional: how many there are. data-one, data-text and so on, with {count}, as in `count`"
+    },
+    "takes": {
+     "data-key": "on the part: a letter. Ctrl and this letter opens the list from anywhere in the document, on a Mac the command key and this letter; again, and it closes. Without it no key opens it. In a shadow root the key is heard while the focus is in that root: for an app that is one, listen in the page and call show()",
+     "data-words": "on an option: other words that it is found by, such as \"add create\"",
+     "data-recent": "on a group: it shows while nothing is typed. For what this person used last",
+     "data-asks": "on the part: the app finds some answers itself, as on a server",
+     "data-asked": "on a group: its options are those answers, and they show as they are"
+    },
+    "calls": [
+     "show(el): open it in code. The focus goes back to what has it now",
+     "hide(el): close it in code"
+    ],
+    "layout": "commands.css: over the page, high up, at the same height whatever is found. The head and said stay in view, the list scrolls. --wide: its width, 600px when it is missing",
+    "states": {
+     "closed": "not [open]",
+     "open": "[open]",
+     "opening": "@starting-style",
+     "closing": "transition-behavior: allow-discrete",
+     "backdrop": "::backdrop",
+     "rest": "",
+     "hover": ":hover, of each control",
+     "focus": ":focus-visible, of the opener, the input and close",
+     "pressed": ":active",
+     "typed": "[data-typed]: there are letters in the input",
+     "marked": "option[data-now]: Enter runs this one",
+     "off": "option[aria-disabled=\"true\"]",
+     "waits": "wait:not([hidden]); list[aria-busy=\"true\"]",
+     "none found": "none:not([hidden]), and the list is hidden",
+     "counted": "found with words in it",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "order": {
+     "label, input": "as one reads: the name is over the input"
+    },
+    "events": {
+     "partchange": "{open: true, item} before it opens and {open: false} before it closes; preventDefault() keeps it as it is. When a command is chosen: first {open: false, value}, then the list closes and the focus goes back, and then {value, item}: now the app runs it. So a command can open a dialog or move the focus. For a link, preventDefault() at {value, item} keeps the browser from following it. With data-asks: {text, signal}, when it opens and 200 ms after the last letter",
+     "click": "native, at the option, after the list is closed"
+    },
+    "keys": {
+     "Ctrl+K": "with data-key=\"k\", from anywhere in the root that the library is mounted on: opens it, and closes it. On a Mac ⌘+K. A person with another alphabet presses the same key",
+     "letters": "the list gets shorter: each word that is typed must begin a word of the command, with no regard to capitals, accents and order. When no command has that, one that has it anywhere",
+     "ArrowDown, ArrowUp": "the next command, the one before, and round",
+     "Enter": "runs the marked one. One that is off does nothing",
+     "Escape": "closes it; nothing runs",
+     "Tab": "to the button that closes it, and back: the focus stays in it",
+     "ArrowLeft, ArrowRight, Home, End": "native, in the words"
+    },
+    "rule": "one is always marked, the first that can run, so a few letters and Enter are enough. The marked one stays marked when answers come in later. The focus goes back to where it was, with the place in the text, before the command runs. When nothing had the focus, the opener has it, and the page does not move. A key that is held runs one command. Under a dialog that waits for an answer the key opens nothing",
+    "answers": "with data-asks the library writes aria-busy=\"true\" on the list and sends {text, signal}. The app writes the options into the group with data-asked, and takes aria-busy away, also when it found none and when it failed. A newer question, and the end, abort the signal of the older one: give it to fetch(). The other groups are searched by the library, and are there at once",
+    "sets": [
+     "what `sheet` sets on a dialog; aria-labelledby on the part and on the list",
+     "role combobox, aria-autocomplete, aria-controls, aria-expanded, aria-activedescendant, autocomplete and enterkeyhint on the input, and its value: empty each time",
+     "role listbox, tabindex -1 and aria-busy on the list; role group and aria-labelledby on a group; role option, tabindex -1, aria-selected and data-now on an option",
+     "data-typed on the part; hidden on the options, the groups, the list, wait and none",
+     "the words of found, and of keys on a Mac",
+     "role status on said",
+     "aria-haspopup and aria-keyshortcuts on the opener"
+    ],
+    "controlled": "the app opens and closes it, and writes hidden, the mark and the lines. The library sends partchange, moves the mark by key, and presses it with Enter",
+    "browser": "a link is a link: Ctrl and a press opens it in a new tab, and the list stays",
+    "front_draws": [
+     "what `dialog` asks for: a ground, an edge, a backdrop",
+     "the marked command in more than its colour",
+     "one that is off, told from the others with no colour",
+     "the name of a group, told from a command",
+     "the keys at the end of the line, quieter than the name",
+     "a focus mark with 3:1 against the ground",
+     "a hit area of 44 px for a command and for close, 24 px or more when dense",
+     "text at 4.5:1; 16 px or more in the input"
+    ],
+    "library_never": [
+     "makes a command, or keeps which ones were used last: the app writes that group",
+     "listens for the keys of a command",
+     "puts them in another order"
+    ]
+   },
+   "guide": {
+    "part": "commands",
+    "is": "One field that finds each command and each page of an app and runs it, opened by a key from anywhere.",
+    "use_when": [
+     {
+      "say": "a person works in the app all day, and the hands stay on the keyboard",
+      "seen": "docs/plans/ar-17/README.md, the line \"Command list on a key\": finds and runs any command or page from one field, without the mouse"
+     },
+     {
+      "say": "there are more pages and commands than a menu can show, and a person knows the name of what they want",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Commands\": Ctrl K, type, run"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "a person looks for a record, and wants to compare what is found",
+      "instead": "table-bar",
+      "why": "the rows stay and get fewer, and here the list closes with the first choice"
+     },
+     {
+      "say": "a value goes into a form",
+      "instead": "combobox",
+      "why": "it stands in the form, says when it is wrong, and its value goes out"
+     },
+     {
+      "say": "the commands are all about one thing on the page",
+      "instead": "menu",
+      "why": "they hang on that thing, and there are few enough to read"
+     },
+     {
+      "say": "a person must find it with no help: the first way to a page",
+      "instead": "side-nav",
+      "why": "a menu shows what there is, and here one must know what to type"
+     },
+     {
+      "say": "an app has five commands",
+      "instead": "toolbar",
+      "why": "all of them are seen, and nobody has to learn a key"
+     }
+    ],
+    "app_gives": [
+     "each command as a button with a value, and each page as a link: the list is in the markup, in groups",
+     "what a command does, when it hears of it: the list is closed by then, and the focus is back",
+     "a button that opens it, with the key in it: nobody finds a key that is not shown, and a phone has none",
+     "a group with what this person used last, three to five of them, written anew when it changes",
+     "other words for the same thing: a person types \"bill\" and means the invoice",
+     "aria-disabled=\"true\" and the reason on what is not possible now, or leave it out",
+     "a question of its own before something is lost: the first command is marked, and one key runs it"
+    ],
+    "words": [
+     "a command begins with a verb: \"New order\", \"Send the invoice\". A page is a noun: \"Orders\"",
+     "the same words as on the button that does it elsewhere in the app",
+     "the label says what can be found: \"Find a command or a page\"",
+     "none says what to try, and not \"No results\" alone",
+     "at most two words for the name of a group"
+    ],
+    "examples": [
+     {
+      "name": "the commands of a bakery",
+      "good": true,
+      "markup": "commands.bakery.html",
+      "why": "commands and pages in groups, other words for them, one that is off with its reason, and the last ones used on top"
+     },
+     {
+      "name": "a key that nobody is told of",
+      "good": false,
+      "markup": "commands.bad-hidden.html",
+      "why": "no button opens it and no word names the key: a person on a phone never sees it"
+     }
+    ],
+    "access": [
+     "a screen reader says the name of the dialog, the field, and the command that is marked, with its group",
+     "when a person rests, the number of commands that fit is told; with none, the line for none",
+     "the keys beside a command are read with its name, and are not in a tooltip alone",
+     "one that is off can be reached, and its reason is heard"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "in a shadow root its key is heard while the focus is in that root. For an app that is one, listen in the page and call show()",
+     "the browser has a use for some keys: a page can take Ctrl+K, and not Ctrl+N or Ctrl+T",
+     "all commands are in the page: up to some hundreds. For thousands of records let the app find them",
+     "a letter that is left out or wrong finds nothing",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "combobox",
+     "menu",
+     "search",
+     "dialog",
+     "side-nav"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "efd197ea",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "the commands of a bakery",
+     "good": true,
+     "page": "try/commands.bakery.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/commands.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"commands\"]::backdrop { background: rgb(0 0 0 / .4); }\n[data-el=\"head\"], [data-el=\"said\"] { padding: 8px 16px; }\n[data-el=\"input\"], [data-el=\"close\"], [data-el=\"option\"], [data-el=\"opener\"] { box-sizing: border-box; min-height: 44px; font: inherit; }\n[data-el=\"input\"] { width: calc(100% - 56px); font-size: 18px; } [data-el=\"close\"] { width: 44px; } [data-el=\"label\"] { display: block; }\n[data-el=\"name\"] { margin: 0; padding: 8px 16px 4px; font-size: 14px; }\n[data-el=\"option\"] { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 16px; border: 0; background: none; color: inherit; text-decoration: none; }\n[data-el=\"option\"][data-now] { background: CanvasText; color: Canvas; outline: 3px solid Highlight; outline-offset: -3px; } [data-el=\"option\"][aria-disabled=\"true\"] { opacity: .6; font-style: italic; }\n[data-el=\"said\"] > p { margin: 0; }\n</style>\n\n<p><label for=\"note\">A note for the baker</label> <input id=\"note\" value=\"Forty loaves, not sliced\"></p>\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"commands\">Commands <kbd data-el=\"keys\">Ctrl K</kbd></button>\n<dialog data-part=\"commands\" data-el=\"commands\" id=\"commands\" data-key=\"k\">\n<div data-el=\"head\"><label data-el=\"label\" for=\"command\">Find a command or a page</label><input data-el=\"input\" id=\"command\" type=\"text\"><button type=\"button\" data-el=\"close\" aria-label=\"Close\">&#10005;</button></div>\n<div data-el=\"list\">\n<div data-el=\"group\" data-recent><p data-el=\"name\">Used last</p><button type=\"button\" data-el=\"option\" value=\"invoice\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Do</p><button type=\"button\" data-el=\"option\" value=\"order\" data-words=\"add create\"><span data-el=\"word\">New order</span> <kbd data-el=\"keys\">Ctrl O</kbd></button><button type=\"button\" data-el=\"option\" value=\"invoice\" data-words=\"add create bill\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button><button type=\"button\" data-el=\"option\" value=\"send\" aria-disabled=\"true\"><span data-el=\"word\">Send the invoice</span> <span data-el=\"why\">No invoice is open</span></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Go to</p><a data-el=\"option\" href=\"#orders\"><span data-el=\"word\">Orders</span></a><a data-el=\"option\" href=\"#customers\"><span data-el=\"word\">Customers</span></a></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>Looking for customers</p><p data-el=\"none\" hidden>Nothing has these words. Try fewer letters</p><p data-el=\"found\" data-one=\"{count} found\" data-text=\"{count} found\"></p></div>\n</dialog>\n<p id=\"did\" role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/commands.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst did = document.getElementById('did');\nconst DOES = { order: () => 'A new order is open', invoice: () => 'A new invoice is open' };\ndocument.getElementById('commands').addEventListener('partchange', e => {\n  const { value, open } = e.detail;\n  // with \"open\" it opens or closes. Without it a command was chosen: the list is closed now, and the focus is back\n  if (open !== undefined || !DOES[value]) return;\n  did.textContent = DOES[value]();\n});\n</script>"
+    },
+    {
+     "name": "a key that nobody is told of",
+     "good": false,
+     "page": "try/commands.bad-hidden.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/commands.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"commands\"]::backdrop { background: rgb(0 0 0 / .4); }\n[data-el=\"head\"], [data-el=\"said\"] { padding: 8px 16px; }\n[data-el=\"input\"], [data-el=\"close\"], [data-el=\"option\"], [data-el=\"opener\"] { box-sizing: border-box; min-height: 44px; font: inherit; }\n[data-el=\"input\"] { width: calc(100% - 56px); font-size: 18px; } [data-el=\"close\"] { width: 44px; } [data-el=\"label\"] { display: block; }\n[data-el=\"name\"] { margin: 0; padding: 8px 16px 4px; font-size: 14px; }\n[data-el=\"option\"] { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 16px; border: 0; background: none; color: inherit; text-decoration: none; }\n[data-el=\"option\"][data-now] { background: CanvasText; color: Canvas; outline: 3px solid Highlight; outline-offset: -3px; } [data-el=\"option\"][aria-disabled=\"true\"] { opacity: .6; font-style: italic; }\n[data-el=\"said\"] > p { margin: 0; }\n</style>\n\n<p>Orders of today</p>\n<dialog data-part=\"commands\" data-el=\"commands\" id=\"commands\" data-key=\"k\">\n<div data-el=\"head\"><label data-el=\"label\" for=\"command\">Find a command or a page</label><input data-el=\"input\" id=\"command\" type=\"text\"><button type=\"button\" data-el=\"close\" aria-label=\"Close\">&#10005;</button></div>\n<div data-el=\"list\">\n<div data-el=\"group\" data-recent><p data-el=\"name\">Used last</p><button type=\"button\" data-el=\"option\" value=\"invoice\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Do</p><button type=\"button\" data-el=\"option\" value=\"order\" data-words=\"add create\"><span data-el=\"word\">New order</span> <kbd data-el=\"keys\">Ctrl O</kbd></button><button type=\"button\" data-el=\"option\" value=\"invoice\" data-words=\"add create bill\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button><button type=\"button\" data-el=\"option\" value=\"send\" aria-disabled=\"true\"><span data-el=\"word\">Send the invoice</span> <span data-el=\"why\">No invoice is open</span></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Go to</p><a data-el=\"option\" href=\"#orders\"><span data-el=\"word\">Orders</span></a><a data-el=\"option\" href=\"#customers\"><span data-el=\"word\">Customers</span></a></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>Looking for customers</p><p data-el=\"none\" hidden>Nothing has these words. Try fewer letters</p><p data-el=\"found\" data-one=\"{count} found\" data-text=\"{count} found\"></p></div>\n</dialog>\n\n<script type=\"module\">\n  import \"./lib/commands.js\";\n  import { mount } from \"./lib/core.js\";\n  // nothing in the page says that Ctrl K is there: put a button with the key in its words beside the search\n  mount(document);\n</script>"
+    }
+   ],
+   "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"commands\">Commands <kbd data-el=\"keys\">Ctrl K</kbd></button>\n<dialog data-part=\"commands\" data-el=\"commands\" id=\"commands\" data-key=\"k\">\n<div data-el=\"head\"><label data-el=\"label\" for=\"command\">Find a command or a page</label><input data-el=\"input\" id=\"command\" type=\"text\"><button type=\"button\" data-el=\"close\" aria-label=\"Close\"></button></div>\n<div data-el=\"list\">\n<div data-el=\"group\" data-recent><p data-el=\"name\">Used last</p><button type=\"button\" data-el=\"option\" value=\"invoice\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Do</p><button type=\"button\" data-el=\"option\" value=\"order\" data-words=\"add create\"><span data-el=\"word\">New order</span> <kbd data-el=\"keys\">Ctrl O</kbd></button><button type=\"button\" data-el=\"option\" value=\"invoice\" data-words=\"add create bill\"><span data-el=\"word\">New invoice</span> <kbd data-el=\"keys\">Ctrl I</kbd></button><button type=\"button\" data-el=\"option\" value=\"send\" aria-disabled=\"true\"><span data-el=\"word\">Send the invoice</span> <span data-el=\"why\">No invoice is open</span></button></div>\n<div data-el=\"group\"><p data-el=\"name\">Go to</p><a data-el=\"option\" href=\"#orders\"><span data-el=\"word\">Orders</span></a><a data-el=\"option\" href=\"#customers\"><span data-el=\"word\">Customers</span></a></div>\n</div>\n<div data-el=\"said\"><p data-el=\"wait\" hidden>Looking for customers</p><p data-el=\"none\" hidden>Nothing has these words</p><p data-el=\"found\" data-one=\"{count} found\" data-text=\"{count} found\"></p></div>\n</dialog>"
   },
   {
    "part": "contents",
@@ -8601,6 +9465,190 @@
    "markup": "<nav data-part=\"pagination\" data-el=\"pagination\" data-at=\"2\" data-count=\"400\" aria-label=\"Pages of invoices\">\n<button type=\"button\" data-el=\"step\" data-step=\"-1\" aria-label=\"Page before\"></button>\n<button type=\"button\" data-el=\"step\" data-step=\"1\" aria-label=\"Page after\"></button>\n<div data-el=\"pages\" data-text=\"Page {at}\">\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 1\">1</button>\n<span data-el=\"gap\" aria-hidden=\"true\" hidden>…</span>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 2\" aria-current=\"page\">2</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 3\">3</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 4\">4</button>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 5\">5</button>\n<button type=\"button\" data-el=\"page\" hidden></button>\n<span data-el=\"gap\" aria-hidden=\"true\">…</span>\n<button type=\"button\" data-el=\"page\" aria-label=\"Page 400\">400</button>\n</div>\n<div data-el=\"go\"><label data-el=\"label\" for=\"to-page\">Go to page</label><input data-el=\"input\" id=\"to-page\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"400\"><button type=\"button\" data-el=\"take\">Go</button></div>\n<label data-el=\"rows\">Rows <select data-el=\"size\"><option>20</option><option>50</option><option>100</option></select></label>\n<output data-el=\"output\">21 to 40 of 7,990</output>\n</nav>"
   },
   {
+   "part": "product-menu",
+   "group": "navigation",
+   "page": "parts/product-menu.md",
+   "take": [
+    "product-menu"
+   ],
+   "files": [
+    "core.js",
+    "hang.js",
+    "product-menu.js",
+    "lib.css",
+    "hang.css",
+    "product-menu.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "product-menu",
+    "group": "navigation",
+    "source": "The line \"Change of product\" of docs/plans/ar-17/README.md, and the disclosure navigation of WAI-ARIA. No app has it yet",
+    "elements": {
+     "product-menu": "any element, as the first or the last one in the head of the app; it is the part",
+     "opener": "in it: a native button with type=\"button\". With a sign alone it has a name (aria-label). The library ties it to the box",
+     "box": "after the opener: a nav that is a native popover (the attribute popover). It takes the name of the opener, or its own aria-label",
+     "list": "in the box: a ul with the products that a person has, each one in an entry",
+     "entry": "in the list and in the rest: a li, one for each product",
+     "link": "in the entry: a link to the product. aria-current=\"true\" on the one that is open: the app writes it",
+     "name": "in the link: the name of the product",
+     "about": "optional, in the link: what it is for, in two to four words",
+     "more": "optional, after the list: a native button with type=\"button\" that shows the rest",
+     "rest": "optional, after more: a ul as the list, with hidden, for what one seldom needs"
+    },
+    "takes": {
+     "--products": "a CSS property on the box: how many products stand side by side. 1 when it is missing",
+     "data-side, data-from": "on the box: as in `popover`"
+    },
+    "layout": "product-menu.css: the products in columns. hang.css: the place of the box, and it scrolls when it is higher than its room",
+    "states": {
+     "rest": "",
+     "hover": "opener:hover, link:hover, more:hover",
+     "focus": ":focus-visible",
+     "pressed": ":active",
+     "closed": "box:not(:popover-open)",
+     "open": "box:popover-open; at the opener aria-expanded=\"true\"",
+     "opening": "@starting-style",
+     "closing": "transition-behavior: allow-discrete",
+     "current": "link[aria-current], but for aria-current=\"false\"",
+     "all of them": "rest has no hidden, and more has it",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "events": {
+     "partchange": "{open}, at the box, before it opens and before it closes. preventDefault() stops the opening. {all: true}, at the part, before the rest shows; preventDefault() leaves it away",
+     "click": "native, at each link"
+    },
+    "keys": {
+     "Enter, Space": "on the opener: opens and closes the box, and the focus stays there. On more: shows the rest, with the focus on its first link",
+     "Tab": "native: from the opener through the links. When the focus leaves the box, it closes",
+     "Enter": "native: follows a link, and the box closes",
+     "Escape": "closes the box, and the focus goes back to the opener"
+    },
+    "rule": "a link that a person takes closes the box, also when the app takes the click (preventDefault), and the focus is on the opener again. With Ctrl, Cmd or Shift the link opens beside this page, and the box stays. The rest is away each time the box opens; while the product of now is in it, it always shows. A key that is held opens the box one time, and follows no link",
+    "sets": [
+     "popovertarget and aria-expanded on the opener",
+     "aria-label on the box, from the opener",
+     "hidden on rest and more",
+     "what hang.js sets on the box: left, top, data-hangs"
+    ],
+    "controlled": "the app writes hidden, the name of the box and aria-expanded, and ties the opener to the box. The library sends partchange, closes the box after a link and gives the focus back",
+    "front_draws": [
+     "a sign on the opener, and one that says that a press closes it while the box is open",
+     "the name of a product stronger than what it is for",
+     "the product of now in more than its colour",
+     "a hit area of 44 by 44 px or more, 24 or more when dense",
+     "a focus mark with 3:1 against the ground",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "makes a node",
+     "says which product is open, or which ones a person has",
+     "counts which ones are used often",
+     "has the role menu: these are links"
+    ]
+   },
+   "guide": {
+    "part": "product-menu",
+    "is": "A button in the head of an app that leads to the other products of the same firm.",
+    "use_when": [
+     {
+      "say": "a person works in two or more products of one firm, and goes from one to the other in a day",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Product menu\": go to another product"
+     },
+     {
+      "say": "there are more products than a head has room for, and each person needs three or four of them",
+      "seen": "docs/plans/ar-17/README.md, the line \"Change of product\": all products or only recent and frequent ones"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "the links lead to the pages of this app",
+      "instead": "top-bar",
+      "why": "pages are seen all the time; what is behind a button is found by few"
+     },
+     {
+      "say": "there are many pages in groups",
+      "instead": "side-nav",
+      "why": "it has room for them, and says where one is"
+     },
+     {
+      "say": "the entries do something, and lead nowhere",
+      "instead": "menu",
+      "why": "those are actions, and a menu has the arrows for them"
+     },
+     {
+      "say": "there is one other product",
+      "instead": "native:a",
+      "why": "one link is one press, and a box makes it two"
+     }
+    ],
+    "app_gives": [
+     "the products that this person has. One that they cannot open is not in it",
+     "aria-current=\"true\" on the product that is open",
+     "first the ones that a person needs often, and in rest those that they seldom need",
+     "a place that stays the same in each of the products: first or last in the head"
+    ],
+    "words": [
+     "the button has the name \"Products\"",
+     "the name of a product, and two to four words on what it is for: \"Pay and holidays\"",
+     "the button for the rest says how many there are: \"All 7 products\""
+    ],
+    "examples": [
+     {
+      "name": "the products of a firm",
+      "good": true,
+      "markup": "product-menu.firm.html",
+      "why": "four that one needs often, with what they are for, and two more after a press"
+     },
+     {
+      "name": "the pages of the app behind it",
+      "good": false,
+      "markup": "product-menu.bad-pages.html",
+      "why": "three pages have room in the head. Behind nine squares nobody looks for them, and none says that it is the current one"
+     }
+    ],
+    "access": [
+     "a screen reader finds the open box as a region with a name, and hears how many products there are",
+     "the product of now is heard as the current one",
+     "these are links and no menu, so a person goes through them as through any links of a page",
+     "after a link, and when the box closes, the focus is on the button"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "a person with a keyboard goes to one link after the other, and no key goes a line down in the grid",
+     "no search: with more than about twenty products a page for them is better",
+     "with no script the button opens nothing",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "top-bar",
+     "menu",
+     "popover",
+     "side-nav"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "196c249c",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "the products of a firm",
+     "good": true,
+     "page": "try/product-menu.firm.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/product-menu.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\nheader { display: flex; align-items: center; gap: 8px; }\n[data-el=\"opener\"] { width: 44px; height: 44px; }\n[data-el=\"link\"] { min-height: 44px; padding: 6px 12px; }\n[data-el=\"link\"][aria-current] { font-weight: 700; }\n[data-el=\"more\"] { width: 100%; min-height: 44px; }\n</style>\n\n<header>\n<div data-part=\"product-menu\" data-el=\"product-menu\">\n<button type=\"button\" data-el=\"opener\" aria-label=\"Products\">&#8759;</button>\n<nav data-el=\"box\" popover>\n<ul data-el=\"list\">\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#tern\" aria-current=\"true\"><span data-el=\"name\">Tern</span> <span data-el=\"about\">Invoices and payments</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#kite\"><span data-el=\"name\">Kite</span> <span data-el=\"about\">Orders of the shop</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#heron\"><span data-el=\"name\">Heron</span> <span data-el=\"about\">Goods in the store</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#wren\"><span data-el=\"name\">Wren</span> <span data-el=\"about\">Pay and holidays</span></a></li>\n</ul>\n<button type=\"button\" data-el=\"more\">All 6 products</button>\n<ul data-el=\"rest\" hidden>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#plover\"><span data-el=\"name\">Plover</span> <span data-el=\"about\">Letters to customers</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#swift\"><span data-el=\"name\">Swift</span> <span data-el=\"about\">Trips and receipts</span></a></li>\n</ul>\n</nav>\n</div>\n<strong>Tern</strong>\n</header>\n<main id=\"tern\"><p>Invoices and payments</p></main>\n\n<script type=\"module\">\nimport './lib/product-menu.js';\nimport { mount } from './lib/core.js';\nmount(document);\n</script>"
+    },
+    {
+     "name": "the pages of the app behind it",
+     "good": false,
+     "page": "try/product-menu.bad-pages.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/product-menu.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\nheader { display: flex; align-items: center; gap: 8px; }\n[data-el=\"opener\"] { width: 44px; height: 44px; }\n[data-el=\"link\"] { min-height: 44px; padding: 6px 12px; }\n[data-el=\"link\"][aria-current] { font-weight: 700; }\n[data-el=\"more\"] { width: 100%; min-height: 44px; }\n</style>\n\n<header>\n<div data-part=\"product-menu\" data-el=\"product-menu\">\n<button type=\"button\" data-el=\"opener\" aria-label=\"Menu\">&#8759;</button>\n<nav data-el=\"box\" popover>\n<ul data-el=\"list\">\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#today\"><span data-el=\"name\">Today</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#invoices\"><span data-el=\"name\">Invoices</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#people\"><span data-el=\"name\">People</span></a></li>\n</ul>\n</nav>\n</div>\n<strong>Tern</strong>\n</header>\n\n<script type=\"module\">\nimport './lib/product-menu.js';\nimport { mount } from './lib/core.js';\nmount(document);\n</script>"
+    }
+   ],
+   "markup": "<div data-part=\"product-menu\" data-el=\"product-menu\">\n<button type=\"button\" data-el=\"opener\" aria-label=\"Products\"></button>\n<nav data-el=\"box\" popover>\n<ul data-el=\"list\">\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#tern\" aria-current=\"true\"><span data-el=\"name\">Tern</span> <span data-el=\"about\">Invoices and payments</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#kite\"><span data-el=\"name\">Kite</span> <span data-el=\"about\">Orders of the shop</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#heron\"><span data-el=\"name\">Heron</span> <span data-el=\"about\">Goods in the store</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#wren\"><span data-el=\"name\">Wren</span> <span data-el=\"about\">Pay and holidays</span></a></li>\n</ul>\n<button type=\"button\" data-el=\"more\">All 6 products</button>\n<ul data-el=\"rest\" hidden>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#plover\"><span data-el=\"name\">Plover</span> <span data-el=\"about\">Letters to customers</span></a></li>\n<li data-el=\"entry\"><a data-el=\"link\" href=\"#swift\"><span data-el=\"name\">Swift</span> <span data-el=\"about\">Trips and receipts</span></a></li>\n</ul>\n</nav>\n</div>"
+  },
+  {
    "part": "side-nav",
    "group": "navigation",
    "page": "parts/side-nav.md",
@@ -9157,6 +10205,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "product-menu",
      "page-head",
      "side-nav",
      "breadcrumbs",
@@ -10243,7 +11292,8 @@
      "tooltip",
      "popover",
      "field",
-     "disclosure"
+     "disclosure",
+     "tour"
     ],
     "status": {
      "state": "progress",
@@ -10942,7 +11992,8 @@
      "tooltip",
      "sheet",
      "disclosure",
-     "help-button"
+     "help-button",
+     "tour"
     ],
     "status": {
      "state": "progress",
@@ -11911,7 +12962,8 @@
     "related": [
      "button",
      "popover",
-     "help-button"
+     "help-button",
+     "tour"
     ],
     "status": {
      "state": "progress",
@@ -11934,6 +12986,214 @@
     }
    ],
    "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" aria-labelledby=\"put-away\"></button>\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" aria-describedby=\"when\">Publish</button>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"put-away\" popover=\"manual\">Put away</div>\n<div data-part=\"tooltip\" data-el=\"tooltip\" id=\"when\" popover=\"manual\">It goes out at six in the evening</div>"
+  },
+  {
+   "part": "tour",
+   "group": "layout",
+   "page": "parts/tour.md",
+   "take": [
+    "tour",
+    "button"
+   ],
+   "files": [
+    "core.js",
+    "button.js",
+    "hang.js",
+    "said.js",
+    "sheet.js",
+    "tour.js",
+    "lib.css",
+    "hang.css",
+    "tour.css"
+   ],
+   "import": "import { show, hide } from './lib/tour.js';",
+   "contract": {
+    "part": "tour",
+    "group": "layout",
+    "source": "The line \"Guided tour\" of docs/plans/ar-17/README.md, and the pattern dialog-modal of WAI-ARIA. No app has it yet",
+    "elements": {
+     "opener": "a native button outside it with data-opens=\"<id of the tour>\", with an id of its own: a person can see it again",
+     "thing": "optional: what a step speaks of, anywhere in the page, with an id",
+     "tour": "a native dialog with an id; it is the part",
+     "head": "in it: count and close",
+     "count": "which step of how many: the library writes it. data-text has {at} and {all}: \"{at} of {all}\"",
+     "close": "a native button with a name: it ends the tour at any step",
+     "steps": "what holds the steps; a screen reader hears each one that comes",
+     "step": "one step, all but the first with hidden in the markup",
+     "heading": "in a step: a heading. It is the name of the box",
+     "text": "in a step: one or two sentences",
+     "foot": "back, forward and done",
+     "back": "a native button: one step back",
+     "forward": "a native button: one step on",
+     "done": "a native button: at the last step, in the place of forward"
+    },
+    "takes": {
+     "data-about": "on a step: the id of the thing that it speaks of. A step whose thing is not in the page, or cannot be seen on this screen, is left out and not counted. A step with no data-about stands in the middle",
+     "data-side": "on a step: \"beside\" or \"over\". With none, or with no room there, under its thing, and over it when there is more room",
+     "data-value": "on a step: its name for the app. With none it is data-about"
+    },
+    "calls": [
+     "show(el): begin it in code, for a person who is here for the first time. False: there is no step to show",
+     "hide(el, done): end it in code"
+    ],
+    "layout": "tour.css and hang.css: a small box beside the thing, never out of the window. On a thing as large as the window it stands at its lower end. --wide: its width, 320px when it is missing. The hole in the ::backdrop is at --tour-x, --tour-y, with --tour-w and --tour-h",
+    "states": {
+     "closed": "not [open]",
+     "open": "[open]",
+     "opening": "@starting-style",
+     "closing": "transition-behavior: allow-discrete",
+     "backdrop": "::backdrop",
+     "hover": ":hover, of each button",
+     "focus": ":focus-visible, of each button",
+     "pressed": ":active, of each button",
+     "a step about a thing": "[data-lit]: the ::backdrop has a hole where the thing is",
+     "at an end": "back[aria-disabled=\"true\"], at the first step",
+     "the last step": "done:not([hidden])",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "order": {
+     "back, forward": "as one reads: the one that goes on is last"
+    },
+    "events": {
+     "partchange": "{open: true, item} before it begins. {step, at, all} before each other step: its name, its number, and how many there are. {open: false, done: true} after the last one, and {open: false} when a person ends it before: keep that they saw it. preventDefault() leaves it as it is"
+    },
+    "keys": {
+     "Enter, Space": "presses back, forward, done or close (native). The focus is on forward at the start and stays there, and goes to done at the last step",
+     "Tab": "through the buttons of the box, and round: the focus stays in it",
+     "Escape": "ends it at any step"
+    },
+    "rule": "the page waits while it is open: what a step speaks of is seen and cannot be pressed. The thing comes into view by itself, and the box and the hole go along when it moves. At the end the focus goes back to where it was, and all that was scrolled is where it was. A press beside the box ends nothing. A key that is held goes one step. With one step there is no count and no back",
+    "sets": [
+     "what `sheet` sets on a dialog; closedby=\"closerequest\", aria-labelledby and aria-describedby on the part",
+     "hidden on the steps, on count, back, forward and done",
+     "aria-disabled on back",
+     "the words of count",
+     "aria-live on count and on steps",
+     "data-lit, data-side, --tour-x, --tour-y, --tour-w, --tour-h, and what hang.js sets on a box: left, top, --hang-wide, --hang-high, data-hangs"
+    ],
+    "controlled": "the app opens and closes it, and writes the state of the steps and of the buttons. The library sends partchange",
+    "front_draws": [
+     "the box: a ground, an edge that tells it from the page, a padding; no place and no size",
+     "the ::backdrop: a veil, and a line round the hole with 3:1 against it",
+     "the button that goes on in more than its colour",
+     "a focus mark with 3:1 against the ground",
+     "a hit area of 44 px for each button, 24 px or more when dense",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "begins by itself, or keeps who has seen it: the app does",
+     "opens what a step speaks of",
+     "dims the page with an element of its own"
+    ]
+   },
+   "guide": {
+    "part": "tour",
+    "is": "Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.",
+    "use_when": [
+     {
+      "say": "a person is in the app for the first time, and two or three things decide if they can work with it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Guided tour\": small boxes that point at parts of the screen, one after another, to teach the app"
+     },
+     {
+      "say": "something moved, and people who know the app look for it in the old place",
+      "seen": "docs/plans/ar-17/short-list.md, the line \"Tour\": shows a new person round"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "the words help with one field, each time",
+      "instead": "help-button",
+      "why": "it stays there, and a person opens it when they need it"
+     },
+     {
+      "say": "a button with a picture needs its name",
+      "instead": "tooltip",
+      "why": "it is there at each visit, and a tour is seen one time"
+     },
+     {
+      "say": "nothing is there yet, and a person must begin",
+      "instead": "nothing-here",
+      "why": "the empty place itself says what to do first"
+     },
+     {
+      "say": "a person fills in one step after another",
+      "instead": "form-steps",
+      "why": "a tour takes nothing in, and is gone when it is closed"
+     },
+     {
+      "say": "it is news, or something to buy",
+      "instead": "message-to-close",
+      "why": "it stops nobody, and stays until it is closed"
+     }
+    ],
+    "app_gives": [
+     "three steps at the most, on one page. When you need more, the page itself needs work",
+     "an id on each thing, and a step with data-about for it. A first step with no thing says how long it takes",
+     "a button that begins it again, in the help or in the menu of the person",
+     "show() on the first visit, when the page is ready and before a person has begun to type",
+     "a place that keeps who has seen it, also of one who ended it early: nobody wants it twice"
+    ],
+    "words": [
+     "the heading says what the thing does for a person: \"An order begins here\", and not \"The New button\"",
+     "one or two short sentences, with no picture and no joke",
+     "the buttons: \"Back\", \"Next\", and \"Done\" at the end",
+     "the button with the cross says that it ends the tour, for it has no words that one sees"
+    ],
+    "examples": [
+     {
+      "name": "the first visit to a bakery",
+      "good": true,
+      "markup": "tour.bakery.html",
+      "why": "it begins by itself one time, takes three steps, and a button shows it again"
+     },
+     {
+      "name": "a step for each button",
+      "good": false,
+      "markup": "tour.bad-long.html",
+      "why": "seven steps that read the buttons aloud. After the third nobody reads, and the names say it already"
+     }
+    ],
+    "access": [
+     "each box is heard as a dialog with its heading as the name, and a step that comes is read",
+     "the count is in words, and is heard too",
+     "all of it goes with one key, and another one ends it at any step",
+     "at the end the focus is where it was before, and so is the page"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "a person cannot try the thing while the box is open: the page waits",
+     "it stays on one page: a step cannot lead to another one, and it opens no menu to show what is in it",
+     "a browser from before 2024 can show the page with no veil: the box is still beside its thing",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "help-button",
+     "tooltip",
+     "popover",
+     "dialog",
+     "nothing-here"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "efd197ea",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "the first visit to a bakery",
+     "good": true,
+     "page": "try/tour.bakery.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/tour.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"tour\"]::backdrop { background: rgb(0 0 0 / .5); }\n[data-part=\"tour\"] > * { padding: 8px 16px; } [data-el=\"head\"], [data-el=\"foot\"] { display: flex; justify-content: space-between; gap: 8px; } [data-el=\"count\"], [data-el=\"text\"], h2 { margin: 0; } h2 { font-size: 20px; }\nbutton { min-width: 44px; min-height: 44px; font: inherit; } [data-el=\"back\"][aria-disabled=\"true\"] { opacity: .5; } [data-el=\"forward\"], [data-el=\"done\"] { font-weight: bold; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"round\" id=\"show-round\">Show me round</button>\n<button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"new-order\">New order</button>\n<dialog data-part=\"tour\" data-el=\"tour\" id=\"round\">\n<div data-el=\"head\"><p data-el=\"count\" data-text=\"{at} of {all}\"></p><button type=\"button\" data-el=\"close\" aria-label=\"End the tour\">&#10005;</button></div>\n<div data-el=\"steps\">\n<div data-el=\"step\" data-value=\"welcome\"><h2 data-el=\"heading\">Three things to know</h2><p data-el=\"text\">It takes less than a minute. Escape ends it.</p></div>\n<div data-el=\"step\" data-about=\"new-order\" hidden><h2 data-el=\"heading\">An order begins here</h2><p data-el=\"text\">It is saved as you write, so you can leave it half done.</p></div>\n<div data-el=\"step\" data-about=\"show-round\" hidden><h2 data-el=\"heading\">See this again</h2><p data-el=\"text\">The tour stays behind this button.</p></div>\n</div>\n<div data-el=\"foot\"><button type=\"button\" data-part=\"button\" data-el=\"back\">Back</button><button type=\"button\" data-part=\"button\" data-el=\"forward\">Next</button><button type=\"button\" data-part=\"button\" data-el=\"done\" hidden>Done</button></div>\n</dialog>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport { mount } from './lib/core.js';\nimport { show } from './lib/tour.js';\n\nmount(document);\nconst tour = document.getElementById('round');\n// one visit is enough, also for a person who ended it early. Your server keeps it for a person with two computers\nconst seen = { get: () => { try { return localStorage.getItem('round'); } catch { return 'yes'; } }, set: () => { try { localStorage.setItem('round', 'seen'); } catch { /* it is not kept */ } } };\ntour.addEventListener('partchange', e => { if (e.detail.open === false) seen.set(); });\nif (!seen.get()) show(tour);\n</script>"
+    },
+    {
+     "name": "a step for each button",
+     "good": false,
+     "page": "try/tour.bad-long.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/tour.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"tour\"]::backdrop { background: rgb(0 0 0 / .5); }\n[data-part=\"tour\"] > * { padding: 8px 16px; } [data-el=\"head\"], [data-el=\"foot\"] { display: flex; justify-content: space-between; gap: 8px; } [data-el=\"count\"], [data-el=\"text\"], h2 { margin: 0; } h2 { font-size: 20px; }\nbutton { min-width: 44px; min-height: 44px; font: inherit; } [data-el=\"back\"][aria-disabled=\"true\"] { opacity: .5; } [data-el=\"forward\"], [data-el=\"done\"] { font-weight: bold; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"long\" id=\"show-long\">Show me round</button>\n<p><button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b0\">Orders</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b1\">Customers</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b2\">Invoices</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b3\">Search</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b4\">New order</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b5\">Help</button> <button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"b6\">Settings</button></p>\n<dialog data-part=\"tour\" data-el=\"tour\" id=\"long\">\n<div data-el=\"head\"><p data-el=\"count\" data-text=\"{at} of {all}\"></p><button type=\"button\" data-el=\"close\" aria-label=\"End the tour\">&#10005;</button></div>\n<div data-el=\"steps\">\n<div data-el=\"step\" data-about=\"b0\"><h2 data-el=\"heading\">The button Orders</h2><p data-el=\"text\">Press it to go to Orders.</p></div>\n<div data-el=\"step\" data-about=\"b1\" hidden><h2 data-el=\"heading\">The button Customers</h2><p data-el=\"text\">Press it to go to Customers.</p></div>\n<div data-el=\"step\" data-about=\"b2\" hidden><h2 data-el=\"heading\">The button Invoices</h2><p data-el=\"text\">Press it to go to Invoices.</p></div>\n<div data-el=\"step\" data-about=\"b3\" hidden><h2 data-el=\"heading\">The button Search</h2><p data-el=\"text\">Press it to go to Search.</p></div>\n<div data-el=\"step\" data-about=\"b4\" hidden><h2 data-el=\"heading\">The button New order</h2><p data-el=\"text\">Press it to go to New order.</p></div>\n<div data-el=\"step\" data-about=\"b5\" hidden><h2 data-el=\"heading\">The button Help</h2><p data-el=\"text\">Press it to go to Help.</p></div>\n<div data-el=\"step\" data-about=\"b6\" hidden><h2 data-el=\"heading\">The button Settings</h2><p data-el=\"text\">Press it to go to Settings.</p></div>\n</div>\n<div data-el=\"foot\"><button type=\"button\" data-part=\"button\" data-el=\"back\">Back</button><button type=\"button\" data-part=\"button\" data-el=\"forward\">Next</button><button type=\"button\" data-part=\"button\" data-el=\"done\" hidden>Done</button></div>\n</dialog>\n\n<script type=\"module\">\n  import \"./lib/button.js\";\n  import \"./lib/tour.js\";\n  import { mount } from \"./lib/core.js\";\n  mount(document);\n</script>"
+    }
+   ],
+   "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"round\" id=\"show-round\">Tour</button>\n<button type=\"button\" data-part=\"button\" data-el=\"thing\" id=\"new-order\">New order</button>\n<dialog data-part=\"tour\" data-el=\"tour\" id=\"round\">\n<div data-el=\"head\"><p data-el=\"count\" data-text=\"{at} of {all}\"></p><button type=\"button\" data-el=\"close\" aria-label=\"End the tour\"></button></div>\n<div data-el=\"steps\">\n<div data-el=\"step\" data-value=\"welcome\"><h2 data-el=\"heading\">Three things to know</h2><p data-el=\"text\">It takes less than a minute. Escape ends it.</p></div>\n<div data-el=\"step\" data-about=\"new-order\" hidden><h2 data-el=\"heading\">An order begins here</h2><p data-el=\"text\">It is saved as you write, so you can leave it half done.</p></div>\n<div data-el=\"step\" data-about=\"show-round\" hidden><h2 data-el=\"heading\">See this again</h2><p data-el=\"text\">The tour stays behind this button.</p></div>\n</div>\n<div data-el=\"foot\"><button type=\"button\" data-part=\"button\" data-el=\"back\">Back</button><button type=\"button\" data-part=\"button\" data-el=\"forward\">Next</button><button type=\"button\" data-part=\"button\" data-el=\"done\" hidden>Done</button></div>\n</dialog>"
   },
   {
    "part": "two-panes",
@@ -13724,6 +14984,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "used-space",
      "record-facts",
      "table",
      "progress",
@@ -17283,6 +18544,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "pick-in-levels",
      "list-to-select",
      "two-panes",
      "side-nav",
@@ -17856,6 +19118,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "error-page",
      "message-to-close",
      "alert",
      "toast",
@@ -18235,6 +19498,204 @@
     }
    ],
    "markup": "<ul data-el=\"group\" role=\"list\" aria-label=\"Office\">\n<li data-el=\"entry\"><button type=\"button\" data-el=\"thing\">Messages <span data-part=\"count\" data-el=\"count\" data-count=\"3\" data-one=\"1 new\" data-text=\"{count} new\"><span data-el=\"number\" aria-hidden=\"true\">3</span><span data-el=\"words\">3 new</span></span></button></li>\n<li data-el=\"entry\"><button type=\"button\" data-el=\"thing\">Orders <span data-part=\"count\" data-el=\"count\" data-count=\"128\" data-one=\"1 new\" data-text=\"{count} new\"><span data-el=\"number\" aria-hidden=\"true\">99+</span><span data-el=\"words\">128 new</span></span></button></li>\n<li data-el=\"entry\"><button type=\"button\" data-el=\"thing\">Customers <span data-part=\"count\" data-el=\"count\" data-count=\"12\" data-one=\"1 in all\" data-text=\"{count} in all\" data-quiet><span data-el=\"number\" aria-hidden=\"true\">12</span><span data-el=\"words\">12 in all</span></span></button></li>\n<li data-el=\"entry\"><button type=\"button\" data-el=\"thing\"><span data-el=\"mark\"><svg data-own viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3\"/></svg><span data-el=\"name\">Notices</span> <span data-part=\"count\" data-el=\"count\" data-count=\"7\" data-one=\"1 new\" data-text=\"{count} new\"><span data-el=\"number\" aria-hidden=\"true\">7</span><span data-el=\"words\">7 new</span></span></span></button></li>\n<li data-el=\"entry\"><button type=\"button\" data-el=\"thing\"><span data-el=\"mark\"><svg data-own viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3\"/></svg><span data-el=\"name\">Changes</span> <span data-part=\"count\" data-el=\"count\" data-count=\"1\" data-one=\"something new\" data-text=\"something new\"><span data-el=\"words\">something new</span></span></span></button></li>\n</ul>"
+  },
+  {
+   "part": "error-page",
+   "group": "feedback",
+   "page": "parts/error-page.md",
+   "take": [
+    "error-page",
+    "button"
+   ],
+   "files": [
+    "core.js",
+    "button.js",
+    "error-page.js",
+    "message.js",
+    "said.js",
+    "lib.css",
+    "error-page.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "error-page",
+    "group": "feedback",
+    "source": "The line \"Not found, no right to see\" of docs/plans/ar-17/README.md: the pages \"Page not found\" and \"There is a problem with the service\" of GOV.UK, and Result of Ant Design. No app has it yet",
+    "elements": {
+     "error-page": "a section, or a div in main; it is the part, with data-kind",
+     "sign": "optional: an empty span with aria-hidden=\"true\". A look draws in it",
+     "title": "a native heading, h1 when it stands in the place of the page: what happened, in the words of the person",
+     "said": "a div round text and again: a screen reader hears when the words in it change",
+     "text": "why, or what is still safe",
+     "again": "optional, hidden, in said: other words, that stand in the place of text after a try that did not work",
+     "ways": "a div with one or two ways on, the best one first",
+     "action": "optional, in ways: one native button that tries again",
+     "offer": "optional, in ways: a native a that leads on",
+     "trace": "optional: a line for the one who helps, with number in it",
+     "number": "optional, in trace: the number of the fault. One press marks all of it"
+    },
+    "takes": {
+     "data-kind": "on the part: \"missing\", nothing is at this address; \"closed\", it is there and this person has no right to it; \"fault\", it did not work"
+    },
+    "layout": "error-page.css: one under the other, and the ways beside each other where there is room",
+    "order": {
+     "title, said, ways, trace": "as one reads"
+    },
+    "states": {
+     "not found": "[data-kind=\"missing\"]",
+     "no right": "[data-kind=\"closed\"]",
+     "fault": "[data-kind=\"fault\"]",
+     "hover": "action:hover, offer:hover",
+     "focus": ":focus-visible, the title too",
+     "pressed": ":active",
+     "busy": "action[aria-busy=\"true\"]: it tries again",
+     "tried in vain": "again:not([hidden]), and text[hidden]",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+    },
+    "events": {
+     "partchange": "{action: true} when the button is pressed, before anything changes. preventDefault() leaves it to the app. With e.detail.until, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page"
+    },
+    "keys": {
+     "Tab": "native: to the ways on. The title is no stop",
+     "Enter, Space": "native. On the button: tries again, one time, also when the key is held"
+    },
+    "rule": "it does not take the focus. An app that changes its pages itself writes the title of the document and calls title.focus(), as with each other page",
+    "sets": [
+     "tabindex -1 on the title, so that the app can bring the focus there",
+     "role status on said",
+     "aria-busy on the button while the app tries",
+     "hidden on text and on again"
+    ],
+    "controlled": "the app writes all of these. The library sends partchange, and one held key is one press",
+    "front_draws": [
+     "a sign for each kind with a form of its own, so that one knows it with no colour, at 3:1",
+     "the title, larger than each other word",
+     "the first way as the loud one",
+     "a hit area of 44 by 44 px or more for each way, 24 or more when dense",
+     "a focus mark with 3:1 against the ground, on the title too",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "writes a word, or the title of the document",
+     "tries again by itself",
+     "sends a person to another page",
+     "makes a node"
+    ]
+   },
+   "guide": {
+    "part": "error-page",
+    "is": "What stands in the place of a page that cannot be shown: what happened, and the way on.",
+    "use_when": [
+     {
+      "say": "somebody comes to an address where nothing is: an old link, a deleted order, a letter that is wrong",
+      "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": not found (404)"
+     },
+     {
+      "say": "the page is there, and this person has no right to see it",
+      "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": no right to see (403)"
+     },
+     {
+      "say": "the whole page did not come, for the fault is on your side",
+      "seen": "docs/plans/ar-17/README.md, the line \"Not found, no right to see\": server error (500)"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "one thing in the page did not work, and the rest is there",
+      "instead": "message-to-close",
+      "why": "a person keeps the page, and reads the words beside the thing"
+     },
+     {
+      "say": "there is no network",
+      "instead": "app-message",
+      "why": "it is so for each page, and the one that is open can still be read"
+     },
+     {
+      "say": "the page is there, and nothing is in it yet",
+      "instead": "nothing-here",
+      "why": "nothing went wrong"
+     },
+     {
+      "say": "a field is filled in wrong",
+      "instead": "form",
+      "why": "it leads to the field, and what was written stays"
+     },
+     {
+      "say": "something went well",
+      "instead": "toast",
+      "why": "a whole page for \"saved\" takes a person away from their work"
+     }
+    ],
+    "app_gives": [
+     "the right number from the server: 404, 403 or 500, so that a search engine and the browser know it too",
+     "the title of the document, the same as the heading, with the name of the app after it",
+     "the focus on the title, in an app that changes its pages itself: title.focus()",
+     "the way on: the list that the thing was in, the one who can give the right, a second try",
+     "the menu of the app round it: with it a person goes on by themselves",
+     "a number of the fault that you find in your own notes",
+     "that what somebody wrote is kept, and the words that say it"
+    ],
+    "words": [
+     "the title says what does not open, with its name: \"We cannot find this order\", and not \"404\"",
+     "no right to see: who can open it, and as whom one is signed in. If nobody may know that it is there, use the words for not found",
+     "a fault: say that it is yours, and what is safe: \"What you wrote is saved\"",
+     "a button says what comes: \"See all orders\", and not \"Back\"",
+     "no joke: somebody came for something and does not have it"
+    ],
+    "examples": [
+     {
+      "name": "the orders do not open",
+      "good": true,
+      "markup": "error-page.orders.html",
+      "why": "the title says it, one hears that nothing is lost, and the button tries again on the spot. The first try is in vain and says so, the second one brings the page, with the focus on its title"
+     },
+     {
+      "name": "Error 404",
+      "good": false,
+      "markup": "error-page.bad-number.html",
+      "why": "the number says nothing to a person, it sounds as if it was their fault, and there is no way on"
+     }
+    ],
+    "access": [
+     "the title is the heading of the page, and the app can bring the focus there",
+     "after a try in vain the new words are heard, and the focus stays on the button",
+     "the sign is hidden from a screen reader: the title says the same",
+     "with no colour each of the three has a form of its own"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "when nothing of your app loads, no script runs either: let the server send a plain page with the same words",
+     "keep the same element while it tries: one that is drawn anew does not know that the try was in vain",
+     "it does not try again by itself, and does not say when it works again",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "nothing-here",
+     "message-to-close",
+     "app-message",
+     "page-head"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "2571ef23",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "the orders do not open",
+     "good": true,
+     "page": "try/error-page.orders.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/error-page.css\">\n<style>main { max-width: 560px; font: 16px/1.4 sans-serif; } [data-part=\"error-page\"] { gap: 12px; } [data-el=\"ways\"] { gap: 12px; align-items: center; } [data-el=\"ways\"] > * { min-height: 44px; padding: 0 12px; } [data-el=\"ways\"] a { line-height: 44px; }</style>\n<main id=\"page\">\n<section data-part=\"error-page\" data-el=\"error-page\" data-kind=\"fault\">\n<span data-el=\"sign\" aria-hidden=\"true\"></span>\n<h1 data-el=\"title\" tabindex=\"-1\">The orders do not open</h1>\n<div data-el=\"said\" role=\"status\"><p data-el=\"text\">The fault is ours. What you wrote is saved.</p><p data-el=\"again\" hidden>It still does not open. We know about it. Try again in some minutes.</p></div>\n<div data-el=\"ways\"><button type=\"button\" data-part=\"button\" data-el=\"action\">Try again</button><a data-el=\"offer\" href=\"#start\">Go to the start</a></div>\n<p data-el=\"trace\">When you write to us, send this number: <span data-el=\"number\">7F3-19</span></p>\n</section>\n</main>\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/error-page.js';\nimport { mount } from './lib/core.js';\n\nconst page = document.getElementById('page'), name = page.querySelector('[data-el=\"title\"]').textContent;\ndocument.title = `${name} - Bakery`;\nlet tries = 0;\n// your own code: it gets the page, and gives false when that did not work. Here the first try is in vain\nconst load = () => new Promise(done => setTimeout(() => done(++tries > 1), 600));\npage.addEventListener('partchange', e => {\n  if (!e.detail.action) return;\n  e.detail.until = load().then(good => {\n    if (!good) return false;\n    page.innerHTML = '<h1 tabindex=\"-1\">Orders</h1><p>40 loaves for Mill Bakery</p>';\n    document.title = 'Orders - Bakery';\n    page.querySelector('h1').focus();\n  });\n});\nmount(document);\n</script>"
+    },
+    {
+     "name": "Error 404",
+     "good": false,
+     "page": "try/error-page.bad-number.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/error-page.css\">\n<style>main { max-width: 560px; font: 16px/1.4 sans-serif; } [data-part=\"error-page\"] { gap: 12px; }</style>\n<main>\n<section data-part=\"error-page\" data-el=\"error-page\" data-kind=\"missing\">\n<h1 data-el=\"title\" tabindex=\"-1\">Error 404</h1>\n<div data-el=\"said\" role=\"status\"><p data-el=\"text\">Bad request. The address that you entered is not valid.</p></div>\n<div data-el=\"ways\"></div>\n</section>\n</main>\n<script type=\"module\">\nimport './lib/error-page.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+    }
+   ],
+   "markup": "<section data-part=\"error-page\" data-el=\"error-page\" data-kind=\"fault\">\n<span data-el=\"sign\" aria-hidden=\"true\"></span>\n<h2 data-el=\"title\" tabindex=\"-1\">The orders do not open</h2>\n<div data-el=\"said\" role=\"status\"><p data-el=\"text\">The fault is ours. What you wrote is saved.</p><p data-el=\"again\" hidden>It still does not open. We know about it. Try again in some minutes.</p></div>\n<div data-el=\"ways\"><button type=\"button\" data-part=\"button\" data-el=\"action\">Try again</button><a data-el=\"offer\" href=\"#start\">Go to the start</a></div>\n<p data-el=\"trace\">When you write to us, send this number: <span data-el=\"number\">7F3-19</span></p>\n</section>"
   },
   {
    "part": "grey-forms",
@@ -18762,6 +20223,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "error-page",
      "alert",
      "app-message",
      "toast",
@@ -18876,8 +20338,8 @@
      },
      {
       "say": "it is a fact that seldom changes: how full a disk is",
-      "instead": "native:meter",
-      "why": "the element of the browser needs no script, and it is said when a person comes there"
+      "instead": "used-space",
+      "why": "it has the number in words and says when it gets tight; a meter is never said aloud"
      },
      {
       "say": "a person reads the exact number",
@@ -18936,7 +20398,8 @@
     ],
     "related": [
      "dial",
-     "slider"
+     "slider",
+     "used-space"
     ],
     "status": {
      "state": "update",
@@ -19034,6 +20497,11 @@
       "why": "there may be a lot, and a person would believe that it is lost"
      },
      {
+      "say": "the whole page does not open: not found, or no right to see it",
+      "instead": "error-page",
+      "why": "here the page is there, and one place in it is empty"
+     },
+     {
       "say": "one field finds no answer",
       "instead": "combobox",
       "why": "its list has a line for it"
@@ -19077,6 +20545,7 @@
      "no person has tested it with a screen reader"
     ],
     "related": [
+     "error-page",
      "grey-forms",
      "waiting",
      "alert",
@@ -19195,9 +20664,14 @@
       "why": "the button itself can say that it is busy"
      },
      {
-      "say": "it shows how loud a thing is, or how full",
+      "say": "it shows how loud a thing is",
       "instead": "meter",
       "why": "a job goes one way, to its end; a level goes up and falls"
+     },
+     {
+      "say": "it shows how full a place is",
+      "instead": "used-space",
+      "why": "a full bar here says that all is done; there it says that nothing more goes in"
      },
      {
       "say": "a person sees where they stand on a way of stages",
@@ -19257,7 +20731,8 @@
      "waiting",
      "work-steps",
      "alert",
-     "state"
+     "state",
+     "used-space"
     ],
     "status": {
      "state": "progress",
@@ -19827,6 +21302,189 @@
     }
    ],
    "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-toasts=\"saved\" data-text=\"Saved to Friday\">Save</button>\n<div data-part=\"toast\" data-el=\"toast\" id=\"saved\">\n<div data-el=\"note\" popover=\"manual\">\n<span data-el=\"text\">Saved</span>\n<button type=\"button\" data-part=\"button\" data-el=\"action\">Undo</button>\n<button type=\"button\" data-part=\"button\" data-el=\"close\" aria-label=\"Close\"></button>\n</div>\n</div>"
+  },
+  {
+   "part": "used-space",
+   "group": "feedback",
+   "page": "parts/used-space.md",
+   "take": [
+    "used-space"
+   ],
+   "files": [
+    "core.js",
+    "said.js",
+    "used-space.js",
+    "lib.css",
+    "used-space.css"
+   ],
+   "import": "",
+   "contract": {
+    "part": "used-space",
+    "group": "feedback",
+    "source": "The line \"How much is used\" of docs/plans/ar-17/README.md, the pattern meter of WAI-ARIA, and Meter of React Spectrum. No app has it yet",
+    "elements": {
+     "used-space": "any element; it is the part",
+     "label": "what is full or empty: a label, or any other element",
+     "value": "always: how much, in the app's words: \"8 of 10 GB\". With no number: \"Not counted yet\"",
+     "bar": "a native meter with min=\"0\", max and value, and with high: from there on it is nearly full. With no value nobody knows yet how much it is",
+     "said": "optional: a p that holds the three lines below. A screen reader hears when one of them comes",
+     "near": "in said: words for nearly full, with hidden in the markup",
+     "full": "in said: words for full, and what does not work now, with hidden",
+     "over": "in said: words for more than there is room for, with hidden",
+     "offer": "optional: a native a or button that leads to what makes room"
+    },
+    "takes": {
+     "data-small": "on the part: one line for a cell of a table, the number and the bar. The label and the line are heard and not seen, and nothing speaks by itself"
+    },
+    "layout": "used-space.css: the label and the number at the ends of one line, the bar under them, then the line and what makes room",
+    "order": {
+     "label, value": "left to right",
+     "bar, said, offer": "as one reads"
+    },
+    "states": {
+     "good": "[data-is=\"good\"]: no line shows",
+     "nearly full": "[data-is=\"near\"]: value is at high or more",
+     "full": "[data-is=\"full\"]: value is max",
+     "over the limit": "[data-is=\"over\"]: value is more than max",
+     "not known": "[data-is=\"none\"]: the bar has no value",
+     "small": "[data-small]",
+     "hover": "offer:hover",
+     "focus": "offer:focus-visible",
+     "pressed": "offer:active",
+     "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+    },
+    "events": {},
+    "keys": {
+     "Enter": "native, on offer. The bar takes no focus"
+    },
+    "rule": "the app writes the number on the bar and the words of value in one go. Each new number is seen, also when its words are the same. A screen reader hears when it gets nearly full, full or over, and no step between. A line that is in the page from the start is not said",
+    "sets": [
+     "data-is on the part",
+     "hidden on near, full and over",
+     "role status on said, but not on a small one",
+     "for on the label, or aria-labelledby on the bar",
+     "aria-valuetext on the bar: the words of value, and on a small one those of its line too"
+    ],
+    "controlled": "the app writes all of these",
+    "front_draws": [
+     "the bar, from the side where one begins to read, at 3:1, and the room that is left",
+     "nearly full, full and over told from each other and from good with no colour, on a small one too",
+     "that nobody knows yet, told from empty",
+     "a focus mark with 3:1 on offer, and a hit area of 44 by 44 px or more, 24 or more when dense",
+     "text at 4.5:1"
+    ],
+    "library_never": [
+     "writes a word, or counts",
+     "says when it is nearly full with no high: the app knows how fast it fills",
+     "stops what comes in: the app does"
+    ]
+   },
+   "guide": {
+    "part": "used-space",
+    "is": "How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.",
+    "use_when": [
+     {
+      "say": "files, mails or photos have only so much room, and a person must see it before it is full",
+      "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": shows how full a thing is"
+     },
+     {
+      "say": "a plan has a limit: 9 of 10 people, 480 of 500 invoices in this month",
+      "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": near the limit, over the limit"
+     },
+     {
+      "say": "a table shows it for many of them, one in each row",
+      "seen": "docs/plans/ar-17/README.md, the line \"How much is used\": small size in a table cell"
+     }
+    ],
+    "not_when": [
+     {
+      "say": "a job goes on to its end, as files that are sent",
+      "instead": "progress",
+      "why": "its bar gets full and that is good. Here full is a problem"
+     },
+     {
+      "say": "it shows how loud it is now",
+      "instead": "meter",
+      "why": "that one moves many times in a second and keeps the peak"
+     },
+     {
+      "say": "there is no limit",
+      "instead": "large-number",
+      "why": "a bar needs an end"
+     },
+     {
+      "say": "a person sets the amount",
+      "instead": "slider",
+      "why": "nobody can pull this bar"
+     }
+    ],
+    "app_gives": [
+     "the number and the limit in words, always: the bar alone says no number",
+     "from where on it is nearly full: early enough to make room. With a place that fills fast that is sooner than 90 %",
+     "what does not work when it is full, in the words for it",
+     "a link to what makes room: the largest files first, or a larger plan",
+     "words that fit the bar: 9.96 of 10 is \"9.9 of 10 GB\", and not \"10 of 10\", as long as something still goes in"
+    ],
+    "words": [
+     "one unit for both numbers: \"0.8 of 10 GB\", and not \"800 MB of 10 GB\"",
+     "one digit after the point is enough. Intl.NumberFormat writes it as a person of that country reads it",
+     "say what happens, and not only how full it is: \"Full. No mail comes in\"",
+     "when nobody counted it yet: \"Not counted yet\", and no 0"
+    ],
+    "examples": [
+     {
+      "name": "the files of a shop",
+      "good": true,
+      "markup": "used-space.files.html",
+      "why": "add a file and see it get tight: the line comes when it is nearly full, it says what happens next, and the link leads to what makes room"
+     },
+     {
+      "name": "a percent alone",
+      "good": false,
+      "markup": "used-space.bad-percent.html",
+      "why": "94 % of what? Nobody knows if one more photo goes in, what happens at 100, or what to do"
+     }
+    ],
+    "access": [
+     "a person who goes to the bar hears its name and \"8 of 10 GB\"",
+     "when it gets nearly full, full or over, the line is heard one time",
+     "in a table nothing speaks by itself: the words come with the bar",
+     "with no colour a sign and the form of the bar say how it stands"
+    ],
+    "limits": [
+     "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+     "it does not show what takes the room: make a table for that, with a small one in each row",
+     "no middle point: it goes from empty to full",
+     "a value that goes up and down at the limit makes the line come and go: count again only when a file is there",
+     "no person has tested it with a screen reader"
+    ],
+    "related": [
+     "progress",
+     "meter",
+     "large-number",
+     "upload"
+    ],
+    "status": {
+     "state": "progress",
+     "since": "2571ef23",
+     "reviewed": null
+    }
+   },
+   "examples": [
+    {
+     "name": "the files of a shop",
+     "good": true,
+     "page": "try/used-space.files.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/used-space.css\">\n<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part=\"used-space\"] { gap: 6px 16px; } meter { height: 20px; } button { min-height: 44px; padding: 0 12px; }</style>\n<main>\n<h1>Files of the shop</h1>\n<div data-part=\"used-space\" data-el=\"used-space\" id=\"space\">\n<label data-el=\"label\" for=\"files-bar\">Files</label><span data-el=\"value\">8 of 10 GB</span>\n<meter data-el=\"bar\" id=\"files-bar\" min=\"0\" max=\"10\" high=\"9\" value=\"8\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full. Soon no film goes in</span><span data-el=\"full\" hidden>Full. New files do not come in</span><span data-el=\"over\" hidden>Over the limit. New files do not come in</span></p>\n<a data-el=\"offer\" href=\"#largest\">Show the largest files</a>\n</div>\n<p><button type=\"button\" id=\"more\">Add a film</button> <button type=\"button\" id=\"less\">Take one away</button></p>\n</main>\n<script type=\"module\">\nimport './lib/used-space.js';\nimport { mount } from './lib/core.js';\n\nconst space = document.getElementById('space'), bar = document.getElementById('files-bar'), value = space.querySelector('[data-el=\"value\"]'), digits = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });\n// the number for the bar and the words, both in one go. By half a gigabyte\nconst put = by => {\n  const now = Math.max(0, Math.min(10, Number(bar.getAttribute('value')) + by));\n  bar.setAttribute('value', now);\n  value.textContent = `${digits.format(now)} of 10 GB`;\n};\ndocument.getElementById('more').addEventListener('click', () => put(.5));\ndocument.getElementById('less').addEventListener('click', () => put(-.5));\nmount(document);\n</script>"
+    },
+    {
+     "name": "a percent alone",
+     "good": false,
+     "page": "try/used-space.bad-percent.html",
+     "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\"><link rel=\"stylesheet\" href=\"./lib/used-space.css\">\n<style>main { max-width: 420px; font: 16px/1.4 sans-serif; } [data-part=\"used-space\"] { gap: 6px 16px; } meter { height: 20px; }</style>\n<main>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"disk-bar\">Storage</label><span data-el=\"value\">94 %</span>\n<meter data-el=\"bar\" id=\"disk-bar\" min=\"0\" max=\"100\" high=\"90\" value=\"94\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Warning</span><span data-el=\"full\" hidden>Error</span><span data-el=\"over\" hidden>Error</span></p>\n</div>\n</main>\n<script type=\"module\">\nimport './lib/used-space.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+    }
+   ],
+   "markup": "<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"files-space\">Files</label><span data-el=\"value\">6.2 of 10 GB</span>\n<meter data-el=\"bar\" id=\"files-space\" min=\"0\" max=\"10\" high=\"9\" value=\"6.2\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full</span><span data-el=\"full\" hidden>Full. New files do not come in</span><span data-el=\"over\" hidden>Over the limit. New files do not come in</span></p>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"mail-space\">Mail</label><span data-el=\"value\">9.4 of 10 GB</span>\n<meter data-el=\"bar\" id=\"mail-space\" min=\"0\" max=\"10\" high=\"9\" value=\"9.4\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\">Nearly full. Soon no mail comes in</span><span data-el=\"full\" hidden>Full. No mail comes in</span><span data-el=\"over\" hidden>Over the limit. No mail comes in</span></p>\n<a data-el=\"offer\" href=\"#large-mails\">Show the largest mails</a>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"photo-space\">Photos</label><span data-el=\"value\">5 of 5 GB</span>\n<meter data-el=\"bar\" id=\"photo-space\" min=\"0\" max=\"5\" high=\"4.5\" value=\"5\"></meter>\n<p data-el=\"said\" role=\"status\"><span data-el=\"near\" hidden>Nearly full</span><span data-el=\"full\">Full. New photos do not come in</span><span data-el=\"over\" hidden>Over the limit. New photos do not come in</span></p>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\">\n<label data-el=\"label\" for=\"old-space\">Old orders</label><span data-el=\"value\">Not counted yet</span>\n<meter data-el=\"bar\" id=\"old-space\" min=\"0\" max=\"10\"></meter>\n</div>\n<div data-part=\"used-space\" data-el=\"used-space\" data-small>\n<label data-el=\"label\" for=\"till-space\">Till</label><span data-el=\"value\">1.9 of 2 GB</span>\n<meter data-el=\"bar\" id=\"till-space\" min=\"0\" max=\"2\" high=\"1.8\" value=\"1.9\"></meter>\n<p data-el=\"said\"><span data-el=\"near\">Nearly full</span><span data-el=\"full\" hidden>Full</span><span data-el=\"over\" hidden>Over the limit</span></p>\n</div>"
   },
   {
    "part": "waiting",

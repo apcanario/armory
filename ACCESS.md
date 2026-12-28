@@ -18,12 +18,14 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | alert | yes | not needed | not needed | yes | not needed | yes | **no** |
 | app-message | partly | partly | partly | partly | partly | partly | **no** |
 | breadcrumbs | partly | partly | partly | partly | yes | partly | **no** |
+| button-group | partly | partly | partly | partly | yes | partly | **no** |
 | button | yes | yes | yes | yes | yes | yes | **no** |
 | card | yes | not needed | not needed | yes | not needed | yes | **no** |
 | cells-to-edit | partly | partly | partly | partly | partly | partly | **no** |
 | checkbox | yes | yes | yes | yes | **no** | yes | **no** |
 | choice | yes | yes | yes | yes | partly | yes | **no** |
 | combobox | partly | partly | partly | partly | partly | partly | **no** |
+| commands | partly | partly | partly | partly | partly | partly | **no** |
 | contents | yes | yes | yes | yes | **no** | yes | **no** |
 | continue | yes | yes | yes | yes | **no** | yes | **no** |
 | copy | yes | yes | yes | yes | yes | yes | **no** |
@@ -36,6 +38,7 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | drawer | yes | yes | yes | yes | yes | yes | **no** |
 | edit-in-place | partly | partly | partly | partly | partly | partly | **no** |
 | edit-list | yes | yes | yes | yes | partly | **no** | **no** |
+| error-page | partly | partly | partly | partly | partly | partly | **no** |
 | field-extras | partly | partly | partly | partly | yes | partly | **no** |
 | field | yes | yes | yes | yes | not needed | yes | **no** |
 | fit | yes | yes | yes | yes | not needed | **no** | **no** |
@@ -65,8 +68,10 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | pager | yes | yes | yes | yes | partly | yes | **no** |
 | pagination | partly | partly | partly | partly | yes | partly | **no** |
 | person | partly | partly | partly | partly | not needed | partly | **no** |
+| pick-in-levels | partly | partly | partly | partly | partly | partly | **no** |
 | pick-rows | partly | partly | partly | partly | yes | partly | **no** |
 | popover | partly | partly | partly | partly | partly | partly | **no** |
+| product-menu | partly | partly | partly | partly | partly | partly | **no** |
 | progress | partly | not needed | not needed | partly | not needed | partly | **no** |
 | questions | yes | yes | yes | yes | yes | yes | **no** |
 | radio | yes | yes | yes | yes | yes | yes | **no** |
@@ -95,13 +100,16 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | theme | yes | yes | yes | yes | yes | yes | **no** |
 | tick-row | yes | yes | yes | yes | not needed | **no** | **no** |
 | tiles | yes | yes | yes | yes | partly | yes | **no** |
+| time-field | partly | partly | partly | partly | yes | partly | **no** |
 | toast | yes | yes | yes | yes | yes | yes | **no** |
 | toolbar | partly | partly | partly | partly | partly | partly | **no** |
 | tooltip | partly | not needed | not needed | partly | yes | partly | **no** |
 | top-bar | partly | partly | partly | partly | yes | partly | **no** |
+| tour | partly | partly | partly | partly | yes | partly | **no** |
 | tree | partly | partly | partly | partly | yes | partly | **no** |
 | two-panes | partly | partly | partly | partly | yes | partly | **no** |
 | upload | partly | partly | partly | partly | yes | partly | **no** |
+| used-space | partly | partly | partly | partly | yes | partly | **no** |
 | waiting | partly | not needed | not needed | partly | not needed | partly | **no** |
 | wide | yes | yes | not needed | yes | **no** | yes | **no** |
 | work-table | partly | partly | partly | partly | partly | partly | **no** |

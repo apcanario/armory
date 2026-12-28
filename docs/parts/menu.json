@@ -135,8 +135,8 @@
    },
    {
     "say": "there are more than about twelve, or a person looks for a command by typing",
-    "instead": "none",
-    "why": "the library has no list of commands that one searches"
+    "instead": "commands",
+    "why": "a few letters find it among all of them, with no mouse"
    }
   ],
   "app_gives": [
@@ -184,11 +184,13 @@
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "product-menu",
    "popover",
    "button",
    "toolbar",
    "right-click",
-   "split-button"
+   "split-button",
+   "commands"
   ],
   "status": {
    "state": "progress",

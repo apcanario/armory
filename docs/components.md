@@ -7,13 +7,16 @@
 - (In progress) It works, but not each theme draws it yet.
 - (Not done yet) It is planned. There is no page yet.
 
-[Actions (8)](#actions) [Inputs and selection (27)](#inputs-and-selection) [Navigation (12)](#navigation) [Layout and overlays (16)](#layout-and-overlays) [Lists and data (28)](#lists-and-data) [Feedback and status (15)](#feedback-and-status) [Reading and media (8)](#reading-and-media) [Music (7)](#music)
+[Actions (9)](#actions) [Inputs and selection (29)](#inputs-and-selection) [Navigation (14)](#navigation) [Layout and overlays (17)](#layout-and-overlays) [Lists and data (28)](#lists-and-data) [Feedback and status (17)](#feedback-and-status) [Reading and media (8)](#reading-and-media) [Music (7)](#music)
 
 ## Actions
 
 - [Button](parts/button.md) (Done)
   
   Something to do here and now, or a tool that stays on while a person works with it.
+- [Button group](parts/button-group.md) (In progress)
+  
+  Two or three actions for one thing, side by side as one, and only one of them at a time.
 - [Copy](parts/copy.md) (Done)
   
   A text with a button that puts all of it on the clipboard.
@@ -86,6 +89,9 @@
 - [Number field](parts/number-field.md) (In progress)
   
   A field for a number that a person types, or changes a little with minus and plus.
+- [Pick in levels](parts/pick-in-levels.md) (In progress)
+  
+  One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - [Queued switch](parts/queued-switch.md) (Done)
   
   On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
@@ -116,6 +122,9 @@
 - [Theme](parts/theme.md) (Done)
   
   A button that turns a page from dark to light and back, and begins at what the system asks for.
+- [Time field](parts/time-field.md) (In progress)
+  
+  A time of the day: typed as in any field, or taken with one press from the times that are free.
 - [Upload](parts/upload.md) (In progress)
   
   A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
@@ -131,6 +140,9 @@
 - [Breadcrumbs](parts/breadcrumbs.md) (In progress)
   
   Where a page stands in an app, and the way back up, in one line over its heading.
+- [Commands](parts/commands.md) (In progress)
+  
+  One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - [Contents](parts/contents.md) (Done)
   
   A list of links to the places of one page, that marks the place where a person reads.
@@ -152,6 +164,9 @@
 - [Pagination](parts/pagination.md) (In progress)
   
   The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
+- [Product menu](parts/product-menu.md) (In progress)
+  
+  A button in the head of an app that leads to the other products of the same firm.
 - [Side nav](parts/side-nav.md) (In progress)
   
   The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
@@ -209,6 +224,9 @@
 - [Tooltip](parts/tooltip.md) (In progress)
   
   A few words about a control, while the mouse or the focus of the keyboard is on it.
+- [Tour](parts/tour.md) (In progress)
+  
+  Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
 - [Two panes](parts/two-panes.md) (In progress)
   
   Two parts of a page side by side, and a bar between them that a person moves to give one of them more room.
@@ -320,6 +338,9 @@
 - [Count](parts/count.md) (In progress)
   
   A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
+- [Error page](parts/error-page.md) (In progress)
+  
+  What stands in the place of a page that cannot be shown: what happened, and the way on.
 - [Grey forms](parts/grey-forms.md) (In progress)
   
   The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
@@ -347,15 +368,15 @@
 - [Toast](parts/toast.md) (Done)
   
   A short note that something is done, over the page for some seconds, with one button that can take it back.
+- [Used space](parts/used-space.md) (In progress)
+  
+  How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
 - [Waiting](parts/waiting.md) (In progress)
   
   The app works on something, and nobody knows how long: a sign, a line of words, and a word at the end.
 - [Work steps](parts/work-steps.md) (Done)
   
   One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
-- **Error page** (Not done yet)
-  
-  Not found, or no right to see it.
 
 ## Reading and media
 
@@ -408,4 +429,4 @@
   
   A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

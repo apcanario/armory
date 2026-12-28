@@ -146,6 +146,7 @@ index.html:
 - It can go away by itself after some seconds (Rather than [Alert](alert.md): an alert keeps its place, and the page is longer for it)
 - A person did something, and it worked (Rather than [App message](app-message.md): it is over in a moment, and a strip pushes the whole page down for it)
 - The page must tell a person something now (Rather than [Count](count.md): nobody hears a count, and few see one that changes)
+- Something went well (Rather than [Error page](error-page.md): a whole page for "saved" takes a person away from their work)
 - Something is done, and there is nothing to read twice (Rather than [Message to close](message-to-close.md): it goes away by itself. This one must be closed by hand, each time)
 - There is never more than one at a time (Rather than [Several notes](several-notes.md): it is less code, and each theme draws it)
 - Something is done, and the person did not wait for it (Rather than [Waiting](waiting.md): a note comes over the page and goes; here the words stand where the thing comes)
@@ -307,8 +308,9 @@ the app shows and closes the note and has the time; the library sends `partchang
 
 **In the changelog**
 
+- Version 0.5.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

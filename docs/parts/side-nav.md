@@ -142,8 +142,10 @@ index.html:
 **Other components send you here when**
 
 - It is the way between the main pages (Rather than [Breadcrumbs](breadcrumbs.md): this line has only what stands over the page)
+- A person must find it with no help: the first way to a page (Rather than [Commands](commands.md): a menu shows what there is, and here one must know what to type)
 - It is the menu of an app, and each main page has a picture that people know (Rather than [Drawer](drawer.md): it can fold to a rail of pictures and leave its width to the page)
 - There are more than about twelve, or groups of them (Rather than [Many tabs](many-tabs.md): most of them would be in the menu, where nobody sees that they exist)
+- There are many pages in groups (Rather than [Product menu](product-menu.md): it has room for them, and says where one is)
 - There are more than about seven pages, or groups of them (Rather than [Top bar](top-bar.md): a list at the side has room for groups; a row does not)
 - It is the way through the app (Rather than [Side panel](side-panel.md): that one is always there, and says which page is open)
 - The first pane is the menu of the app (Rather than [Two panes](two-panes.md): it folds to a rail of pictures, and lies over the page on a phone)
@@ -348,4 +350,4 @@ The line "Main menu at the side" of docs/plans/ar-17/README.md, and the W3C exam
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

@@ -173,6 +173,7 @@
   ],
   "related": [
    "button",
+   "button-group",
    "menu",
    "tooltip",
    "choice",

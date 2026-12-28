@@ -101,6 +101,7 @@ index.html:
 **Other components send you here when**
 
 - What it does cannot be taken back (Rather than [Button](button.md): it has another form and another place than the button that one taps each day)
+- It is one action that cannot be taken back (Rather than [Button group](button-group.md): it has a form and a place of its own, so nobody presses it by habit)
 - The change cannot be taken back, as a price that all customers see (Rather than [Edit in place](edit-in-place.md): here to leave the field is to save it)
 - There is one such button on the page, at its end (Rather than [Small question](small-question.md): the words stand in the page and nothing has to open)
 
@@ -227,4 +228,4 @@ mount(document);
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

@@ -85,8 +85,8 @@
    },
    {
     "say": "it is a fact that seldom changes: how full a disk is",
-    "instead": "native:meter",
-    "why": "the element of the browser needs no script, and it is said when a person comes there"
+    "instead": "used-space",
+    "why": "it has the number in words and says when it gets tight; a meter is never said aloud"
    },
    {
     "say": "a person reads the exact number",
@@ -145,7 +145,8 @@
   ],
   "related": [
    "dial",
-   "slider"
+   "slider",
+   "used-space"
   ],
   "status": {
    "state": "update",

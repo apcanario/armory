@@ -3,8 +3,8 @@
 You need Python 3.9 or newer and a browser. In an empty folder:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.4.0/ui/take.py
-python3 take.py tabs --look minimal --tag ui-v0.4.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.5.0/ui/take.py
+python3 take.py tabs --look minimal --tag ui-v0.5.0 --into lib
 ```
 
 The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`. In the code a theme has the name `look`, and a component `data-part`. Is the version not found? [Install](install.md) has another way.
@@ -144,4 +144,4 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - When your app sets a value itself, it says so: `import { sync } from './lib/core.js'; input.value = '40'; sync(part);`.
 - With no theme, link `lib/lib.css`, `lib/instruments/instruments.css` and `lib/instruments/handpan.css`, in this order.
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

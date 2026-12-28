@@ -123,6 +123,9 @@ index.html:
 - There are three or more tools for one thing, side by side
   
   **Then: [Toolbar](../parts/toolbar.md)**. The keyboard passes them in one step, and what has no room goes into a menu.
+- Two or three buttons answer one question, such as approve and decline
+  
+  **Then: [Button group](../parts/button-group.md)**. While one of them works the others wait, and with no room all of them go under each other.
 - One button stands for five actions
   
   **Then: [Menu](../parts/menu.md)**. Each action has its word there, and the row stays short.
@@ -201,7 +204,7 @@ mount(document);
 
 ### Beside it
 
-[Switch](../parts/switch.md), [Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Split button](../parts/split-button.md)
+[Switch](../parts/switch.md), [Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Split button](../parts/split-button.md), [Button group](../parts/button-group.md)
 
 ## Keys and access
 
@@ -271,4 +274,4 @@ the app writes `aria-pressed`
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

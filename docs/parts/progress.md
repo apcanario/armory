@@ -102,9 +102,12 @@ index.html:
 - A button does its work in a moment
   
   **Then: [Button](../parts/button.md)**. The button itself can say that it is busy.
-- It shows how loud a thing is, or how full
+- It shows how loud a thing is
   
   **Then: [Meter](../parts/meter.md)**. A job goes one way, to its end; a level goes up and falls.
+- It shows how full a place is
+  
+  **Then: [Used space](../parts/used-space.md)**. A full bar here says that all is done; there it says that nothing more goes in.
 - A person sees where they stand on a way of stages
   
   **Then: [Ladder](../parts/ladder.md)**. There the person does the work, and each stage has its words.
@@ -121,6 +124,7 @@ index.html:
 - It shows how far the work is (Rather than [Meter](meter.md): work goes one way, to its end; a meter goes up and falls many times in a second)
 - It is known how far the work is (Rather than [State](state.md): "3 of 12" says more than "on its way")
 - It shows how far the work is (Rather than [Toast](toast.md): a note cannot be changed step by step: each new word is said again)
+- A job goes on to its end, as files that are sent (Rather than [Used space](used-space.md): its bar gets full and that is good. Here full is a problem)
 - It is known how much there is, or will be soon (Rather than [Waiting](waiting.md): a bar says how much is left)
 - It is known how long it takes, or how many there are (Rather than [Work steps](work-steps.md): a bar says how far it is; a line of words does not)
 
@@ -201,7 +205,7 @@ const time = setInterval(() => {
 
 ### Beside it
 
-[Upload](../parts/upload.md), [Waiting](../parts/waiting.md), [Work steps](../parts/work-steps.md), [Alert](../parts/alert.md), [State](../parts/state.md)
+[Upload](../parts/upload.md), [Waiting](../parts/waiting.md), [Work steps](../parts/work-steps.md), [Alert](../parts/alert.md), [State](../parts/state.md), [Used space](../parts/used-space.md)
 
 ## Keys and access
 
@@ -296,4 +300,4 @@ The line "Progress bar" of docs/plans/ar-17/README.md, the roles progressbar and
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

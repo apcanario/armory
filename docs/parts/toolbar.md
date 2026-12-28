@@ -136,9 +136,11 @@ index.html:
 **Other components send you here when**
 
 - There are three or more tools for one thing, side by side (Rather than [Button](button.md): the keyboard passes them in one step, and what has no room goes into a menu)
+- There are four tools or more for one thing (Rather than [Button group](button-group.md): the keyboard passes them in one step, and what has no room goes into a menu)
 - A person takes them again and again, and there is a row for them (Rather than [Menu](menu.md): a tool in the row is one click; only what does not fit stands in its menu)
 - A person marks many things first, and then acts on all of them (Rather than [Right click](right-click.md): the menu here is of one thing alone)
 - The actions are different things, as print and delete (Rather than [Split button](split-button.md): a person looks for another thing under its own name, and not behind an arrow of this one)
+- An app has five commands (Rather than [Commands](commands.md): all of them are seen, and nobody has to learn a key)
 - The entries do a thing and show no panel (Rather than [Many tabs](many-tabs.md): a tool changes the thing and not what one sees of it)
 - The row has tools for the thing that is open (Rather than [Top bar](top-bar.md): those go when the page goes; what stands here is the same on each page)
 - There are many tools that a person uses again and again (Rather than [Page head](page-head.md): it is one stop of the keyboard, and only what has no room leaves the row)
@@ -233,7 +235,7 @@ mount(document);
 
 ### Beside it
 
-[Button](../parts/button.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md)
+[Button](../parts/button.md), [Button group](../parts/button-group.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md)
 
 ## Keys and access
 
@@ -345,4 +347,4 @@ The line "Toolbar" of docs/plans/ar-17/README.md, and the pattern toolbar of WAI
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

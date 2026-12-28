@@ -122,6 +122,7 @@ index.html:
 - It is one of a few named values (Rather than [Edit in place](edit-in-place.md): one press shows the values and the next one picks: words in between would only cost a press)
 - All good answers are known, there are many, and one list with all of them is enough (Rather than [Field](field.md): the browser shows the list, and goes to the letters that one types)
 - A person picks the unit (Rather than [Field extras](field-extras.md): a unit here is fixed: write a select beside the field, with a label of its own)
+- All of it is one short list (Rather than [Pick in levels](pick-in-levels.md): with one level there is no way to go)
 - There are more than about seven, or the list grows (Rather than [Radio](radio.md): a long column of circles pushes the rest of the form away)
 - A person picks one of many known answers (Rather than [Search](search.md): a search can find nothing, and a list cannot)
 - It sets one of many values (Rather than [Many tabs](many-tabs.md): it shows no panel, so a list that opens is enough)
@@ -285,4 +286,4 @@ the app writes all of these
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

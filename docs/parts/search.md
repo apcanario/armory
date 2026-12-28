@@ -181,7 +181,7 @@ mount(document);
 
 ### Beside it
 
-[Field](../parts/field.md), [Select](../parts/select.md), [Row](../parts/row.md), [Table bar](../parts/table-bar.md)
+[Field](../parts/field.md), [Select](../parts/select.md), [Row](../parts/row.md), [Table bar](../parts/table-bar.md), [Commands](../parts/commands.md)
 
 ## Keys and access
 
@@ -264,4 +264,4 @@ the app writes hidden on the button, and empties the input
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

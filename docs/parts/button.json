@@ -120,6 +120,11 @@
     "why": "the keyboard passes them in one step, and what has no room goes into a menu"
    },
    {
+    "say": "two or three buttons answer one question, such as approve and decline",
+    "instead": "button-group",
+    "why": "while one of them works the others wait, and with no room all of them go under each other"
+   },
+   {
     "say": "one button stands for five actions",
     "instead": "menu",
     "why": "each action has its word there, and the row stays short"
@@ -165,7 +170,8 @@
    "switch",
    "choice",
    "sheet",
-   "split-button"
+   "split-button",
+   "button-group"
   ],
   "status": {
    "state": "done",

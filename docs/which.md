@@ -1,6 +1,6 @@
 # Choose a component
 
-[Actions (8)](#actions) [Inputs and selection (27)](#inputs-and-selection) [Navigation (12)](#navigation) [Layout and overlays (16)](#layout-and-overlays) [Lists and data (28)](#lists-and-data) [Feedback and status (15)](#feedback-and-status) [Reading and media (8)](#reading-and-media) [Music (7)](#music)
+[Actions (9)](#actions) [Inputs and selection (29)](#inputs-and-selection) [Navigation (14)](#navigation) [Layout and overlays (17)](#layout-and-overlays) [Lists and data (28)](#lists-and-data) [Feedback and status (17)](#feedback-and-status) [Reading and media (8)](#reading-and-media) [Music (7)](#music)
 
 ## Actions
 
@@ -25,6 +25,14 @@ Something to do here and now, or a tool that stays on while a person works with 
 - A button does its work in a moment (Rather than [Progress](parts/progress.md): the button itself can say that it is busy)
 - The wait belongs to one button, and is short (Rather than [Waiting](parts/waiting.md): the button can say that it is busy, and then nothing new comes into the page)
 
+### [Button group](parts/button-group.md)
+
+Two or three actions for one thing, side by side as one, and only one of them at a time.
+
+- A person decides about one thing: approve it, send it back, or decline it
+- A press takes a moment on the server, and a second press on its neighbour would do harm
+- Two or three buttons answer one question, such as approve and decline (Rather than [Button](parts/button.md): while one of them works the others wait, and with no room all of them go under each other)
+
 ### [Copy](parts/copy.md)
 
 A text with a button that puts all of it on the clipboard.
@@ -39,6 +47,7 @@ The button for what cannot be taken back, with what goes away and the way back b
 
 - A tap deletes a thing for good, and all that is in it
 - What it does cannot be taken back (Rather than [Button](parts/button.md): it has another form and another place than the button that one taps each day)
+- It is one action that cannot be taken back (Rather than [Button group](parts/button-group.md): it has a form and a place of its own, so nobody presses it by habit)
 - The change cannot be taken back, as a price that all customers see (Rather than [Edit in place](parts/edit-in-place.md): here to leave the field is to save it)
 - There is one such button on the page, at its end (Rather than [Small question](parts/small-question.md): the words stand in the page and nothing has to open)
 
@@ -63,6 +72,8 @@ A few actions for one thing, behind one button.
 - No way is more usual than the others (Rather than [Split button](parts/split-button.md): one button with one name opens all of them, and none looks like the right one)
 - There is room for one button and not for a row (Rather than [Toolbar](parts/toolbar.md): a menu shows its words when one asks for them; a row shows them always)
 - A tap does something, and no value stays (Rather than [Select](parts/select.md): a select keeps what one chose and sends it with the form)
+- The commands are all about one thing on the page (Rather than [Commands](parts/commands.md): they hang on that thing, and there are few enough to read)
+- The entries do something, and lead nowhere (Rather than [Product menu](parts/product-menu.md): those are actions, and a menu has the arrows for them)
 - The entries do something and lead nowhere (Rather than [Side nav](parts/side-nav.md): an action has no page that one could be on)
 - It opens a menu of commands that closes after a tap (Rather than [Disclosure](parts/disclosure.md): a details stays open after a tap in it, and has no role of a menu)
 - It is a list of actions alone (Rather than [Popover](parts/popover.md): there the arrows go from item to item, and a screen reader says how many there are)
@@ -84,6 +95,7 @@ One main action, and an arrow beside it with the other ways to do the same thing
 
 - Most people send now, and some want it tomorrow, or with a copy
 - A place has room for one button, and the job has three ways to end
+- One is what most people want, and the others are ways to do the same (Rather than [Button group](parts/button-group.md): one button is seen, and the rare ways are in its menu)
 
 ### [Toolbar](parts/toolbar.md)
 
@@ -92,9 +104,11 @@ The tools that a person needs often for one thing, in one row; what does not fit
 - A plan or a text has five or more tools that a person takes again and again, and they stand over it
 - Some tools do a thing and some stay on, and all are of the same page
 - There are three or more tools for one thing, side by side (Rather than [Button](parts/button.md): the keyboard passes them in one step, and what has no room goes into a menu)
+- There are four tools or more for one thing (Rather than [Button group](parts/button-group.md): the keyboard passes them in one step, and what has no room goes into a menu)
 - A person takes them again and again, and there is a row for them (Rather than [Menu](parts/menu.md): a tool in the row is one click; only what does not fit stands in its menu)
 - A person marks many things first, and then acts on all of them (Rather than [Right click](parts/right-click.md): the menu here is of one thing alone)
 - The actions are different things, as print and delete (Rather than [Split button](parts/split-button.md): a person looks for another thing under its own name, and not behind an arrow of this one)
+- An app has five commands (Rather than [Commands](parts/commands.md): all of them are seen, and nobody has to learn a key)
 - The entries do a thing and show no panel (Rather than [Many tabs](parts/many-tabs.md): a tool changes the thing and not what one sees of it)
 - The row has tools for the thing that is open (Rather than [Top bar](parts/top-bar.md): those go when the page goes; what stands here is the same on each page)
 - There are many tools that a person uses again and again (Rather than [Page head](parts/page-head.md): it is one stop of the keyboard, and only what has no room leaves the row)
@@ -131,6 +145,7 @@ A few named values, all in sight: a person picks one of them, or some of them, a
 - A setting has two values, and each has a name of its own
 - A form asks for one of a few short values, or for some of them, and sends them
 - One of some buttons stays chosen (Rather than [Button](parts/button.md): a person must hear how many there are and which one it is)
+- One of them stays chosen (Rather than [Button group](parts/button-group.md): a person must hear which one it is, and its value can go out with a form)
 - One of some values stays chosen (Rather than [Toolbar](parts/toolbar.md): a person must hear how many there are and which one it is, and there an arrow chooses)
 - A few short values stand beside each other, and each acts at once (Rather than [Checkbox](parts/checkbox.md): a box and its words need a line of their own)
 - There are up to about seven answers (Rather than [Combobox](parts/combobox.md): all of them are in sight, and one tap is enough)
@@ -150,6 +165,7 @@ A few named values, all in sight: a person picks one of them, or some of them, a
 - The two values have names of their own (Rather than [Switch](parts/switch.md): "Light" and "Dark": nobody can say which of them is "on")
 - There are up to about seven answers (Rather than [Tag field](parts/tag-field.md): with `data-many` all of them are in sight, one tap each, and a form sends them too)
 - A person can also choose "as the system" (Rather than [Theme](parts/theme.md): three answers do not fit in a button that turns)
+- There are two or three times to choose from (Rather than [Time field](parts/time-field.md): all of them are seen, and one press is enough)
 - It sets a value and shows no panel (Rather than [Tabs](parts/tabs.md): one of many with no panel is a radio group)
 - One of them stays chosen (Rather than [Card](parts/card.md): a card has no state that says which of them it is. The items of a choice can hold a picture)
 - It sets a value (Rather than [Tiles](parts/tiles.md): an open panel is no value, and a value that a second tap takes away surprises)
@@ -176,8 +192,10 @@ One of many known answers, found by typing some letters of it.
 - The sign opens a list or a calendar (Rather than [Field extras](parts/field-extras.md): a list has its own keys and is heard as a list. A date is a native input)
 - One of the found things becomes the value of a form (Rather than [Find all](parts/find-all.md): a tap opens a row here and does not choose it)
 - One answer is right (Rather than [Multiselect](parts/multiselect.md): its words stand in the field, and the list closes when it is picked)
+- A person knows the name and can type it (Rather than [Pick in levels](parts/pick-in-levels.md): three letters are quicker than three levels)
 - A person looks for one of hundreds by its letters (Rather than [Select](parts/select.md): this list goes to the first letters and does not get shorter; that one does)
 - One answer is right (Rather than [Tag field](parts/tag-field.md): its words stand in the field, and there is nothing to take away)
+- A value goes into a form (Rather than [Commands](parts/commands.md): it stands in the form, says when it is wrong, and its value goes out)
 - A person looks for one of hundreds and knows its name (Rather than [Tree](parts/tree.md): some letters find it wherever it lies; here one has to know the way)
 - One field finds no answer (Rather than [Nothing here](parts/nothing-here.md): its list has a line for it)
 
@@ -189,6 +207,7 @@ A first and a last day: two fields to type in, and one calendar where two presse
 - A thing has a first and a last day, as a holiday or a stay
 - It is a first and a last day (Rather than [Field](parts/field.md): one calendar picks both, and the last day is not before the first)
 - The two are days (Rather than [Range slider](parts/range-slider.md): a day has a name and a place in a week, and a line shows neither)
+- A first and a last day belong together (Rather than [Time field](parts/time-field.md): it holds the last one behind the first one)
 
 ### [Dial](parts/dial.md)
 
@@ -255,6 +274,7 @@ Words or a number that a person types, with its name, a hint, and an error that 
 - The words are the answer, and they are kept (Rather than [Search](parts/search.md): a sign that empties it stands too near to what a person wrote)
 - A person knows the value and writes it faster than they find it (Rather than [Select](parts/select.md): a year of birth is four keys, and a list of a hundred lines)
 - A person knows the number (Rather than [Slider](parts/slider.md): to hit 1987 on a line of 300 px takes luck)
+- Each minute is as likely as the next one: when a train left, when a pain began (Rather than [Time field](parts/time-field.md): the native time input alone is enough, and a list of 1,440 times helps nobody)
 - Each person needs the words to fill in the field: a format, a limit (Rather than [Help button](parts/help-button.md): its hint is always there, and nobody has to look for it)
 - It says what is wrong with a value (Rather than [Tooltip](parts/tooltip.md): an error stays until it is repaired)
 - A person looks for one thing by its name (Rather than [Sphere](parts/sphere.md): a search is faster; the ball shows ten names at a time)
@@ -306,6 +326,7 @@ Many fields that go out together, in groups, with a list at the top of what is m
 - There are one or two steps, or all fields fit on a screen or two (Rather than [Form steps](parts/form-steps.md): groups under each other need no press, and one sees all that is asked)
 - It has some groups of fields, or more than about seven (Rather than [Dialog](parts/dialog.md): a page of its own has an address and room, and no key closes it by accident)
 - A person changes the facts (Rather than [Record facts](parts/record-facts.md): a field looks like one that can be written in; this is only read)
+- A field is filled in wrong (Rather than [Error page](parts/error-page.md): it leads to the field, and what was written stays)
 
 ### [Form steps](parts/form-steps.md)
 
@@ -314,6 +335,7 @@ A long form in three steps or more, one after the other, with a line that says w
 - A long task has sections that come in an order, and each one asks for the answers of the one before
 - A person who is new to it would be put off by all fields at once
 - It is long because it has steps that come in an order (Rather than [Form](parts/form.md): it stands round this component, shows one step at a time and asks for its answers before the next one)
+- A person fills in one step after another (Rather than [Tour](parts/tour.md): a tour takes nothing in, and is gone when it is closed)
 - It is a form with some sections, done in five minutes (Rather than [Ladder](parts/ladder.md): a form with steps holds what one types and says what is wrong)
 - A person fills in a form in steps (Rather than [Reader](parts/reader.md): a form must hold a person back at a mistake)
 
@@ -333,6 +355,7 @@ Some of many known answers in one field, each with a tick, found by typing some 
 - A list is made shorter by some of its owners, and there is room for one field
 - There are more than about ten (Rather than [Checkbox](parts/checkbox.md): there some letters find each one, and the number stands at the field)
 - A person picks some of them (Rather than [Combobox](parts/combobox.md): one value goes out here; there the list stays open and each has its tick)
+- Many things are chosen (Rather than [Pick in levels](parts/pick-in-levels.md): here the box closes with the first one)
 - A person picks ten or more, and how many is what counts (Rather than [Tag field](parts/tag-field.md): the field stays one line there, with the number in it; here it would grow over half the page)
 - A person picks some of a list of words, for a form (Rather than [Pick rows](parts/pick-rows.md): it is one field, and it needs no table)
 
@@ -345,6 +368,14 @@ A field for a number that a person types, or changes a little with minus and plu
 - It is how many of a thing, and one more or one less is a likely answer (Rather than [Field](parts/field.md): it has a minus and a plus, and stays between the least and the most)
 - It is a number that one changes a little with minus and plus (Rather than [Field extras](parts/field-extras.md): it counts in steps between a least and a most; a unit is then in the label)
 - A person knows the two numbers (Rather than [Range slider](parts/range-slider.md): to hit 1250 on a line of 300 px takes luck. Two fields, "From" and "To")
+- It is how long something takes (Rather than [Time field](parts/time-field.md): 45 minutes is a number and not a time of the day)
+
+### [Pick in levels](parts/pick-in-levels.md)
+
+One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
+
+- A person knows the way to the thing better than its name: country, town, street
+- The levels are large, and each one comes from the server when it is asked for
 
 ### [Queued switch](parts/queued-switch.md)
 
@@ -403,6 +434,7 @@ One of many known answers, from a list that the browser opens.
 - It is one of a few named values (Rather than [Edit in place](parts/edit-in-place.md): one press shows the values and the next one picks: words in between would only cost a press)
 - All good answers are known, there are many, and one list with all of them is enough (Rather than [Field](parts/field.md): the browser shows the list, and goes to the letters that one types)
 - A person picks the unit (Rather than [Field extras](parts/field-extras.md): a unit here is fixed: write a select beside the field, with a label of its own)
+- All of it is one short list (Rather than [Pick in levels](parts/pick-in-levels.md): with one level there is no way to go)
 - There are more than about seven, or the list grows (Rather than [Radio](parts/radio.md): a long column of circles pushes the rest of the form away)
 - A person picks one of many known answers (Rather than [Search](parts/search.md): a search can find nothing, and a list cannot)
 - It sets one of many values (Rather than [Many tabs](parts/many-tabs.md): it shows no panel, so a list that opens is enough)
@@ -423,6 +455,7 @@ One amount between a least and a most, which a person sets on a line, in a list 
 - There is one amount (Rather than [Range slider](parts/range-slider.md): a second thumb asks a question that nobody has)
 - A person sets how hard it is (Rather than [Role rows](parts/role-rows.md): the rows are read: no step can be chosen)
 - A person sets the value (Rather than [Meter](parts/meter.md): a meter takes no finger and no key)
+- A person sets the amount (Rather than [Used space](parts/used-space.md): nobody can pull this bar)
 
 ### [Switch](parts/switch.md)
 
@@ -470,6 +503,13 @@ A button that turns a page from dark to light and back, and begins at what the s
 - Each page of a site has the same button in its top bar
 - It is one button in a top bar that turns the page from dark to light (Rather than [Switch](parts/switch.md): there is no room for a name and a state there, and it begins at what the system asks for)
 
+### [Time field](parts/time-field.md)
+
+A time of the day: typed as in any field, or taken with one press from the times that are free.
+
+- A person books a time, and only some times are offered: a pick-up, a visit, a call
+- The times come in steps, such as each half hour, and typing them is slower than a press
+
 ### [Upload](parts/upload.md)
 
 A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
@@ -487,6 +527,15 @@ Where a page stands in an app, and the way back up, in one line over its heading
 
 - A record stands three levels down or more, and a person came to it from a search or from a link
 - A person goes from one record up to its list, or to what the list belongs to
+
+### [Commands](parts/commands.md)
+
+One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
+
+- A person works in the app all day, and the hands stay on the keyboard
+- There are more pages and commands than a menu can show, and a person knows the name of what they want
+- There are more than about twelve, or a person looks for a command by typing (Rather than [Menu](parts/menu.md): a few letters find it among all of them, with no mouse)
+- A person looks for a command, as in a menu (Rather than [Find all](parts/find-all.md): a row says where a thing is, and a command does something)
 
 ### [Contents](parts/contents.md)
 
@@ -526,6 +575,7 @@ Words that take a person to another place: a page, a part of a page, another sit
 - A tap goes to a page with an address of its own
 - A thing in a list has a page of its own
 - A tap goes to another page or another address (Rather than [Button](parts/button.md): a link can be opened in a new window, copied and sent; a button cannot)
+- Each button goes to another page (Rather than [Button group](parts/button-group.md): a page can be opened in a new window, and a button cannot)
 - Each page has its own address (Rather than [Pager](parts/pager.md): two links do it with no script, and can be opened in a new window)
 - Each view is a page with its own address (Rather than [Tabs](parts/tabs.md): the library never changes the address; a row of links in a nav does)
 - A tap goes to a page with the details (Rather than [Disclosure](parts/disclosure.md): a page has an address and room for a long text)
@@ -574,6 +624,13 @@ The pages of a long list: one on, one back, the numbers, a page that is far, and
 - Nobody knows how many rows there are (Rather than [Huge table](parts/huge-table.md): it can say that there is a next page and no more; here the bar at the side needs the number)
 - There are more than 500 rows (Rather than [Work table](parts/work-table.md): take both: 50 rows on a page, and the server sorts)
 
+### [Product menu](parts/product-menu.md)
+
+A button in the head of an app that leads to the other products of the same firm.
+
+- A person works in two or more products of one firm, and goes from one to the other in a day
+- There are more products than a head has room for, and each person needs three or four of them
+
 ### [Side nav](parts/side-nav.md)
 
 The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
@@ -581,8 +638,10 @@ The main menu of an app at its side: in full, as a rail of pictures, or over the
 - An app has more than seven main pages, or groups of them, and a person changes page all day
 - A wide table needs the room of the menu, and the way to the other pages stays in sight
 - It is the way between the main pages (Rather than [Breadcrumbs](parts/breadcrumbs.md): this line has only what stands over the page)
+- A person must find it with no help: the first way to a page (Rather than [Commands](parts/commands.md): a menu shows what there is, and here one must know what to type)
 - It is the menu of an app, and each main page has a picture that people know (Rather than [Drawer](parts/drawer.md): it can fold to a rail of pictures and leave its width to the page)
 - There are more than about twelve, or groups of them (Rather than [Many tabs](parts/many-tabs.md): most of them would be in the menu, where nobody sees that they exist)
+- There are many pages in groups (Rather than [Product menu](parts/product-menu.md): it has room for them, and says where one is)
 - There are more than about seven pages, or groups of them (Rather than [Top bar](parts/top-bar.md): a list at the side has room for groups; a row does not)
 - It is the way through the app (Rather than [Side panel](parts/side-panel.md): that one is always there, and says which page is open)
 - The first pane is the menu of the app (Rather than [Two panes](parts/two-panes.md): it folds to a rail of pictures, and lies over the page on a phone)
@@ -622,6 +681,7 @@ The head of an app: its name, its main pages, a search and some tools, in one ro
 - A search, a help and the account are asked for on each page
 - There are seven pages or less (Rather than [Drawer](parts/drawer.md): a row of links in the top bar is seen; a menu is not)
 - Each view is a page with its own address (Rather than [Many tabs](parts/many-tabs.md): those are links; its pages fold too when there is no room)
+- The links lead to the pages of this app (Rather than [Product menu](parts/product-menu.md): pages are seen all the time; what is behind a button is found by few)
 - There are seven main pages or less, and no groups (Rather than [Side nav](parts/side-nav.md): a row takes no width from the page)
 - It is for the whole app: its name, its pages, the search (Rather than [Page head](parts/page-head.md): that one is the same on each page, and stays in view)
 - The tools are for the whole app (Rather than [Table bar](parts/table-bar.md): it stays on each page; this one goes with its table)
@@ -662,6 +722,7 @@ A box in the middle that stops the page until a person answers or closes it.
 - A person starts something new with a few fields, and then goes on where they were
 - Something goes away for good, and a person must say yes before
 - One box leads to a short question over it, and then back
+- The buttons end a dialog (Rather than [Button group](parts/button-group.md): it has its own foot for them, and closes with them)
 - It is the head of a box over the page or beside it (Rather than [Page head](parts/page-head.md): a dialog and a side panel have a name and buttons of their own; a page has one head)
 - It is an app for a wide window, and the box asks or takes a few fields (Rather than [Sheet](parts/sheet.md): it stands in the middle, its buttons stay in view, and a click beside it never loses what was typed)
 - A person must answer before anything goes on (Rather than [Side panel](parts/side-panel.md): nobody has to look at a panel: the page beside it goes on)
@@ -717,6 +778,7 @@ A small sign beside a name that opens a few words about it on a click, and keeps
 
 - A word in a form or over a column that some people do not know, and most do
 - A person on a phone needs the same words as one with a mouse
+- The words help with one field, each time (Rather than [Tour](parts/tour.md): it stays there, and a person opens it when they need it)
 
 ### [Hidden controls](parts/hidden-controls.md)
 
@@ -818,6 +880,14 @@ A few words about a control, while the mouse or the focus of the keyboard is on 
 - A control has its word, and one short line more helps some people
 - They are the name of a button with a picture, or one line about a control (Rather than [Help button](parts/help-button.md): those words come with the mouse and the focus, and need no button of their own)
 - It is a few words about a control, with nothing to press (Rather than [Popover](parts/popover.md): that one needs no click, and comes with the focus)
+- A button with a picture needs its name (Rather than [Tour](parts/tour.md): it is there at each visit, and a tour is seen one time)
+
+### [Tour](parts/tour.md)
+
+Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
+
+- A person is in the app for the first time, and two or three things decide if they can work with it
+- Something moved, and people who know the app look for it in the old place
 
 ### [Two panes](parts/two-panes.md)
 
@@ -916,6 +986,7 @@ One number that matters, large, with its name and how it changed.
 - The number leads to its list: seven late invoices, and a press shows them
 - Some numbers come later than the page, or there is none yet
 - The number is what one came for (Rather than [Count](parts/count.md): it is large, has a name, and says which way it goes)
+- There is no limit (Rather than [Used space](parts/used-space.md): a bar needs an end)
 
 ### [Line in place](parts/line-in-place.md)
 
@@ -1046,6 +1117,7 @@ What stands over a table: the search, the tools, how many rows there are, and wh
 
 - A person looks for some of many records, by letters and by filters, and must see why the others are not there
 - The table has a main action and some tools of its own, as other columns and a file of it
+- A person looks for a record, and wants to compare what is found (Rather than [Commands](parts/commands.md): the rows stay and get fewer, and here the list closes with the first choice)
 - A person wants to see fewer rows (Rather than [Own columns](parts/own-columns.md): a search and filters take rows away, and not columns)
 
 ### [Tag](parts/tag.md)
@@ -1096,6 +1168,7 @@ A list with levels: a person opens branches to see what is inside, and chooses o
 
 - Things lie in folders, and folders in folders, as many levels as a person made
 - A part of the page beside it shows the one that is chosen
+- The tree stays on the page, and one works with what is chosen (Rather than [Pick in levels](parts/pick-in-levels.md): it is always open, and one sees more branches at a time)
 - It holds the folders and papers of a person, in more than two levels (Rather than [Side nav](parts/side-nav.md): that one has as many levels as there are, and chooses a thing where this one goes to a page)
 - The things lie in folders (Rather than [List to select](parts/list-to-select.md): that one has levels, and this one has none)
 
@@ -1142,6 +1215,7 @@ One strip over the whole app for a thing that touches everybody in it, such as "
 - The network is gone, and the person wonders if the work is lost
 - A thing that all pages need does not work now, or will stop at a known hour
 - It is true for the whole app (Rather than [Alert](parts/alert.md): one strip stands over all pages, and nobody asks which thing is meant)
+- There is no network (Rather than [Error page](parts/error-page.md): it is so for each page, and the one that is open can still be read)
 - It is true for the whole app, such as "No network" (Rather than [Message to close](parts/message-to-close.md): beside one order it looks as if only that order had the trouble)
 
 ### [Breath ring](parts/breath-ring.md)
@@ -1160,6 +1234,15 @@ A small number on a button, a link or a tab: how many are new there, or a point 
 
 - Something came that a person has not seen, and it waits behind a link
 - A person sees from outside how much is in there: 12 customers
+
+### [Error page](parts/error-page.md)
+
+What stands in the place of a page that cannot be shown: what happened, and the way on.
+
+- Somebody comes to an address where nothing is: an old link, a deleted order, a letter that is wrong
+- The page is there, and this person has no right to see it
+- The whole page did not come, for the fault is on your side
+- The whole page does not open: not found, or no right to see it (Rather than [Nothing here](parts/nothing-here.md): here the page is there, and one place in it is empty)
 
 ### [Grey forms](parts/grey-forms.md)
 
@@ -1189,8 +1272,10 @@ A message in the page, near the thing it is about, that a person reads, acts on 
 
 - Something went wrong in one part of the page, and the person can try again right there
 - A person must know something before going on with this one record, and after reading it once wants it out of the way
+- It is news, or something to buy (Rather than [Tour](parts/tour.md): it stops nobody, and stays until it is closed)
 - A person may close it, or can try again right there (Rather than [Alert](parts/alert.md): it has a cross and a button, and gives the focus on when it goes)
 - It is about one record or one part of the page (Rather than [App message](parts/app-message.md): over the whole app nobody knows which thing is meant)
+- One thing in the page did not work, and the rest is there (Rather than [Error page](parts/error-page.md): a person keeps the page, and reads the words beside the thing)
 
 ### [Meter](parts/meter.md)
 
@@ -1201,7 +1286,8 @@ How loud it is now, and how loud it was a moment ago: a column that only the app
 - It shows how loud something is, and nobody sets it (Rather than [Dial](parts/dial.md): a dial asks for a finger)
 - It shows how loud something is, and nobody sets it (Rather than [Slider](parts/slider.md): a line with a thumb asks for a finger)
 - It shows a level of sound (Rather than [Breath ring](parts/breath-ring.md): a meter holds a peak and is never said aloud)
-- It shows how loud a thing is, or how full (Rather than [Progress](parts/progress.md): a job goes one way, to its end; a level goes up and falls)
+- It shows how loud a thing is (Rather than [Progress](parts/progress.md): a job goes one way, to its end; a level goes up and falls)
+- It shows how loud it is now (Rather than [Used space](parts/used-space.md): that one moves many times in a second and keeps the peak)
 - It is a level that moves with the sound (Rather than [Scenes](parts/scenes.md): a meter costs no canvas and has a value that a screen reader finds)
 - It is one level (Rather than [Strip](parts/strip.md): a meter has a peak and a word for the level)
 
@@ -1212,6 +1298,8 @@ Words in the place where a thing would be: what is not here, why, and the one st
 - A list is new and nothing was put into it yet
 - A search or a filter leaves nothing
 - All is done, or a person has no right to see it
+- Nothing is there yet, and a person must begin (Rather than [Tour](parts/tour.md): the empty place itself says what to do first)
+- The page is there, and nothing is in it yet (Rather than [Error page](parts/error-page.md): nothing went wrong)
 
 ### [Progress](parts/progress.md)
 
@@ -1226,6 +1314,7 @@ How far a longer job is, and what became of it.
 - It shows how far the work is (Rather than [Meter](parts/meter.md): work goes one way, to its end; a meter goes up and falls many times in a second)
 - It is known how far the work is (Rather than [State](parts/state.md): "3 of 12" says more than "on its way")
 - It shows how far the work is (Rather than [Toast](parts/toast.md): a note cannot be changed step by step: each new word is said again)
+- A job goes on to its end, as files that are sent (Rather than [Used space](parts/used-space.md): its bar gets full and that is good. Here full is a problem)
 - It is known how much there is, or will be soon (Rather than [Waiting](parts/waiting.md): a bar says how much is left)
 - It is known how long it takes, or how many there are (Rather than [Work steps](parts/work-steps.md): a bar says how far it is; a line of words does not)
 
@@ -1267,10 +1356,21 @@ A short note that something is done, over the page for some seconds, with one bu
 - It can go away by itself after some seconds (Rather than [Alert](parts/alert.md): an alert keeps its place, and the page is longer for it)
 - A person did something, and it worked (Rather than [App message](parts/app-message.md): it is over in a moment, and a strip pushes the whole page down for it)
 - The page must tell a person something now (Rather than [Count](parts/count.md): nobody hears a count, and few see one that changes)
+- Something went well (Rather than [Error page](parts/error-page.md): a whole page for "saved" takes a person away from their work)
 - Something is done, and there is nothing to read twice (Rather than [Message to close](parts/message-to-close.md): it goes away by itself. This one must be closed by hand, each time)
 - There is never more than one at a time (Rather than [Several notes](parts/several-notes.md): it is less code, and each theme draws it)
 - Something is done, and the person did not wait for it (Rather than [Waiting](parts/waiting.md): a note comes over the page and goes; here the words stand where the thing comes)
 - Something is done, and there is no answer (Rather than [Work steps](parts/work-steps.md): it says so one time and goes away)
+
+### [Used space](parts/used-space.md)
+
+How much of a place is full, and how much there is: 8 of 10 GB. It says when it gets tight.
+
+- Files, mails or photos have only so much room, and a person must see it before it is full
+- A plan has a limit: 9 of 10 people, 480 of 500 invoices in this month
+- A table shows it for many of them, one in each row
+- It is a fact that seldom changes: how full a disk is (Rather than [Meter](parts/meter.md): it has the number in words and says when it gets tight; a meter is never said aloud)
+- It shows how full a place is (Rather than [Progress](parts/progress.md): a full bar here says that all is done; there it says that nothing more goes in)
 
 ### [Waiting](parts/waiting.md)
 
@@ -1449,6 +1549,7 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 
 - Each language is a page of its own with its own address (Rather than [Language](parts/language.md): then it is a way to another page: a link with hreflang can be sent and opened alone)
 - Each page must work with no script, and have its own address (Rather than [Pagination](parts/pagination.md): links do it, and the server writes the numbers)
+- There is one other product (Rather than [Product menu](parts/product-menu.md): one link is one press, and a box makes it two)
 - Each page has an address of its own, that one can send (Rather than [Trail reader](parts/trail-reader.md): the way back of the browser does all of this, and the reader writes no address)
 - There would be a third box over the second one (Rather than [Dialog](parts/dialog.md): nobody knows any more where the way back leads: make it a page)
 - There are many things, or people send a link to one of them (Rather than [Tiles](parts/tiles.md): a page for each has an address, a title and a way back; here the app must build that)
@@ -1466,6 +1567,7 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 
 - There is one day (Rather than [Date range](parts/date-range.md): the browser has a calendar for one day, and a field round it has the label and the error)
 - It is a date (Rather than [Field](parts/field.md): the browser has the calendar and the order of day and month of the person)
+- A day must be chosen, and not a time (Rather than [Time field](parts/time-field.md): a time has no day)
 
 ### The native `<input type=datetime-local>`
 
@@ -1478,7 +1580,6 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 ### The native `<meter>`
 
 - The number changes while one looks (Rather than [Role rows](parts/role-rows.md): a step stands for the whole task and has a word)
-- It is a fact that seldom changes: how full a disk is (Rather than [Meter](parts/meter.md): the element of the browser needs no script, and it is said when a person comes there)
 
 ### The native `<nav>`
 
@@ -1506,11 +1607,9 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 - A person shares the page (Rather than [Copy](parts/copy.md): the share sheet of the phone does that, and the library has no component for it)
 - The text is one word in a sentence (Rather than [Copy](parts/copy.md): a button for each word is more to read than the word)
 - A sound or a move goes on while the finger is down (Rather than [Long press](parts/long-press.md): a hold here is one moment, at its end nothing is sent)
-- There are more than about twelve, or a person looks for a command by typing (Rather than [Menu](parts/menu.md): the library has no list of commands that one searches)
 - The things are links or pictures that a person wants to save, copy or open in a new window (Rather than [Right click](parts/right-click.md): for these the menu of the browser is the better one, and people miss it)
 - A person picks a place on a plan or in a picture: a seat, a point of a map (Rather than [Choice](parts/choice.md): the items stand in a row and have no place of their own)
 - One of some named values waits for the next bar of the music (Rather than [Choice](parts/choice.md): the queued switch knows on and off only. The app shows what waits, and refuses the change of the choice until the bar is there)
-- A person looks for a command, as in a menu (Rather than [Find all](parts/find-all.md): a row says where a thing is. The library has no list of commands that one searches; a few of them behind a button are a menu)
 - It is one of some named values, and it waits for the bar (Rather than [Queued switch](parts/queued-switch.md): no component has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar)
 - There are fewer than about ten things (Rather than [Search](parts/search.md): a person sees all of them at a glance: show the list)
 - There is one mode only (Rather than [Theme](parts/theme.md): the page then says color-scheme and needs no button)
@@ -1557,4 +1656,4 @@ A surface on which a finger sets two amounts at the same time, or slides over la
 - A step has more than on and off: soft, loud, long (Rather than [Step grid](parts/step-grid.md): a step knows two states)
 - A person draws a line, or moves a picture (Rather than [Touch pad](parts/touch-pad.md): the pad knows where a finger is, and keeps no line)
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

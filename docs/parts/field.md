@@ -155,6 +155,7 @@ index.html:
 - The words are the answer, and they are kept (Rather than [Search](search.md): a sign that empties it stands too near to what a person wrote)
 - A person knows the value and writes it faster than they find it (Rather than [Select](select.md): a year of birth is four keys, and a list of a hundred lines)
 - A person knows the number (Rather than [Slider](slider.md): to hit 1987 on a line of 300 px takes luck)
+- Each minute is as likely as the next one: when a train left, when a pain began (Rather than [Time field](time-field.md): the native time input alone is enough, and a list of 1,440 times helps nobody)
 - Each person needs the words to fill in the field: a format, a limit (Rather than [Help button](help-button.md): its hint is always there, and nobody has to look for it)
 - It says what is wrong with a value (Rather than [Tooltip](tooltip.md): an error stays until it is repaired)
 - A person looks for one thing by its name (Rather than [Sphere](sphere.md): a search is faster; the ball shows ten names at a time)
@@ -262,7 +263,7 @@ mount(document);
 
 ### Beside it
 
-[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md)
+[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md), [Time field](../parts/time-field.md)
 
 ## Keys and access
 
@@ -347,4 +348,4 @@ the app writes all of these
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

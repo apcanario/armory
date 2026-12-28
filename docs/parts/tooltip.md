@@ -104,6 +104,7 @@ index.html:
 
 - They are the name of a button with a picture, or one line about a control (Rather than [Help button](help-button.md): those words come with the mouse and the focus, and need no button of their own)
 - It is a few words about a control, with nothing to press (Rather than [Popover](popover.md): that one needs no click, and comes with the focus)
+- A button with a picture needs its name (Rather than [Tour](tour.md): it is there at each visit, and a tour is seen one time)
 
 ## How to use it
 
@@ -162,7 +163,7 @@ mount(document);
 
 ### Beside it
 
-[Button](../parts/button.md), [Popover](../parts/popover.md), [Help button](../parts/help-button.md)
+[Button](../parts/button.md), [Popover](../parts/popover.md), [Help button](../parts/help-button.md), [Tour](../parts/tour.md)
 
 ## Keys and access
 
@@ -260,4 +261,4 @@ The line "Tooltip" of docs/plans/ar-17/README.md, the pattern tooltip of WAI-ARI
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

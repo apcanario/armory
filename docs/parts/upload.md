@@ -283,7 +283,7 @@ mount(document);
 
 ### Beside it
 
-[Field](../parts/field.md), [Progress](../parts/progress.md), [Edit list](../parts/edit-list.md), [Form](../parts/form.md)
+[Used space](../parts/used-space.md), [Field](../parts/field.md), [Progress](../parts/progress.md), [Edit list](../parts/edit-list.md), [Form](../parts/form.md)
 
 ## Keys and access
 
@@ -431,4 +431,4 @@ The line "File upload" of docs/plans/ar-17/README.md, and the file uploader of C
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

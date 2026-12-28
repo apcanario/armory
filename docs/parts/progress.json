@@ -89,9 +89,14 @@
     "why": "the button itself can say that it is busy"
    },
    {
-    "say": "it shows how loud a thing is, or how full",
+    "say": "it shows how loud a thing is",
     "instead": "meter",
     "why": "a job goes one way, to its end; a level goes up and falls"
+   },
+   {
+    "say": "it shows how full a place is",
+    "instead": "used-space",
+    "why": "a full bar here says that all is done; there it says that nothing more goes in"
    },
    {
     "say": "a person sees where they stand on a way of stages",
@@ -151,7 +156,8 @@
    "waiting",
    "work-steps",
    "alert",
-   "state"
+   "state",
+   "used-space"
   ],
   "status": {
    "state": "progress",

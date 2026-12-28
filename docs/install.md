@@ -2,15 +2,15 @@
 
 You copy the components into your project, and a lock file says which version they are. There is no package, no build step and no account. The files are plain JavaScript and CSS, under the MIT licence.
 
-**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.4.0`.
+**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.5.0`.
 
 ## Take a component
 
 You need Python 3.9 or newer and a browser. In an empty folder:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.4.0/ui/take.py
-python3 take.py tabs --look minimal --tag ui-v0.4.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.5.0/ui/take.py
+python3 take.py tabs --look minimal --tag ui-v0.5.0 --into lib
 ```
 
 The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`.
@@ -33,12 +33,12 @@ The files are in `lib/`. To put the component into a page: [Your first component
 
 ## Which components there are
 
-- **Actions**: `button`, `copy`, `danger`, `long-press`, `menu`, `right-click`, `split-button`, `toolbar`.
-- **Inputs and selection**: `checkbox`, `choice`, `combobox`, `date-range`, `dial`, `edit-in-place`, `facets`, `field`, `field-extras`, `filter-rail`, `find-all`, `form`, `form-steps`, `language`, `multiselect`, `number-field`, `queued-switch`, `radio`, `range-slider`, `search`, `select`, `slider`, `switch`, `switch-field`, `tag-field`, `theme`, `upload`.
-- **Navigation**: `breadcrumbs`, `contents`, `continue`, `drawer`, `link`, `many-tabs`, `pager`, `pagination`, `side-nav`, `tabs`, `top-bar`, `trail-reader`.
-- **Layout and overlays**: `card`, `dialog`, `disclosure`, `fit`, `help-button`, `hidden-controls`, `page-head`, `picked-card`, `popover`, `sheet`, `side-panel`, `small-question`, `tiles`, `tooltip`, `two-panes`, `wide`.
+- **Actions**: `button`, `button-group`, `copy`, `danger`, `long-press`, `menu`, `right-click`, `split-button`, `toolbar`.
+- **Inputs and selection**: `checkbox`, `choice`, `combobox`, `date-range`, `dial`, `edit-in-place`, `facets`, `field`, `field-extras`, `filter-rail`, `find-all`, `form`, `form-steps`, `language`, `multiselect`, `number-field`, `pick-in-levels`, `queued-switch`, `radio`, `range-slider`, `search`, `select`, `slider`, `switch`, `switch-field`, `tag-field`, `theme`, `time-field`, `upload`.
+- **Navigation**: `breadcrumbs`, `commands`, `contents`, `continue`, `drawer`, `link`, `many-tabs`, `pager`, `pagination`, `product-menu`, `side-nav`, `tabs`, `top-bar`, `trail-reader`.
+- **Layout and overlays**: `card`, `dialog`, `disclosure`, `fit`, `help-button`, `hidden-controls`, `page-head`, `picked-card`, `popover`, `sheet`, `side-panel`, `small-question`, `tiles`, `tooltip`, `tour`, `two-panes`, `wide`.
 - **Lists and data**: `act-on-many`, `cells-to-edit`, `cut-words`, `edit-list`, `grouped-list`, `history`, `huge-table`, `large-number`, `line-in-place`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `person`, `pick-rows`, `record-facts`, `role-rows`, `row`, `sphere`, `sphere-swap`, `table`, `table-bar`, `tag`, `task-cards`, `thread`, `tick-row`, `tree`, `work-table`.
-- **Feedback and status**: `alert`, `app-message`, `breath-ring`, `count`, `grey-forms`, `ladder`, `message-to-close`, `meter`, `nothing-here`, `progress`, `several-notes`, `state`, `toast`, `waiting`, `work-steps`.
+- **Feedback and status**: `alert`, `app-message`, `breath-ring`, `count`, `error-page`, `grey-forms`, `ladder`, `message-to-close`, `meter`, `nothing-here`, `progress`, `several-notes`, `state`, `toast`, `used-space`, `waiting`, `work-steps`.
 - **Reading and media**: `cited-answer`, `film`, `gallery`, `glossary`, `picture-dictionary`, `questions`, `reader`, `scenes`.
 - **Music**: `bands`, `bloom`, `handpan`, `radar`, `step-grid`, `strip`, `touch-pad`.
 
@@ -79,8 +79,8 @@ python3 take.py --into lib                         # all again, at the version t
 **An update.** Get `take.py` of the new version first: an old one does not know the files that a new version brings. Then all that you have comes at that version:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.4.0/ui/take.py
-python3 take.py --tag ui-v0.4.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.5.0/ui/take.py
+python3 take.py --tag ui-v0.5.0 --into lib
 ```
 
 - **An update** writes all files or none. Your version control shows which files are other ones. The markup in your page is yours, so no update touches it: when the markup of a component is another one, `take.py` says so. So commit `lib/` before you update, and see with `git diff lib/look/markup` what is new, often one class, and write that into your page. The [changelog](changes.md) says what else you must do.
@@ -95,7 +95,7 @@ python3 take.py --tag ui-v0.4.0 --into lib
 
 It works, and **there is no lock**: nothing tells you later which version you have, or that a file was changed. Write the version down yourself.
 
-Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.4.0/`. `tabs` and `handpan` stand for the component that you want:
+Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.5.0/`. `tabs` and `handpan` stand for the component that you want:
 
 1. `LICENSE`, `ui/lib/core.js` and `ui/lib/lib.css` to `lib/`.
 2. For a standard component: `ui/lib/tabs.js` and its contract `ui/lib/parts/tabs.json` to `lib/`.
@@ -163,4 +163,4 @@ One person, Pedro Canário, who uses it in his own apps. There is no company and
 - One number for the whole library, `ui-v0.x.y`, not one for each component. A tag never moves.
 - Version 1 comes when a person outside has used a component and it worked, when the access table has no empty column for the instruments, and when the contracts did not break for two months.
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

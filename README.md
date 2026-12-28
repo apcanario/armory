@@ -20,7 +20,7 @@ Five are drawn for armory: `minimal`, `eightbit`, `fantasy`, `scifi` and `tube`.
 
 Plain JavaScript and CSS. No package, no build step, no account, no request to a server. MIT licence.
 
-> **Version 0.4.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a component yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
+> **Version 0.5.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a component yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
 
 ## Put three components in a page
 

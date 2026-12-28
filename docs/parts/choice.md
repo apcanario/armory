@@ -153,6 +153,7 @@ index.html:
 **Other components send you here when**
 
 - One of some buttons stays chosen (Rather than [Button](button.md): a person must hear how many there are and which one it is)
+- One of them stays chosen (Rather than [Button group](button-group.md): a person must hear which one it is, and its value can go out with a form)
 - One of some values stays chosen (Rather than [Toolbar](toolbar.md): a person must hear how many there are and which one it is, and there an arrow chooses)
 - A few short values stand beside each other, and each acts at once (Rather than [Checkbox](checkbox.md): a box and its words need a line of their own)
 - There are up to about seven answers (Rather than [Combobox](combobox.md): all of them are in sight, and one tap is enough)
@@ -172,6 +173,7 @@ index.html:
 - The two values have names of their own (Rather than [Switch](switch.md): "Light" and "Dark": nobody can say which of them is "on")
 - There are up to about seven answers (Rather than [Tag field](tag-field.md): with `data-many` all of them are in sight, one tap each, and a form sends them too)
 - A person can also choose "as the system" (Rather than [Theme](theme.md): three answers do not fit in a button that turns)
+- There are two or three times to choose from (Rather than [Time field](time-field.md): all of them are seen, and one press is enough)
 - It sets a value and shows no panel (Rather than [Tabs](tabs.md): one of many with no panel is a radio group)
 - One of them stays chosen (Rather than [Card](card.md): a card has no state that says which of them it is. The items of a choice can hold a picture)
 - It sets a value (Rather than [Tiles](tiles.md): an open panel is no value, and a value that a second tap takes away surprises)
@@ -402,4 +404,4 @@ the app writes the roles, `aria-checked` or `aria-pressed`, tabindex and the val
 
 ## Themes
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

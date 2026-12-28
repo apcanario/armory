@@ -81,6 +81,7 @@ index.html:
 **Other components send you here when**
 
 - A tap goes to another page or another address (Rather than [Button](button.md): a link can be opened in a new window, copied and sent; a button cannot)
+- Each button goes to another page (Rather than [Button group](button-group.md): a page can be opened in a new window, and a button cannot)
 - Each page has its own address (Rather than [Pager](pager.md): two links do it with no script, and can be opened in a new window)
 - Each view is a page with its own address (Rather than [Tabs](tabs.md): the library never changes the address; a row of links in a nav does)
 - A tap goes to a page with the details (Rather than [Disclosure](disclosure.md): a page has an address and room for a long text)
@@ -207,4 +208,4 @@ a browser lets :visited change a colour and no more, and it does not say what it
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

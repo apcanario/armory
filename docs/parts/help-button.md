@@ -110,6 +110,10 @@ index.html:
   
   **Then: [Disclosure](../parts/disclosure.md)**. It pushes the page down, and one can read it beside what it is about.
 
+**Other components send you here when**
+
+- The words help with one field, each time (Rather than [Tour](tour.md): it stays there, and a person opens it when they need it)
+
 ## How to use it
 
 ### Your app gives
@@ -180,7 +184,7 @@ mount(document);
 
 ### Beside it
 
-[Tooltip](../parts/tooltip.md), [Popover](../parts/popover.md), [Field](../parts/field.md), [Disclosure](../parts/disclosure.md)
+[Tooltip](../parts/tooltip.md), [Popover](../parts/popover.md), [Field](../parts/field.md), [Disclosure](../parts/disclosure.md), [Tour](../parts/tour.md)
 
 ## Keys and access
 
@@ -282,4 +286,4 @@ The line "Help on a click (toggletip)" of docs/plans/ar-17/README.md, and the pa
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

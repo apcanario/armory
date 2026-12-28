@@ -140,8 +140,8 @@
    },
    {
     "say": "a person looks for a command, as in a menu",
-    "instead": "none",
-    "why": "a row says where a thing is. The library has no list of commands that one searches; a few of them behind a button are a menu"
+    "instead": "commands",
+    "why": "a row says where a thing is, and a command does something"
    },
    {
     "say": "one of the found things becomes the value of a form",

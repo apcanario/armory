@@ -1,0 +1,20 @@
+<div data-cell="product-menu">
+  <div class="tile d-tile">
+    <div data-part="product-menu" data-el="product-menu">
+      <nav data-el="box" popover class="d-box d-house">
+
+
+
+<ul data-el="list" class="d-wares">
+
+
+
+
+<li data-el="entry"><a data-el="link" href="#tern" aria-current="true" class="d-ware"> <span data-el="name" class="d-ware-name">Tern</span> <span data-el="about" class="d-ware-for">Invoices and payments</span></a></li><li data-el="entry"><a data-el="link" href="#kite" class="d-ware"> <span data-el="name" class="d-ware-name">Kite</span> <span data-el="about" class="d-ware-for">Orders of the shop</span></a></li><li data-el="entry"><a data-el="link" href="#heron" class="d-ware"> <span data-el="name" class="d-ware-name">Heron</span> <span data-el="about" class="d-ware-for">Goods in the store</span></a></li><li data-el="entry"><a data-el="link" href="#wren" class="d-ware"> <span data-el="name" class="d-ware-name">Wren</span> <span data-el="about" class="d-ware-for">Pay and holidays</span></a></li></ul><button type="button" data-el="more" class="d-all-wares">All 6 products</button><ul data-el="rest" hidden class="d-wares">
+
+
+<li data-el="entry"><a data-el="link" href="#plover" class="d-ware"> <span data-el="name" class="d-ware-name">Plover</span> <span data-el="about" class="d-ware-for">Letters to customers</span></a></li><li data-el="entry"><a data-el="link" href="#swift" class="d-ware"> <span data-el="name" class="d-ware-name">Swift</span> <span data-el="about" class="d-ware-for">Trips and receipts</span></a></li></ul></nav>
+      <button type="button" data-el="opener" aria-label="Products" class="d-nine"></button>
+    </div>
+  </div>
+</div>

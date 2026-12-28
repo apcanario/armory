@@ -121,7 +121,7 @@ index.html:
   **Then: [Sheet](../parts/sheet.md)**. A menu has short words; the sheet has room for them, and waits.
 - There are more than about twelve, or a person looks for a command by typing
   
-  **Then: Nothing here**. The library has no list of commands that one searches.
+  **Then: [Commands](../parts/commands.md)**. A few letters find it among all of them, with no mouse.
 
 **Other components send you here when**
 
@@ -130,6 +130,8 @@ index.html:
 - No way is more usual than the others (Rather than [Split button](split-button.md): one button with one name opens all of them, and none looks like the right one)
 - There is room for one button and not for a row (Rather than [Toolbar](toolbar.md): a menu shows its words when one asks for them; a row shows them always)
 - A tap does something, and no value stays (Rather than [Select](select.md): a select keeps what one chose and sends it with the form)
+- The commands are all about one thing on the page (Rather than [Commands](commands.md): they hang on that thing, and there are few enough to read)
+- The entries do something, and lead nowhere (Rather than [Product menu](product-menu.md): those are actions, and a menu has the arrows for them)
 - The entries do something and lead nowhere (Rather than [Side nav](side-nav.md): an action has no page that one could be on)
 - It opens a menu of commands that closes after a tap (Rather than [Disclosure](disclosure.md): a details stays open after a tap in it, and has no role of a menu)
 - It is a list of actions alone (Rather than [Popover](popover.md): there the arrows go from item to item, and a screen reader says how many there are)
@@ -213,7 +215,7 @@ document.getElementById('pages').addEventListener('partchange', ({ detail }) => 
 
 ### Beside it
 
-[Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md)
+[Product menu](../parts/product-menu.md), [Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md), [Commands](../parts/commands.md)
 
 ## Keys and access
 
@@ -334,4 +336,4 @@ The line "Menu of actions" of docs/plans/ar-17/README.md, and the patterns menu-
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

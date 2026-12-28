@@ -149,6 +149,7 @@ index.html:
 
 **Other components send you here when**
 
+- The tree stays on the page, and one works with what is chosen (Rather than [Pick in levels](pick-in-levels.md): it is always open, and one sees more branches at a time)
 - It holds the folders and papers of a person, in more than two levels (Rather than [Side nav](side-nav.md): that one has as many levels as there are, and chooses a thing where this one goes to a page)
 - The things lie in folders (Rather than [List to select](list-to-select.md): that one has levels, and this one has none)
 
@@ -246,7 +247,7 @@ mount(document);
 
 ### Beside it
 
-[List to select](../parts/list-to-select.md), [Two panes](../parts/two-panes.md), [Side nav](../parts/side-nav.md), [Grouped list](../parts/grouped-list.md), [Disclosure](../parts/disclosure.md), [Breadcrumbs](../parts/breadcrumbs.md)
+[Pick in levels](../parts/pick-in-levels.md), [List to select](../parts/list-to-select.md), [Two panes](../parts/two-panes.md), [Side nav](../parts/side-nav.md), [Grouped list](../parts/grouped-list.md), [Disclosure](../parts/disclosure.md), [Breadcrumbs](../parts/breadcrumbs.md)
 
 ## Keys and access
 
@@ -361,4 +362,4 @@ The line "Tree" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern treev
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).

@@ -143,6 +143,7 @@ index.html:
 - There are one or two steps, or all fields fit on a screen or two (Rather than [Form steps](form-steps.md): groups under each other need no press, and one sees all that is asked)
 - It has some groups of fields, or more than about seven (Rather than [Dialog](dialog.md): a page of its own has an address and room, and no key closes it by accident)
 - A person changes the facts (Rather than [Record facts](record-facts.md): a field looks like one that can be written in; this is only read)
+- A field is filled in wrong (Rather than [Error page](error-page.md): it leads to the field, and what was written stays)
 
 ## How to use it
 
@@ -362,4 +363,4 @@ The line "Form: groups, columns, list of errors" of docs/plans/ar-17/README.md, 
 - **Drawn in**: rcl
 - **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
 
-Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
+Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
