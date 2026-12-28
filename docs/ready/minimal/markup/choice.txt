@@ -1,0 +1,14 @@
+<div data-cell="choice">
+  <div class="page picks">
+    <div data-part="choice" data-el="choice" aria-label="Level" class="rank">
+      <button type="button" data-el="item" value="low" class="item">Low</button>
+      <button type="button" data-el="item" value="mid" aria-checked="true" class="item">Mid</button>
+      <button type="button" data-el="item" value="high" class="item">High</button>
+    </div>
+    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="set">
+      <button type="button" data-el="item" value="rain" aria-pressed="true" class="item">Rain<i class="mark"></i></button>
+      <button type="button" data-el="item" value="wind" class="item">Wind<i class="mark"></i></button>
+      <button type="button" data-el="item" value="sea" aria-pressed="true" class="item">Sea<i class="mark"></i></button>
+    </div>
+  </div>
+</div>

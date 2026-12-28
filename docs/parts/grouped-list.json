@@ -122,16 +122,17 @@
    "headings are real headings, so a person can jump from group to group"
   ],
   "limits": [
-   "there is no way back to the short list in the part",
+   "there is no way back to the short list in the component",
    "rows that nobody can focus take no focus: then it is lost with the button"
   ],
   "related": [
+   "tree",
    "row",
    "disclosure",
    "tick-row"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "014954e",
    "reviewed": null
   }

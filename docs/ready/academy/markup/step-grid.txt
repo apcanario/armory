@@ -1,0 +1,37 @@
+<div data-cell="step-grid" data-played>
+  <div data-part="step-grid" data-el="step-grid" data-beat="2" data-text="{row}, step {step}" aria-label="Beat" class="tile teal sg">
+    <div data-el="row" class="sg-row">
+      <span data-el="name" class="sg-name">Kick</span>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step">1</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step">2</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" data-now type="button" aria-pressed="true" class="sg-step">3</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step">4</button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step"></button>
+    </div>
+    <div data-el="row" class="sg-row">
+      <span data-el="name" class="sg-name">Snare</span>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step">1</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step">2</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" data-now type="button" aria-pressed="false" class="sg-step">3</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step">4</button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step"></button>
+    </div>
+    <div data-el="row" class="sg-row">
+      <span data-el="name" class="sg-name">Hats</span>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step">1</button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step">2</button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step"></button>
+      <button data-el="step" data-now type="button" aria-pressed="true" class="sg-step">3</button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step"></button>
+      <button data-el="step" type="button" aria-pressed="false" class="sg-step">4</button>
+      <button data-el="step" type="button" aria-pressed="true" class="sg-step"></button>
+    </div>
+  </div>
+</div>

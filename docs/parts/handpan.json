@@ -106,7 +106,7 @@
    {
     "say": "there are more than twelve notes, at any size of the pan",
     "instead": "none",
-    "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another part, and the library does not have it"
+    "why": "one is in the middle, and with twelve round it the fields lie on each other. A keyboard is another component, and the library does not have it"
    },
    {
     "say": "a person plays runs of notes with one finger that slides, and need not aim",
@@ -143,7 +143,7 @@
   "access": [
    "each field is a native button with its note as its name, so a switch or a screen reader can play it",
    "the keyboard stops one time at the instrument, and each field can be reached and hit from there. A field can have a key of its own: the app names it in aria-keyshortcuts, the library hears it",
-   "in some looks a ring leaves the field that was hit; with less motion a hit is light only"
+   "in some themes a ring leaves the field that was hit; with less motion a hit is light only"
   ],
   "limits": [
    "under 288 by 340 px a field is smaller than 48 px, and a finger hits the wrong one",
@@ -156,7 +156,7 @@
    "dial"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "b9ce488",
    "reviewed": null
   }

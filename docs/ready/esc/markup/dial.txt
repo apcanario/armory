@@ -1,0 +1,13 @@
+<div data-cell="dial" data-played>
+  <div data-part="dial" data-el="dial" data-text="{value} %" class="page pool-c v">
+    <span data-el="label" class="v-name">Tone</span>
+    <output data-el="value" class="v-val">40 %</output>
+    <div data-el="surface" class="v-dial">
+      <i class="v-groove"></i>
+      <i class="v-light"></i>
+      <i class="v-disc"></i>
+      <i class="v-hand" data-turn><i class="v-point"></i></i>
+      <input data-el="input" type="range" min="0" max="100" value="40">
+    </div>
+  </div>
+</div>

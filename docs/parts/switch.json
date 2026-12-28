@@ -23,7 +23,8 @@
    "hover": ":hover",
    "focus": ":focus-visible",
    "pressed": ":active",
-   "disabled": ":disabled, [aria-disabled=\"true\"]"
+   "disabled": ":disabled, [aria-disabled=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "click": "native",
@@ -46,7 +47,7 @@
   ],
   "library_never": [
    "handles a drag of the thumb",
-   "waits for a Save button: a switch acts at once; for a value that a form sends, use a checkbox"
+   "waits for a Save button: a switch acts at once; for a value that a form sends, use `switch-field` or a checkbox"
   ]
  },
  "guide": {
@@ -75,7 +76,7 @@
    {
     "say": "it changes at the next bar of the music and not now",
     "instead": "queued-switch",
-    "why": "a switch that is on and does not sound yet is a lie; that part shows \"it waits\""
+    "why": "a switch that is on and does not sound yet is a lie; that component shows \"it waits\""
    },
    {
     "say": "it is a tool in a row of tools, and a person puts it away after the work",
@@ -83,9 +84,14 @@
     "why": "a button with aria-pressed is a tool in the hand; a switch is a setting that is still there tomorrow"
    },
    {
-    "say": "it counts only after a tap on Save, or a form sends it",
+    "say": "it is a setting that counts only after a tap on Save, or a form sends it",
+    "instead": "switch-field",
+    "why": "a switch acts at once and sends nothing with a form; that one is saved with the rest"
+   },
+   {
+    "say": "a person agrees to something in a form, or ticks what is true",
     "instead": "checkbox",
-    "why": "a switch acts at once and sends nothing with a form"
+    "why": "\"I have read it\" is ticked, and not turned on"
    },
    {
     "say": "it only opens more settings under it",
@@ -130,23 +136,24 @@
   "access": [
    "it is heard as a switch with its name, on or off",
    "each one is a stop of the keyboard",
-   "the look shows on and off with no colour: the front check asks for it"
+   "the theme shows on and off with no colour: the front check asks for it"
   ],
   "limits": [
-   "little use yet: two public apps have the case, and none of them runs on this part. So it is a trial",
-   "it sends nothing with a form",
+   "little use yet: two public apps have the case, and none of them runs on this component",
+   "it sends nothing with a form: `switch-field` does",
    "a drag of the thumb does nothing: it is a tap",
    "before the script runs it is a plain button, and nobody hears that it is a switch",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "switch-field",
    "choice",
    "button",
    "queued-switch"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }
@@ -156,13 +163,13 @@
    "name": "three settings",
    "good": true,
    "page": "try/switch.settings.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a look draws the state. With no look this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"remind\" aria-checked=\"true\">Reminders</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"buzz\">Vibration</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"weekend\">Weekends too</button>\n<p></p>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\nconst on = { remind: true, buzz: false, weekend: false };\nconst say = () => { document.querySelector('p').textContent = on.remind ? `A reminder at nine${on.weekend ? '' : ', Monday to Friday'}${on.buzz ? ', and the phone shakes' : ''}.` : 'No reminder.'; };\n// it comes before the change: `on` is what the switch will be\nfor (const one of document.querySelectorAll('[data-part=\"switch\"]')) one.addEventListener('partchange', e => { on[one.value] = e.detail.on; say(); });\nsay();\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"remind\" aria-checked=\"true\">Reminders</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"buzz\">Vibration</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" value=\"weekend\">Weekends too</button>\n<p></p>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\nconst on = { remind: true, buzz: false, weekend: false };\nconst say = () => { document.querySelector('p').textContent = on.remind ? `A reminder at nine${on.weekend ? '' : ', Monday to Friday'}${on.buzz ? ', and the phone shakes' : ''}.` : 'No reminder.'; };\n// it comes before the change: `on` is what the switch will be\nfor (const one of document.querySelectorAll('[data-part=\"switch\"]')) one.addEventListener('partchange', e => { on[one.value] = e.detail.on; say(); });\nsay();\nmount(document);\n</script>"
   },
   {
    "name": "a name that says the state too",
    "good": false,
    "page": "try/switch.bad-name.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a look draws the state. With no look this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\">Reminders off</button>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\n// the state is in aria-checked already: leave the name alone\nconst one = document.querySelector('[data-part=\"switch\"]');\none.addEventListener('partchange', e => { one.textContent = `Reminders ${e.detail.on ? 'on' : 'off'}`; });\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-checked=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\">Reminders off</button>\n\n<script type=\"module\">\nimport './lib/switch.js';\nimport { mount } from './lib/core.js';\n\n// the state is in aria-checked already: leave the name alone\nconst one = document.querySelector('[data-part=\"switch\"]');\none.addEventListener('partchange', e => { one.textContent = `Reminders ${e.detail.on ? 'on' : 'off'}`; });\nmount(document);\n</script>"
   }
  ],
  "markup": "<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"true\">Haptics</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\">Motion</button>\n<button type=\"button\" data-part=\"switch\" data-el=\"switch\" aria-checked=\"false\" disabled>Timer</button>"

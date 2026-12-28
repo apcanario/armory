@@ -41,7 +41,8 @@
    "focus": "item:focus-visible",
    "pressed": "item:active",
    "chosen": "item[aria-checked=\"true\"]",
-   "disabled": "item:disabled"
+   "disabled": "item:disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{ value, item, until } of the gallery itself (look at e.target: the one of its choice goes through it too), before the change. preventDefault() keeps the large picture; to keep the choice too, the app does the same on the event of the choice. A listener that wants the old picture to go first sets e.detail.until to a promise: the new file is asked for when it ends, also when it fails. Of two fast taps the second one counts. When the app has filled the gallery with other pictures before that, the old choice does nothing"
@@ -107,7 +108,7 @@
    {
     "say": "a person must see a small detail",
     "instead": "none",
-    "why": "the part does not zoom; give the link to the whole file"
+    "why": "the component does not zoom; give the link to the whole file"
    }
   ],
   "app_gives": [
@@ -145,9 +146,9 @@
   ],
   "limits": [
    "with no script the first picture stays",
-   "on a slow line the place is empty until the file is there, when the look fades the old picture out",
+   "on a slow line the place is empty until the file is there, when the theme fades the old picture out",
    "the large picture can have no srcset: a small phone gets the same file as a desk",
-   "a file that does not come leaves its words and the sign of the browser, and the part tells nobody",
+   "a file that does not come leaves its words and the sign of the browser, and the component tells nobody",
    "no person has tested it with a screen reader"
   ],
   "related": [
@@ -156,7 +157,7 @@
    "pager"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "ead3d27",
    "reviewed": null
   }

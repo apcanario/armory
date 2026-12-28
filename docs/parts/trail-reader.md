@@ -1,40 +1,14 @@
-[Navigation](../index.md#navigation)
+[Navigation](../components.md#navigation)
 
 # Trail reader
 
-Trial
+(Needs an update)
 
 One place to read a page, go on by its links and come back, beside a list or a map that stays.
 
-## Use it when
+It works, and it has a known fault or a planned change: the first of its [limits](#limits) says it.
 
-- Things point to each other, and a person walks from one to the next beside a list or a map (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), trail reader 1: a page beside a list, and on from a word in it)
-- A person comes back to a page and must find the place where they were (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), trail reader 2: three pages far, and back to the place)
-
-## Not when
-
-- The pages come in an order
-  
-  **Then: [Pager](../parts/pager.md)**. A link leads anywhere; nobody sees that there are five pages and that this is the second.
-- A person must be done with it before the page goes on
-  
-  **Then: [Sheet](../parts/sheet.md)**. The reader holds nobody: what is behind it goes on working.
-- Each page has an address of its own, that one can send
-  
-  **Then: The native `<a>`**. The way back of the browser does all of this, and the reader writes no address.
-- A person looks at the links more than at the pages
-  
-  **Then: [Sphere](../parts/sphere.md)**. The reader shows one page and not what is round it.
-
-**Other parts send you here when**
-
-- The pages point to each other, in no order (Rather than [Pager](pager.md): it goes on by the links in a page, and back through what was read)
-- A person reads page after page, and the list behind it must stay in use (Rather than [Sheet](sheet.md): the reader holds nobody, and knows the way back)
-- A person goes on from the source to others, page after page (Rather than [Cited answer](cited-answer.md): here each source opens and closes, and there is no way through them)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Three pages of a cookbook
 
@@ -83,6 +57,123 @@ document.querySelector('[data-el="beside"]').addEventListener('click', e => {
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Trail reader from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py trail-reader --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/make.js`](../try/lib/instruments/make.js)
+- [`instruments/trail-reader.js`](../try/lib/instruments/trail-reader.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/trail-reader.css`](../try/lib/instruments/trail-reader.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- Things point to each other, and a person walks from one to the next beside a list or a map (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), trail reader 1: a page beside a list, and on from a word in it)
+- A person comes back to a page and must find the place where they were (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), trail reader 2: three pages far, and back to the place)
+
+### Not when
+
+- The pages come in an order
+  
+  **Then: [Pager](../parts/pager.md)**. A link leads anywhere; nobody sees that there are five pages and that this is the second.
+- A person must be done with it before the page goes on
+  
+  **Then: [Sheet](../parts/sheet.md)**. The reader holds nobody: what is behind it goes on working.
+- Each page has an address of its own, that one can send
+  
+  **Then: The native `<a>`**. The way back of the browser does all of this, and the reader writes no address.
+- A person looks at the links more than at the pages
+  
+  **Then: [Sphere](../parts/sphere.md)**. The reader shows one page and not what is round it.
+
+**Other components send you here when**
+
+- The pages point to each other, in no order (Rather than [Pager](pager.md): it goes on by the links in a page, and back through what was read)
+- A person reads page after page, and the list behind it must stay in use (Rather than [Sheet](sheet.md): the reader holds nobody, and knows the way back)
+- What is in it has links from page to page (Rather than [Side panel](side-panel.md): that one knows the way back, and the place in each page)
+- A person goes on from the source to others, page after page (Rather than [Cited answer](cited-answer.md): here each source opens and closes, and there is no way through them)
+
+## How to use it
+
+### Your app gives
+
+- The page for a name: at once, or later
+- The list or the map that stays, and a box with a height round both
+- What opened it, for the focus after it closes
+- The way back of a phone: ask the reader first, and close it when it has no page to go back to
+- A name and a kind for each page, or a heading in it
+
+**The markup alone, with no script**
+
+trail-reader.html:
+
+```html
+<div data-el="stage">
+<div data-el="beside"></div>
+<aside data-part="trail-reader" data-el="trail-reader" aria-label="Page" hidden>
+<header data-el="top"><button data-el="back" type="button" aria-label="Back" aria-disabled="true"></button><span data-el="kind"></span><button data-el="close" type="button" aria-label="Close"></button></header>
+<p data-el="told" role="status"></p>
+<div data-el="body" tabindex="0"></div>
+</aside>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The kind is one word over the page: Dough, Tools
+- The name of a page is that of the thing, as it stands in the list
+- A link has the words of the text, and not "here"
+
+### Limits
+
+- In Chromium, when it goes back to a page that was left at its end, the first stroke of a finger there can be lost: the page moves with the second one
+- The way has 50 pages and is gone when the reader closes, or the page is loaded again
+- A page is drawn again on the way back: what a person typed in it is gone
+- Pictures that load late move the place a little
+- It needs a box with a height; under 600 px of it the reader takes three quarters
+
 ### Three steps of a repair
 
 **Not so.** The steps have an order, and nobody sees how many there are.
@@ -120,73 +211,9 @@ open(reader, 'step-1', { quiet: true });
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-trail-reader.html:
-
-```html
-<div data-el="stage">
-<div data-el="beside"></div>
-<aside data-part="trail-reader" data-el="trail-reader" aria-label="Page" hidden>
-<header data-el="top"><button data-el="back" type="button" aria-label="Back" aria-disabled="true"></button><span data-el="kind"></span><button data-el="close" type="button" aria-label="Close"></button></header>
-<p data-el="told" role="status"></p>
-<div data-el="body" tabindex="0"></div>
-</aside>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py trail-reader --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/make.js`](../try/lib/instruments/make.js)
-- [`instruments/trail-reader.js`](../try/lib/instruments/trail-reader.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/trail-reader.css`](../try/lib/instruments/trail-reader.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The page for a name: at once, or later
-- The list or the map that stays, and a box with a height round both
-- What opened it, for the focus after it closes
-- The way back of a phone: ask the reader first, and close it when it has no page to go back to
-- A name and a kind for each page, or a heading in it
-
-## Words
-
-- The kind is one word over the page: Dough, Tools
-- The name of a page is that of the thing, as it stands in the list
-- A link has the words of the text, and not "here"
+[Pager](../parts/pager.md), [Sheet](../parts/sheet.md), [Sphere](../parts/sphere.md), [Find all](../parts/find-all.md)
 
 ## Keys and access
 
@@ -211,7 +238,7 @@ index.html:
 
 - **stage**: the box round the list and the reader; the library gives it its place, the app its height
 - **beside**: what stays: the list or the map of the app
-- **trail-reader**: an aside with an `aria-label`, and hidden; it is the part
+- **trail-reader**: an aside with an `aria-label`, and hidden; it is the component
 - **top**: its head
 - **back**: one page back
 - **kind**: optional, empty: the kind of the page
@@ -231,14 +258,14 @@ reading
 
 #### Layout
 
-`trail-reader.css`, the same in each look. Under 600 px of the stage the reader comes from the foot and takes 74 % of the height; from 600 px it comes from the side, 62 % of the width and 440 px at most. The list behind it can be scrolled free of it; at the side it leaves the place of the reader free
+`trail-reader.css`, the same in each theme. Under 600 px of the stage the reader comes from the foot and takes 74 % of the height; from 600 px it comes from the side, 62 % of the width and 440 px at most. The list behind it can be scrolled free of it; at the side it leaves the place of the reader free
 
 ### States
 
-- **closed**: hidden on the part
+- **closed**: hidden on the component
 - **open**: `data-at`: the id of the page
 - **at the first page**: `aria-disabled="true"` on back: it keeps the focus
-- **a page is on its way**: `aria-busy="true"` on the part; the page before stays until then
+- **a page is on its way**: `aria-busy="true"` on the component; the page before stays until then
 - **a page did not load**: `data-failed` on the line that says so
 
 ### Events
@@ -268,7 +295,7 @@ import { fill, at, way, open, back, close } from './lib/instruments/trail-reader
 
 #### The library writes
 
-- `aria-label`, hidden, `data-at` and `aria-busy` on the part
+- `aria-label`, hidden, `data-at` and `aria-busy` on the component
 - `aria-disabled` on back
 - all that is in body, kind and told
 - `tabindex="0"` on body, `tabindex="-1"` on the first heading of a page
@@ -277,7 +304,7 @@ import { fill, at, way, open, back, close } from './lib/instruments/trail-reader
 
 no: the library keeps the way. `preventDefault()` keeps a page
 
-#### A look draws
+#### A theme draws
 
 - the ground and the edge of the reader, over what is behind it
 - the arrow of back, and off as another form
@@ -287,19 +314,11 @@ no: the library keeps the way. `preventDefault()` keeps a page
 - a focus mark with 3:1
 - words with 4.5:1
 
-## Limits
+### Status
 
-- The way has 50 pages and is gone when the reader closes, or the page is loaded again
-- A page is drawn again on the way back: what a person typed in it is gone
-- Pictures that load late move the place a little
-- It needs a box with a height; under 600 px of it the reader takes three quarters
-
-## Status
-
-- **State**: trial
+- **State**: (Needs an update)
 - **Since**: [`68a2c9f`](https://github.com/apcanario/toolkit/commit/68a2c9f), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Pager](../parts/pager.md), [Sheet](../parts/sheet.md), [Sphere](../parts/sphere.md), [Find all](../parts/find-all.md)
 
 **In the changelog**
 
@@ -309,4 +328,6 @@ no: the library keeps the way. `preventDefault()` keeps a page
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: Back leads to the place where a page was left, a page that comes late, the keys, a name for a screen reader, the reader from the side in a wide place
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -1,0 +1,30 @@
+<div data-cell="tabs">
+  <div class="tile flush">
+    <div data-el="panel" id="view-day" class="view">
+      <div class="when">
+        <h3 data-el="title" class="date">Thu 24 Dec</h3>
+        <p data-el="text" class="sub">Stretch, write, run.</p>
+      </div>
+      <i class="board day"><i class="work"></i><i class="personal"></i><i class="sports"></i><i class="open"></i></i>
+    </div>
+    <div data-el="panel" id="view-week" hidden class="view">
+      <div class="when">
+        <h3 data-el="title" class="date">Week 52</h3>
+        <p data-el="text" class="sub">Three days are free.</p>
+      </div>
+      <i class="board week"><i class="work"></i><i class="work"></i><i class="personal"></i><i></i><i></i><i class="sports"></i><i></i></i>
+    </div>
+    <div data-el="panel" id="view-year" hidden class="view">
+      <div class="when">
+        <h3 data-el="title" class="date">2027</h3>
+        <p data-el="text" class="sub">Two trips and one race.</p>
+      </div>
+      <i class="board year"><i></i><i></i><i></i><i class="family"></i><i></i><i></i><i></i><i class="family"></i><i></i><i class="sports"></i><i></i><i></i></i>
+    </div>
+    <div data-part="tabs" data-el="tabs" aria-label="Views" class="tabs">
+      <button type="button" data-el="tab" value="day" aria-controls="view-day" aria-selected="true" class="tab">Day</button>
+      <button type="button" data-el="tab" value="week" aria-controls="view-week" class="tab">Week</button>
+      <button type="button" data-el="tab" value="year" aria-controls="view-year" class="tab">Year</button>
+    </div>
+  </div>
+</div>

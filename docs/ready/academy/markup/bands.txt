@@ -1,0 +1,15 @@
+<div data-cell="bands" data-played>
+  <div class="tile teal x-g">
+    <div data-part="bands" data-el="bands" aria-label="Handpan, D Kurd, as a strip" class="x-strip">
+      <button data-el="field" type="button" value="69" aria-keyshortcuts="9" class="x-band"><span data-el="note" class="x-note">A</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="67" aria-keyshortcuts="8" class="x-band"><span data-el="note" class="x-note">G</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="65" aria-keyshortcuts="7" class="x-band"><span data-el="note" class="x-note">F</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="64" aria-keyshortcuts="6" class="x-band"><span data-el="note" class="x-note">E</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="62" aria-keyshortcuts="5" class="x-band"><span data-el="note" class="x-note">D</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="60" aria-keyshortcuts="4" class="x-band"><span data-el="note" class="x-note">C</span><span data-el="octave" class="x-oct">4</span></button>
+      <button data-el="field" type="button" value="58" aria-keyshortcuts="3" class="x-band"><span data-el="note" class="x-note">B♭</span><span data-el="octave" class="x-oct">3</span></button>
+      <button data-el="field" type="button" value="57" aria-keyshortcuts="2" class="x-band"><span data-el="note" class="x-note">A</span><span data-el="octave" class="x-oct">3</span></button>
+      <button data-el="field" type="button" value="50" aria-keyshortcuts="1" class="x-band"><span data-el="note" class="x-note">D</span><span data-el="octave" class="x-oct">3</span></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div data-cell="disclosure">
+  <div class="block sheet-of at-disclosure">
+    <details data-part="disclosure" data-el="disclosure" name="more" open class="fold">
+      <summary data-el="summary" class="plate lid">Sound<i class="cut"></i><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></summary>
+      <div data-el="body" class="told">Rain, wind and the sea, in any mix.</div>
+    </details>
+    <details data-part="disclosure" data-el="disclosure" name="more" class="fold">
+      <summary data-el="summary" class="plate lid">Motion<i class="cut"></i><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></summary>
+      <div data-el="body" class="told">The light moves with each note.</div>
+    </details>
+  </div>
+</div>

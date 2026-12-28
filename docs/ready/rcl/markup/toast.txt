@@ -1,0 +1,14 @@
+<div data-cell="toast">
+  <div data-part="toast" data-el="toast" id="saved">
+    <div data-el="note" popover="manual" class="status">
+      <i class="load"></i>
+      <span data-el="text">Saved</span>
+      <button type="button" data-part="button" data-el="action" class="btn">Undo</button>
+      <button type="button" data-part="button" data-el="close" aria-label="Close" class="icon"><svg class="shut" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"></path></svg></button>
+    </div>
+  </div>
+  <div class="tile door">
+    <i class="flow"><i class="stop"></i><i class="trip"></i></i>
+    <button type="button" data-part="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday" class="btn pri">Save</button>
+  </div>
+</div>

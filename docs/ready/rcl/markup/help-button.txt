@@ -1,0 +1,15 @@
+<div data-cell="help-button">
+  <div class="tile d-seek">
+    <div data-part="field" data-el="field" class="d-field">
+      <label data-el="label" for="vat" class="k">VAT number</label>
+      <input data-el="input" id="vat" type="text" autocomplete="off" class="q d-in">
+      <div data-part="help-button" data-el="help-button" class="d-help">
+        <div data-el="box" id="vat-help" popover data-from="end" class="d-box d-note">
+          <p data-el="text">The tax office gave it to the firm. It stands on each invoice, at the foot.</p>
+          <a data-el="link" href="#vat" class="d-to d-more-of">Where to find it</a>
+        </div>
+        <button type="button" data-el="opener" popovertarget="vat-help" aria-label="Help: VAT number" class="d-query">?</button>
+      </div>
+    </div>
+  </div>
+</div>

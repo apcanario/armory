@@ -1,0 +1,8 @@
+<div data-cell="long-press">
+  <div class="block sheet-of x-g">
+    <div class="x x-list">
+      <button type="button" data-part="long-press" data-el="held" class="plate x-hold">Letter to the bank<i class="cut"></i></button>
+      <button type="button" data-part="tick-row" data-hold="700" data-el="held" aria-pressed="false" class="plate x-hold">Order paper<i class="cut"></i></button>
+    </div>
+  </div>
+</div>

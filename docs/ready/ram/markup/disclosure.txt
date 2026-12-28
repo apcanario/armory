@@ -1,0 +1,12 @@
+<div data-cell="disclosure">
+  <div class="tile flush">
+    <details data-part="disclosure" data-el="disclosure" name="more" open class="group coaching">
+      <summary data-el="summary" class="ptile">Sound<i class="on"></i></summary>
+      <div data-el="body" class="inside">Rain, wind and the sea, in any mix.</div>
+    </details>
+    <details data-part="disclosure" data-el="disclosure" name="more" class="group apps">
+      <summary data-el="summary" class="ptile">Motion<i class="on"></i></summary>
+      <div data-el="body" class="inside">The light moves with each note.</div>
+    </details>
+  </div>
+</div>

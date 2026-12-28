@@ -26,7 +26,8 @@
    "pressed": "tab:active",
    "chosen": "tab[aria-selected=\"true\"]",
    "disabled": "tab:disabled",
-   "panel off": "panel[hidden]"
+   "panel off": "panel[hidden]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
    "tab": "left to right. Over the panel or under it: that is the look's own"
@@ -105,8 +106,8 @@
    },
    {
     "say": "the names do not fit in one row at 320 px",
-    "instead": "select",
-    "why": "the part has no way to scroll or fold a row, so words are cut"
+    "instead": "many-tabs",
+    "why": "this component has no way to scroll or fold a row, so words are cut; that one puts the rest into a menu"
    },
    {
     "say": "the names are headings of one long page",
@@ -145,7 +146,7 @@
   ],
   "limits": [
    "before the script runs the tabs are buttons with no role",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
@@ -154,7 +155,7 @@
    "disclosure"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }

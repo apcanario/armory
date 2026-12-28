@@ -153,6 +153,7 @@
    "not tested: a person who uses it with a screen reader"
   ],
   "limits": [
+   "in Chromium, when it goes back to a page that was left at its end, the first stroke of a finger there can be lost: the page moves with the second one",
    "the way has 50 pages and is gone when the reader closes, or the page is loaded again",
    "a page is drawn again on the way back: what a person typed in it is gone",
    "pictures that load late move the place a little",
@@ -165,7 +166,8 @@
    "find-all"
   ],
   "status": {
-   "state": "trial",
+   "state": "update",
+   "plan": "ui/product/BACKLOG.md",
    "since": "68a2c9f",
    "reviewed": null
   }

@@ -27,7 +27,8 @@
    "open": "[open]",
    "hover": "summary:hover",
    "focus": "summary:focus-visible",
-   "pressed": "summary:active"
+   "pressed": "summary:active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{open}, before the change, when a person opens or closes it. Not for one that the browser closes for its `name`. A listener that folds the body first sets e.detail.until to a promise (`body.animate(…).finished`): `open` goes when the promise ends, also when it fails; a tap before that sends {open: true} and the body stays. Until then a screen reader hears \"expanded\". A front end that folds in CSS alone needs none of this: ::details-content with transition-behavior: allow-discrete",
@@ -100,8 +101,8 @@
    },
    {
     "say": "it opens a menu of commands that closes after a tap",
-    "instead": "none",
-    "why": "a details stays open after a tap in it, and has no role of a menu. A sheet with buttons does it on a phone"
+    "instead": "menu",
+    "why": "a details stays open after a tap in it, and has no role of a menu"
    },
    {
     "say": "what opens has steps, a length and a level, and there are many of them",
@@ -132,6 +133,11 @@
     "say": "a person tries to answer before they look",
     "instead": "questions",
     "why": "the question stays in view and is not the thing that one taps"
+   },
+   {
+    "say": "a small box opens over the page and closes with a click beside it",
+    "instead": "popover",
+    "why": "a disclosure pushes down what is under it, and stays open"
    }
   ],
   "app_gives": [
@@ -141,11 +147,11 @@
    "in an app that draws its own state (React, Preact): a native details with open and onToggle, or a button with aria-expanded, and no data-part. With data-controlled a tap opens nothing until the listener of partchange sets open",
    "when the body must load: do it in the listener of partchange, which comes before it opens",
    "when the button stands under the text or has other words when it is open: the form with a button (in the contract), and in your own CSS how the closed body folds, for no look here draws this form",
-   "when the look folds the body with a script: e.detail.until, a promise that ends with the motion"
+   "when the theme folds the body with a script: e.detail.until, a promise that ends with the motion"
   ],
   "words": [
    "the heading says what is in it, not that there is more: \"Shoes and bags\", and not \"More\"",
-   "the heading is the same when it is open: the mark of the look shows the state",
+   "the heading is the same when it is open: the mark of the theme shows the state",
    "a number or a date that decides if a person opens it stands in the heading"
   ],
   "examples": [
@@ -172,17 +178,21 @@
    "in the form with a button the closed text is inert: a screen reader does not read it, also when a part of it is in sight, and some browsers do not find words of it",
    "while a body folds with a script, a screen reader still hears that it is open",
    "a heading (h2, h3) in the summary is not heard as a heading by each screen reader",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "open-rows",
+   "tree",
    "sheet",
    "tabs",
    "row",
-   "cited-answer"
+   "cited-answer",
+   "help-button",
+   "cut-words"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }
@@ -192,7 +202,7 @@
    "name": "two lists, one open at a time",
    "good": true,
    "page": "try/disclosure.packing.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<details data-part=\"disclosure\" data-el=\"disclosure\" name=\"packing\" data-name=\"Clothes\" open>\n<summary data-el=\"summary\">Clothes, 2 to pack</summary>\n<div data-el=\"body\"><label><input type=\"checkbox\"> Rain coat</label> <label><input type=\"checkbox\"> Socks</label></div>\n</details>\n<details data-part=\"disclosure\" data-el=\"disclosure\" name=\"packing\" data-name=\"Papers\">\n<summary data-el=\"summary\">Papers, 2 to pack</summary>\n<div data-el=\"body\"><label><input type=\"checkbox\"> Ticket</label> <label><input type=\"checkbox\"> Map</label></div>\n</details>\n\n<script type=\"module\">\nimport './lib/disclosure.js';\nimport { mount } from './lib/core.js';\n\n// the two have the same name, so one closes the other. Take the name away, and both can be open\nfor (const list of document.querySelectorAll('[data-part=\"disclosure\"]')) {\n  // only the words of the summary change: a look can have a mark beside them\n  const words = [...list.querySelector('summary').childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());\n  const count = () => { words.data = `${list.dataset.name}, ${list.querySelectorAll('[type=\"checkbox\"]:not(:checked)').length || 'nothing'} to pack`; };\n  list.addEventListener('change', count);\n  addEventListener('pageshow', count); // the way back: the browser puts the ticks in again\n}\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<details data-part=\"disclosure\" data-el=\"disclosure\" name=\"packing\" data-name=\"Clothes\" open>\n<summary data-el=\"summary\">Clothes, 2 to pack</summary>\n<div data-el=\"body\"><label><input type=\"checkbox\"> Rain coat</label> <label><input type=\"checkbox\"> Socks</label></div>\n</details>\n<details data-part=\"disclosure\" data-el=\"disclosure\" name=\"packing\" data-name=\"Papers\">\n<summary data-el=\"summary\">Papers, 2 to pack</summary>\n<div data-el=\"body\"><label><input type=\"checkbox\"> Ticket</label> <label><input type=\"checkbox\"> Map</label></div>\n</details>\n\n<script type=\"module\">\nimport './lib/disclosure.js';\nimport { mount } from './lib/core.js';\n\n// the two have the same name, so one closes the other. Take the name away, and both can be open\nfor (const list of document.querySelectorAll('[data-part=\"disclosure\"]')) {\n  // only the words of the summary change: a theme can have a mark beside them\n  const words = [...list.querySelector('summary').childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());\n  const count = () => { words.data = `${list.dataset.name}, ${list.querySelectorAll('[type=\"checkbox\"]:not(:checked)').length || 'nothing'} to pack`; };\n  list.addEventListener('change', count);\n  addEventListener('pageshow', count); // the way back: the browser puts the ticks in again\n}\nmount(document);\n</script>"
   },
   {
    "name": "what each person must know, folded away",

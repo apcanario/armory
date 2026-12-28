@@ -31,7 +31,8 @@
    "focus": "input:focus-visible",
    "empty": "input:placeholder-shown",
    "disabled": "input:disabled",
-   "with nothing to clear": "clear[hidden]"
+   "with nothing to clear": "clear[hidden]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "input": "native, also when the button empties it",
@@ -79,7 +80,7 @@
    {
     "say": "there are fewer than about ten things",
     "instead": "none",
-    "why": "a person sees all of them at one look: show the list"
+    "why": "a person sees all of them at a glance: show the list"
    },
    {
     "say": "a person picks one of many known answers",
@@ -118,19 +119,20 @@
    "the button is out of the way when there is nothing to take away, and the focus goes back to the words after it"
   ],
   "limits": [
-   "no public app runs on this part yet: so it is a trial",
-   "no list under it to pick from: that is a combobox, and there is none",
+   "no public app runs on this component yet",
+   "no list under it to pick from: that is the combobox",
    "each letter changes the number: an app with a slow search waits a moment before it writes it",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
    "field",
    "select",
-   "row"
+   "row",
+   "table-bar"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "ffec0da",
    "reviewed": null
   }

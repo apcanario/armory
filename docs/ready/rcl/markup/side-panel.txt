@@ -1,0 +1,23 @@
+<div data-cell="side-panel">
+  <div class="tile d-near">
+    <div data-el="frame" class="d-both">
+      <dialog data-part="side-panel" data-el="side-panel" id="about-one" data-side="(min-width: 900px)" class="d-beside">
+        <div data-el="head" class="d-cap">
+          <h2 data-el="heading" class="h d-title">Mill Bakery</h2>
+          <button type="button" data-el="close" aria-label="Close" class="d-x"></button>
+        </div>
+        <div data-el="body" class="d-said">
+          <p data-el="text">A customer since 2019. 41 invoices, 2 not paid.</p>
+        </div>
+        <div data-el="foot" class="d-ends">
+          <button type="button" data-part="button" data-el="act" class="btn">Write to them</button>
+        </div>
+      </dialog>
+      <div data-el="page" class="d-rest">
+        <button type="button" data-part="button" data-el="opener" id="row-mill" data-opens="about-one" class="d-row">Mill Bakery</button>
+        <button type="button" data-part="button" data-el="opener" id="row-north" data-opens="about-one" class="d-row">North Garage</button>
+        <button type="button" data-part="button" data-el="opener" id="row-lake" data-opens="about-one" class="d-row">Lake School</button>
+      </div>
+    </div>
+  </div>
+</div>

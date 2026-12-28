@@ -1,32 +1,14 @@
-[Inputs and selection](../index.md#inputs-and-selection)
+[Inputs and selection](../components.md#inputs-and-selection)
 
 # Language
 
-Trial
+(Done)
 
 Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A page has all its text in two languages, and a person goes from one to the other to compare or to learn (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): LanguageToggle in the bar of each page, English and Portuguese)
-- A person is in the middle of a long text when they see that the other language is better (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Language switch: the place in 15,270 px of text is held by the browser, or by nobody)
-- A page is read aloud, and the voice must change with the words (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Language switch: lang of the page stays en, and the text is Portuguese)
-
-## Not when
-
-- There are more than five languages
-  
-  **Then: The native `<select>`**. A row of buttons becomes a wall. A list of the browser holds as many as one likes.
-- Each language is a page of its own with its own address
-  
-  **Then: The native `<a>`**. Then it is a way to another page: a link with hreflang can be sent and opened alone.
-- It is about units, a currency or a country
-  
-  **Then: [Choice](../parts/choice.md)**. The words stay in the same language, and nothing has to hold the place.
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A recipe in two languages
 
@@ -38,7 +20,7 @@ language.recipe.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/language.css">
 <style>
-/* a look draws the switch. With no look these lines do */
+/* a theme draws the switch. With no theme these lines do */
 body { margin: 0; font: 18px/1.5 system-ui, sans-serif; } header { position: sticky; top: 0; padding: 8px; background: white; border-bottom: 1px solid; } main { padding: 0 16px 60vh; }
 [data-to] { border: 1px solid; } [data-to][aria-checked="true"] { background: black; color: white; } [data-to][aria-busy="true"] { border-style: dashed; }
 </style>
@@ -113,6 +95,108 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Language from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py language --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/language.js`](../try/lib/instruments/language.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/language.css`](../try/lib/instruments/language.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A page has all its text in two languages, and a person goes from one to the other to compare or to learn (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): LanguageToggle in the bar of each page, English and Portuguese)
+- A person is in the middle of a long text when they see that the other language is better (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Language switch: the place in 15,270 px of text is held by the browser, or by nobody)
+- A page is read aloud, and the voice must change with the words (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Language switch: lang of the page stays en, and the text is Portuguese)
+
+### Not when
+
+- There are more than five languages
+  
+  **Then: The native `<select>`**. A row of buttons becomes a wall. A list of the browser holds as many as one likes.
+- Each language is a page of its own with its own address
+  
+  **Then: The native `<a>`**. Then it is a way to another page: a link with hreflang can be sent and opened alone.
+- It is about units, a currency or a country
+  
+  **Then: [Choice](../parts/choice.md)**. The words stay in the same language, and nothing has to hold the place.
+
+## How to use it
+
+### Your app gives
+
+- All words in each language, or a promise that brings them
+- The name of each language in itself: Português, and not Portuguese or a flag
+- The memory: the listener keeps the choice, and the next visit begins with it
+- The page in the right language from the first moment, with lang in the markup: this component begins after the script
+- Data that do not depend on a word: a group has an id, and its name is only shown
+
+**The markup alone, with no script**
+
+language.html:
+
+```html
+<div data-part="language" data-el="language">
+<div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div>
+<div data-el="page"></div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- No flag: a flag is a country
+- What is said after the change is one short sentence in the new language
+- Never the language that is on as the only word: a person cannot know what a tap brings
+
+### Limits
+
+- Little use yet: one public app has the case, with code of its own
+- The place is held by the line that begins highest in the view, under the bars that stand there: with nodes that are drawn again it needs an id, or the same structure in both languages
+- Text in the shadow root of another component does not change: that component gets its words again from the app
+- A page that is found by a search engine needs an address for each language: this component does not make one
+
 ### A switch for a title
 
 **Not so.** Only the title is there in the second language, so after the tap a person reads the first one, and the page says it is the second.
@@ -123,7 +207,7 @@ language.bad-title.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/language.css">
 <style>
-/* a look draws the switch. With no look these lines do */
+/* a theme draws the switch. With no theme these lines do */
 body { margin: 0; font: 18px/1.5 system-ui, sans-serif; } header { position: sticky; top: 0; padding: 8px; background: white; border-bottom: 1px solid; } main { padding: 0 16px 60vh; }
 [data-to] { border: 1px solid; } [data-to][aria-checked="true"] { background: black; color: white; } [data-to][aria-busy="true"] { border-style: dashed; }
 </style>
@@ -149,68 +233,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-language.html:
-
-```html
-<div data-part="language" data-el="language">
-<div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div>
-<div data-el="page"></div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py language --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/language.js`](../try/lib/instruments/language.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/language.css`](../try/lib/instruments/language.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- All words in each language, or a promise that brings them
-- The name of each language in itself: Português, and not Portuguese or a flag
-- The memory: the listener keeps the choice, and the next visit begins with it
-- The page in the right language from the first moment, with lang in the markup: this part begins after the script
-- Data that do not depend on a word: a group has an id, and its name is only shown
-
-## Words
-
-- No flag: a flag is a country
-- What is said after the change is one short sentence in the new language
-- Never the language that is on as the only word: a person cannot know what a tap brings
+[Choice](../parts/choice.md), [Glossary](../parts/glossary.md)
 
 ## Keys and access
 
@@ -233,7 +258,7 @@ index.html:
 
 ### Elements
 
-- **language**: any element; it is the part
+- **language**: any element; it is the component
 - **bar**: what holds the switch
 - **choices**: empty: a button for each language
 - **said**: role=status: heard and not seen
@@ -252,7 +277,7 @@ book
 
 #### Layout
 
-`language.css`, the same in each look: the buttons side by side, 44 px high; in a narrow place they break into two lines
+`language.css`, the same in each theme: the buttons side by side, 44 px high; in a narrow place they break into two lines
 
 #### More than one
 
@@ -292,7 +317,7 @@ import { best, fill, at, change } from './lib/instruments/language.js';
 
 - the buttons in choices, their lang, role, `aria-checked` and tabindex
 - `role="radiogroup"` and `aria-label` on choices
-- lang and dir of the page, or of page in the part
+- lang and dir of the page, or of page in the component
 - the words of `data-t` and `data-t-attr`
 - the text and lang of said
 
@@ -300,25 +325,17 @@ import { best, fill, at, change } from './lib/instruments/language.js';
 
 no: the library draws the state
 
-#### A look draws
+#### A theme draws
 
 - a language: free, on, on its way, each another form
 - the text of page, when it is there: a title, a head, a line, a link
 - a focus mark with 3:1
 
-## Limits
+### Status
 
-- Little use yet: one public app has the case, with code of its own. So it is a trial
-- The place is held by the line that begins highest in the view, under the bars that stand there: with nodes that are drawn again it needs an id, or the same structure in both languages
-- Text in the shadow root of another part does not change: that part gets its words again from the app
-- A page that is found by a search engine needs an address for each language: this part does not make one
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`0e99c2b`](https://github.com/apcanario/toolkit/commit/0e99c2b), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Choice](../parts/choice.md), [Glossary](../parts/glossary.md)
 
 **In the changelog**
 
@@ -328,4 +345,6 @@ no: the library draws the state
 
 wado-ryu `site/index.html`, LanguageToggle and setLang at 5b5b03a: one tap, and the page is in the other language with no new load. New here: each language by its own name, lang and dir of the page, the line that stays, the words for a screen reader, words that come later, keys
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -28,7 +28,8 @@
    "closed": "note:not(:popover-open)",
    "open": "note:popover-open",
    "opening": "@starting-style",
-   "closing": "transition-behavior: allow-discrete"
+   "closing": "transition-behavior: allow-discrete",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
    "action, close": "left to right: the close button is the last one"
@@ -95,8 +96,13 @@
     "why": "a tick that turns on says it already: a note says it a second time"
    },
    {
+    "say": "a second one can come while the first is there, and each has a way back",
+    "instead": "several-notes",
+    "why": "there each note keeps its own Undo"
+   },
+   {
     "say": "it shows how far the work is",
-    "instead": "native:progress",
+    "instead": "progress",
     "why": "a note cannot be changed step by step: each new word is said again"
    }
   ],
@@ -133,21 +139,22 @@
    "the note does not take the focus. A person with a keyboard finds it at its place in the page: put the region soon after what opens it"
   ],
   "limits": [
-   "little use yet: one public app has the case, with code of its own. So it is a trial",
-   "one at a time: a new note takes the place of the old one, and its Undo with it",
+   "one at a time: a new note takes the place of the old one, and its Undo with it. Where that can happen take several-notes",
+   "little use yet: one public app has the case, with code of its own",
    "one region for a page",
    "six seconds are short for some people: data-time=\"0\" lets it stay, and it needs its close button then",
    "with no script it does not come",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "several-notes",
    "alert",
    "sheet",
    "field"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }
@@ -157,7 +164,7 @@
    "name": "off the list, and back",
    "good": true,
    "page": "try/toast.undo.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a look draws the note and says where it stands. With no look these lines do */\n[aria-disabled=\"true\"] { opacity: 0.5; }\n[data-el=\"note\"] { inset: auto 16px 16px; margin: 0; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-toasts=\"said\" data-text=\"Milk is off the list\">Take milk off</button>\n<div data-part=\"toast\" data-el=\"toast\" id=\"said\">\n<div data-el=\"note\" popover=\"manual\">\n<span data-el=\"text\">Milk is off the list</span>\n<button type=\"button\" data-part=\"button\" data-el=\"action\">Undo</button>\n<button type=\"button\" data-part=\"button\" data-el=\"close\" aria-label=\"Close\">×</button>\n</div>\n</div>\n<p id=\"list\">Bread, tea, milk</p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/toast.js';\nimport { mount } from './lib/core.js';\n\nconst list = document.querySelector('#list'), take = document.querySelector('[data-toasts]');\nlet before;\ndocument.querySelector('[data-part=\"toast\"]').addEventListener('partchange', e => {\n  const { open, why } = e.detail;\n  // the note comes: the milk goes, and the button has nothing more to do\n  if (open) {\n    before = list.textContent;\n    list.textContent = before.replace(', milk', '');\n    take.setAttribute('aria-disabled', 'true');\n  }\n  // why it closes: \"action\" is the button of the note. \"close\" and \"time\" leave the list as it is\n  if (why === 'action') {\n    list.textContent = before;\n    take.removeAttribute('aria-disabled');\n  }\n});\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the note and says where it stands. With no theme these lines do */\n[aria-disabled=\"true\"] { opacity: 0.5; }\n[data-el=\"note\"] { inset: auto 16px 16px; margin: 0; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-toasts=\"said\" data-text=\"Milk is off the list\">Take milk off</button>\n<div data-part=\"toast\" data-el=\"toast\" id=\"said\">\n<div data-el=\"note\" popover=\"manual\">\n<span data-el=\"text\">Milk is off the list</span>\n<button type=\"button\" data-part=\"button\" data-el=\"action\">Undo</button>\n<button type=\"button\" data-part=\"button\" data-el=\"close\" aria-label=\"Close\">×</button>\n</div>\n</div>\n<p id=\"list\">Bread, tea, milk</p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/toast.js';\nimport { mount } from './lib/core.js';\n\nconst list = document.querySelector('#list'), take = document.querySelector('[data-toasts]');\nlet before;\ndocument.querySelector('[data-part=\"toast\"]').addEventListener('partchange', e => {\n  const { open, why } = e.detail;\n  // the note comes: the milk goes, and the button has nothing more to do\n  if (open) {\n    before = list.textContent;\n    list.textContent = before.replace(', milk', '');\n    take.setAttribute('aria-disabled', 'true');\n  }\n  // why it closes: \"action\" is the button of the note. \"close\" and \"time\" leave the list as it is\n  if (why === 'action') {\n    list.textContent = before;\n    take.removeAttribute('aria-disabled');\n  }\n});\nmount(document);\n</script>"
   },
   {
    "name": "an error that goes away",

@@ -1,0 +1,18 @@
+<div data-cell="harmony-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile groups">
+    <p data-el="chord" class="chord-head"> <span data-el="now" class="date">D</span><span data-el="next" class="sub">A</span></p>
+    <div data-el="surface" class="bands">
+      <span data-el="lane" data-value="62" data-wide class="band"><i class="tick-of"></i><span data-el="name" class="called">D · root</span></span>
+      <span data-el="lane" data-value="64" class="band"><i class="tick-of"></i><span data-el="name" class="called">E</span></span>
+      <span data-el="lane" data-value="66" data-wide class="band"><i class="tick-of"></i><span data-el="name" class="called">F# · 3rd</span></span>
+      <span data-el="lane" data-value="67" class="band"><i class="tick-of"></i><span data-el="name" class="called">G</span></span>
+      <span data-el="lane" data-value="69" data-wide class="band"><i class="tick-of"></i><span data-el="name" class="called">A · 5th</span></span>
+      <span data-el="lane" data-value="71" class="band"><i class="tick-of"></i><span data-el="name" class="called">B</span></span>
+      <span data-el="lane" data-value="73" class="band"><i class="tick-of"></i><span data-el="name" class="called">C#</span></span>
+      <span data-el="lane" data-value="74" data-wide class="band"><i class="tick-of"></i><span data-el="name" class="called">D · root</span></span>
+      <i data-el="finger" class="token"></i>
+      <input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
+      <input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
+    </div>
+  </div>
+</div>

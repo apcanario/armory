@@ -1,39 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Glossary
 
-Trial
+(Needs an update)
 
 Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
 
-## Use it when
+It works, and it has a known fault or a planned change: the first of its [limits](#limits) says it.
 
-- A text uses words of another language or of a trade, and a person meets them again and again (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): GlossaryView, 202 Japanese terms with what they mean)
-- A person knows the group of a word and not the word: a kick, a stance (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): GLOSSARY, the terms in groups such as stances and punches)
-- A person heard a word and does not know how it is written (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Glossary: "mae-geri" and "maegeri" find nothing, and "Mae geri" is there)
-
-## Not when
-
-- One knows the thing by how it looks
-  
-  **Then: [Picture dictionary](../parts/picture-dictionary.md)**. A list of words asks for the word that the person does not have.
-- There are ten words or less
-  
-  **Then: The native `<ul>`**. A search and a strip are more than the list itself. A plain list of terms is enough.
-- One word in a text needs a line of help, there and now
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. A person who has to leave the sentence does not come back to it.
-- Each thing has more than a line, and opens
-  
-  **Then: [Row](../parts/row.md)**. Here nothing opens: all that one reads is in the list.
-
-**Other parts send you here when**
-
-- A person has the word and wants its meaning (Rather than [Picture dictionary](picture-dictionary.md): a word is found by letters, and a list of words is quicker to read than pictures)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### The words of bread
 
@@ -46,7 +21,7 @@ glossary.bread.html:
 <link rel="stylesheet" href="./lib/instruments/finder.css">
 <link rel="stylesheet" href="./lib/instruments/glossary.css">
 <style>
-/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+/* a theme draws all of it. With no theme these lines do: an edge for what one taps, black for what is on, dashes for what is off */
 body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
 [data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
 [data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
@@ -94,6 +69,129 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Glossary from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py glossary --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/finder.js`](../try/lib/instruments/finder.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/glossary.js`](../try/lib/instruments/glossary.js)
+- [`instruments/place.js`](../try/lib/instruments/place.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/finder.css`](../try/lib/instruments/finder.css)
+- [`instruments/glossary.css`](../try/lib/instruments/glossary.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A text uses words of another language or of a trade, and a person meets them again and again (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): GlossaryView, 202 Japanese terms with what they mean)
+- A person knows the group of a word and not the word: a kick, a stance (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): GLOSSARY, the terms in groups such as stances and punches)
+- A person heard a word and does not know how it is written (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Glossary: "mae-geri" and "maegeri" find nothing, and "Mae geri" is there)
+
+### Not when
+
+- One knows the thing by how it looks
+  
+  **Then: [Picture dictionary](../parts/picture-dictionary.md)**. A list of words asks for the word that the person does not have.
+- There are ten words or less
+  
+  **Then: The native `<ul>`**. A search and a strip are more than the list itself. A plain list of terms is enough.
+- One word in a text needs a line of help, there and now
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. A person who has to leave the sentence does not come back to it.
+- Each thing has more than a line, and opens
+  
+  **Then: [Row](../parts/row.md)**. Here nothing opens: all that one reads is in the list.
+
+**Other components send you here when**
+
+- The names are words that need an explanation (Rather than [Record facts](record-facts.md): there a word is looked up in the middle of a text)
+- A person has the word and wants its meaning (Rather than [Picture dictionary](picture-dictionary.md): a word is found by letters, and a list of words is quicker to read than pictures)
+
+## How to use it
+
+### Your app gives
+
+- The terms, each with its meaning in one line or two
+- The groups in the order in which a person learns them
+- The language of the page and of the terms
+- A name for the glossary (`aria-label`)
+- A place with a height, or a page that scrolls; with a bar of the site that stays, its height in `--finder-top`
+- The words in the language of the page
+
+**The markup alone, with no script**
+
+glossary.html:
+
+```html
+<div data-part="glossary" data-finder data-el="glossary" aria-label="Glossary">
+<div data-el="box">
+<div data-el="head">
+<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
+<p data-el="left" role="status"></p>
+<div data-el="order"></div>
+<div data-el="strip"></div>
+</div>
+<div data-el="list"></div>
+</div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- A meaning says what the thing is, in one line, and does not use the term again
+- A group is one noun: Kicks
+- The empty field says what one can type there: Term or meaning
+
+### Limits
+
+- In Safari before 17.4 it stops with an error
+- Little use yet: one public app has the case, with code of its own
+- Up to 500 terms: then a search takes a tenth of a second on a slow phone, and with 1,000 a third
+- No word that sounds alike: Otsuka is found, Ohtsuka is not
+- The letters are those of the reading, or of the term when it has none; Chinese and Japanese signs with no reading are each a letter of their own
+- The themes are not tested from right to left
+
 ### Questions and long answers
 
 **Not so.** An answer of ten lines is no meaning: one scrolls past what one looks for. Such questions open one by one.
@@ -105,7 +203,7 @@ glossary.bad-answers.html:
 <link rel="stylesheet" href="./lib/instruments/finder.css">
 <link rel="stylesheet" href="./lib/instruments/glossary.css">
 <style>
-/* a look draws all of it. With no look these lines do: an edge for what one taps, black for what is on, dashes for what is off */
+/* a theme draws all of it. With no theme these lines do: an edge for what one taps, black for what is on, dashes for what is off */
 body { margin: 0; font: 16px/1.45 system-ui, sans-serif; --finder-ground: white; }
 [data-finder] [data-el="search"], [data-finder] :is([data-to], [data-by], [data-all]) { border: 1px solid; font: inherit; }
 [data-finder] :is([aria-current="true"], [aria-checked="true"]) { background: black; color: white; }
@@ -137,79 +235,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-glossary.html:
-
-```html
-<div data-part="glossary" data-finder data-el="glossary" aria-label="Glossary">
-<div data-el="box">
-<div data-el="head">
-<div data-el="find"><i data-lens></i><input data-el="search" type="search"><button data-el="empty" type="button" hidden><i data-cross></i></button></div>
-<p data-el="left" role="status"></p>
-<div data-el="order"></div>
-<div data-el="strip"></div>
-</div>
-<div data-el="list"></div>
-</div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py glossary --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/finder.js`](../try/lib/instruments/finder.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/glossary.js`](../try/lib/instruments/glossary.js)
-- [`instruments/place.js`](../try/lib/instruments/place.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/finder.css`](../try/lib/instruments/finder.css)
-- [`instruments/glossary.css`](../try/lib/instruments/glossary.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The terms, each with its meaning in one line or two
-- The groups in the order in which a person learns them
-- The language of the page and of the terms
-- A name for the glossary (`aria-label`)
-- A place with a height, or a page that scrolls; with a bar of the site that stays, its height in `--finder-top`
-- The words in the language of the page
-
-## Words
-
-- A meaning says what the thing is, in one line, and does not use the term again
-- A group is one noun: Kicks
-- The empty field says what one can type there: Term or meaning
+[Picture dictionary](../parts/picture-dictionary.md), [Row](../parts/row.md), [Field](../parts/field.md), [Language](../parts/language.md)
 
 ## Keys and access
 
@@ -218,7 +246,7 @@ index.html:
 | `Tab` | the field, its button, the order, the strip (one stop), then what is after it |
 | `ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Home, End` | in the strip from name to name, over those that are off |
 | `Enter` | in the field: finds at once. In the strip: goes there, and the focus is on the name of the section |
-| `Escape` | in the field: makes it empty, and goes no further. In an empty field it is for what is round the part |
+| `Escape` | in the field: makes it empty, and goes no further. In an empty field it is for what is round the component |
 
 | Gesture | What it does |
 |---|---|
@@ -234,7 +262,7 @@ index.html:
 
 ### Elements
 
-- **glossary**: any element with `data-finder` and an `aria-label`; it is the part
+- **glossary**: any element with `data-finder` and an `aria-label`; it is the component
 - **box**: what holds head and list
 - **head**: what stays when the list scrolls. In a page that scrolls it stays at `--finder-top`, for a bar of the site
 - **find**: the field with its sign and its button
@@ -262,7 +290,7 @@ book
 
 #### Layout
 
-`finder.css` and `glossary.css`, the same in each look. Narrow: the field, how many and the order, the strip, the list. From 440 px the meaning stands beside the term, from 680 px the head stands beside the list. In a place with a height the list scrolls, else the page
+`finder.css` and `glossary.css`, the same in each theme. Narrow: the field, how many and the order, the strip, the list. From 440 px the meaning stands beside the term, from 680 px the head stands beside the list. In a place with a height the list scrolls, else the page
 
 ### States
 
@@ -270,8 +298,8 @@ book
 - **a section with nothing in it**: `aria-disabled="true"` on its name; it stays in its place
 - **the order that is on**: `aria-checked="true"`
 - **a word that fits**: mark
-- **something is typed**: `data-typed` on the part
-- **nothing found**: `data-none` on the part
+- **something is typed**: `data-typed` on the component
+- **nothing found**: `data-none` on the component
 
 ### Events
 
@@ -297,16 +325,16 @@ import { fill, show, choose } from './lib/instruments/glossary.js';
 
 #### The library writes
 
-- `role="group"` on the part
+- `role="group"` on the component
 - all that is in order, strip and list
 - the words of left, and the names of search and empty
-- `data-none`, `data-typed` and lang on the part
+- `data-none`, `data-typed` and lang on the component
 
 #### When your app draws the state (data-controlled)
 
 no: the library draws the state
 
-#### A look draws
+#### A theme draws
 
 - the field, the words in it when it is empty, its button
 - a name in the strip: free, where one reads, nothing in it: each another form
@@ -318,20 +346,11 @@ no: the library draws the state
 - a focus mark with 3:1
 - `--finder-ground`, when its ground is one colour
 
-## Limits
+### Status
 
-- Little use yet: one public app has the case, with code of its own. So it is a trial
-- Up to 500 terms: then a search takes a tenth of a second on a slow phone, and with 1,000 a third
-- No word that sounds alike: Otsuka is found, Ohtsuka is not
-- The letters are those of the reading, or of the term when it has none; Chinese and Japanese signs with no reading are each a letter of their own
-- The looks are not tested from right to left
-
-## Status
-
-- **State**: trial
+- **State**: (Needs an update)
 - **Since**: [`0e99c2b`](https://github.com/apcanario/toolkit/commit/0e99c2b), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Picture dictionary](../parts/picture-dictionary.md), [Row](../parts/row.md), [Field](../parts/field.md), [Language](../parts/language.md)
 
 **In the changelog**
 
@@ -341,4 +360,6 @@ no: the library draws the state
 
 wado-ryu `site/index.html`, GlossaryView at 5b5b03a: the groups, the search in a term and its meaning, how many there are, the words when nothing is found. New here: the search in view, a jump that hides nothing, A to Z, the reading, marks, a word with a hyphen or with a space too few, the place that stays, keys
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

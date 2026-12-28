@@ -24,7 +24,8 @@
    "pressed": ":active",
    "disabled": ":disabled, [aria-disabled=\"true\"]",
    "busy": "[aria-busy=\"true\"]",
-   "on": "[aria-pressed=\"true\"]"
+   "on": "[aria-pressed=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
    "button": "as one reads: the main button first, above the others or at their left. The place of the group is the look's own"
@@ -101,17 +102,27 @@
    {
     "say": "one thing has a second, rarer action, and there is no room for another button",
     "instead": "long-press",
-    "why": "a button does one thing at a tap; that part adds what a hold does"
+    "why": "a button does one thing at a tap; that component adds what a hold does"
    },
    {
     "say": "the words of the button come from a person, and its place is fixed",
     "instead": "fit",
-    "why": "a long name is cut in a button; that part makes the words smaller until they are in it"
+    "why": "a long name is cut in a button; that component makes the words smaller until they are in it"
    },
    {
     "say": "it copies a text that stands beside it",
     "instead": "copy",
-    "why": "that part says that it is done, and selects the text when the browser refuses"
+    "why": "that component says that it is done, and selects the text when the browser refuses"
+   },
+   {
+    "say": "there are three or more tools for one thing, side by side",
+    "instead": "toolbar",
+    "why": "the keyboard passes them in one step, and what has no room goes into a menu"
+   },
+   {
+    "say": "one button stands for five actions",
+    "instead": "menu",
+    "why": "each action has its word there, and the row stays short"
    }
   ],
   "app_gives": [
@@ -145,18 +156,19 @@
    "a button that is off is passed over. When a person must hear why it is off, write aria-disabled=\"true\" with the reason beside it, and let your own click listener do nothing: the browser still sends the click"
   ],
   "limits": [
-   "main, quiet and round are classes of a look, so a button changes its weight with the look: the library has no word for it",
+   "main, quiet and round are classes of a theme, so a button changes its weight with the theme: the library has no word for it",
    "with no script a button that stays on does not turn",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
    "switch",
    "choice",
-   "sheet"
+   "sheet",
+   "split-button"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "034ebda",
    "reviewed": null
   }
@@ -166,7 +178,7 @@
    "name": "one to start, one that stays on",
    "good": true,
    "page": "try/button.start.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a look draws the state. With no look this line does */\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"water\">Water the plant</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"remind\" aria-pressed=\"false\">Remind me</button>\n<p>Water today: 0.</p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport { mount } from './lib/core.js';\n\nlet times = 0, remind = false;\nconst water = document.querySelector('[value=\"water\"]'), say = () => { document.querySelector('p').textContent = `Water today: ${times}.${remind ? ' A reminder comes tomorrow.' : ''}`; };\nwater.addEventListener('click', () => { times += 1; say(); });\n// a button with aria-pressed says its new state before it changes\ndocument.querySelector('[value=\"remind\"]').addEventListener('partchange', e => { remind = e.detail.on; say(); });\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"water\">Water the plant</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" value=\"remind\" aria-pressed=\"false\">Remind me</button>\n<p>Water today: 0.</p>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport { mount } from './lib/core.js';\n\nlet times = 0, remind = false;\nconst water = document.querySelector('[value=\"water\"]'), say = () => { document.querySelector('p').textContent = `Water today: ${times}.${remind ? ' A reminder comes tomorrow.' : ''}`; };\nwater.addEventListener('click', () => { times += 1; say(); });\n// a button with aria-pressed says its new state before it changes\ndocument.querySelector('[value=\"remind\"]').addEventListener('partchange', e => { remind = e.detail.on; say(); });\nmount(document);\n</script>"
   },
   {
    "name": "a button that is a link",

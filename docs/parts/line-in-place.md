@@ -1,35 +1,14 @@
-[Lists and data](../index.md#lists-and-data)
+[Lists and data](../components.md#lists-and-data)
 
 # Line in place
 
-Trial
+(Done)
 
 One found line of a long record with its lines round it, and a button that brings more while it stays in view.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A search finds one line of a log, minutes or a talk, and the line alone says too little (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), line in place 1: one line that says too little)
-- More must come over the line and under it, and the eye must not lose it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), line in place 2: the line that is pushed down)
-
-## Not when
-
-- The whole text is short
-  
-  **Then: Nothing here**. Show all of it, and scroll to the line.
-- A person goes on page by page
-  
-  **Then: [Pager](../parts/pager.md)**. Here there is one line that counts, and no place in an order.
-- The line is one thing of a list, and opens to show more of itself
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. What comes here is what stands round it.
-
-**Other parts send you here when**
-
-- One line of a long text was found, and a person wants what stands round it (Rather than [Pager](pager.md): the line stays in view and more comes on both sides; there are no pages)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### The log of a lighthouse
 
@@ -69,6 +48,114 @@ fill(document.querySelector('[data-part="line-in-place"]'), {
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Line in place from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py line-in-place --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/line-in-place.js`](../try/lib/instruments/line-in-place.js)
+- [`instruments/make.js`](../try/lib/instruments/make.js)
+- [`instruments/place.js`](../try/lib/instruments/place.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/line-in-place.css`](../try/lib/instruments/line-in-place.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A search finds one line of a log, minutes or a talk, and the line alone says too little (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), line in place 1: one line that says too little)
+- More must come over the line and under it, and the eye must not lose it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), line in place 2: the line that is pushed down)
+
+### Not when
+
+- The whole text is short
+  
+  **Then: Nothing here**. Show all of it, and scroll to the line.
+- A person goes on page by page
+  
+  **Then: [Pager](../parts/pager.md)**. Here there is one line that counts, and no place in an order.
+- The line is one thing of a list, and opens to show more of itself
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. What comes here is what stands round it.
+
+**Other components send you here when**
+
+- One line of a long text was found, and a person wants what stands round it (Rather than [Pager](pager.md): the line stays in view and more comes on both sides; there are no pages)
+
+## How to use it
+
+### Your app gives
+
+- The line and those round it, as many on each side as it is asked for
+- If the first and the last line of the record are among them
+- Who and when, for each line
+- The words of the button, with the name of the record: More of the log
+
+**The markup alone, with no script**
+
+line-in-place.html:
+
+```html
+<section data-part="line-in-place" data-el="line-in-place" aria-label="Log of the lighthouse">
+<div data-el="scroll" tabindex="0"><div data-el="lines"></div></div>
+<p data-el="told" role="status"></p>
+<p data-el="trouble"></p>
+<button data-el="more" type="button">More of the log</button>
+</section>
+```
+
+## Get the most out of it
+
+### Words
+
+- A line is as it was written, with its own breaks
+- Who and when are short: 1931-02-11, Rui
+- The button says of what there is more
+
+### Limits
+
+- The lines are kept in the page: after some hundred of them a browser gets slow
+- A line that changes in the record is not drawn again until the component is filled again
+- The height is kept to one dot of the screen
+- In Safari on a phone it was not tried while the page still rolls
+
 ### A note of three lines
 
 **Not so.** All of it is there from the start: a list of three lines says the same.
@@ -96,71 +183,9 @@ fill(document.querySelector('[data-part="line-in-place"]'), { id: 1, lines: () =
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-line-in-place.html:
-
-```html
-<section data-part="line-in-place" data-el="line-in-place" aria-label="Log of the lighthouse">
-<div data-el="scroll" tabindex="0"><div data-el="lines"></div></div>
-<p data-el="told" role="status"></p>
-<p data-el="trouble"></p>
-<button data-el="more" type="button">More of the log</button>
-</section>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py line-in-place --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/line-in-place.js`](../try/lib/instruments/line-in-place.js)
-- [`instruments/make.js`](../try/lib/instruments/make.js)
-- [`instruments/place.js`](../try/lib/instruments/place.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/line-in-place.css`](../try/lib/instruments/line-in-place.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The line and those round it, as many on each side as it is asked for
-- If the first and the last line of the record are among them
-- Who and when, for each line
-- The words of the button, with the name of the record: More of the log
-
-## Words
-
-- A line is as it was written, with its own breaks
-- Who and when are short: 1931-02-11, Rui
-- The button says of what there is more
+[Find all](../parts/find-all.md), [Pager](../parts/pager.md), [Disclosure](../parts/disclosure.md)
 
 ## Keys and access
 
@@ -182,8 +207,8 @@ index.html:
 
 ### Elements
 
-- **line-in-place**: a section with an `aria-label`; it is the part
-- **scroll**: what scrolls when the part stands in a box with a height
+- **line-in-place**: a section with an `aria-label`; it is the component
+- **scroll**: what scrolls when the component stands in a box with a height
 - **lines**: empty: the library writes the lines in it
 - **told**: role=status: how many came
 - **trouble**: empty: more did not come, for the eye
@@ -202,12 +227,12 @@ reading
 
 #### Layout
 
-`line-in-place.css`, the same in each look: the lines, the found one with a line in a place of 12 px at its side, and the button under them. In a box with a height the lines scroll and the found one begins in the middle; with none the page scrolls
+`line-in-place.css`, the same in each theme: the lines, the found one with a line in a place of 12 px at its side, and the button under them. In a box with a height the lines scroll and the found one begins in the middle; with none the page scrolls
 
 ### States
 
 - **the found line**: `aria-current="true"`
-- **the lines are on their way**: `aria-busy="true"` on the part, `aria-disabled="true"` on more
+- **the lines are on their way**: `aria-busy="true"` on the component, `aria-disabled="true"` on more
 - **all of it**: more is hidden
 - **the line is gone, or did not load**: `data-none` on the sentence. When lines are there already they stay, and trouble says it
 
@@ -235,16 +260,16 @@ import { fill, more } from './lib/instruments/line-in-place.js';
 #### The library writes
 
 - all that is in lines, told and trouble
-- `aria-busy` on the part
+- `aria-busy` on the component
 - hidden and `aria-disabled` on more
 - `tabindex="0"` on scroll
-- `--place-room` on the part
+- `--place-room` on the component
 
 #### When your app draws the state (data-controlled)
 
 no
 
-#### A look draws
+#### A theme draws
 
 - the line at the side of the found line
 - who and when, over the words
@@ -253,19 +278,11 @@ no
 - a focus mark with 3:1
 - words with 4.5:1
 
-## Limits
+### Status
 
-- The lines are kept in the page: after some hundred of them a browser gets slow
-- A line that changes in the record is not drawn again until the part is filled again
-- The height is kept to one dot of the screen
-- In Safari on a phone it was not tried while the page still rolls
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`68a2c9f`](https://github.com/apcanario/toolkit/commit/68a2c9f), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Find all](../parts/find-all.md), [Pager](../parts/pager.md), [Disclosure](../parts/disclosure.md)
 
 **In the changelog**
 
@@ -275,4 +292,6 @@ no
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: the found line stays under the eye, a line at its side and not a colour alone, what a screen reader hears
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

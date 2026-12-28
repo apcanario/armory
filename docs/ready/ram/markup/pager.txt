@@ -1,0 +1,10 @@
+<div data-cell="pager">
+  <div class="tile flush">
+    <div data-part="pager" data-el="pager" data-at="2" data-count="5" data-text="{at} of {count}" aria-label="Page" class="pager hue">
+      <output data-el="output" class="place">2 of 5</output>
+      <i class="strip"><i></i><i></i><i></i><i></i><i></i></i>
+      <button type="button" data-el="step" data-step="-1" aria-label="Page before" class="step"><i class="on back"></i></button>
+      <button type="button" data-el="step" data-step="1" aria-label="Page after" class="step"><i class="on"></i></button>
+    </div>
+  </div>
+</div>

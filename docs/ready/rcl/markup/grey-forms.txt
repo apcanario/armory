@@ -1,0 +1,22 @@
+<div data-cell="grey-forms">
+  <div class="tile d-seek">
+    <div data-part="grey-forms" data-el="grey-forms" data-is="work" class="d-soon">
+      <p data-el="said" role="status" class="d-tell"><span data-el="start" hidden>The orders are on their way</span><span data-el="done" hidden>3 orders are there</span><span data-el="failed" hidden class="d-bad">The orders did not come. Load them again</span></p>
+      <div data-el="forms" aria-hidden="true" class="d-ghosts">
+        <div data-el="shape" class="d-ghost">
+          <span data-el="block" class="d-slab"></span>
+          <span data-el="lines"><span data-el="line" class="d-streak"></span><span data-el="line" class="d-streak"></span></span>
+        </div>
+        <div data-el="shape" class="d-ghost">
+          <span data-el="block" class="d-slab"></span>
+          <span data-el="lines"><span data-el="line" class="d-streak"></span><span data-el="line" class="d-streak"></span></span>
+        </div>
+        <div data-el="shape" class="d-ghost">
+          <span data-el="block" class="d-slab"></span>
+          <span data-el="lines"><span data-el="line" class="d-streak"></span><span data-el="line" class="d-streak"></span></span>
+        </div>
+      </div>
+      <ul data-el="content" role="list" aria-label="Orders"></ul>
+    </div>
+  </div>
+</div>

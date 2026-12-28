@@ -141,7 +141,7 @@
   ],
   "limits": [
    "the lines are kept in the page: after some hundred of them a browser gets slow",
-   "a line that changes in the record is not drawn again until the part is filled again",
+   "a line that changes in the record is not drawn again until the component is filled again",
    "the height is kept to one dot of the screen",
    "in Safari on a phone it was not tried while the page still rolls"
   ],
@@ -151,7 +151,7 @@
    "disclosure"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "68a2c9f",
    "reviewed": null
   }

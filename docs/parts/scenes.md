@@ -1,39 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Scenes
 
-Trial
+(Done)
 
 One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A picture fills the screen behind or in place of the controls, and the app has more than one (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): Visual)
-- The colours change with a setting, and the change must not jump (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): `colours()`)
-- A fault in one picture must never stop what the app is for (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): `draw()`, the set `failed`)
-
-## Not when
-
-- The picture shows data that a person must read
-  
-  **Then: Nothing here**. A scene says nothing to a screen reader; a chart is a part with words and numbers in the page.
-- It is the drawing of an instrument under its fields
-  
-  **Then: [Handpan](../parts/handpan.md)**. An instrument has its own loop of frames, which sleeps with its part.
-- It is a level that moves with the sound
-  
-  **Then: [Meter](../parts/meter.md)**. A meter costs no canvas and has a value that a screen reader finds.
-- One number of a breath is all that is shown
-  
-  **Then: [Breath ring](../parts/breath-ring.md)**. A ring is one element and one custom property.
-
-**Other parts send you here when**
-
-- The drawing of the breath is a picture on a canvas (Rather than [Breath ring](breath-ring.md): a scene takes the same number from the app, and draws what it likes)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A canvas behind the page
 
@@ -52,7 +27,7 @@ scenes.behind.html:
 import { scenes } from './lib/instruments/scenes.js';
 import { mount } from './lib/core.js';
 
-// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the component
 const stage = (canvas, { draw }) => { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () => { asked ||= requestAnimationFrame(t => { asked = 0; draw(g, t, !on); if (on) poke(); }); };
   return g && { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
 const css = c => `rgb(${c.map(Math.round)})`;
@@ -68,6 +43,109 @@ setInterval(() => { name = name === 'rings' ? 'bars' : 'rings'; colours = name =
 mount(document);
 </script>
 ```
+
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Scenes from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py scenes --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/scenes.js`](../try/lib/instruments/scenes.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A picture fills the screen behind or in place of the controls, and the app has more than one (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): Visual)
+- The colours change with a setting, and the change must not jump (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): `colours()`)
+- A fault in one picture must never stop what the app is for (Seen in [esc engine/visual.js](https://github.com/apcanario/esc/blob/070c8f4/engine/visual.js): `draw()`, the set `failed`)
+
+### Not when
+
+- The picture shows data that a person must read
+  
+  **Then: Nothing here**. A scene says nothing to a screen reader; a chart is a component with words and numbers in the page.
+- It is the drawing of an instrument under its fields
+  
+  **Then: [Handpan](../parts/handpan.md)**. An instrument has its own loop of frames, which sleeps with its component.
+- It is a level that moves with the sound
+  
+  **Then: [Meter](../parts/meter.md)**. A meter costs no canvas and has a value that a screen reader finds.
+- One number of a breath is all that is shown
+  
+  **Then: [Breath ring](../parts/breath-ring.md)**. A ring is one element and one custom property.
+
+**Other components send you here when**
+
+- The drawing of the breath is a picture on a canvas (Rather than [Breath ring](breath-ring.md): a scene takes the same number from the app, and draws what it likes)
+
+## How to use it
+
+### Your app gives
+
+- The engine `stage`
+- The drawings, each a function of one frame that keeps no memory
+- In each frame: which drawing, the colours as numbers, and what the drawings need
+- When it is shown and when it is live
+- A way to see it: the component hides nothing and shows nothing
+
+**The markup alone, with no script**
+
+scenes.html:
+
+```html
+<canvas data-part="scenes" data-el="scenes" aria-hidden="true"></canvas>
+```
+
+## Get the most out of it
+
+### Words
+
+- None: a scene has no word
+
+### Limits
+
+- One app has it: esc
+- The fade is in sRGB numbers, each one on its own
+- One canvas, one drawing at a time: no fade from one drawing to the next
+- The object of `read()` is written into: the app must give a new one for each frame
 
 ### A chart as a scene
 
@@ -86,7 +164,7 @@ scenes.bad-chart.html:
 import { scenes } from './lib/instruments/scenes.js';
 import { mount } from './lib/core.js';
 
-// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the part
+// a stand-in with the interface of the engine `stage` of the toolkit (engines/stage/stage.js), which an app takes and gives to the component
 const stage = (canvas, { draw }) => { const g = canvas.getContext('2d'); let on = false, asked = 0; const poke = () => { asked ||= requestAnimationFrame(t => { asked = 0; draw(g, t, !on); if (on) poke(); }); };
   return g && { start() { on = true; poke(); }, stop() { on = false; }, poke, size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h; return { w, h, k: 1 }; } }; };
 // the sales of four months as bars on a canvas: a screen reader gets no number of them
@@ -97,74 +175,21 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-scenes.html:
-
-```html
-<canvas data-part="scenes" data-el="scenes" aria-hidden="true"></canvas>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py scenes --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/scenes.js`](../try/lib/instruments/scenes.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The engine `stage`
-- The drawings, each a function of one frame that keeps no memory
-- In each frame: which drawing, the colours as numbers, and what the drawings need
-- When it is shown and when it is live
-- A way to see it: the part hides nothing and shows nothing
-
-## Words
-
-- None: a scene has no word
+[Breath ring](../parts/breath-ring.md), [Hidden controls](../parts/hidden-controls.md), [Meter](../parts/meter.md)
 
 ## Keys and access
 
 - A screen reader passes it: nothing in it may be needed
-- Less motion is a number that the app gives to its drawings; the part has none
+- Less motion is a number that the app gives to its drawings; the component has none
 - It never draws while it is not shown, so it costs nothing behind the controls
 
 ## What it is made of
 
 ### Elements
 
-- **scenes**: a canvas with a size from CSS, or with a box that the app gives; it is the part
+- **scenes**: a canvas with a size from CSS, or with a box that the app gives; it is the component
 
 #### Layout
 
@@ -172,7 +197,7 @@ none of the library: the place and the size of the canvas are the app's. Mostly 
 
 ### States
 
-- **not shown**: it draws nothing; the last frame stays, and a look can fade it
+- **not shown**: it draws nothing; the last frame stays, and a theme can fade it
 - **shown, live**: it draws as often as the stage allows
 - **shown, not live**: one still frame, and one more at each new size of the window
 - **a drawing was dropped**: its name is in `failed` of the result; what lies under the scenes is still drawn
@@ -211,24 +236,16 @@ import { scenes } from './lib/instruments/scenes.js';
 
 `data-controlled` changes nothing
 
-#### A look draws
+#### A theme draws
 
-- the drawings themselves: they are of one look, or of the app
+- the drawings themselves: they are of one theme, or of the app
 - how the canvas comes and goes: a fade of its opacity
 
-## Limits
+### Status
 
-- Esc alone has it
-- The fade is in sRGB numbers, each one on its own
-- One canvas, one drawing at a time: no fade from one drawing to the next
-- The object of `read()` is written into: the app must give a new one for each frame
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`014954e`](https://github.com/apcanario/toolkit/commit/014954e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Breath ring](../parts/breath-ring.md), [Hidden controls](../parts/hidden-controls.md), [Meter](../parts/meter.md)
 
 **In the changelog**
 
@@ -238,4 +255,8 @@ import { scenes } from './lib/instruments/scenes.js';
 
 https://github.com/apcanario/esc at 070c8f4, `engine/visual.js`: Visual (run, colours, draw). The six scenes and the bokeh there are drawings of esc, and stay in the app
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+- **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

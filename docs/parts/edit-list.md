@@ -1,41 +1,14 @@
-[Lists and data](../index.md#lists-and-data)
+[Lists and data](../components.md#lists-and-data)
 
 # Edit list
 
-Trial
+(Needs an update)
 
 A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
 
-## Use it when
+It works, and it has a known fault or a planned change: the first of its [limits](#limits) says it.
 
-- A person sets up names that the app shows somewhere else, some to about twenty (Seen in [ram www/js/app.js](https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js): `labelList()`, for the daily habits and for the fixed items of a category)
-- The order of the rows matters (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), part 1, "list to edit": ram and grv have one)
-
-## Not when
-
-- A person does the rows and does not change them
-  
-  **Then: [Tick row](../parts/tick-row.md)**. A tick is one tap; a row of fields and buttons is in its way.
-- The list is long and only the newest rows matter
-  
-  **Then: [Grouped list](../parts/grouped-list.md)**. This part shows all rows, each with its buttons.
-- Each row has more than one value
-  
-  **Then: The native `<table>`**. A row has one name; more columns want a head that names them.
-- The rows are there to be read
-  
-  **Then: [Row](../parts/row.md)**. A field says that the words can change.
-
-**Other parts send you here when**
-
-- There are some names in a list, and each can be written, moved and taken out (Rather than [Field](field.md): one field knows no row, no order and no way back for a row that went)
-- A person drags the lines into another order (Rather than [Row](row.md): no part moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard)
-- A person changes the names, the order or the number of the lines (Rather than [Row](row.md): a row is read, and nothing in it can be written)
-- A person changes the words or the order of the rows (Rather than [Tick row](tick-row.md): a tick is the only thing that a tap can do here)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Three habits
 
@@ -79,6 +52,124 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Edit list from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py edit-list --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`edit-list.js`](../try/lib/edit-list.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A person sets up names that the app shows somewhere else, some to about twenty (Seen in [ram www/js/app.js](https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js): `labelList()`, for the daily habits and for the fixed items of a category)
+- The order of the rows matters (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), section 1, "list to edit": ram and grv have one)
+
+### Not when
+
+- A person does the rows and does not change them
+  
+  **Then: [Tick row](../parts/tick-row.md)**. A tick is one tap; a row of fields and buttons is in its way.
+- The list is long and only the newest rows matter
+  
+  **Then: [Grouped list](../parts/grouped-list.md)**. This component shows all rows, each with its buttons.
+- Each row has more than one value
+  
+  **Then: The native `<table>`**. A row has one name; more columns want a head that names them.
+- The rows are there to be read
+  
+  **Then: [Row](../parts/row.md)**. A field says that the words can change.
+- Only the order changes, and by more than a place or two
+  
+  **Then: [Move by hand](../parts/move-by-hand.md)**. A handle to drag, and one key to the top.
+
+**Other components send you here when**
+
+- It is a list of names, and each can be moved and taken out too (Rather than [Edit in place](edit-in-place.md): it has the rows, their order, and the way back for a row that went)
+- There are some names in a list, and each can be written, moved and taken out (Rather than [Field](field.md): one field knows no row, no order and no way back for a row that went)
+- A few names in a list are written, moved and taken out (Rather than [Form](form.md): it knows rows and their order; a form has fields that are known before)
+- A person writes names that nobody knows yet (Rather than [Multiselect](multiselect.md): words that are no answer are an error here)
+- A person writes words that nobody knows yet (Rather than [Tag field](tag-field.md): words that are no answer are an error here)
+- A person puts things of the app in an order (Rather than [Upload](upload.md): this place takes files of the device, and its rows do not move)
+- A person renames the rows too, takes some away and adds new ones (Rather than [Move by hand](move-by-hand.md): it has a field in each row, and two buttons are enough for a list that seldom changes its order)
+- A person drags the lines into another order (Rather than [Row](row.md): no component moves a line with a drag. That one has two buttons in the line, up and down, for a finger and for a keyboard)
+- A person changes the names, the order or the number of the lines (Rather than [Row](row.md): a row is read, and nothing in it can be written)
+- A person writes names, changes them and moves them (Rather than [Tag](tag.md): there the words can be changed, and each row has its place)
+- A person changes the words or the order of the rows (Rather than [Tick row](tick-row.md): a tick is the only thing that a tap can do here)
+
+## How to use it
+
+### Your app gives
+
+- The rows, each with an id in `data-value`
+- A name for each field and button that says which row it is of
+- The row that was added: the library asks for it with `partchange` and does not make it
+- The write, as a promise in `e.detail.until`
+- A message with a way back after a remove, which calls `undo()`
+
+**The markup alone, with no script**
+
+edit-list.html:
+
+```html
+<div data-part="edit-list" data-el="edit-list" role="group" aria-label="Habits">
+<div data-el="row" data-value="a"><input data-el="name" type="text" aria-label="Habit 1" value="Stretch"><button type="button" data-el="up" aria-label="Move Stretch up"></button><button type="button" data-el="down" aria-label="Move Stretch down"></button><button type="button" data-el="remove" aria-label="Remove Stretch"></button></div>
+<div data-el="row" data-value="b"><input data-el="name" type="text" aria-label="Habit 2" value="Write"><button type="button" data-el="up" aria-label="Move Write up"></button><button type="button" data-el="down" aria-label="Move Write down"></button><button type="button" data-el="remove" aria-label="Remove Write"></button></div>
+<div data-el="row" data-value="c"><input data-el="name" type="text" aria-label="Habit 3" value="Long run"><button type="button" data-el="up" aria-label="Move Long run up"></button><button type="button" data-el="down" aria-label="Move Long run down"></button><button type="button" data-el="remove" aria-label="Remove Long run"></button></div>
+<div data-el="new"><input data-el="field" type="text" aria-label="Add a habit"><button type="button" data-el="add">Add</button></div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- A name is one to three words
+- The button says what it does and to which row: "Move Stretch up", not "Up"
+
+### Limits
+
+- No drag
+- The names of the fields and buttons are the app's: after a move or a rename it writes them again
+- Only the last removed row can come back with `undo()`
+
 ### Prices with no names
 
 **Not so.** A row says what it costs and not what it is: two values want a table.
@@ -99,66 +190,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-edit-list.html:
-
-```html
-<div data-part="edit-list" data-el="edit-list" role="group" aria-label="Habits">
-<div data-el="row" data-value="a"><input data-el="name" type="text" aria-label="Habit 1" value="Stretch"><button type="button" data-el="up" aria-label="Move Stretch up"></button><button type="button" data-el="down" aria-label="Move Stretch down"></button><button type="button" data-el="remove" aria-label="Remove Stretch"></button></div>
-<div data-el="row" data-value="b"><input data-el="name" type="text" aria-label="Habit 2" value="Write"><button type="button" data-el="up" aria-label="Move Write up"></button><button type="button" data-el="down" aria-label="Move Write down"></button><button type="button" data-el="remove" aria-label="Remove Write"></button></div>
-<div data-el="row" data-value="c"><input data-el="name" type="text" aria-label="Habit 3" value="Long run"><button type="button" data-el="up" aria-label="Move Long run up"></button><button type="button" data-el="down" aria-label="Move Long run down"></button><button type="button" data-el="remove" aria-label="Remove Long run"></button></div>
-<div data-el="new"><input data-el="field" type="text" aria-label="Add a habit"><button type="button" data-el="add">Add</button></div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py edit-list --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`edit-list.js`](../try/lib/edit-list.js)
-- [`lib.css`](../try/lib/lib.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The rows, each with an id in `data-value`
-- A name for each field and button that says which row it is of
-- The row that was added: the library asks for it with `partchange` and does not make it
-- The write, as a promise in `e.detail.until`
-- A message with a way back after a remove, which calls `undo()`
-
-## Words
-
-- A name is one to three words
-- The button says what it does and to which row: "Move Stretch up", not "Up"
+[Edit in place](../parts/edit-in-place.md), [Field](../parts/field.md), [Row](../parts/row.md), [Tick row](../parts/tick-row.md), [Move by hand](../parts/move-by-hand.md)
 
 ## Keys and access
 
@@ -176,7 +210,7 @@ index.html:
 
 ### Elements
 
-- **edit-list**: any element, named by `aria-label`; it is the part
+- **edit-list**: any element, named by `aria-label`; it is the component
 - **row**: any element, 0 or more, with `data-value`: its id for the app. The rows are neighbours in one parent
 - **name**: a native text field in the row, with a name of its own
 - **up**: optional: a button
@@ -232,7 +266,7 @@ import { read, unsent, undo, commit, wrote } from './lib/edit-list.js';
 
 the app draws the rows and `aria-disabled`; the library sends `partchange`, and empties the field of a new row
 
-#### A look draws
+#### A theme draws
 
 - the row at rest
 - a button at its end, which keeps the focus
@@ -241,18 +275,11 @@ the app draws the rows and `aria-disabled`; the library sends `partchange`, and 
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- No drag
-- The names of the fields and buttons are the app's: after a move or a rename it writes them again
-- Only the last removed row can come back with `undo()`
-
-## Status
-
-- **State**: trial
+- **State**: (Needs an update)
 - **Since**: [`014954e`](https://github.com/apcanario/toolkit/commit/014954e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Field](../parts/field.md), [Row](../parts/row.md), [Tick row](../parts/tick-row.md)
 
 **In the changelog**
 
@@ -262,4 +289,8 @@ the app draws the rows and `aria-disabled`; the library sends `partchange`, and 
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:963 (labelList: rename in place, up, down, remove with an undo, add with Enter). Of the library: the rows stay, the focus stays with the hand, a refused write goes back
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+- **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -1,63 +1,14 @@
-[Inputs and selection](../index.md#inputs-and-selection)
+[Inputs and selection](../components.md#inputs-and-selection)
 
 # Slider
 
-Stable
+(Done)
 
 One amount between a least and a most, which a person sets on a line, in a list of settings.
 
-## Forms
+It works, each theme draws it, and no change is planned.
 
-- **plain**: A line with a thumb, a name and the value in words.
-- **ticks**: The same, and it tells the app each time the value comes into another of some equal steps, so that a thumb can feel how far it went.
-
-## Use it when
-
-- More or less of one thing, and the exact number does not matter (Seen in [esc index.html](https://github.com/apcanario/esc/blob/070c8f4/index.html): #bgSlider, "Background level", with `data-part="slider"`, which says a word and no number)
-- A long list of amounts, one to a line, each with its name and its value (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output)
-- One sees or hears the change while the finger moves (Seen in [rstr src/app/App.tsx](https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx): the range in `ctlRow()`, which draws the poster again at each step)
-- A person drags over a long range and should feel how far the value went, without a look at it (ticks) (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `bind()`)
-- The look shows that a finger is on the slider (ticks) (Seen in [esc front/parts.css](https://github.com/apcanario/esc/blob/070c8f4/front/parts.css): .slider.held)
-
-## Not when
-
-- Some of them stand side by side and are turned while it sounds
-  
-  **Then: [Dial](../parts/dial.md)**. A dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps.
-- It stands up, with the level of a sound beside it
-  
-  **Then: [Dial: fader](../parts/dial.md#forms)**. The fader has a place for the meter, and its track is as long as the drag.
-- A person knows the number
-  
-  **Then: [Field](../parts/field.md)**. To hit 1987 on a line of 300 px takes luck.
-- There are two to five steps, and each has a name
-  
-  **Then: [Choice](../parts/choice.md)**. Then all names are in sight, and one tap is enough.
-- One finger sets two amounts at the same time
-  
-  **Then: [Touch pad](../parts/touch-pad.md)**. Two lines need two drags.
-- It shows how loud something is, and nobody sets it
-  
-  **Then: [Meter](../parts/meter.md)**. A line with a thumb asks for a finger.
-- A person goes one on or one back, and looks at each
-  
-  **Then: [Pager](../parts/pager.md)**. A drag passes over ten of them before one sees the first.
-- A person picks a least and a most on one line
-  
-  **Then: Nothing here**. There is one thumb. Take two sliders with a name each, "From" and "To".
-
-**Other parts send you here when**
-
-- The values are steps of one amount, from less to more, and there are more than five (Rather than [Choice](choice.md): a person drags to a place and does not read ten words)
-- It stands in a list of settings, one to a line (Rather than [Dial](dial.md): a line shows both its ends, a tap goes there, and each person knows it)
-- More or less of something, with no exact number (Rather than [Field](field.md): nobody knows that a sound is at 43)
-- There are more than about thirty, or a person goes to the middle at once (Rather than [Pager](pager.md): one tap is one step here)
-- A person sets how hard it is (Rather than [Role rows](role-rows.md): the rows are read: no step can be chosen)
-- A person sets the value (Rather than [Meter](meter.md): a meter takes no finger and no key)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### The size of a text
 
@@ -85,6 +36,113 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Slider from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py slider --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`slider.js`](../try/lib/slider.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- More or less of one thing, and the exact number does not matter (Seen in [esc index.html](https://github.com/apcanario/esc/blob/070c8f4/index.html): #bgSlider, "Background level", with `data-part="slider"`, which says a word and no number)
+- A long list of amounts, one to a line, each with its name and its value (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): DEF, 43 ranges on five tabs (Harmony and Bloom share one), each with a label and an output)
+- One sees or hears the change while the finger moves (Seen in [rstr src/app/App.tsx](https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx): the range in `ctlRow()`, which draws the poster again at each step)
+- A person drags over a long range and should feel how far the value went, without a look at it (ticks) (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `bind()`)
+- The theme shows that a finger is on the slider (ticks) (Seen in [esc front/parts.css](https://github.com/apcanario/esc/blob/070c8f4/front/parts.css): .slider.held)
+
+### Not when
+
+- Some of them stand side by side and are turned while it sounds
+  
+  **Then: [Dial](../parts/dial.md)**. A dial takes a drag from any place on it, and a touch alone changes nothing; a tap on a slider jumps.
+- It stands up, with the level of a sound beside it
+  
+  **Then: [Dial: fader](../parts/dial.md#forms)**. The fader has a place for the meter, and its track is as long as the drag.
+- A person knows the number
+  
+  **Then: [Field](../parts/field.md)**. To hit 1987 on a line of 300 px takes luck.
+- There are two to five steps, and each has a name
+  
+  **Then: [Choice](../parts/choice.md)**. Then all names are in sight, and one tap is enough.
+- One finger sets two amounts at the same time
+  
+  **Then: [Touch pad](../parts/touch-pad.md)**. Two lines need two drags.
+- It shows how loud something is, and nobody sets it
+  
+  **Then: [Meter](../parts/meter.md)**. A line with a thumb asks for a finger.
+- A person goes one on or one back, and looks at each
+  
+  **Then: [Pager](../parts/pager.md)**. A drag passes over ten of them before one sees the first.
+- A person picks a least and a most on one line
+  
+  **Then: [Range slider](../parts/range-slider.md)**. There is one thumb here, and two sliders with a name each can cross.
+
+**Other components send you here when**
+
+- The values are steps of one amount, from less to more, and there are more than five (Rather than [Choice](choice.md): a person drags to a place and does not read ten words)
+- It stands in a list of settings, one to a line (Rather than [Dial](dial.md): a line shows both its ends, a tap goes there, and each person knows it)
+- More or less of something, with no exact number (Rather than [Field](field.md): nobody knows that a sound is at 43)
+- About the right amount is enough, and one sees or hears it change (Rather than [Number field](number-field.md): a finger finds the place faster than some presses)
+- There is one amount (Rather than [Range slider](range-slider.md): a second thumb asks a question that nobody has)
+- A person sets how hard it is (Rather than [Role rows](role-rows.md): the rows are read: no step can be chosen)
+- A person sets the value (Rather than [Meter](meter.md): a meter takes no finger and no key)
+
+## How to use it
+
+### Forms
+
+- **plain**: A line with a thumb, a name and the value in words.
+- **ticks**: The same, and it tells the app each time the value comes into another of some equal steps, so that a thumb can feel how far it went.
+
+### Your app gives
+
+- A native range with min, max, step and value
+- Its name: a label, or `aria-label`
+- The words of the value: `data-text="{value} %"`, or the app writes the output
+- After a value that the app sets itself: `sync(part)` of `core.js`, for the browser says nothing then. On the way back the browser puts old values in, and the library brings the words and the thumb in line with them. An app that keeps the value too reads it from the input in pageshow, or writes `autocomplete="off"`
+- Ticks: how many steps, in `data-ticks`, and what a tick is: a vibration, a click, a mark. The library makes none
+
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
 ### A level with ten ticks
 
 **Good.** A long range, ten marks that a thumb can feel.
@@ -110,6 +168,36 @@ document.querySelector('[data-part="slider"]').addEventListener('partchange', e 
 mount(document);
 </script>
 ```
+
+**The markup alone, with no script**
+
+slider.html:
+
+```html
+<div data-part="slider" data-el="slider" data-text="{value} %">
+<label data-el="label" for="level">Background</label>
+<output data-el="output" for="level">70 %</output>
+<input data-el="input" id="level" type="range" min="0" max="100" value="70">
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The name is a noun: "Background", and not "Set the background"
+- The value has its unit, "40 min", or it is one word, "soft"
+- A word and a number are not mixed on one line: "off" at the lowest place is the one that may be
+
+### Limits
+
+- One thumb: for a range from this to that take range-slider
+- It lies flat. For one that stands up take dial:fader
+- A finger that comes down on the track sets a value at once, also when it wanted to scroll the page
+- `data-text` knows no plural and no number format: in such a language the app writes the output
+- The keys and the fill turn from right to left with the native range; the drawing of the themes is not tested so
+- Ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves
+- No person has tested it with a screen reader
 
 ### A tick for each of a hundred values
 
@@ -160,66 +248,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-slider.html:
-
-```html
-<div data-part="slider" data-el="slider" data-text="{value} %">
-<label data-el="label" for="level">Background</label>
-<output data-el="output" for="level">70 %</output>
-<input data-el="input" id="level" type="range" min="0" max="100" value="70">
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py slider --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`slider.js`](../try/lib/slider.js)
-- [`lib.css`](../try/lib/lib.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- A native range with min, max, step and value
-- Its name: a label, or `aria-label`
-- The words of the value: `data-text="{value} %"`, or the app writes the output
-- After a value that the app sets itself: `sync(part)` of `core.js`, for the browser says nothing then. On the way back the browser puts old values in, and the library brings the words and the thumb in line with them. An app that keeps the value too reads it from the input in pageshow, or writes `autocomplete="off"`
-- Ticks: how many steps, in `data-ticks`, and what a tick is: a vibration, a click, a mark. The library makes none
-
-## Words
-
-- The name is a noun: "Background", and not "Set the background"
-- The value has its unit, "40 min", or it is one word, "soft"
-- A word and a number are not mixed on one line: "off" at the lowest place is the one that may be
+[Range slider](../parts/range-slider.md), [Dial](../parts/dial.md), [Choice](../parts/choice.md), [Meter](../parts/meter.md), [Pager](../parts/pager.md)
 
 ## Keys and access
 
@@ -232,14 +263,14 @@ index.html:
 
 ### Elements
 
-- **slider**: any element; it is the part. `data-ticks`: into how many equal steps its values are cut, as "10"; with none it sends no tick and is never held
+- **slider**: any element; it is the component. `data-ticks`: into how many equal steps its values are cut, as "10"; with none it sends no tick and is never held
 - **input**: input type=range, named by a label or by `aria-label`
 - **label**: optional when the input has `aria-label`
-- **output**: optional: the value in words. In the part, or anywhere in the page as `<output for="the id of the input">`, with no other id in `for`. The one in the part comes first
+- **output**: optional: the value in words. In the component, or anywhere in the page as `<output for="the id of the input">`, with no other id in `for`. The one in the component comes first
 
 #### It is also
 
-ticks: the same part with `data-ticks`. `slider-ticks.html` is its bare markup
+ticks: the same component with `data-ticks`. `slider-ticks.html` is its bare markup
 
 #### Order
 
@@ -253,7 +284,8 @@ ticks: the same part with `data-ticks`. `slider-ticks.html` is its bare markup
 - **disabled**: `input:disabled`
 - **minimum**: `--at`: 0
 - **maximum**: `--at`: 1
-- **held**: `data-held` on the part, only with `data-ticks`: a finger or a mouse is down on the range. It goes when any finger leaves the page, or the system takes the touch
+- **held**: `data-held` on the component, only with `data-ticks`: a finger or a mouse is down on the range. It goes when any finger leaves the page, or the system takes the touch
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -273,9 +305,9 @@ ticks: the same part with `data-ticks`. `slider-ticks.html` is its bare markup
 
 #### The library writes
 
-- `--at` on the part, 0 to 1: the one custom property of the library
+- `--at` on the component, 0 to 1: the one custom property of the library
 - `aria-valuetext` from the words of the output, also when the app writes them later. With no output the app writes `aria-valuetext` itself, and it stays
-- the text of the output, only when the part has `data-text="{value} %"`
+- the text of the output, only when the component has `data-text="{value} %"`
 - `aria-live="off"` on the output
 - `data-held`, only with `data-ticks`
 
@@ -283,7 +315,7 @@ ticks: the same part with `data-ticks`. `slider-ticks.html` is its bare markup
 
 the app writes `--at`, the words and `aria-valuetext`. The library still writes `data-held`
 
-#### A look draws
+#### A theme draws
 
 - track, fill and thumb, with a hit area of 44 px
 - label and value
@@ -291,22 +323,11 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 - disabled
 - with `data-ticks`: a mark for each step, and held
 
-## Limits
+### Status
 
-- One thumb: no range from this to that
-- It lies flat. For one that stands up take dial:fader
-- A finger that comes down on the track sets a value at once, also when it wanted to scroll the page
-- `data-text` knows no plural and no number format: in such a language the app writes the output
-- The keys and the fill turn from right to left with the native range; the drawing of the looks is not tested so
-- Ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: stable
+- **State**: (Done)
 - **Since**: [`034ebda`](https://github.com/apcanario/toolkit/commit/034ebda), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Dial](../parts/dial.md), [Choice](../parts/choice.md), [Meter](../parts/meter.md), [Pager](../parts/pager.md)
 
 **In the changelog**
 
@@ -316,4 +337,6 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 
 ticks and held: https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `bind()` (a vibration for each tenth that is crossed; the class `held` from the touch to the end of any touch)
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

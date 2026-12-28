@@ -1,0 +1,8 @@
+<div data-cell="tooltip">
+  <div data-part="tooltip" data-el="tooltip" id="put-away" popover="manual" class="d-box d-tip">Put away</div>
+  <div data-part="tooltip" data-el="tooltip" id="when" popover="manual" class="d-box d-tip">It goes out at six in the evening</div>
+  <div class="tile d-tile">
+    <button type="button" data-part="button" data-el="opener" aria-labelledby="put-away" class="icon d-sign"><svg class="d-pic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 1.500h13v3h-13zM2.500 4.500v10h11v-10M6 7.500h4"></path></svg></button>
+    <button type="button" data-part="button" data-el="opener" aria-describedby="when" class="btn">Publish</button>
+  </div>
+</div>

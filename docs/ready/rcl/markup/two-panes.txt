@@ -1,0 +1,14 @@
+<div data-cell="two-panes">
+  <div class="tile d-shelf">
+    <div data-part="two-panes" data-el="two-panes" class="d-panes">
+      <div data-el="first" id="stops" role="region" aria-label="Stops" data-least="84" class="d-pane">
+        <p data-own>Mill Bakery</p>
+        <p data-own>Harbour café</p>
+      </div>
+      <div data-el="bar" aria-valuenow="40" data-text="{value} percent" data-shut="Closed" class="d-seam"></div>
+      <div data-el="second" role="region" aria-label="The stop" data-least="100" class="d-pane">
+        <p data-own>40 loaves of rye, before seven</p>
+      </div>
+    </div>
+  </div>
+</div>

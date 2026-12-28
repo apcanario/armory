@@ -1,0 +1,21 @@
+<div data-cell="harmony-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="tile red aqua dojo-of">
+    <svg class="waves" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-5 60C60 20 120 90 190 50S290 60 310 40M-5 150C70 110 140 190 210 140S290 160 310 130M-5 240C60 210 130 280 200 235S290 250 310 220" vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <p data-el="chord" class="chord-row"> <span data-el="now" class="grade-is">D</span><span data-el="next" class="grade-next">A</span></p>
+    <div data-el="surface" class="rack-of">
+      <span data-el="lane" data-value="62" data-wide class="strap"><span data-el="name" class="nm">D · root</span></span>
+      <span data-el="lane" data-value="64" class="strap"><span data-el="name" class="nm">E</span></span>
+      <span data-el="lane" data-value="66" data-wide class="strap"><span data-el="name" class="nm">F# · 3rd</span></span>
+      <span data-el="lane" data-value="67" class="strap"><span data-el="name" class="nm">G</span></span>
+      <span data-el="lane" data-value="69" data-wide class="strap"><span data-el="name" class="nm">A · 5th</span></span>
+      <span data-el="lane" data-value="71" class="strap"><span data-el="name" class="nm">B</span></span>
+      <span data-el="lane" data-value="73" class="strap"><span data-el="name" class="nm">C#</span></span>
+      <span data-el="lane" data-value="74" data-wide class="strap"><span data-el="name" class="nm">D · root</span></span>
+      <i data-el="finger" class="hoop"></i>
+      <input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
+      <input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
+    </div>
+  </div>
+</div>

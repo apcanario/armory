@@ -24,7 +24,8 @@
    "hover": "step:hover",
    "focus": "step:focus-visible",
    "pressed": "step:active",
-   "at an end": "step[aria-disabled=\"true\"]"
+   "at an end": "step[aria-disabled=\"true\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
    "step": "left to right: back is left of next, on one line"
@@ -91,8 +92,8 @@
    },
    {
     "say": "there are more than about thirty, or a person goes to the middle at once",
-    "instead": "slider",
-    "why": "one tap is one step here"
+    "instead": "pagination",
+    "why": "one tap is one step here; that one has the numbers, and a field for a page that is far"
    },
    {
     "say": "it sets a number: how many, how fast",
@@ -130,7 +131,7 @@
    "data-at, from 1, and data-count, when there is a last one",
    "two buttons with data-step and a name each: \"Day before\", \"Day after\"",
    "the place in words: data-text=\"{at} of {count}\", or the app writes the output",
-   "the page itself, in the listener of partchange: the part only counts"
+   "the page itself, in the listener of partchange: the component only counts"
   ],
   "words": [
    "the names of the buttons say what comes: \"Day after\", and not \"Next\"",
@@ -160,15 +161,16 @@
    "no way to go far at once: no first, no last and no list of numbers",
    "the output with data-text knows no plural and no number format",
    "with no script the buttons do nothing",
-   "the pictures on the buttons are of the look, and are not tested from right to left",
+   "the pictures on the buttons are of the theme, and are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
    "tabs",
-   "slider"
+   "slider",
+   "pagination"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }

@@ -63,7 +63,7 @@
    },
    {
     "say": "the list is the work and not a setting",
-    "seen": "docs/plans/2026-12-23-components.md, part 1, \"tick row, habit chips\""
+    "seen": "docs/plans/2026-12-23-components.md, section 1, \"tick row, habit chips\""
    }
   ],
   "not_when": [
@@ -127,10 +127,11 @@
    "choice",
    "long-press",
    "edit-list",
-   "fit"
+   "fit",
+   "pick-rows"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "014954e",
    "reviewed": null
   }

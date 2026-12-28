@@ -1,0 +1,8 @@
+<div data-cell="halo" data-played>
+  <div class="lot verdigris x-g">
+    <div class="x-around">
+      <i class="x-core"></i>
+      <div data-part="breath-ring" data-el="breath-ring" data-form="halo" aria-hidden="true" class="x-halo"></div>
+    </div>
+  </div>
+</div>

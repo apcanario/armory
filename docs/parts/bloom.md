@@ -1,38 +1,14 @@
-[Music](../index.md#music)
+[Music](../components.md#music)
 
 # Bloom
 
-Trial
+(Done)
 
 Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- More values go together from one state to the next, and a person wants to see where each one goes (Seen in [rdr screen.js](https://github.com/apcanario/rdr/blob/db0bd61/screen.js): `drawBloom()`, eight voices that glide from chord to chord)
-- A person picks one state, or one line in it, to change it with controls beside the drawing (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): `edit()` and `editUI()`, the editor of the stage that was tapped)
-
-## Not when
-
-- A person draws or drags the lines
-  
-  **Then: [Touch pad](../parts/touch-pad.md)**. A tap here only picks; it moves nothing.
-- Things are on or off at a time, with nothing between
-  
-  **Then: [Step grid](../parts/step-grid.md)**. A line says that there is a way from one value to the next.
-- Only the values of this moment count
-  
-  **Then: [Strip](../parts/strip.md)**. A strip has no time.
-- The lines are numbers of the past that a person reads
-  
-  **Then: Nothing here**. A chart has axes with words, and the library does not have it yet.
-
-**Other parts send you here when**
-
-- One must see where the values go next (Rather than [Strip](strip.md): a strip has no time)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Three chords and three voices
 
@@ -93,6 +69,115 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Bloom from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py bloom --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/bloom.js`](../try/lib/instruments/bloom.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`strokes.js`](../try/lib/strokes.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/bloom.css`](../try/lib/instruments/bloom.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- More values go together from one state to the next, and a person wants to see where each one goes (Seen in [rdr screen.js](https://github.com/apcanario/rdr/blob/db0bd61/screen.js): `drawBloom()`, eight voices that glide from chord to chord)
+- A person picks one state, or one line in it, to change it with controls beside the drawing (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): `edit()` and `editUI()`, the editor of the stage that was tapped)
+
+### Not when
+
+- A person draws or drags the lines
+  
+  **Then: [Touch pad](../parts/touch-pad.md)**. A tap here only picks; it moves nothing.
+- Things are on or off at a time, with nothing between
+  
+  **Then: [Step grid](../parts/step-grid.md)**. A line says that there is a way from one value to the next.
+- Only the values of this moment count
+  
+  **Then: [Strip](../parts/strip.md)**. A strip has no time.
+- The lines are numbers of the past that a person reads
+  
+  **Then: Nothing here**. A chart has axes with words, and the library does not have it yet.
+
+**Other components send you here when**
+
+- One must see where the values go next (Rather than [Strip](strip.md): a strip has no time)
+
+## How to use it
+
+### Your app gives
+
+- The clock and the frame: call `draw(part)` in it, for the component never draws by itself
+- The value of each line at any time, as a function
+- A name for the component, for a stage and for a line, and the word for none
+- What can be done with the stage that is picked: the component changes nothing
+- `data-swipe="page"` where the page scrolls under it: a swipe then scrolls, and a tap counts when the finger goes up. An app that is one screen, and where the moment of the tap counts, leaves it out
+
+**The markup alone, with no script**
+
+bloom.html:
+
+```html
+<div data-part="bloom" data-el="bloom" aria-label="Six chords, one line for each voice">
+<div data-el="surface"></div>
+<input data-el="stage" type="range" min="0" max="6" value="0" aria-label="Stage" data-text="{value} of {max}" data-none="none">
+<input data-el="line" type="range" min="0" max="8" value="0" aria-label="Voice" data-text="{value} of {max}" data-none="all">
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The name of the first range is what a stage is ("Stage", "Chord", "Day"), one word
+- The word for no line says what is picked then: "all" of the stage, not "0"
+
+### Limits
+
+- Six stages are in view, no more and no fewer
+- Without `data-swipe="page"` a finger on it does not scroll the page
+- All stages have one length
+- Lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can
+
 ### Ranges with no words
 
 **Not so.** A screen reader says "0" when nothing is picked, and never how many there are.
@@ -121,69 +206,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-bloom.html:
-
-```html
-<div data-part="bloom" data-el="bloom" aria-label="Six chords, one line for each voice">
-<div data-el="surface"></div>
-<input data-el="stage" type="range" min="0" max="6" value="0" aria-label="Stage" data-text="{value} of {max}" data-none="none">
-<input data-el="line" type="range" min="0" max="8" value="0" aria-label="Voice" data-text="{value} of {max}" data-none="all">
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py bloom --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/bloom.js`](../try/lib/instruments/bloom.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`strokes.js`](../try/lib/strokes.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/bloom.css`](../try/lib/instruments/bloom.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The clock and the frame: call `draw(part)` in it, for the part never draws by itself
-- The value of each line at any time, as a function
-- A name for the part, for a stage and for a line, and the word for none
-- What can be done with the stage that is picked: the part changes nothing
-- `data-swipe="page"` where the page scrolls under it: a swipe then scrolls, and a tap counts when the finger goes up. An app that is one screen, and where the moment of the tap counts, leaves it out
-
-## Words
-
-- The name of the first range is what a stage is ("Stage", "Chord", "Day"), one word
-- The word for no line says what is picked then: "all" of the stage, not "0"
+[Radar](../parts/radar.md), [Strip](../parts/strip.md), [Touch pad](../parts/touch-pad.md), [Step grid](../parts/step-grid.md)
 
 ## Keys and access
 
@@ -200,7 +225,7 @@ index.html:
 | tap, with `data-swipe="page"` | the same is picked, with the line where it is at that moment, when the finger goes up, and only when the browser calls it a tap (a click). A swipe that begins on it scrolls the page, two fingers are of the page too, and the finger that stops a page that still runs does nothing. A mouse that moves more than 15 px does nothing. The keys are the same |
 
 - What a tap picks is in two native ranges, so the keyboard and a screen reader pick the same things
-- The ranges are not to be seen: the look must draw what is picked, and the focus on the part
+- The ranges are not to be seen: the theme must draw what is picked, and the focus on the component
 - The way of a line is for the eye alone. An app that needs it for all must say the values in words beside it
 - Not tested: a person with a screen reader on a phone
 
@@ -208,13 +233,13 @@ index.html:
 
 ### Elements
 
-- **bloom**: any element with an `aria-label`; it is the part. `data-swipe="page"`: it stands in a page that scrolls, so a swipe is of the page (gestures)
-- **surface**: where a finger taps. It is the whole part and lies over what a look draws. A finger on it does not scroll the page; with `data-swipe="page"` it does
+- **bloom**: any element with an `aria-label`; it is the component. `data-swipe="page"`: it stands in a page that scrolls, so a swipe is of the page (gestures)
+- **surface**: where a finger taps. It is the whole component and lies over what a theme draws. A finger on it does not scroll the page; with `data-swipe="page"` it does
 - **stage, line**: input type=range with an `aria-label`: the stage and the line that are picked. They count from 1, and 0 is none. The library writes min, max and value. `data-text`: the words, with {value} and {max} in them; `data-none`: the word for 0
 
 #### Layout
 
-`bloom.css`, the same in each look: time goes from left to right and height from the foot up. The playhead is in the middle, six stages are across, and .08 of the height stays free over and under the lines. What moves is the drawing: the target is the surface, and it never moves
+`bloom.css`, the same in each theme: time goes from left to right and height from the foot up. The playhead is in the middle, six stages are across, and .08 of the height stays free over and under the lines. What moves is the drawing: the target is the surface, and it never moves
 
 #### Data
 
@@ -225,7 +250,7 @@ index.html:
 - **lines**: how many lines
 - **low, high**: the lowest and the highest value in view
 - **`at(turn)`**: a function: the value of each line at a time. It is asked for the time under a finger too
-- **chosen**: optional: { stage, line } from 0, or null. None: what the part has
+- **chosen**: optional: { stage, line } from 0, or null. None: what the component has
 
 #### View
 
@@ -242,7 +267,7 @@ index.html:
 - **rest**: nothing is picked: both ranges are at 0, and line is disabled
 - **picked**: the values of the two ranges, and view.chosen
 - **focus**: `part:focus`-within. A tap never gives the focus
-- **disabled**: `aria-disabled="true"` on the part
+- **disabled**: `aria-disabled="true"` on the component
 
 ### Events
 
@@ -251,11 +276,11 @@ index.html:
 #### Calls
 
 - **feed(part, ask)**: `ask()` gives the data. It is asked at each `draw()` and at each touch, so a touch takes the line where it is at that moment
-- **wear(part, look)**: the drawing of a look: { frame(part, view, still, now) }; gives back `off()`
+- **wear(part, look)**: the drawing of a theme: { frame(part, view, still, now) }; gives back `off()`
 - **draw(part, now)**: draws now, one time. The app calls it in its own frame. Nothing runs by itself
 - **choose(part, stage, line)**: the app picks, or nothing with -1; no event. The app calls it too when the number of stages is another one
 - **hit(part, x, y)**: what a tap at this place of the drawing would pick
-- **`chosenOf(part)`, `isStill(part)`**: for a look and for the app
+- **`chosenOf(part)`, `isStill(part)`**: for a theme and for the app
 
 ```js
 import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instruments/bloom.js';
@@ -281,29 +306,21 @@ import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instrume
 
 `data-controlled`: the library shows nothing; the app writes the ranges
 
-#### A look draws
+#### A theme draws
 
 - the ground and where each stage begins
 - the lines, played and to come, with no colour alone
 - the playhead, and where each line is now
 - the stage and the line that are picked
-- a focus mark with 3:1 on the part
+- a focus mark with 3:1 on the component
 - disabled
-- all of it with less motion: `still` is told to the look
+- all of it with less motion: `still` is told to the theme
 
-## Limits
+### Status
 
-- Six stages are in view, no more and no fewer
-- Without `data-swipe="page"` a finger on it does not scroll the page
-- All stages have one length
-- Lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`76e91f4`](https://github.com/apcanario/toolkit/commit/76e91f4), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Radar](../parts/radar.md), [Strip](../parts/strip.md), [Touch pad](../parts/touch-pad.md), [Step grid](../parts/step-grid.md)
 
 **In the changelog**
 
@@ -313,4 +330,6 @@ import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instrume
 
 https://github.com/apcanario/rdr at db0bd61: `main.js`:156 (the tap), `screen.js`:37-78 (six stages across, the playhead in the middle, a line within 14 px, played and to come). Of the library: the two ranges, the keys, the words, and the data
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -80,7 +80,7 @@
    },
    {
     "say": "it shows how far the work is",
-    "instead": "native:progress",
+    "instead": "progress",
     "why": "work goes one way, to its end; a meter goes up and falls many times in a second"
    },
    {
@@ -105,7 +105,7 @@
    }
   ],
   "app_gives": [
-   "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The part listens to no sound",
+   "the number: level(part, value, words), 0 to 1, as often as the sound is measured. The component listens to no sound",
    "a value that the ear agrees with: decibels put on 0 to 1, and not the sample itself. From -48 dB to 0 dB is a good start",
    "the words of each number, as it is then: a screen reader gets those of the loudest number of the last second, so a beat is not told as silence",
    "a last level(part, 0) when the sound stops, or the column stays up",
@@ -133,14 +133,14 @@
   "access": [
    "a screen reader finds the level and its words when a person goes there. It is never told of a change: it would never stop",
    "with less motion the column moves five times in a second, and the peak does not fall slowly",
-   "too loud must be said in words too: the part has no state for it"
+   "too loud must be said in words too: the component has no state for it"
   ],
   "limits": [
-   "little use yet: one public app has it, with code of its own. So it is a trial",
    "it stands up: there is no layout for one that lies flat",
+   "little use yet: one public app has it, with code of its own",
    "no scale with numbers, and no mark for \"too loud\"",
    "one column: for left and right take two",
-   "the looks draw it beside a fader. Alone it has the drawing, and the app gives the size",
+   "the themes draw it beside a fader. Alone it has the drawing, and the app gives the size",
    "no person has tested it with a screen reader"
   ],
   "related": [
@@ -148,7 +148,8 @@
    "slider"
   ],
   "status": {
-   "state": "trial",
+   "state": "update",
+   "plan": "docs/plans/ar-17/README.md",
    "since": "f35c960",
    "reviewed": null
   }
@@ -158,7 +159,7 @@
    "name": "a voice, its fader and its meter",
    "good": true,
    "page": "try/meter.channel.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/meter.css\">\n<style>\n/* a look draws both. With no look these lines do */\n[data-el=\"surface\"], [data-part=\"meter\"] { border: 1px solid; }\n[data-thumb], [data-el=\"level\"] { background: #555; }\n[data-el=\"peak\"] { background: #e07000; }\n[data-focus] [data-el=\"surface\"] { outline: 3px solid; }\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<div style=\"height: 300px\">\n<div data-part=\"dial\" data-el=\"dial\" data-form=\"fader\" data-text=\"{value} %\">\n<span data-el=\"label\">Pulse</span>\n<output data-el=\"value\">60 %</output>\n<div data-el=\"surface\"><i data-thumb></i><input data-el=\"input\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" autocomplete=\"off\"></div>\n<div data-part=\"meter\" data-el=\"meter\" aria-label=\"Level of the pulse\"><i data-el=\"level\"></i><i data-el=\"peak\"></i></div>\n</div>\n</div>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" id=\"play\" aria-pressed=\"false\">Play</button>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/instruments/dial.js';\nimport { level } from './lib/instruments/meter.js';\nimport { mount } from './lib/core.js';\n\nconst fader = document.querySelector('[data-part=\"dial\"]'), meter = document.querySelector('[data-part=\"meter\"]');\nlet sound, out, ear, clock, frame, at = 0.6, held = -48;\nfunction build() {\n  sound = new AudioContext();\n  out = new GainNode(sound, { gain: at ** 2 });\n  ear = new AnalyserNode(sound, { fftSize: 1024 });\n  out.connect(ear).connect(sound.destination);\n}\nfunction pulse() {\n  const start = sound.currentTime, tone = new OscillatorNode(sound, { type: 'triangle', frequency: 110 }), fade = new GainNode(sound, { gain: 0.9 });\n  fade.gain.exponentialRampToValueAtTime(0.001, start + 0.5);\n  tone.connect(fade).connect(out);\n  tone.start(start);\n  tone.stop(start + 0.5);\n}\n// the loudest sample of the last 20 ms, in decibels: -48 dB is the foot of the column, 0 dB is its top\nfunction look() {\n  const wave = new Float32Array(ear.fftSize);\n  ear.getFloatTimeDomainData(wave);\n  const loud = 20 * Math.log10(Math.max(1e-5, ...wave.map(Math.abs)));\n  // the words fall slowly: between two pulses a screen reader must not hear \"quiet\"\n  held = clock ? Math.max(loud, held - 0.2) : loud;\n  level(meter, 1 + loud / 48, held > -48 ? `${Math.round(held)} dB` : 'quiet');\n  if (clock || loud > -48) frame = requestAnimationFrame(look); // it goes on until the last pulse is gone\n}\n// the square of the place: half way up sounds half as loud, about\nfader.addEventListener('partchange', e => { at = e.detail.at; if (sound) out.gain.setTargetAtTime(at ** 2, sound.currentTime, 0.02); });\ndocument.querySelector('#play').addEventListener('partchange', e => {\n  if (!sound) build();\n  sound.resume();\n  clearInterval(clock);\n  cancelAnimationFrame(frame);\n  clock = e.detail.on ? setInterval(pulse, 600) : 0;\n  if (clock) pulse();\n  look();\n});\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/meter.css\">\n<style>\n/* a theme draws both. With no theme these lines do */\n[data-el=\"surface\"], [data-part=\"meter\"] { border: 1px solid; }\n[data-thumb], [data-el=\"level\"] { background: #555; }\n[data-el=\"peak\"] { background: #e07000; }\n[data-focus] [data-el=\"surface\"] { outline: 3px solid; }\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<div style=\"height: 300px\">\n<div data-part=\"dial\" data-el=\"dial\" data-form=\"fader\" data-text=\"{value} %\">\n<span data-el=\"label\">Pulse</span>\n<output data-el=\"value\">60 %</output>\n<div data-el=\"surface\"><i data-thumb></i><input data-el=\"input\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" autocomplete=\"off\"></div>\n<div data-part=\"meter\" data-el=\"meter\" aria-label=\"Level of the pulse\"><i data-el=\"level\"></i><i data-el=\"peak\"></i></div>\n</div>\n</div>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" id=\"play\" aria-pressed=\"false\">Play</button>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/instruments/dial.js';\nimport { level } from './lib/instruments/meter.js';\nimport { mount } from './lib/core.js';\n\nconst fader = document.querySelector('[data-part=\"dial\"]'), meter = document.querySelector('[data-part=\"meter\"]');\nlet sound, out, ear, clock, frame, at = 0.6, held = -48;\nfunction build() {\n  sound = new AudioContext();\n  out = new GainNode(sound, { gain: at ** 2 });\n  ear = new AnalyserNode(sound, { fftSize: 1024 });\n  out.connect(ear).connect(sound.destination);\n}\nfunction pulse() {\n  const start = sound.currentTime, tone = new OscillatorNode(sound, { type: 'triangle', frequency: 110 }), fade = new GainNode(sound, { gain: 0.9 });\n  fade.gain.exponentialRampToValueAtTime(0.001, start + 0.5);\n  tone.connect(fade).connect(out);\n  tone.start(start);\n  tone.stop(start + 0.5);\n}\n// the loudest sample of the last 20 ms, in decibels: -48 dB is the foot of the column, 0 dB is its top\nfunction look() {\n  const wave = new Float32Array(ear.fftSize);\n  ear.getFloatTimeDomainData(wave);\n  const loud = 20 * Math.log10(Math.max(1e-5, ...wave.map(Math.abs)));\n  // the words fall slowly: between two pulses a screen reader must not hear \"quiet\"\n  held = clock ? Math.max(loud, held - 0.2) : loud;\n  level(meter, 1 + loud / 48, held > -48 ? `${Math.round(held)} dB` : 'quiet');\n  if (clock || loud > -48) frame = requestAnimationFrame(look); // it goes on until the last pulse is gone\n}\n// the square of the place: half way up sounds half as loud, about\nfader.addEventListener('partchange', e => { at = e.detail.at; if (sound) out.gain.setTargetAtTime(at ** 2, sound.currentTime, 0.02); });\ndocument.querySelector('#play').addEventListener('partchange', e => {\n  if (!sound) build();\n  sound.resume();\n  clearInterval(clock);\n  cancelAnimationFrame(frame);\n  clock = e.detail.on ? setInterval(pulse, 600) : 0;\n  if (clock) pulse();\n  look();\n});\nmount(document);\n</script>"
   },
   {
    "name": "a file that loads",

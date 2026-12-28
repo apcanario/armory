@@ -14,42 +14,97 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 
 | Part | contrast | focus | size | motion | keys | wcag | person |
 |---|---|---|---|---|---|---|---|
+| act-on-many | partly | partly | partly | partly | partly | partly | **no** |
 | alert | yes | not needed | not needed | yes | not needed | yes | **no** |
+| app-message | partly | partly | partly | partly | partly | partly | **no** |
+| breadcrumbs | partly | partly | partly | partly | yes | partly | **no** |
 | button | yes | yes | yes | yes | yes | yes | **no** |
 | card | yes | not needed | not needed | yes | not needed | yes | **no** |
+| cells-to-edit | partly | partly | partly | partly | partly | partly | **no** |
 | checkbox | yes | yes | yes | yes | **no** | yes | **no** |
 | choice | yes | yes | yes | yes | partly | yes | **no** |
+| combobox | partly | partly | partly | partly | partly | partly | **no** |
 | contents | yes | yes | yes | yes | **no** | yes | **no** |
 | continue | yes | yes | yes | yes | **no** | yes | **no** |
 | copy | yes | yes | yes | yes | yes | yes | **no** |
+| count | partly | partly | partly | partly | not needed | partly | **no** |
+| cut-words | partly | partly | partly | partly | yes | partly | **no** |
 | danger | yes | yes | yes | yes | not needed | yes | **no** |
+| date-range | partly | partly | partly | partly | yes | partly | **no** |
+| dialog | partly | partly | partly | partly | partly | partly | **no** |
 | disclosure | yes | yes | yes | yes | yes | yes | **no** |
 | drawer | yes | yes | yes | yes | yes | yes | **no** |
+| edit-in-place | partly | partly | partly | partly | partly | partly | **no** |
 | edit-list | yes | yes | yes | yes | partly | **no** | **no** |
+| field-extras | partly | partly | partly | partly | yes | partly | **no** |
 | field | yes | yes | yes | yes | not needed | yes | **no** |
 | fit | yes | yes | yes | yes | not needed | **no** | **no** |
+| form-steps | partly | partly | partly | partly | partly | partly | **no** |
+| form | partly | partly | partly | partly | yes | partly | **no** |
 | gallery | yes | yes | yes | yes | yes | yes | **no** |
+| grey-forms | partly | not needed | not needed | partly | not needed | partly | **no** |
 | grouped-list | yes | yes | yes | yes | partly | **no** | **no** |
+| help-button | partly | partly | partly | partly | yes | partly | **no** |
 | hidden-controls | yes | yes | yes | yes | partly | **no** | **no** |
+| history | partly | partly | partly | partly | partly | partly | **no** |
+| huge-table | partly | partly | partly | partly | yes | partly | **no** |
+| large-number | partly | partly | partly | partly | yes | partly | **no** |
 | link | yes | yes | yes | yes | **no** | yes | **no** |
+| list-to-select | partly | partly | partly | partly | yes | partly | **no** |
 | long-press | yes | yes | yes | yes | yes | **no** | **no** |
+| many-tabs | partly | partly | partly | partly | partly | partly | **no** |
+| menu | partly | partly | partly | partly | yes | partly | **no** |
+| message-to-close | partly | partly | partly | partly | partly | partly | **no** |
+| move-by-hand | partly | partly | partly | partly | yes | partly | **no** |
+| multiselect | partly | partly | partly | partly | partly | partly | **no** |
+| nothing-here | partly | partly | partly | partly | not needed | partly | **no** |
+| number-field | partly | partly | partly | partly | yes | partly | **no** |
+| open-rows | partly | partly | partly | partly | yes | partly | **no** |
+| own-columns | partly | partly | partly | partly | partly | partly | **no** |
+| page-head | partly | partly | partly | partly | yes | partly | **no** |
 | pager | yes | yes | yes | yes | partly | yes | **no** |
+| pagination | partly | partly | partly | partly | yes | partly | **no** |
+| person | partly | partly | partly | partly | not needed | partly | **no** |
+| pick-rows | partly | partly | partly | partly | yes | partly | **no** |
+| popover | partly | partly | partly | partly | partly | partly | **no** |
+| progress | partly | not needed | not needed | partly | not needed | partly | **no** |
 | questions | yes | yes | yes | yes | yes | yes | **no** |
 | radio | yes | yes | yes | yes | yes | yes | **no** |
+| range-slider | partly | partly | partly | partly | yes | partly | **no** |
 | reader | yes | yes | yes | yes | not needed | yes | **no** |
+| record-facts | partly | partly | partly | partly | not needed | partly | **no** |
+| right-click | partly | partly | partly | partly | partly | partly | **no** |
 | row | yes | not needed | not needed | yes | not needed | yes | **no** |
 | search | yes | yes | yes | yes | partly | yes | **no** |
 | select | yes | yes | yes | yes | not needed | yes | **no** |
+| several-notes | partly | partly | partly | partly | yes | partly | **no** |
 | sheet | yes | yes | yes | yes | yes | yes | **no** |
+| side-nav | partly | partly | partly | partly | yes | partly | **no** |
+| side-panel | partly | partly | partly | partly | partly | partly | **no** |
 | slider | yes | yes | yes | yes | not needed | yes | **no** |
+| small-question | partly | partly | partly | partly | yes | partly | **no** |
+| split-button | partly | partly | partly | partly | yes | partly | **no** |
+| state | partly | partly | partly | partly | not needed | partly | **no** |
+| switch-field | partly | partly | partly | partly | yes | partly | **no** |
 | switch | yes | yes | yes | yes | yes | yes | **no** |
+| table-bar | partly | partly | partly | partly | partly | partly | **no** |
 | table | yes | yes | yes | yes | **no** | yes | **no** |
 | tabs | yes | yes | yes | yes | yes | yes | **no** |
+| tag-field | partly | partly | partly | partly | partly | partly | **no** |
+| tag | partly | partly | partly | partly | partly | partly | **no** |
 | theme | yes | yes | yes | yes | yes | yes | **no** |
 | tick-row | yes | yes | yes | yes | not needed | **no** | **no** |
 | tiles | yes | yes | yes | yes | partly | yes | **no** |
 | toast | yes | yes | yes | yes | yes | yes | **no** |
+| toolbar | partly | partly | partly | partly | partly | partly | **no** |
+| tooltip | partly | not needed | not needed | partly | yes | partly | **no** |
+| top-bar | partly | partly | partly | partly | yes | partly | **no** |
+| tree | partly | partly | partly | partly | yes | partly | **no** |
+| two-panes | partly | partly | partly | partly | yes | partly | **no** |
+| upload | partly | partly | partly | partly | yes | partly | **no** |
+| waiting | partly | not needed | not needed | partly | not needed | partly | **no** |
 | wide | yes | yes | not needed | yes | **no** | yes | **no** |
+| work-table | partly | partly | partly | partly | partly | partly | **no** |
 | bands | yes | yes | yes | yes | partly | **no** | **no** |
 | bloom | partly | partly | yes | **no** | partly | yes | **no** |
 | breath-ring | yes | yes | yes | yes | not needed | **no** | **no** |

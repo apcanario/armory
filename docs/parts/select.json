@@ -32,7 +32,8 @@
    "focus": "input:focus-visible",
    "nothing chosen": "input:has(option[value=\"\"]:checked)",
    "not valid": "input[aria-invalid=\"true\"]",
-   "disabled": "input:disabled"
+   "disabled": "input:disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "change": "native",
@@ -96,8 +97,13 @@
    },
    {
     "say": "a person looks for one of hundreds by its letters",
-    "instead": "none",
-    "why": "no combobox: this list goes to the first letters and does not get shorter"
+    "instead": "combobox",
+    "why": "this list goes to the first letters and does not get shorter; that one does"
+   },
+   {
+    "say": "a tap does something, and no value stays",
+    "instead": "menu",
+    "why": "a select keeps what one chose and sends it with the form"
    }
   ],
   "app_gives": [
@@ -132,19 +138,20 @@
    "an error is said when it comes, and the list is heard as not valid"
   ],
   "limits": [
-   "no public app runs on this part yet: so it is a trial",
-   "the open list is the browser's: on a phone it is the wheel or the sheet of the phone, and no look reaches it",
+   "no public app runs on this component yet",
+   "the open list is the browser's: on a phone it is the wheel or the sheet of the phone, and no theme reaches it",
    "one line for an option: no picture and no second line",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
    "choice",
    "radio",
-   "field"
+   "field",
+   "combobox"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "ffec0da",
    "reviewed": null
   }

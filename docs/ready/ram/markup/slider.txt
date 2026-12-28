@@ -1,0 +1,9 @@
+<div data-cell="slider">
+  <div class="tile flush hue coaching">
+    <div data-part="slider" data-el="slider" data-text="{value} %" class="meter">
+      <label data-el="label" for="level" class="name">Background</label>
+      <output data-el="output" for="level" class="huge">70 %</output>
+      <input data-el="input" id="level" type="range" min="0" max="100" value="70" class="bar">
+    </div>
+  </div>
+</div>

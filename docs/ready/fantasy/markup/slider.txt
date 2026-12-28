@@ -1,0 +1,12 @@
+<div data-cell="slider">
+  <div class="block sheet-of at-slider">
+    <div data-part="slider" data-el="slider" data-text="{value} %" class="rule">
+      <label data-el="label" for="level">Background</label>
+      <output data-el="output" for="level" class="big">70 %</output>
+      <i class="track"><i class="cut"></i></i>
+      <i class="scale"></i>
+      <i class="grip"></i>
+      <input data-el="input" id="level" type="range" min="0" max="100" value="70" class="pull">
+    </div>
+  </div>
+</div>

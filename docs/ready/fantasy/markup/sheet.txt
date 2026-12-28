@@ -1,0 +1,16 @@
+<div data-cell="sheet">
+  <dialog id="sheet" data-part="sheet" data-el="sheet" class="leaf sheet-of">
+    <h2 data-el="heading" class="title">Settings</h2>
+    <button type="button" data-part="button" data-el="close" class="plate">Done</button>
+    <div data-el="body" class="inner">
+      <p data-el="text" class="say">This sheet stays open when the look changes. So do the words and the focus.</p>
+      <label data-el="label" for="words">The words</label>
+      <input data-el="field" id="words" type="text" value="Slow water" autocomplete="off" class="well">
+      <button type="button" data-part="button" data-el="next" class="inked">Next look</button>
+    </div>
+  </dialog>
+  <div class="block sheet-of at-sheet">
+    <i class="folio"><i class="cut"></i></i>
+    <button type="button" data-part="button" data-el="opener" data-opens="sheet" class="inked">Open sheet</button>
+  </div>
+</div>

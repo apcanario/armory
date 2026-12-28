@@ -29,7 +29,8 @@
    "hover": "item:hover",
    "focus": "input:focus-visible",
    "pressed": "item:active",
-   "disabled": "input:disabled"
+   "disabled": "input:disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "change": "native",
@@ -76,6 +77,11 @@
     "why": "a person who ticks a box looks for the button that saves it"
    },
    {
+    "say": "it is a setting of which one says that it is on or off, and the form saves it",
+    "instead": "switch-field",
+    "why": "\"Messages, on\" is how a person says it; a tick says that something is true or agreed"
+   },
+   {
     "say": "only one of them can be on",
     "instead": "radio",
     "why": "two boxes that turn each other off do what nobody expects of a box"
@@ -87,8 +93,8 @@
    },
    {
     "say": "there are more than about ten",
-    "instead": "none",
-    "why": "no part has a list where one looks for many and picks them. Put them in groups first"
+    "instead": "multiselect",
+    "why": "there some letters find each one, and the number stands at the field"
    }
   ],
   "app_gives": [
@@ -123,20 +129,23 @@
    "each box is a stop of the keyboard"
   ],
   "limits": [
-   "no public app runs on this part yet: so it is a trial",
+   "no public app runs on this component yet",
    "the leader is off until the script runs: the page cannot say \"some of them\" in its markup",
    "no error of its own: with required the browser shows one, in its own words",
    "one level: a leader does not lead another one",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
    "radio",
    "switch",
-   "choice"
+   "switch-field",
+   "choice",
+   "multiselect",
+   "pick-rows"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "ffec0da",
    "reviewed": null
   }

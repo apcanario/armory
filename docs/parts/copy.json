@@ -77,7 +77,7 @@
    {
     "say": "a person shares the page",
     "instead": "none",
-    "why": "the share sheet of the phone does that, and the library has no part for it"
+    "why": "the share sheet of the phone does that, and the library has no component for it"
    },
    {
     "say": "the text is one word in a sentence",
@@ -87,7 +87,7 @@
    {
     "say": "a person changes the text first",
     "instead": "field",
-    "why": "then it is a field; the copy part can stand round it"
+    "why": "then it is a field; the copy component can stand round it"
    }
   ],
   "app_gives": [
@@ -118,7 +118,7 @@
    "\"Copied\" is told when the element said is there; without it not each screen reader says it"
   ],
   "limits": [
-   "trial: one app has it",
+   "one app has it",
    "an old browser with no clipboard only selects the text",
    "in a shadow root the browser does not say what is selected"
   ],
@@ -128,7 +128,7 @@
    "toast"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "12b62dc",
    "reviewed": null
   }

@@ -1,34 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Cited answer
 
-Trial
+(Done)
 
 A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A text sums up other texts, and the reader must be able to check it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), cited answer 1: the text that one fact stands on)
-- A mark must say which source it is, also to a person who does not see it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), cited answer 2: a mark that says only a letter and a number)
-
-## Not when
-
-- All of the text has one source
-  
-  **Then: Nothing here**. Write it one time under the text.
-- The mark leads to another site
-  
-  **Then: The native `<a>`**. A link says that one leaves, and opens in a new window.
-- A person goes on from the source to others, page after page
-  
-  **Then: [Trail reader](../parts/trail-reader.md)**. Here each source opens and closes, and there is no way through them.
-- It is a note of the writer, and no source
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. A note opens in its place and is read with the text.
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Two facts of a museum
 
@@ -66,6 +46,116 @@ fill(document.querySelector('[data-part="cited-answer"]'), {
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Cited answer from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py cited-answer --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/cited-answer.js`](../try/lib/instruments/cited-answer.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/make.js`](../try/lib/instruments/make.js)
+- [`sheet.js`](../try/lib/sheet.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/cited-answer.css`](../try/lib/instruments/cited-answer.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A text sums up other texts, and the reader must be able to check it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), cited answer 1: the text that one fact stands on)
+- A mark must say which source it is, also to a person who does not see it (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), cited answer 2: a mark that says only a letter and a number)
+
+### Not when
+
+- All of the text has one source
+  
+  **Then: Nothing here**. Write it one time under the text.
+- The mark leads to another site
+  
+  **Then: The native `<a>`**. A link says that one leaves, and opens in a new window.
+- A person goes on from the source to others, page after page
+  
+  **Then: [Trail reader](../parts/trail-reader.md)**. Here each source opens and closes, and there is no way through them.
+- It is a note of the writer, and no source
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. A note opens in its place and is read with the text.
+
+## How to use it
+
+### Your app gives
+
+- The text with its numbers in square brackets; as a text, as nodes, or as HTML that the app made safe
+- The name of each source: letter of the painter
+- The source itself, with the place marked on which the fact stands
+- Which sources are not there any more
+
+**The markup alone, with no script**
+
+cited-answer.html:
+
+```html
+<article data-part="cited-answer" data-el="cited-answer" aria-label="Answer">
+<div data-el="text" tabindex="0"></div>
+<dialog data-part="sheet" data-el="source">
+<div data-el="top"><h2 data-el="heading">Source</h2><button data-el="close" type="button" aria-label="Close"></button></div>
+<p data-el="told" role="status"></p>
+<div data-el="page" tabindex="0"></div>
+</dialog>
+</article>
+```
+
+## Get the most out of it
+
+### Words
+
+- The name of a source says what it is and whose, without the word source: letter of the painter
+- One number for one source in the whole text
+- Up to three numbers for one fact
+
+### Limits
+
+- A number takes 44 px for a finger, so two facts close beside each other share some of it: the nearest number opens
+- A number that the app does not know stays in the text as it was written
+- In code and in links nothing is marked
+- Each time that the text is filled again a selection in it is gone, so nobody copies from an answer that still grows
+- A word of more than 16 letters does not hold its number on its line
+
 ### One leaflet for all
 
 **Not so.** Four numbers say the same: the leaflet belongs under the text, one time.
@@ -99,73 +189,9 @@ fill(document.querySelector('[data-part="cited-answer"]'), {
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-cited-answer.html:
-
-```html
-<article data-part="cited-answer" data-el="cited-answer" aria-label="Answer">
-<div data-el="text" tabindex="0"></div>
-<dialog data-part="sheet" data-el="source">
-<div data-el="top"><h2 data-el="heading">Source</h2><button data-el="close" type="button" aria-label="Close"></button></div>
-<p data-el="told" role="status"></p>
-<div data-el="page" tabindex="0"></div>
-</dialog>
-</article>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py cited-answer --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/cited-answer.js`](../try/lib/instruments/cited-answer.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/make.js`](../try/lib/instruments/make.js)
-- [`sheet.js`](../try/lib/sheet.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/cited-answer.css`](../try/lib/instruments/cited-answer.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The text with its numbers in square brackets; as a text, as nodes, or as HTML that the app made safe
-- The name of each source: letter of the painter
-- The source itself, with the place marked on which the fact stands
-- Which sources are not there any more
-
-## Words
-
-- The name of a source says what it is and whose, without the word source: letter of the painter
-- One number for one source in the whole text
-- Up to three numbers for one fact
+[Trail reader](../parts/trail-reader.md), [Sheet](../parts/sheet.md), [Work steps](../parts/work-steps.md)
 
 ## Keys and access
 
@@ -188,10 +214,10 @@ index.html:
 
 ### Elements
 
-- **cited-answer**: an article with an `aria-label`; it is the part
+- **cited-answer**: an article with an `aria-label`; it is the component
 - **text**: the text; the library writes it, or the app has it there
 - **mark**: optional: a number in the text, a button that the library writes; its value is the id of the source
-- **source**: optional: a dialog, the part sheet, in which a source opens; with none the app opens it in a way of its own
+- **source**: optional: a dialog, the component sheet, in which a source opens; with none the app opens it in a way of its own
 - **top**: optional: its head
 - **heading**: optional: the name of the source
 - **close**: optional: closes it
@@ -211,7 +237,7 @@ reading
 
 #### Layout
 
-`cited-answer.css`, the same in each look: a number of 20 px in a box of 44 by 44 px whose margins take back the rest; two numbers of one fact stand beside each other. The source comes from the foot of the screen, 560 px wide at most
+`cited-answer.css`, the same in each theme: a number of 20 px in a box of 44 by 44 px whose margins take back the rest; two numbers of one fact stand beside each other. The source comes from the foot of the screen, 560 px wide at most
 
 ### States
 
@@ -251,7 +277,7 @@ import { fill, open } from './lib/instruments/cited-answer.js';
 
 no. `preventDefault()` keeps the source closed, and the app shows it itself
 
-#### A look draws
+#### A theme draws
 
 - the number: small, and clear against the words round it
 - a number whose source is gone, as another form
@@ -260,20 +286,11 @@ no. `preventDefault()` keeps the source closed, and the app shows it itself
 - a focus mark with 3:1 round the number
 - words with 4.5:1
 
-## Limits
+### Status
 
-- A number takes 44 px for a finger, so two facts close beside each other share some of it: the nearest number opens
-- A number that the app does not know stays in the text as it was written
-- In code and in links nothing is marked
-- Each time that the text is filled again a selection in it is gone, so nobody copies from an answer that still grows
-- A word of more than 16 letters does not hold its number on its line
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`68a2c9f`](https://github.com/apcanario/toolkit/commit/68a2c9f), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Trail reader](../parts/trail-reader.md), [Sheet](../parts/sheet.md), [Work steps](../parts/work-steps.md)
 
 **In the changelog**
 
@@ -283,4 +300,6 @@ no. `preventDefault()` keeps the source closed, and the app shows it itself
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: the name of a source for a screen reader, a target of 44 px that moves no line, the nearest mark for a finger, a mark that stays with its word
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

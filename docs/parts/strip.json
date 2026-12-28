@@ -95,7 +95,7 @@
    }
   ],
   "app_gives": [
-   "the frame: call draw(part) in it, for the part never draws by itself",
+   "the frame: call draw(part) in it, for the component never draws by itself",
    "the height of each value now, and which steps are marked",
    "a name for the strip and for each item, and the name of a step"
   ],
@@ -132,7 +132,7 @@
    "meter"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "76e91f4",
    "reviewed": null
   }

@@ -1,0 +1,8 @@
+<div data-cell="button">
+  <div class="page keys">
+    <button type="button" data-part="button" data-el="button" class="act">Start</button>
+    <button type="button" data-part="button" data-el="button" aria-pressed="true" class="say">Repeat<i class="mark"></i></button>
+    <button type="button" data-part="button" data-el="button" disabled class="say">Later</button>
+    <button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="say play"><i class="sign"></i></button>
+  </div>
+</div>

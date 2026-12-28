@@ -1,0 +1,32 @@
+<div data-cell="touch-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay" class="air">
+    <div data-el="surface" class="tp">
+      <svg class="tp-far" viewBox="-100 -100 200 200" aria-hidden="true">
+        <path class="faint" d="M30 0A30 30 0 1 1 -30 0A30 30 0 1 1 30 0M60 0A60 60 0 1 1 -60 0A60 60 0 1 1 60 0M90 0A90 90 0 1 1 -90 0A90 90 0 1 1 90 0M120 0A120 120 0 1 1 -120 0A120 120 0 1 1 120 0"></path>
+        <circle r="92.500" stroke-width="4" pathLength="720" stroke-dasharray="1 9"></circle>
+      </svg>
+      <i class="tp-h"></i>
+      <i class="tp-v"></i>
+      <svg class="tp-ring tp-rest" viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle class="void edge-of" r="94"></circle>
+        <path d="M-59.4 59.4A84 84 0 1 1 59.4 59.4M-39.6 39.6A56 56 0 1 1 39.6 39.6"></path>
+        <g class="tp-x">
+          <path class="heavy" pathLength="100" stroke-width="11" d="M-59.4 59.4A84 84 0 1 1 59.4 59.4"></path>
+        </g>
+        <g class="tp-y">
+          <path class="heavy" pathLength="100" stroke-width="9" d="M-39.6 39.6A56 56 0 1 1 39.6 39.6"></path>
+        </g>
+        <path class="mark" d="M0 -18L0 -34M18 0L34 0M0 18L0 34M-18 0L-34 0"></path>
+        <circle class="dot" r="6"></circle>
+      </svg>
+      <i data-el="finger" class="tp-aim"><svg class="tp-ring tp-held" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="void edge-of" r="94"></circle><path d="M-59.4 59.4A84 84 0 1 1 59.4 59.4M-39.6 39.6A56 56 0 1 1 39.6 39.6"></path><g class="tp-x"><path class="heavy" pathLength="100" stroke-width="11" d="M-59.4 59.4A84 84 0 1 1 59.4 59.4"></path></g><g class="tp-y"><path class="heavy" pathLength="100" stroke-width="9" d="M-39.6 39.6A56 56 0 1 1 39.6 39.6"></path></g><path class="mark" d="M0 -18L0 -34M18 0L34 0M0 18L0 34M-18 0L-34 0"></path><circle class="dot" r="6"></circle></svg></i>
+      <i class="tp-foot"></i>
+      <i class="tp-edge"></i>
+      <span data-el="y-label" class="what tp-name">Edge</span>
+      <span data-el="x-label" class="what tp-name">Tone</span>
+      <span class="numbers tp-figure"><output data-el="x-value">70</output><output data-el="y-value">20</output></span>
+      <input data-el="x" type="range" min="0" max="100" value="70">
+      <input data-el="y" type="range" min="0" max="100" value="20">
+    </div>
+  </div>
+</div>

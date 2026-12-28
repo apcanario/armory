@@ -1,0 +1,17 @@
+<div data-cell="slider">
+  <div class="page calm">
+    <div data-part="slider" data-el="slider" data-text="{value} %" class="slider">
+      <svg class="tide" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 22q50 26 100 0q50 -26 100 0q50 26 100 0q50 -26 100 0q50 26 100 0q50 -26 100 0V120H0z"></path>
+        <path d="M-70 40q50 22 100 0q50 -22 100 0q50 22 100 0q50 -22 100 0q50 22 100 0q50 -22 100 0V120H-70z"></path>
+        <path d="M-140 60q50 18 100 0q50 -18 100 0q50 18 100 0q50 -18 100 0q50 18 100 0q50 -18 100 0V120H-140z"></path>
+      </svg>
+      <label data-el="label" for="level" class="caption">Background</label>
+      <output data-el="output" for="level" class="title">70 %</output>
+      <div class="track">
+        <input data-el="input" id="level" type="range" min="0" max="100" value="70">
+        <i class="glow"></i>
+      </div>
+    </div>
+  </div>
+</div>

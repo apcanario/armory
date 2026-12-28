@@ -1,0 +1,12 @@
+<div data-cell="range-slider">
+  <div class="tile d-seek">
+    <div data-part="range-slider" data-el="range-slider" class="d-reach">
+      <span data-el="name" id="price" class="k d-of">Price</span>
+      <span data-el="words" class="d-amount">   <label data-el="low-label" for="price-low">from</label><output data-el="low-says" for="price-low" data-text="{value} €" class="d-much">10 €</output><label data-el="high-label" for="price-high">to</label><output data-el="high-says" for="price-high" data-text="{value} €" class="d-much">50 €</output></span>
+      <div data-el="track" class="d-track">
+        <input data-el="low" id="price-low" name="price-low" type="range" min="0" max="100" value="10" class="d-thumb">
+        <input data-el="high" id="price-high" name="price-high" type="range" min="0" max="100" value="50" class="d-thumb">
+      </div>
+    </div>
+  </div>
+</div>

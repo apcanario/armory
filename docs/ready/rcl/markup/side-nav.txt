@@ -1,0 +1,14 @@
+<div data-cell="side-nav">
+  <div class="tile d-frame">
+    <nav data-part="side-nav" data-el="side-nav" id="menu" aria-label="Main" class="d-side">
+
+
+
+<button type="button" data-el="rail" aria-expanded="true" class="d-go d-thin"><span data-el="sign" aria-hidden="true" class="d-draw"><svg data-own viewBox="0 0 20 20"><path d="M3 3.5h14v13H3zM8 3.5v13"></path></svg></span><span data-el="words" class="d-say">Menu</span></button><button type="button" data-el="close" class="d-go d-shut">Close</button><ul data-el="list" class="d-list-in">
+
+
+
+<li data-el="entry"><a data-el="link" href="#today" class="d-go"><span data-el="sign" aria-hidden="true" class="d-draw"><svg data-own viewBox="0 0 20 20"><path d="M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5"></path></svg></span><span data-el="words" class="d-say">Today</span></a></li><li data-el="entry"><a data-el="link" href="#invoices" aria-current="page" class="d-go"><span data-el="sign" aria-hidden="true" class="d-draw"><svg data-own viewBox="0 0 20 20"><path d="M5 2.5h10v15H5zM8 7h4M8 10h4"></path></svg></span><span data-el="words" class="d-say">Invoices</span></a></li><li data-el="group">
+<button type="button" data-el="head" aria-expanded="false" class="d-go d-lid"><span data-el="sign" aria-hidden="true" class="d-draw"><svg data-own viewBox="0 0 20 20"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6"></path></svg></span><span data-el="words" class="d-say">Reports</span></button><div data-el="body" id="reports" class="d-under"><p data-el="title" class="d-lede">Reports</p><ul data-el="list"><li data-el="entry"><a data-el="link" href="#month" class="d-go d-sub">By month</a></li><li data-el="entry"><a data-el="link" href="#customer" class="d-go d-sub">By customer</a></li></ul></div></li></ul></nav>
+  </div>
+</div>

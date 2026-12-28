@@ -1,0 +1,27 @@
+<div data-cell="combobox">
+  <div class="tile d-seek">
+    <div data-part="combobox" data-el="combobox" class="d-field">
+      <div data-el="box" id="towns" popover="manual" class="d-box d-picks">
+        <ul data-el="list" class="d-ones">
+          <li data-el="option" data-value="bga" class="d-one">Braga</li>
+          <li data-el="option" data-value="evr" aria-disabled="true" class="d-one">Évora</li>
+          <li data-el="option" data-value="fao" class="d-one">Faro</li>
+          <li data-el="option" data-value="lis" class="d-one">Lisbon</li>
+          <li data-el="option" data-value="opo" class="d-one">Porto</li>
+        </ul>
+        <div data-el="said">
+          <p data-el="wait" hidden class="d-told">Looking for towns…</p>
+          <p data-el="none" hidden class="d-told">No town has these letters</p>
+        </div>
+      </div>
+      <label data-el="label" for="town" class="k">Town</label>
+      <div class="p-hold d-hold">
+        <input data-el="input" id="town" type="text" value="Porto" required class="q p-in d-in d-type">
+        <button type="button" data-el="open" aria-label="Show the towns" class="d-open"></button>
+      </div>
+      <input data-el="value" name="town" value="opo" autocomplete="off" hidden>
+      <p data-el="hint" class="k d-hint">Type a few letters.</p>
+      <p data-el="error" hidden class="k wrong d-foot">Choose a town from the list.</p>
+    </div>
+  </div>
+</div>

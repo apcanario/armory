@@ -1,0 +1,10 @@
+<div data-cell="pager">
+  <div class="page">
+    <div data-part="pager" data-el="pager" data-at="2" data-count="5" data-text="{at} of {count}" aria-label="Page" class="pages">
+      <i class="places"><i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="full-one"></i></i>
+      <button type="button" data-el="step" data-step="-1" aria-label="Page before" class="step"><i class="arrow"></i></button>
+      <output data-el="output" class="place">2 of 5</output>
+      <button type="button" data-el="step" data-step="1" aria-label="Page after" class="step next"><i class="arrow"></i></button>
+    </div>
+  </div>
+</div>

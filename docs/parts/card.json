@@ -65,7 +65,7 @@
    {
     "say": "more of it opens in the same place",
     "instead": "disclosure",
-    "why": "a card has no part that is folded"
+    "why": "nothing in a card is folded"
    },
    {
     "say": "a few of them stand in a row, and the whole of one opens under the row",
@@ -92,7 +92,7 @@
    "a heading of the right level for the page (h2 to h4)",
    "when a tap does something: one link or one button in it. The library has no code for a card",
    "a list round some of them (ul and li), so that a person hears how many there are",
-   "where the cards stand: the part has no columns"
+   "where the cards stand: the component has no columns"
   ],
   "words": [
    "the title is the name of the thing, and it is the link: no \"Read more\" under it",
@@ -120,9 +120,9 @@
   ],
   "limits": [
    "no code: a tap on the whole card is the work of the app, or one link round it",
-   "no picture in the contract: a look draws one of its own, and the app has no place for its picture",
-   "the looks draw one card in a tile. A page with twelve of them is not tried",
-   "the looks are not tested from right to left",
+   "no picture in the contract: a theme draws one of its own, and the app has no place for its picture",
+   "the themes draw one card in a tile. A page with twelve of them is not tried",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
@@ -131,7 +131,7 @@
    "disclosure"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "361cd11",
    "reviewed": null
   }

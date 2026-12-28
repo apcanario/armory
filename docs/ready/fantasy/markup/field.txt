@@ -1,0 +1,10 @@
+<div data-cell="field">
+  <div class="block sheet-of at-field">
+    <div data-part="field" data-el="field" class="entry">
+      <label data-el="label" for="day">Day</label>
+      <input data-el="input" id="day" type="text" inputmode="numeric" pattern="[1-9]|[12][0-9]|3[01]" required value="24" autocomplete="off" class="well">
+      <p data-el="hint" class="hint">1 to 31</p>
+      <p data-el="error" hidden class="hint wrong">Write 1 to 31.</p>
+    </div>
+  </div>
+</div>

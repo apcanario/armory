@@ -94,7 +94,7 @@
     "seen": "wado-ryu site/index.html: KumiteDrillsLibrary, 88 drills as cards that open in the list, at 5b5b03a"
    },
    {
-    "say": "two or more people do it together, and each looks for their own part",
+    "say": "two or more people do it together, and each looks for their own tasks",
     "seen": "wado-ryu site/index.html: SKDrillCard, a box with who does what in the open card, at 5b5b03a"
    },
    {
@@ -121,7 +121,7 @@
    {
     "say": "a person ticks what is done",
     "instead": "none",
-    "why": "the steps are read and not ticked. A list with ticks is another part, and the library does not have it"
+    "why": "the steps are read and not ticked. A list with ticks is another component, and the library does not have it"
    }
   ],
   "app_gives": [
@@ -172,7 +172,7 @@
    "ladder"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "143d9bb",
    "reviewed": null
   }

@@ -1,39 +1,14 @@
-[Feedback and status](../index.md#feedback-and-status)
+[Feedback and status](../components.md#feedback-and-status)
 
 # Work steps
 
-Trial
+(Done)
 
 One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- An answer takes more than two seconds, and is made of steps that a person understands (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 1: what is done now)
-- A person may want to see how an answer was made, and what did not work (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 2: how it was made)
-- A screen reader must not hear each step (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 3: the whole talk again at each step)
-
-## Not when
-
-- It is known how long it takes, or how many there are
-  
-  **Then: The native `<progress>`**. A bar says how far it is; a line of words does not.
-- It is a text that a person opens, and nothing works
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. The line of now and the count would never be used.
-- Something is done, and there is no answer
-  
-  **Then: [Toast](../parts/toast.md)**. It says so one time and goes away.
-- It is a list of errors for the people who repair the machine
-  
-  **Then: Nothing here**. A step is one short line for the person who asked.
-
-**Other parts send you here when**
-
-- It is what a machine did for an answer, and it says what it does now (Rather than [Disclosure](disclosure.md): the line of now stands where the fold comes after it, and nothing moves)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A map of the river
 
@@ -75,6 +50,123 @@ part.addEventListener('partchange', e => { if (e.detail.phase === 'stop') { clea
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Work steps from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py work-steps --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`disclosure.js`](../try/lib/disclosure.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/make.js`](../try/lib/instruments/make.js)
+- [`instruments/work-steps.js`](../try/lib/instruments/work-steps.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/work-steps.css`](../try/lib/instruments/work-steps.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- An answer takes more than two seconds, and is made of steps that a person understands (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 1: what is done now)
+- A person may want to see how an answer was made, and what did not work (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 2: how it was made)
+- A screen reader must not hear each step (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i11/cases.md), work steps 3: the whole talk again at each step)
+
+### Not when
+
+- It is known how long it takes, or how many there are
+  
+  **Then: [Progress](../parts/progress.md)**. A bar says how far it is; a line of words does not.
+- It is a text that a person opens, and nothing works
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. The line of now and the count would never be used.
+- Something is done, and there is no answer
+  
+  **Then: [Toast](../parts/toast.md)**. It says so one time and goes away.
+- It is a list of errors for the people who repair the machine
+  
+  **Then: Nothing here**. A step is one short line for the person who asked.
+
+**Other components send you here when**
+
+- A machine works in steps and one waits for it (Rather than [Form steps](form-steps.md): it says what is being done now, and nobody goes back in it)
+- It is what a machine did for an answer, and it says what it does now (Rather than [Disclosure](disclosure.md): the line of now stands where the fold comes after it, and nothing moves)
+- An answer is made in steps that have words (Rather than [Progress](progress.md): it tells which step it is, and not how many are left)
+- An answer is made in steps that have words (Rather than [Waiting](waiting.md): it tells the step of now, and keeps the list for later)
+
+## How to use it
+
+### Your app gives
+
+- The words of each step, when it begins: no more than the person may see on this screen
+- A word when a step failed, and the end of the work
+- The answer, under the line
+- What stops the work, when a person can stop it
+
+**The markup alone, with no script**
+
+work-steps.html:
+
+```html
+<div data-part="work-steps" data-el="work-steps" role="group" aria-label="Answer of the helper">
+<details data-part="disclosure" data-el="fold" hidden><summary data-el="head"></summary><ol data-el="steps"></ol></details>
+<p data-el="now" hidden></p>
+<button data-el="stop" type="button" hidden>Stop</button>
+<p data-el="told" role="status"></p>
+<div data-el="answer"></div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- A step begins with what is done: looks for, reads, compares
+- One line of up to 40 letters on a phone; a longer one is whole only in the list
+- Why a step failed is a fact: it is being repaired
+
+### Limits
+
+- One work at a time in one component
+- 2 to 20 steps are best; the list has no end
+- The steps are gone when the page is loaded again, until the app gives them again
+- The answer is read whole at the end: a long one takes long
+- A step that comes after the end of the work begins new work
+
 ### A copy of forty photos
 
 **Not so.** The number is known: a bar says it, and forty steps say nothing to read.
@@ -105,72 +197,9 @@ done(part);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-work-steps.html:
-
-```html
-<div data-part="work-steps" data-el="work-steps" role="group" aria-label="Answer of the helper">
-<details data-part="disclosure" data-el="fold" hidden><summary data-el="head"></summary><ol data-el="steps"></ol></details>
-<p data-el="now" hidden></p>
-<button data-el="stop" type="button" hidden>Stop</button>
-<p data-el="told" role="status"></p>
-<div data-el="answer"></div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py work-steps --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`disclosure.js`](../try/lib/disclosure.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/make.js`](../try/lib/instruments/make.js)
-- [`instruments/work-steps.js`](../try/lib/instruments/work-steps.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/work-steps.css`](../try/lib/instruments/work-steps.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The words of each step, when it begins: no more than the person may see on this screen
-- A word when a step failed, and the end of the work
-- The answer, under the line
-- What stops the work, when a person can stop it
-
-## Words
-
-- A step begins with what is done: looks for, reads, compares
-- One line of up to 40 letters on a phone; a longer one is whole only in the list
-- Why a step failed is a fact: it is being repaired
+[Disclosure](../parts/disclosure.md), [Toast](../parts/toast.md), [Cited answer](../parts/cited-answer.md)
 
 ## Keys and access
 
@@ -193,8 +222,8 @@ index.html:
 
 ### Elements
 
-- **work-steps**: any element with an `aria-label`; it is the part
-- **fold**: a details, the part disclosure, hidden at the start
+- **work-steps**: any element with an `aria-label`; it is the component
+- **fold**: a details, the component disclosure, hidden at the start
 - **head**: its summary; the library writes the count in it
 - **steps**: empty: the library writes the steps in it
 - **now**: the step of now, for the eye; hidden at the start
@@ -215,7 +244,7 @@ reading
 
 #### Layout
 
-`work-steps.css`, the same in each look: a line of 44 px, and the answer under it. The step of now and the fold stand in the same place
+`work-steps.css`, the same in each theme: a line of 44 px, and the answer under it. The step of now and the fold stand in the same place
 
 ### States
 
@@ -252,7 +281,7 @@ import { fill, start, step, failed, done, stopped } from './lib/instruments/work
 
 #### The library writes
 
-- `data-is` on the part
+- `data-is` on the component
 - hidden on fold, now and stop
 - all that is in head, steps, now and told
 - `aria-busy` on answer, and `aria-live="polite"` while it works and three seconds more
@@ -261,7 +290,7 @@ import { fill, start, step, failed, done, stopped } from './lib/instruments/work
 
 no: the calls are the state
 
-#### A look draws
+#### A theme draws
 
 - a mark that moves while it works, and stands with less motion
 - the line of now
@@ -272,20 +301,11 @@ no: the calls are the state
 - a focus mark with 3:1
 - words with 4.5:1
 
-## Limits
+### Status
 
-- One work at a time in one part
-- 2 to 20 steps are best; the list has no end
-- The steps are gone when the page is loaded again, until the app gives them again
-- The answer is read whole at the end: a long one takes long
-- A step that comes after the end of the work begins new work
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`68a2c9f`](https://github.com/apcanario/toolkit/commit/68a2c9f), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Disclosure](../parts/disclosure.md), [Toast](../parts/toast.md), [Cited answer](../parts/cited-answer.md)
 
 **In the changelog**
 
@@ -295,4 +315,6 @@ no: the calls are the state
 
 An app of the same person that is not public; docs/plans/i11/cases.md. New here: a screen reader hears a step in five seconds at most and then the answer, a step that failed has a word, a line of 44 px in which nothing moves
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -1,0 +1,10 @@
+<div data-cell="field">
+  <div class="tile belt gold">
+    <div data-part="field" data-el="field" class="grade">
+      <label data-el="label" for="day" class="eyebrow">Day</label>
+      <input data-el="input" id="day" type="text" inputmode="numeric" pattern="[1-9]|[12][0-9]|3[01]" required value="24" autocomplete="off" class="search number">
+      <p data-el="hint" class="small">1 to 31</p>
+      <p data-el="error" hidden class="small wrong">Write 1 to 31.</p>
+    </div>
+  </div>
+</div>

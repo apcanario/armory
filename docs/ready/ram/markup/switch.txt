@@ -1,0 +1,7 @@
+<div data-cell="switch">
+  <div class="tile flush">
+    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="tick">Haptics<i class="box"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="tick">Motion<i class="box"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="tick">Timer<i class="box"></i></button>
+  </div>
+</div>

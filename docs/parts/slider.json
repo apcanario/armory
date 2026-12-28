@@ -29,7 +29,8 @@
    "disabled": "input:disabled",
    "minimum": "--at: 0",
    "maximum": "--at: 1",
-   "held": "data-held on the part, only with data-ticks: a finger or a mouse is down on the range. It goes when any finger leaves the page, or the system takes the touch"
+   "held": "data-held on the part, only with data-ticks: a finger or a mouse is down on the range. It goes when any finger leaves the page, or the system takes the touch",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "order": {
    "input": "low at the left, high at the right"
@@ -93,7 +94,7 @@
     "seen": "esc engine/main.js: bind(), at 070c8f4"
    },
    {
-    "say": "the look shows that a finger is on the slider (ticks)",
+    "say": "the theme shows that a finger is on the slider (ticks)",
     "seen": "esc front/parts.css: .slider.held, at 070c8f4"
    }
   ],
@@ -135,8 +136,8 @@
    },
    {
     "say": "a person picks a least and a most on one line",
-    "instead": "none",
-    "why": "there is one thumb. Take two sliders with a name each, \"From\" and \"To\""
+    "instead": "range-slider",
+    "why": "there is one thumb here, and two sliders with a name each can cross"
    }
   ],
   "app_gives": [
@@ -184,22 +185,23 @@
    "a value that a key gives ticks as one that a finger gives. A tick is never the only sign: the words say the value"
   ],
   "limits": [
-   "one thumb: no range from this to that",
+   "one thumb: for a range from this to that take range-slider",
    "it lies flat. For one that stands up take dial:fader",
    "a finger that comes down on the track sets a value at once, also when it wanted to scroll the page",
    "data-text knows no plural and no number format: in such a language the app writes the output",
-   "the keys and the fill turn from right to left with the native range; the drawing of the looks is not tested so",
+   "the keys and the fill turn from right to left with the native range; the drawing of the themes is not tested so",
    "ticks: esc alone has them. With two of them under two fingers both lose the mark of the finger when one finger leaves",
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "range-slider",
    "dial",
    "choice",
    "meter",
    "pager"
   ],
   "status": {
-   "state": "stable",
+   "state": "done",
    "since": "034ebda",
    "reviewed": null
   }

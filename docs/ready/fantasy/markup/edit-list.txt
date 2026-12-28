@@ -1,0 +1,30 @@
+<div data-cell="edit-list">
+  <div class="block sheet-of x-g">
+    <div class="x ">
+      <div data-part="edit-list" data-el="edit-list" role="group" aria-label="Habits" class="x x-lines">
+        <div data-el="row" data-value="a" class="x-line">
+          <input data-el="name" type="text" aria-label="Habit 1" value="Stretch" class="well x-field">
+          <button type="button" data-el="up" aria-label="Move Stretch up" class="plate x-sq"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.500l6-6 6 6"></path></svg></button>
+          <button type="button" data-el="down" aria-label="Move Stretch down" class="plate x-sq x-down"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></button>
+          <button type="button" data-el="remove" aria-label="Remove Stretch" class="plate x-sq x-gone"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+        </div>
+        <div data-el="row" data-value="b" class="x-line">
+          <input data-el="name" type="text" aria-label="Habit 2" value="Write" class="well x-field">
+          <button type="button" data-el="up" aria-label="Move Write up" class="plate x-sq"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.500l6-6 6 6"></path></svg></button>
+          <button type="button" data-el="down" aria-label="Move Write down" class="plate x-sq x-down"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></button>
+          <button type="button" data-el="remove" aria-label="Remove Write" class="plate x-sq x-gone"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+        </div>
+        <div data-el="row" data-value="c" class="x-line">
+          <input data-el="name" type="text" aria-label="Habit 3" value="Long run" class="well x-field">
+          <button type="button" data-el="up" aria-label="Move Long run up" class="plate x-sq"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.500l6-6 6 6"></path></svg></button>
+          <button type="button" data-el="down" aria-label="Move Long run down" class="plate x-sq x-down"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></button>
+          <button type="button" data-el="remove" aria-label="Remove Long run" class="plate x-sq x-gone"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+        </div>
+        <div data-el="new" class="x-line x-new">
+          <input data-el="field" type="text" aria-label="Add a habit" class="well x-field">
+          <button type="button" data-el="add" class="inked x-add">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

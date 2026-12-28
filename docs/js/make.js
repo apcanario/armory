@@ -43,10 +43,10 @@ const $core = (() => {
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el. */
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
 function define(name, part) { PARTS.set(name, part); }
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
@@ -132,12 +132,12 @@ function mount(root = document) {
   roots.add(root);
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
-    // these do not bubble: they are heard on the way down
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    // these do not bubble, or must be heard before the app hears them (submit): on the way down
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
-  root.addEventListener('reset', ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
@@ -150,6 +150,7 @@ function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) PARTS.get(el.dataset.part)?.gone?.(el);
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -161,6 +162,500 @@ function mount(root = document) {
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
 return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+})();
+const $hang = (() => {
+// Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
+// The box is a native popover: the browser lays it over the page and over an open dialog, and closes it on a click outside. Here is what the browser does not do everywhere: the place, one Escape for one box, the focus back.
+//   hang(box, at) -> stop()      at: the button, or anything with getBoundingClientRect(), so a point of the mouse too. `of` on a point: the element that it lies on, and what cuts that one cuts the point
+const { all, isControlled, send, set } = $core;
+
+const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
+const hung = new WeakMap(); // box -> what ends its hold
+const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
+const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const given = new WeakSet(); // the boxes that hide() has closed: the focus is back already, and the browser tells of it later
+const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
+const open = []; // the boxes that are open, the last one on top: { box, close }
+
+/** The buttons of a box: they open it with the browser's own `popovertarget`. One that stands in the box closes it, and is none. */
+const openersOf = (box, root) => all(root, `[popovertarget="${CSS.escape(box.id)}"]`).filter(button => box.id && !box.contains(button));
+/** A kind of box: the name of its part, or a selector for a box that is an element of a part. */
+const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
+/** The box of this kind that a button opens, or null. */
+const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
+const isOpen = box => box.matches(OPEN);
+
+const PAIR = '[data-part="split-button"]';
+/** What the box hangs on: the button; for the menu of a split button both of its buttons, for they are one thing. Another box at the arrow, as a tooltip, is of the arrow alone. */
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
+const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
+/** Is a piece of it in view? What scrolls round it cuts it, and so does the window. Over the page (a dialog, a popover) only the window does. */
+function inView(at) {
+  let { left, top, right, bottom } = at.getBoundingClientRect();
+  const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
+  const { clientWidth, clientHeight } = document.documentElement;
+  cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
+    const s = getComputedStyle(el);
+    // an element that is placed by one farther up is not cut by what stands between them
+    if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
+    out = s.position === 'absolute';
+    if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
+    on = s.position !== 'fixed'; // what is over the page is fixed too
+  }
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
+}
+
+const own = new WeakMap(); // box -> its own size, with no limit but the window
+/** Its own size. To measure it the limit goes for a moment, and what scrolls in the box would jump to its top: what comes back puts it there again, when the limit is there. */
+function measure(box, put) {
+  const scrolled = [box, ...all(box, '*')].filter(el => el.scrollTop || el.scrollLeft).map(el => [el, el.scrollTop, el.scrollLeft]);
+  // a value and not none at all: a box in a box would take the limit of the one round it
+  put('--hang-high', 'none');
+  own.set(box, [box.offsetWidth, box.offsetHeight]);
+  return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
+}
+/** data-from="end" on the box: under or over, it ends where its button ends, and does not begin where that begins. For a button at the end of a line.
+    Writes left, top, the height and the width that the box can have, and data-hangs: the side that it took. */
+function place(box, at, anew = true) {
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
+  const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
+  put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
+  put('--hang-at', `${r.width}px`); // for a box that is as wide as what it hangs on
+  const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
+  const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
+  // no room at the side: under or over. No room there either: where there is more of it, and the box scrolls
+  const [first, other] = box.dataset.side === 'over' ? ['over', 'under'] : ['under', 'over'], side = beside ?? (fits[first] >= h || fits[first] >= fits[other] ? first : other);
+  const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
+  const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
+  put('--hang-high', `${Math.floor(most)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (at.nodeType === 1 && box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
+  put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
+  restore?.();
+  set(box, 'data-hangs', side);
+}
+
+/** The button that opened a box, or what it was opened at. */
+const usedBy = box => pressed.get(box) ?? used.get(box);
+const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
+/** The button that the app drew in the place of one that is gone: with the same id or the same value. */
+function drawn(old, all) {
+  const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
+  return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
+}
+/** What the buttons of a box say: is it open? With one box for many buttons only the one that opened it says so. */
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = pressed.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
+/** Hold an open box at its button, or at a point: it goes along when something scrolls, moves or gets another size, and closes when nobody sees the button any more. close: how it closes. */
+function hang(box, at, close = () => hide(box)) {
+  hung.get(box)?.();
+  const off = new AbortController();
+  const isEl = at.nodeType === 1, home = (isEl ? at : box).getRootNode();
+  let asked = 0, looked = 0, last = '';
+  const stop = () => { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); cancelAnimationFrame(looked); hung.delete(box); leave(box); };
+  // anew: false when only the button moved
+  const again = (anew = true) => {
+    // the app took it out of the page, and the browser said nothing
+    if (!box.isConnected) { tell(box, home, false); return stop(); }
+    if (!isOpen(box)) return stop();
+    // the app drew the button again: the box is of the new one. When that one is not there, the box is of nothing
+    const old = pressed.get(box);
+    if (old && !old.isConnected) {
+      const all = openersOf(box, home), now = alone.has(box) && all.length === 1 ? all[0] : drawn(old, all), held = used.get(box);
+      if (!now) return close();
+      pressed.set(box, now);
+      if (!held || held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (isEl && !at.isConnected) at = now;
+      tell(box, home, true);
+    }
+    if (inView(at)) place(box, at, anew); else close();
+  };
+  // what moves the button is a scroll in any box or root, or the page, which stays in use. The browser tells of the first only and not across a shadow root, so each frame reads one rectangle, while the box is open
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, pressed.get(box)?.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  // the frame after it: a new size inside this answer would be a second one, and the browser says so as an error
+  const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
+  hung.set(box, stop);
+  enter(box, close);
+  addEventListener('resize', () => again(), { signal: off.signal });
+  // however it closes, the hold ends with it: when it opens again in the same frame it gets a new one, and Escape is for it
+  box.addEventListener('beforetoggle', e => { if (e.target === box && e.newState === 'closed') stop(); }, { signal: off.signal });
+  sizes.observe(box);
+  place(box, at);
+  look();
+  return stop;
+}
+const leave = box => { const i = open.findIndex(one => one.box === box); if (i >= 0) open.splice(i, 1); if (!open.length) document.removeEventListener('keydown', escape, true); };
+/** From now on Escape is for this box. */
+function enter(box, close) { leave(box); open.push({ box, close }); document.addEventListener('keydown', escape, true); }
+// One Escape closes one box, the one on top, and nobody else hears it: a drawer or a dialog under it would close too
+function escape(e) {
+  while (open.length && !isOpen(open.at(-1).box)) leave(open.at(-1).box);
+  const top = open.at(-1);
+  if (e.key !== 'Escape' || e.isComposing || !top || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  top.close();
+}
+
+/** Open a box at a button, or at what is given. False: the app said no. */
+function show(box, at) {
+  if (at) used.set(box, at);
+  // opened anew: at one of its buttons, or at another thing. In an open one only the focus gets another way back
+  if (at && !isOpen(box)) { if (at.nodeType === 1 && openersOf(box, box.getRootNode()).includes(at)) pressed.set(box, at); else pressed.delete(box); }
+  // from which button: then the browser knows that a box which a button in another box opens is of that one, and leaves both open
+  if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
+  if (!isOpen(box)) return false;
+  if (!hung.has(box)) hold(box, box.getRootNode());
+  return true;
+}
+/** Close it; the focus goes back to its button when it was in the box, or nowhere. */
+function hide(box) {
+  if (!isOpen(box)) return;
+  box.hidePopover();
+  back(box);
+  given.add(box);
+}
+const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
+function hold(box, root) {
+  const all = openersOf(box, root);
+  // the app opened it in code: a button of an earlier time that is gone says nothing
+  if (pressed.get(box)?.isConnected === false) pressed.delete(box);
+  const at = openerOf(box, root);
+  if (!pressed.has(box) && all.includes(at)) pressed.set(box, at);
+  if (all.length === 1) alone.add(box); else alone.delete(box);
+  if (at) hang(box, at);
+}
+/** The focus goes back to the button, unless a person took it to another place. */
+function back(box) {
+  const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
+  if ((!at || at === document.body || box.contains(at)) && (root.nodeType !== 9 || !document.activeElement || document.activeElement === document.body || box.contains(document.activeElement))) opener?.focus?.({ preventScroll: true });
+}
+
+/** Is it in the box, or in another one that a button in it has opened? */
+const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
+/** The listeners of a part that is such a box, or that has one (then `name` is a selector). refuses(box): it may not open. more(box): what else the app hears with {open}. */
+const listens = (name, refuses = () => false, more = _ => ({})) => ({
+  // the button that a person used: the box hangs on that one
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
+  beforetoggle(e, root) {
+    const box = e.target, on = e.newState === 'open';
+    if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
+    if (on && refuses(box)) return e.preventDefault();
+    const go = send(box, { open: on, ...more(box) });
+    if (on && !go && !isControlled(box)) return e.preventDefault();
+    tell(box, root, on);
+    // the browser opens it after this: Escape is for it at once, and before the next picture it has its place
+    if (on) { given.delete(box); enter(box, () => hide(box)); }
+    if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
+    else { hung.get(box)?.(); leave(box); }
+  },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target) && !given.delete(e.target)) back(e.target); },
+  // the focus goes on to the page: the box would lie over the place that has it
+  focusout(e, root) {
+    const to = e.relatedTarget;
+    if (!to) return;
+    for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
+  },
+});
+return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
+})();
+const $tooltip = (() => {
+// Tooltip: a few words about a control, while the mouse or the focus is on it. The control names it with aria-describedby (more about it) or aria-labelledby (its name, for a button with a picture only), so the words are there with no script too.
+// It never has the focus, and stays while the mouse is on it. The rule: parts/tooltip.json. The pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/ and WCAG 1.4.13.
+const { define, give, isControlled, send } = $core;
+const { hang, isOpen } = $hang;
+
+const WAIT = 500, LEAVE = 200, WARM = 400; // ms: the mouse rests this long, has this long for the way to the words, and the next control answers at once so long after one was read
+let now = null, next, end, warm = -Infinity, pressed = null, hand = null; // now: { el, at, stop }. hand: the control that a pointer took last, until a key is pressed
+
+/** The tooltip of what the event is on, and its control. */
+function of(e, root) {
+  for (let at = e.target.closest?.('[aria-describedby], [aria-labelledby]'); at; at = at.parentElement?.closest('[aria-describedby], [aria-labelledby]'))
+    for (const id of `${at.getAttribute('aria-describedby') ?? ''} ${at.getAttribute('aria-labelledby') ?? ''}`.split(/\s+/).filter(Boolean)) { const el = root.getElementById(id); if (el?.dataset.part === 'tooltip') return { el, at }; }
+  return null;
+}
+const same = one => one && now?.at === one.at;
+/** The words at a control, now. */
+function show(el, at) {
+  clearTimeout(next); clearTimeout(end);
+  if (now?.el === el && now.at === at) return;
+  close();
+  if (!at.isConnected || !el.isConnected || !send(el, { open: true }) && !isControlled(el)) return;
+  el.showPopover();
+  now = { el, at };
+  now.stop = hang(el, at, close);
+}
+/** No words. */
+function close() {
+  clearTimeout(next); clearTimeout(end);
+  if (!now) return;
+  const { el, stop } = now;
+  now = null;
+  stop?.();
+  warm = performance.now();
+  if (!el.isConnected || !isOpen(el)) return;
+  send(el, { open: false });
+  el.hidePopover();
+}
+const inWords = (e, to = e.target) => !!now && to?.nodeType === 1 && now.el.contains(to);
+
+define('tooltip', {
+  sync(el) { give(el, 'role', 'tooltip'); },
+  on: {
+    // a finger has no hover: it gets no words, and what it needs stands on the page
+    pointerover(e, root) {
+      if (e.pointerType === 'touch') return;
+      const one = of(e, root);
+      if (inWords(e) || same(one)) return clearTimeout(end);
+      if (!one || one.at === pressed || !one.el.hasAttribute('popover')) return;
+      clearTimeout(next);
+      next = setTimeout(show, now || performance.now() - warm < WARM ? 0 : WAIT, one.el, one.at);
+    },
+    pointerout(e, root) {
+      const one = of(e, root), to = e.relatedTarget;
+      if (one && one.at.contains(to) || inWords(e, to)) return;
+      if (one) { clearTimeout(next); pressed = null; }
+      // the focus is on the control: the words are for the keyboard now
+      if ((same(one) || inWords(e)) && !(now.at === root.activeElement && now.at.matches(':focus-visible'))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
+    },
+    // not for a focus that a pointer gave: a text field counts as focus-visible then too. A task later: the focus can come back from a box that the browser is still closing, and then no other one may open
+    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at !== hand && one.at.matches(':focus-visible')) { clearTimeout(next); next = setTimeout(() => { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
+    focusout(e) { if (now?.at === e.target) close(); },
+    // the control does its work: the words are out of the way, until a person comes again
+    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); hand = one?.at ?? null; if (one) { pressed = one.at; if (same(one)) close(); } },
+    keydown() { hand = null; },
+    click(e, root) { const one = of(e, root); if (same(one)) close(); },
+  },
+});
+return { show, close };
+})();
+const $side_nav = (() => {
+// Side nav: the main menu at the side of an app. In full, folded to a rail of pictures, or over the page where the window is narrow: the same element in all three places, so each link stands in the page one time.
+// In the rail a group opens as a box beside its button (hang.js), and the words of a row are its tooltip (tooltip.js). Over the page the menu is a native popover: the browser lays it over the page and closes it with Escape or a click outside.
+// Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/ (buttons and links with the Tab key, and no role menu). The rule: parts/side-nav.json.
+const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
+const { hide, isOpen, listens, openersOf } = $hang;
+const { close } = $tooltip;
+
+const PART = 'side-nav', NAV = `[data-part="${PART}"]`, BODY = `${NAV} [data-el="body"]`, RAIL = 'data-rail', AWAY = 'data-away', NOW = '[aria-current]:not([aria-current="false"])';
+const kept = new WeakMap(); // the head of a group -> did it stand open before the menu became a rail?
+const heard = new WeakMap(); // root -> the media queries that it hears
+const shared = listens(BODY);
+const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
+const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
+const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
+const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
+/** What hang.js wrote on a box that is none any more. The rest of its style is of the app. */
+function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
+/** Where the menu goes to when it takes the focus: the current page, or its closed group, or the first row. */
+const startOf = el => [...all(el, NOW), ...all(el, '[data-el="link"], [data-el="head"]')].find(isSeen);
+
+/** At the side, or over the page and closed. The focus stays with the menu. */
+function stand(el, root) {
+  const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
+  if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
+  for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
+  if (!turns || !held && !openers.includes(at)) return;
+  const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
+  if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
+}
+/** In the rail the words of a row are a tooltip and its name; in full they are words. */
+function names(el, rail) {
+  for (const row of all(el, '[data-el="link"], [data-el="head"], [data-el="rail"]')) {
+    const words = named(row, 'words'), is = words?.dataset.part === 'tooltip';
+    if (!words || row.closest('[data-el="body"]') || is === rail) continue;
+    if (rail) { set(words, 'data-part', 'tooltip'); set(words, 'role', 'tooltip'); set(words, 'popover', 'manual'); give(words, 'data-side', 'beside'); set(row, 'aria-labelledby', idOf(words, el.getRootNode())); }
+    else { close(); drop(words, 'data-part', 'role', 'popover', 'data-side'); unhang(words); drop(row, 'aria-labelledby'); }
+  }
+}
+/** In the rail a group is a box that its head opens; in full it folds in its place, and is as it was before. */
+function boxes(el, rail) {
+  const at = el.getRootNode().activeElement;
+  for (const [head, body] of groups(el)) {
+    const is = body.hasAttribute('popover'), held = is !== rail && body.contains(at);
+    if (rail && !is) {
+      kept.set(head, head.getAttribute('aria-expanded') === 'true');
+      set(body, 'popover', ''); give(body, 'data-side', 'beside'); set(head, 'popovertarget', idOf(body, el.getRootNode()));
+    } else if (!rail && is) {
+      drop(body, 'popover', 'data-side'); unhang(body); drop(head, 'popovertarget');
+      set(head, 'aria-expanded', !!kept.get(head));
+    }
+    if (rail) set(head, 'aria-expanded', isOpen(body)); else give(head, 'aria-expanded', false);
+    // the links went away with the focus on one of them
+    if (held && !isSeen(at)) head.focus({ preventScroll: true });
+  }
+}
+/** A closed group that has the current page in it says so at its head. In the rail always, for the rail is all that stands there. */
+function tell(el) {
+  for (const [head, body] of groups(el)) {
+    if (body.querySelector(NOW) && (isRail(el) || head.getAttribute('aria-expanded') !== 'true')) set(head, 'aria-current', 'true');
+    else if (head.getAttribute('aria-current') === 'true') head.removeAttribute('aria-current');
+  }
+}
+function draw(el, root = el.getRootNode()) {
+  stand(el, root);
+  const rail = isRail(el), button = named(el, 'rail');
+  if (button) set(button, 'aria-expanded', !rail);
+  names(el, rail);
+  boxes(el, rail);
+  tell(el);
+}
+
+const seen = new WeakSet();
+let marks;
+/** An app that draws its pages itself says with aria-current alone that another one is the current one, and with data-rail that the menu is a rail. */
+function watch(el) {
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(NAV)))) if (one?.isConnected && !isControlled(one)) draw(one); });
+  if (!seen.has(el)) { seen.add(el); marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', RAIL] }); }
+}
+const navOf = e => e.target.matches?.(NAV) ? e.target : null;
+
+define(PART, {
+  sync(el, root) {
+    const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, NAV)) if (one.dataset.side === media && !isControlled(one)) draw(one, root); }); }
+    draw(el, root);
+    watch(el);
+  },
+  // a button of the menu that came after it
+  opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
+  on: {
+    ...shared,
+    click(e, root) {
+      shared.click(e, root);
+      const el = partOf(e, PART);
+      if (!el || e.button) return;
+      const head = e.target.closest('[data-el="head"]'), body = head && named(head.closest('[data-el="group"]'), 'body');
+      if (e.target.closest('[data-el="rail"]')) { const rail = !el.hasAttribute(RAIL); if (send(el, { rail })) el.toggleAttribute(RAIL, rail); }
+      else if (e.target.closest('[data-el="close"]')) hide(el);
+      // in the rail the browser opens the box of the group
+      else if (body && !body.hasAttribute('popover')) { const open = head.getAttribute('aria-expanded') !== 'true'; if (send(body, { open }) && !isControlled(el)) { set(head, 'aria-expanded', open); tell(el); } }
+      // a link goes to another place: what lies over the page is out of its way, also when the router of an app took the click
+      else if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const box = e.target.closest(`${BODY}[popover]`); if (box) hide(box); else if (el.hasAttribute('popover')) hide(el); }
+    },
+    // the box of the group lies where the words of its head would stand
+    partchange(e) { if (e.detail?.open && e.target.dataset.part === 'tooltip' && e.target.closest(`${NAV} [data-el="head"][aria-expanded="true"]`)) e.preventDefault(); },
+    beforetoggle(e, root) {
+      const el = navOf(e), open = e.newState === 'open';
+      if (!el) return shared.beforetoggle(e, root);
+      const go = send(el, { open });
+      if (open && !go && !isControlled(el)) return e.preventDefault();
+      if (!isControlled(el)) for (const button of openersOf(el, root)) set(button, 'aria-expanded', open);
+    },
+    toggle(e, root) {
+      const el = navOf(e);
+      if (!el) return shared.toggle(e, root);
+      const on = isOpen(el), at = root.activeElement;
+      if (e.newState === 'open' && on && !el.contains(at)) startOf(el)?.focus();
+      // the browser loses the focus in a shadow root, and with a click beside the menu. One that a person took to another place stays there
+      else if (e.newState === 'closed' && !on && (!at || at === document.body || el.contains(at)) && [null, document.body, root.host].includes(document.activeElement)) openersOf(el, root).find(isSeen)?.focus({ preventScroll: true });
+    },
+    // the focus goes on to the page: the menu would lie over the place that has it
+    focusout(e, root) {
+      shared.focusout(e, root);
+      const el = partOf(e, PART), to = e.relatedTarget;
+      if (to && el?.hasAttribute('popover') && isOpen(el) && !el.contains(to) && !openersOf(el, root).includes(to)) el.hidePopover();
+    },
+  },
+});
+return {  };
+})();
+const $top_bar = (() => {
+// Top bar: the head of an app, with its name, its pages, a search, some tools. What does not fit folds into its own button: the same element is a part of the row, or a box that its button opens, so each link stands in the page one time.
+// The library folds and unfolds, says at the button which page is the current one, and brings the focus to the content for the link that goes there. The box is of hang.js: its place, Escape, the focus back.
+// Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/ (banner) and G1 of WCAG 2.2. The rule: parts/top-bar.json.
+const { all, define, give, isControlled, named, partOf, set } = $core;
+const { hide, isOpen, listens } = $hang;
+
+const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
+const widths = new WeakMap(), shared = listens(FOLD);
+const NOW = '[aria-current]:not([aria-current="false"])';
+const buttonOf = (el, fold) => fold.id ? all(el, `[data-el="open"][popovertarget="${CSS.escape(fold.id)}"]`)[0] : undefined;
+/** What can fold, and its button. One with no button stays in the row. */
+const pairs = el => all(el, FOLD).flatMap(fold => { const button = buttonOf(el, fold); return button ? [[fold, button]] : []; });
+const put = (one, away) => { if (one.hasAttribute(AWAY) !== away) one.toggleAttribute(AWAY, away); };
+/** Folded: a box over the page. Else a part of the row, and its button is away. */
+function fold(box, button, on) {
+  if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
+  put(button, !on);
+}
+/** Does something in the row stand out of it? */
+function isOver(el) {
+  const s = getComputedStyle(el), r = el.getBoundingClientRect(), px = name => parseFloat(s[name]), left = r.left + px('borderLeftWidth') + px('paddingLeft'), right = r.right - px('borderRightWidth') - px('paddingRight');
+  return [...el.children].some(one => {
+    if (one.hasAttribute('popover') || !one.getClientRects().length || /absolute|fixed/.test(getComputedStyle(one).position)) return false;
+    const { left: a, right: b } = one.getBoundingClientRect();
+    return a < left - .5 || b > right + .5;
+  });
+}
+/** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
+function fit(el) {
+  if (isControlled(el) || !el.getClientRects().length) return;
+  const list = pairs(el), wide = el.clientWidth;
+  // with a box open and the same room nothing is asked: to ask is to close it. It is asked when the box is closed
+  if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
+  widths.set(el, wide);
+  el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
+  const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
+  for (const [box, button] of list) fold(box, button, false);
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  // the focus stays with the pages, or with the search
+  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
+}
+/** The button of the pages says which one is the current one: folded, nobody would see it. */
+function tell(el) {
+  for (const [box, button] of pairs(el)) {
+    set(button, 'aria-expanded', box.hasAttribute('popover') && isOpen(box));
+    const now = named(button, 'now'), current = now && box.querySelector(NOW);
+    if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
+  }
+}
+/** The focus to the content, and the page goes there: a link alone does neither in a shadow root, and moves no focus. */
+function skip(e) {
+  const link = partOf(e, PART) && e.target.closest('[data-el="skip"]'), id = link?.getAttribute('href')?.split('#')[1], goal = id && link.getRootNode().getElementById(decodeURIComponent(id));
+  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  give(goal, 'tabindex', -1);
+  goal.focus({ preventScroll: true });
+  goal.scrollIntoView({ block: 'start' });
+}
+
+const seen = new WeakSet(), waits = new Set();
+let sizes, marks, frame = 0;
+/** A new width of the bar, or of something in it: a face that comes in, the dense size. In the next frame, for a new size inside this answer would be a second one, and the browser says so as an error. */
+function watch(el) {
+  sizes ??= new ResizeObserver(records => {
+    for (const { target } of records) { if (target.isConnected) waits.add(target.closest(BAR)); else { sizes.unobserve(target); seen.delete(target); } }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
+  });
+  // an app that draws its pages itself says with aria-current alone that another one is the current one
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) tell(one); });
+  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
+}
+
+define(PART, {
+  sync(el) { tell(el); fit(el); watch(el); },
+  on: {
+    ...shared,
+    click(e, root) {
+      shared.click(e, root);
+      skip(e);
+      // a link goes to another place: the box is out of its way, also when the router of an app took the click
+      const box = e.target.closest?.(`${FOLD}[popover]`);
+      if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
+    },
+    toggle(e, root) {
+      shared.toggle(e, root);
+      const box = e.target, field = e.newState === 'open' && box.matches(FOLD) && isOpen(box) && !box.querySelector('a[href]') && box.querySelector('input:not([type="hidden"], :disabled)');
+      // a search that a person opens is there to type in
+      if (field) field.focus({ preventScroll: true });
+    },
+  },
+});
+return {  };
 })();
 const $button = (() => {
 // Button: native. The library adds one thing: a button with aria-pressed turns on and off.
@@ -200,21 +695,67 @@ return {  };
 const $choice = (() => {
 // Choice: native buttons, one of many (radios) or many (data-many: pressed buttons).
 // One of many has one tab stop, and an arrow key selects. With many, each item is a tab stop, and an arrow key only moves.
-const { all, arrows, chosen, define, give, partOf, pick, rove } = $core;
+// With a textarea in it (data-el="value") what is chosen goes out with a form: one value on each line, and one entry for each, as multiselect.js does it.
+const { all, arrows, chosen, define, give, isControlled, named, partOf, pick, rove, set, sync } = $core;
 
-const ITEMS = '[data-el="item"]';
+const PART = 'choice', ITEMS = '[data-el="item"]';
 const kind = el => { const many = el.hasAttribute('data-many'); return { items: ITEMS, state: many ? 'aria-pressed' : 'aria-checked', many, upDown: true }; };
+const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
+/** The textarea of a part, or null: with none the part sends nothing. */
+const carrierOf = el => { const one = named(el, 'value'); return one?.localName === 'textarea' ? one : null; };
+const linesOf = carrier => carrier.value.split('\n').filter(Boolean);
+const said = new WeakMap(); // the textarea -> the lines that it and the items last said
 
-define('choice', {
+/** The items and the value say the same. The one that changed is right: the value after a reset, or when the app wrote it; else the items. */
+function agree(el, items, { state, many }) {
+  const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
+  // the items can come later than the value
+  if (!carrier || !items.length) return;
+  give(carrier, 'autocomplete', 'off');
+  const had = said.get(carrier);
+  // the app wrote the state and no value: that is what a reset brings back too
+  if (had === undefined && !carrier.value) carrier.defaultValue = on();
+  else if (carrier.value !== had) {
+    const lines = linesOf(carrier), now = items.filter(item => lines.includes(valueOf(item)));
+    for (const item of items) set(item, state, many ? now.includes(item) : item === now[0]);
+  }
+  // a value with no item goes: nobody would see what is sent
+  if (carrier.value !== on()) carrier.value = on();
+  said.set(carrier, carrier.value);
+}
+/** The browser says no change of what a script writes: the form hears it here. */
+function heard(el, does) {
+  // what the app wrote and did not say comes first: the last act is that of the person
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
+  const carrier = carrierOf(el), had = carrier?.value;
+  does();
+  if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+define(PART, {
   sync(el) {
-    const { state, many } = kind(el), items = all(el, ITEMS);
+    const how = kind(el), { state, many } = how, items = all(el, ITEMS);
     give(el, 'role', many ? 'group' : 'radiogroup');
     for (const item of items) { if (!many) give(item, 'role', 'radio'); give(item, state, false); }
+    agree(el, items, how);
     if (!many) rove(items, chosen(items, state));
   },
   on: {
-    click(e, root) { const el = partOf(e, 'choice'), item = el && e.target.closest(ITEMS); if (item) pick(el, item, root, kind(el)); },
-    keydown(e, root) { const el = partOf(e, 'choice'); if (el) arrows(e, el, root, kind(el)); },
+    click(e, root) { const el = partOf(e, PART), item = el && e.target.closest(ITEMS); if (item) heard(el, () => pick(el, item, root, kind(el))); },
+    keydown(e, root) { const el = partOf(e, PART); if (el) heard(el, () => arrows(e, el, root, kind(el))); },
+    // in the place of the lines one entry for each value, and none for none, as native radios and checkboxes. This is of the browser and no state, so with data-controlled too
+    formdata(e, root) {
+      for (const el of all(root, `[data-part="${PART}"]`)) {
+        const carrier = carrierOf(el), name = carrier?.name;
+        if (!name || carrier.form !== e.target || carrier.disabled) continue;
+        const had = e.formData.getAll(name), at = had.findIndex(one => typeof one === 'string' && one.replaceAll('\r\n', '\n') === carrier.value);
+        if (at < 0) continue;
+        e.formData.delete(name);
+        for (const one of [...had.slice(0, at), ...linesOf(carrier), ...had.slice(at + 1)]) e.formData.append(name, one);
+      }
+    },
+    // one that stands outside its form (form="..."): core.js looks at what is in it
+    reset({ target }, root) { setTimeout(() => { for (const el of all(root, `[data-part="${PART}"]`)) if (carrierOf(el)?.form === target && !target.contains(el)) sync(el); }); },
   },
 });
 return {  };
@@ -223,7 +764,11 @@ const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
 const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
+/** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
+const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+
 // One input with a label, a hint and an error: field and select
+/** late: the person has left it, so an error may show. */
 const judge = (el, late) => {
   const input = el && named(el, 'input'), error = el && named(el, 'error');
   if (!input || !error) return;
@@ -250,10 +795,10 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { entry };
+return { outside, judge, entry };
 })();
 const $field = (() => {
 // Field: a native text input or textarea. What it does is in entry.js, for the select does the same: label, hint, error.
@@ -266,6 +811,7 @@ return {  };
 const $sheet = (() => {
 // Sheet: a native modal dialog. The library opens it, names it, keeps the focus inside and gives it back.
 // Escape and a tap on the scrim take one path: requestClose(), so `cancel` comes first and the app can refuse.
+// dialog.js and side-panel.js stand on it: modal() below has what the three do in one way.
 const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
@@ -277,55 +823,101 @@ const stopsIn = sheet => {
   const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && isSeen(x));
   return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
 };
-const onScrim = e => {
-  if (!e.target.matches?.(`[data-part="sheet"]${MODAL}`)) return false;
+const isModal = el => el.matches(MODAL);
+const onScrim = (e, name) => {
+  if (!e.target.matches?.(`[data-part="${name}"]${MODAL}`)) return false;
   const r = e.target.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
-const ask = sheet => { if (isControlled(sheet)) send(sheet, { open: false }); else if (sheet.requestClose) sheet.requestClose(); else sheet.close(); };
-let down = false;
+/** The dialog -> the opener that a person used. */
+const used = new WeakMap();
+/** That opener; when the app drew it again, the new one with its id. */
+const openerOf = (el, root) => { const was = used.get(el); return was && !was.isConnected ? was.id && root.getElementById(was.id) || null : was ?? null; };
+const openersOf = (el, root) => all(root, `[data-opens="${CSS.escape(el.id)}"]`);
 // iOS sends a click only to an element that listens for one, or to a control; the document does not count. The one on the root does the work.
 const listens = () => {};
+/** It opens for this one. The browser goes back to what has the focus now: that is the opener, also when your own code named it, and in Safari, where a press gives a button no focus. */
+function begin(el, opener) {
+  if (!opener) return;
+  used.set(el, opener);
+  const root = el.getRootNode(), at = openerOf(el, root);
+  if (root.activeElement !== at) at?.focus({ preventScroll: true });
+}
+/** The focus goes back: to the opener that a person used, or the button of the closed menu that it stands in, or another opener; when none can take it, into the dialog that is on top now, or into a panel that is open beside the page. What cannot be reached takes no focus, so the first one that has it is right. */
+function back(el, root) {
+  const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
+  const opener = openerOf(el, root), menu = opener?.closest('[popover]');
+  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
+  all(root, 'dialog[open]').filter(other => other !== el).some(other => takes(named(other, 'heading')) || takes(stopsIn(other)[0]));
+}
 
-define('sheet', {
-  sync(el, root) {
-    if (LIGHT) give(el, 'closedby', 'any');
-    const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
-    if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
-  },
-  opens(el) {
-    for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
-    for (const sheet of within(el, '[data-part="sheet"]')) sheet.addEventListener('click', listens);
-  },
-  on: {
-    pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e); },
-    click(e, root) {
-      // a press that began inside and ended on the scrim is not a tap on the scrim
-      if (down && onScrim(e)) return ask(e.target);
-      const opener = e.target.closest?.('[data-opens]'), sheet = opener && root.getElementById(opener.dataset.opens);
-      if (sheet && !sheet.open) { if (isControlled(sheet)) send(sheet, { open: true }); else sheet.showModal(); }
-      // a toast in the sheet has a close button of its own
-      const close = e.target.closest?.('[data-el="close"]'), own = close?.closest('[data-part="sheet"], [data-part="toast"]');
-      if (own?.matches('dialog')) { if (isControlled(own)) ask(own); else own.close(close.value); }
+/** The app may have drawn it again in its listener: then it is the new one with this id. */
+const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
+
+/** What a native dialog does as a part. open(el, opener): how it opens, and where the focus goes. close(el, value): how it closes. again(el, opener, e): it is open, and an opener is pressed. `tells`: each way in and out sends partchange, {open, item: the opener}, and the app can refuse, and a tap on the scrim closes with closedby="any" alone; without it only a part with data-controlled sends. */
+function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
+  const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
+  // drawn again in the listener, perhaps with its `open`: then the new one closes, and it knows the opener of the old one
+  const shut = (el, root, value) => {
+    const now = drawnAgain(el, root);
+    if (!now) return;
+    if (now !== el && used.has(el)) used.set(now, used.get(el));
+    close(now, value);
+    if (now !== el && [null, document.body].includes(root.activeElement)) back(now, root);
+  };
+  const leave = (el, value) => { const root = el.getRootNode(); if (may(el, { open: false })) shut(el, root, value); };
+  // where requestClose() is there, `cancel` asks
+  const ask = el => { if (el.requestClose && !isControlled(el)) el.requestClose(); else leave(el); };
+  let down = false;
+  return {
+    may, leave,
+    sync(el, root) {
+      if (LIGHT) give(el, 'closedby', 'any');
+      const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
+      if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
     },
-    // the app draws `open`: Escape asks it. A second Escape with no tap between is not refused by the browser: then `close` tells the app
-    cancel(e) { if (e.target.dataset?.part === 'sheet' && isControlled(e.target)) { e.preventDefault(); send(e.target, { open: false }); } },
-    keydown(e, root) {
-      const sheet = partOf(e, 'sheet');
-      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(MODAL)) return;
-      const stops = stopsIn(sheet), at = root.activeElement;
-      if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === sheet)) return;
-      e.preventDefault();
-      (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+    opens(el) {
+      for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
+      for (const one of within(el, `[data-part="${name}"]`)) one.addEventListener('click', listens);
     },
-    // the browser gives the focus back to the opener; when the app drew the opener again, that one is gone
-    close(e, root) {
-      const sheet = e.target, at = root.activeElement;
-      if (sheet.dataset?.part === 'sheet' && (!at || at === document.body || sheet.contains(at))) root.querySelector(`[data-opens="${CSS.escape(sheet.id)}"]`)?.focus();
+    on: {
+      pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e, name) && (!tells || e.target.getAttribute('closedby') === 'any'); },
+      click(e, root) {
+        // a press that began inside and ended on the scrim is not a tap on the scrim
+        if (down && onScrim(e, name)) return ask(e.target);
+        const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
+        if (el?.dataset.part === name) {
+          if (el.open) again?.(el, opener, e);
+          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
+        }
+        // a toast in the sheet has a close button of its own
+        const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');
+        if (own?.dataset.part === name) leave(own, button.value);
+      },
+      // the app draws `open`: Escape asks it. A second Escape with no tap between is not refused by the browser: then `close` tells the app
+      cancel(e, root) {
+        if (e.target.dataset?.part !== name) return;
+        if (!may(e.target, { open: false })) e.preventDefault(); else if (!e.target.isConnected) shut(e.target, root);
+      },
+      keydown(e, root) {
+        const el = partOf(e, name);
+        if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !el?.matches(MODAL) || e.target.closest('dialog') !== el) return;
+        const stops = stopsIn(el), at = root.activeElement;
+        if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === el)) return;
+        e.preventDefault();
+        (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+      },
+      // the browser gives the focus back to the opener; when the app drew the opener again, that one is gone
+      close(e, root) {
+        const el = e.target, at = root.activeElement;
+        if (el.dataset?.part === name && !el.open && (!at || at === document.body || el.contains(at))) back(el, root);
+      },
     },
-  },
-});
-return {  };
+  };
+}
+
+define('sheet', modal('sheet'));
+return { stopsIn, isModal, used, openerOf, openersOf, begin, back, drawnAgain, modal };
 })();
 const $slider = (() => {
 // Slider: a native range. The library writes --at (0 to 1), the app's words into the output, and aria-valuetext.
@@ -1068,12 +1660,12 @@ function said(kit, made) {
       if (other(light) && other(dark)) out.push(`So that one can read it, your colour is ${light.accent} by day and ${dark.accent} by night.`);
       else if (other(light)) out.push(`By day your colour is ${light.accent}, so that one can read it.`);
       else if (other(dark)) out.push(`By night your colour is ${dark.accent}, so that one can read it.`);
-    } else if (kit.look === 'minimal') out.push(`This look shows the main colour only under a hand: ${light.accent} by day, ${dark.accent} by night.`);
-    else out.push(`Your colour is as light as this look needs it: ${light.accent} by day, ${dark.accent} by night.`);
+    } else if (kit.look === 'minimal') out.push(`This theme shows the main colour only under a hand: ${light.accent} by day, ${dark.accent} by night.`);
+    else out.push(`Your colour is as light as this theme needs it: ${light.accent} by day, ${dark.accent} by night.`);
   }
   const only = FACES[kit.face].only;
   if (only) out.push(`${FACES[kit.face].word} is drawn for ${only} px, so its words are ${only} px.`);
-  if (made.four.held) out.push('This look has little contrast to give, so the ground takes less colour than you asked.');
+  if (made.four.held) out.push('This theme has little contrast to give, so the ground takes less colour than you asked.');
   return out;
 }
 return { FACES, LOOKS, FIELDS, start, STARTER, carries, whole, write, seedOf, read, newSeed, MIXES, fromSeed, tokens, said };
@@ -1350,18 +1942,18 @@ ${FOLLOW}
 </html>
 `;
 
-const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the look ${kit.look}`;
+const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
 const facesOf = (data, kit, look) => [...Object.keys(look.files).filter(f => f.endsWith('.txt') && kit.look !== 'starter').map(f => `look/${f}`), ...licenceOf(data, kit) ? [`look/fonts/${licenceOf(data, kit)[0]}`] : []];
 const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face]?.licence;
 const readme = (data, kit, look, parts) => `# My kit
 
-1. Open \`index.html\`: ${parts.length} parts, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
-2. A page of your own begins with \`own-page.html\`: one part, the style sheet, the modules, light and dark. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html
-3. One more part: copy its file from \`look/markup/\` whole, with the box \`data-cell\`, and import its module from \`lib/\`, or from \`lib/instruments/\`.
+1. Open \`index.html\`: ${parts.length} components, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
+2. A page of your own begins with \`own-page.html\`: one component, the style sheet, the modules, light and dark. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html
+3. One more component: copy its file from \`look/markup/\` whole, with the box \`data-cell\`, and import its module from \`lib/\`, or from \`lib/instruments/\`.
 4. The words are a demo. Change them, and keep each \`data-part\` and \`data-el\`: the script finds the elements by them.
 5. \`look/\` is yours: \`look.css\` begins with your values, and the effects are at its end.${kit.tilt ? ' `tilt.js` makes a card lean to the finger; without it all else is the same.' : ''}
 6. \`lib/\` is the library. Do not edit it. In a clone of https://github.com/${data.repo} this names each file that is not as it was: \`python3 ui/take.py --check <this folder>/lib\`
-7. A part makes no sound and stores nothing: your page listens to \`partchange\`.
+7. A component makes no sound and stores nothing: your page listens to \`partchange\`.
 8. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
 9. To change the kit, open "Make your kit" with this after the address: \`#${write(kit)}\`
 10. MIT licence, in \`lib/LICENSE\`. ${facesOf(data, kit, look).length ? `These have their own, and it stays with them: ${facesOf(data, kit, look).map(f => `\`${f}\``).join(', ')}.` : ''}${Object.values(look.forms).some(f => f.html.includes('data-credit')) ? ' Keep the attribute `data-credit` on a drawing: it names who made it.' : ''}
@@ -1407,7 +1999,7 @@ components:
 
 ## Overview
 
-${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the look ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
+${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the theme ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
 
 ## Colors
 
@@ -1416,11 +2008,11 @@ ${plain ? 'One drawing, that of the starter of the library, with the values abov
 - **on-surface** is \`text\`: the words.
 - **outline** is \`line\`: rules and edges.
 
-Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The look has more colours than these: they are in `look/look.css`, by their names.'}
+Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
 
 ## Typography
 
-${kit.face === 'own' ? `The typeface is that of ${nameOf(kit)}.` : `${FACES[kit.face].word}.${FACES[kit.face].single && FACES[kit.face].file ? ' There is one weight: a name is larger, and what is chosen has a plate or a line.' : ''}`} ${plain ? `Three sizes: ${made.light.small}, ${made.light.normal}, ${made.light.large}.` : 'The sizes are drawn in the parts.'}${kit.size === 100 ? '' : ` All of it is ${kit.size} % of the drawing.`}
+${kit.face === 'own' ? `The typeface is that of ${nameOf(kit)}.` : `${FACES[kit.face].word}.${FACES[kit.face].single && FACES[kit.face].file ? ' There is one weight: a name is larger, and what is chosen has a plate or a line.' : ''}`} ${plain ? `Three sizes: ${made.light.small}, ${made.light.normal}, ${made.light.large}.` : 'The sizes are drawn in the components.'}${kit.size === 100 ? '' : ` All of it is ${kit.size} % of the drawing.`}
 
 ## Layout
 
@@ -1581,7 +2173,7 @@ async function turnTo(next, done, from) {
   if (!data.looks[next.look]) {
     coming = next;
     $('k-start').setAttribute('aria-busy', 'true');
-    try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a look. It needs one from 2023 or newer.' : 'The look did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
+    try { await open(next.look); } catch { delete waits[next.look]; tell(packed[next.look].pack ? 'This browser cannot unpack a theme. It needs one from 2023 or newer.' : 'The theme did not come. Is the network there? Then choose it again.'); return; } finally { $('k-start').removeAttribute('aria-busy'); }
     if (turn !== asked) return;
     coming = null;
   }
@@ -1714,7 +2306,7 @@ for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'k-instru
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
   $('k-zip').disabled = !list.length;
-  $('k-sum').textContent = list.length ? `${list.length} parts${more ? `, and ${more} that they need` : ''}` : 'Choose a part.';
+  $('k-sum').textContent = list.length ? `${list.length} components${more ? `, and ${more} that they need` : ''}` : 'Choose a component.';
 }
 $('k-take').addEventListener('change', count);
 $('k-take').addEventListener('click', e => { const which = e.target.closest('.plain[value]')?.getAttribute('value'); if (which) { for (const b of boxes()) b.checked = which === 'all' || which === 'shown' && data.shown.includes(b.value); count(); } });
@@ -1740,11 +2332,16 @@ return {  };
 })();
 const $page = (() => {
 // The frame of the site: copy, the search, the list of needs, and the examples that run in pages of their own (try.js). With no script each of them is a link or a list.
-// The parts of the frame (tabs, disclosure, field, sheet, button) are the library's own.
+// The parts of the frame (side-nav, top-bar, tabs, disclosure, field, sheet, button) are the library's own.
 const { mount } = $core;
 
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
+
+// an old address names a place that stands on another page now, or under another name: the page has a link with that id, and the way goes on
+const onward = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && 'moved' in to.dataset) location.replace(to.href); };
+onward();
+addEventListener('hashchange', onward);
 
 const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.createElement(tag), more); el.append(...inside); return el; };
 
@@ -1763,7 +2360,7 @@ async function copy(text) {
 document.addEventListener('click', async e => {
   const button = e.target.closest('.copy');
   if (!button) return;
-  // the button under the part copies the first example, which is further down
+  // the button at the part copies its example with a whole page round it; the one under the looks, the example of the form that is on the screen
   const { of } = button.dataset, here = (of ? document.querySelector(`.example iframe[src$="/${of}"]`)?.closest('.example') : button.closest('figure'))?.querySelector('pre code');
   // the example of a form can stand on the page of another part
   const code = here?.textContent ?? await fetch(`${button.dataset.from}.json`).then(r => r.json()).then(part => part.examples.find(e => e.page.endsWith(`/${of}`)).code, () => '');
@@ -1778,9 +2375,6 @@ document.addEventListener('click', async e => {
 document.addEventListener('click', e => {
   const more = e.target.closest('.more');
   if (more) { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.dataset.word ??= more.textContent; more.textContent = open ? 'Show less' : more.dataset.word; }
-  // the list of sections closes when it was used, or left
-  const sections = document.querySelector('.here[open]');
-  if (sections && (e.target.closest('.here a') || !e.target.closest('.here'))) sections.open = false;
 });
 
 // ---- the live part: all looks at once, and one form of the part at a time on a phone
@@ -1789,7 +2383,7 @@ allLooks?.addEventListener('click', () => { const open = allLooks.getAttribute('
 if (themes) { const edges = () => { themes.toggleAttribute('data-before', themes.scrollLeft > 2); themes.toggleAttribute('data-after', themes.scrollLeft + themes.clientWidth < themes.scrollWidth - 2); }; themes.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(themes); }
 const forms = document.querySelector('.forms'), tiles = document.getElementById('played');
 if (forms) {
-  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.first');
+  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.form');
   // the button copies what is on the screen
   const follow = () => { const on = forms.querySelector('[aria-checked="true"]'); if (!first) return; first.hidden = !on?.dataset.of; if (on?.dataset.of) Object.assign(first.dataset, { of: on.dataset.of, from: on.dataset.from }); };
   new MutationObserver(follow).observe(forms, { subtree: true, attributeFilter: ['aria-checked'] });
@@ -1799,107 +2393,32 @@ if (forms) {
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
 }
 
-// ---- what a person says, against what a page says
-const EMPTY = new Set('a an and are as at be by can for from i in is it its me my need of on or person so something that the their then there they this to want what when which who will with you your'.split(' '));
-const wordsOf = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-// "slides" and "sliding" are "slide": the ends of a word count for nothing
-const root = word => word.length > 4 ? word.replace(/(?:ings?|ed|es|s|e)$/, '') : word;
-const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set(some.length ? some : all)]; };
-const setOf = text => { const all = [...new Set(wordsOf(text))]; return { all, roots: new Set(all.map(root)) }; };
-/** How well a text has a word: 1, or a little less when one only begins so. */
-const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 && words.all.some(w => w.startsWith(word)) ? 0.7 : 0;
-
-const find = document.getElementById('find'), query = document.getElementById('query'), results = document.getElementById('results'), count = document.getElementById('count');
-let pages;
-const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
-  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.group ?? ''), 3], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
-}))).catch(e => { pages = undefined; throw e; });
-function rank(list, text) {
-  const want = asked(text);
-  if (!want.length) return [];
-  // a word that few pages have says more
-  const worth = want.map(w => Math.log(1 + list.length / (1 + list.filter(p => p.sets.some(([set]) => has(set, w)) || p.said.some(([, set]) => has(set, w))).length)));
-  return list.map(page => {
-    const needs = page.said.map(([need, set]) => [need, want.reduce((sum, w, i) => sum + has(set, w) * worth[i], 0)]).sort((a, b) => b[1] - a[1]);
-    let hit = 0, score = 0;
-    want.forEach((w, i) => {
-      const all = [...page.sets.map(([set, weight]) => has(set, w) * weight), ...page.said.map(([, set]) => has(set, w) * 5)], best = Math.max(...all);
-      if (best) hit += 1;
-      // of two that are equal, the one that says the word in more places, and then the one with the shorter line (sort)
-      score += (best + new Set(all).size / 100) * worth[i];
-    });
-    // half of the words, or it is there by chance
-    if (hit * 2 < want.length) return { score: 0 };
-    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || a.need.length - b.need.length).slice(0, 6);
-}
-const rows = (list, text) => {
-  const want = asked(text).filter(w => w.length > 3), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
-  return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.group ? [make('small', { textContent: page.group })] : [], ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
-};
-async function answer() {
-  const text = query.value;
-  let list;
-  try { list = rank(await read(), text); } catch { count.textContent = 'The list did not load. Try it again.'; return; }
-  if (text !== query.value) return;
-  // with no word yet: all parts, each group under its name
-  if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
-  results.replaceChildren(...rows(list, text).flatMap((row, i) => { const { group } = list[i].page; if (text.trim()) return [row]; row.querySelector('small')?.remove(); return group === list[i - 1]?.page.group ? [row] : [make('li', { className: 'of', textContent: group }), row]; }));
-  count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
-  if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
-}
+// ---- the search. Its script comes when a person opens it the first time (find.js); the page "Choose a component" has it already
+const find = document.getElementById('find');
+let came = 'ready' in find.dataset;
 // the link goes to the list of needs when there is no script
-document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); answer(); if (query.value) query.select(); } });
-query.addEventListener('input', answer);
-query.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); results.querySelector('a')?.click(); } });
-results.addEventListener('click', e => { if (e.target.closest('a')) find.close(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[data-opens="find"]')) return;
+  e.preventDefault();
+  if (came || 'ready' in find.dataset) return;
+  came = true;
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
+});
 
-// ---- which section a person reads: in the foot of a phone, and in the list of parts
-const marks = [...document.querySelectorAll(':is(.here, .side) a[href^="#"]')];
+// ---- which section a person reads: in the menu, under the page
+const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
+// the page of a long list comes into view in the menu, and nothing else moves
+if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;
   const look = () => { wait = 0; const now = at.findLast(h => h.getBoundingClientRect().top < innerHeight / 3); for (const a of marks) a.toggleAttribute('data-now', !!now && a.hash === `#${now.id}`); };
   addEventListener('scroll', () => { wait ||= requestAnimationFrame(look); }, { passive: true });
-  const own = document.querySelector('.side [aria-current="page"]'), side = own?.closest('.side');
-  if (side) side.scrollTop = own.offsetTop - 120;
+  look();
 }
 
 // the files of the library are to be kept, and not to be read
 for (const a of document.querySelectorAll('.files a')) a.download = '';
-
-// ---- the list of needs gets shorter while a person types
-const need = document.getElementById('need');
-if (need) {
-  need.closest('[data-part]').hidden = false;
-  const found = document.getElementById('found'), hint = found.textContent, groups = [...document.querySelectorAll('.needs')].map(box => ({ box, own: setOf(box.querySelector('h3').textContent + ' ' + (box.querySelector(':scope > p')?.textContent ?? '')), items: [...box.querySelectorAll('li')].map(li => [li, setOf(li.textContent)]) }));
-  const heads = [...document.querySelectorAll('main > h2')], near = make('ul', { className: 'results' });
-  need.closest('[data-part]').after(near);
-  const filter = async () => {
-    const text = need.value, want = asked(text);
-    near.replaceChildren();
-    let shown = 0, lines = 0;
-    for (const { box, own, items } of groups) {
-      const whole = want.every(w => has(own, w));
-      let some = whole;
-      for (const [li, set] of items) { li.hidden = !whole && !want.every(w => has(set, w) || has(own, w)); some ||= !li.hidden; lines += !li.hidden; }
-      box.hidden = !some;
-      shown += some;
-    }
-    // no line has all the words: the parts that come near, as the search has them
-    if (!shown) {
-      const list = await read().then(all => rank(all, text), () => []);
-      if (text !== need.value) return;
-      near.replaceChildren(...rows(list, text));
-      for (const { box, items } of groups) { box.hidden = list.length > 0; for (const [li] of items) li.hidden = false; }
-      found.textContent = list.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
-    }
-    for (const head of heads) { let el = head.nextElementSibling, any = false; while (el && el.localName !== 'h2') { any ||= !el.hidden; el = el.nextElementSibling; } head.hidden = !any; }
-    if (shown) found.textContent = want.length ? `${lines} ${lines === 1 ? 'need' : 'needs'}, ${shown} ${shown === 1 ? 'answer' : 'answers'}` : hint;
-  };
-  need.addEventListener('input', filter);
-  filter();
-}
 
 // ---- the examples
 const frames = [...document.querySelectorAll('.live iframe')];
@@ -1916,10 +2435,6 @@ for (const frame of frames) {
   let loads = 0;
   frame.addEventListener('load', () => { if ((loads += 1) % 2 === 0) { left(frame, 'It left the page'); frame.src = src; } });
 }
-
-// ---- the row of instruments on the first page is a way in: a tap goes to the page of the part, and plays there
-const row = document.querySelector('#played[data-links]');
-if (row?.shadowRoot) for (const item of row.shadowRoot.children) if (item.firstElementChild) item.firstElementChild.inert = true;
 return {  };
 })();
 }

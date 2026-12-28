@@ -1,0 +1,12 @@
+<div data-cell="button">
+  <div class="tile">
+    <button type="button" data-part="button" data-el="button" class="block">Start<i class="to right"></i></button>
+    <div class="pair">
+      <button type="button" data-part="button" data-el="button" aria-pressed="true" class="plate">Repeat</button>
+      <button type="button" data-part="button" data-el="button" disabled class="plate">Later</button>
+    </div>
+    <div class="reel">
+      <button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="picture"><i class="inner"><i class="tri"></i><i class="bars"></i></i></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<div data-cell="ladder" data-played>
+  <div data-part="ladder" data-el="ladder" aria-label="Pottery course" class="lot lilac tk">
+    <div data-el="scroll">
+      <div data-el="here"></div>
+      <ol data-el="stages"></ol>
+    </div>
+  </div>
+</div>

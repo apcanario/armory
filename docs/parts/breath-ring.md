@@ -1,44 +1,14 @@
-[Feedback and status](../index.md#feedback-and-status)
+[Feedback and status](../components.md#feedback-and-status)
 
 # Breath ring
 
-Trial
+(Done)
 
 A ring that grows and shrinks with a breath, with the word of the phase in its middle.
 
-## Forms
+It works, each theme draws it, and no change is planned.
 
-- **halo**: A thin ring round another thing that is larger while a person breathes in and smaller while they breathe out, with no word.
-
-## Use it when
-
-- A person follows a pace with the eyes: in, hold, out (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()`)
-- The pace has an end, and the time left is said under the ring (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()` and `endSession()`)
-- The breath is a quiet sign beside the main thing, and nobody must follow it (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `breathe()`)
-
-## Not when
-
-- It shows how much of a task is done
-  
-  **Then: Nothing here**. A ring that goes back and forth says a rhythm, not an amount; the native progress element says an amount.
-- It shows a level of sound
-  
-  **Then: [Meter](../parts/meter.md)**. A meter holds a peak and is never said aloud.
-- A person sets a value by turning
-  
-  **Then: [Dial](../parts/dial.md)**. Nothing here is set: the ring is read.
-- The drawing of the breath is a picture on a canvas
-  
-  **Then: [Scenes](../parts/scenes.md)**. A scene takes the same number from the app, and draws what it likes.
-
-**Other parts send you here when**
-
-- A person follows a pace: in, hold, out (Rather than [Meter](meter.md): a meter shows how loud it is and is never said aloud; a ring shows where a breath is, with its word)
-- One number of a breath is all that is shown (Rather than [Scenes](scenes.md): a ring is one element and one custom property)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A ring with a word and the time left
 
@@ -75,6 +45,96 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Breath ring from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py breath-ring --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/breath-ring.js`](../try/lib/instruments/breath-ring.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/breath-ring.css`](../try/lib/instruments/breath-ring.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A person follows a pace with the eyes: in, hold, out (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()`)
+- The pace has an end, and the time left is said under the ring (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()` and `endSession()`)
+- The breath is a quiet sign beside the main thing, and nobody must follow it (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `breathe()`)
+
+### Not when
+
+- It shows how much of a task is done
+  
+  **Then: Nothing here**. A ring that goes back and forth says a rhythm, not an amount; the native progress element says an amount.
+- It shows a level of sound
+  
+  **Then: [Meter](../parts/meter.md)**. A meter holds a peak and is never said aloud.
+- A person sets a value by turning
+  
+  **Then: [Dial](../parts/dial.md)**. Nothing here is set: the ring is read.
+- The drawing of the breath is a picture on a canvas
+  
+  **Then: [Scenes](../parts/scenes.md)**. A scene takes the same number from the app, and draws what it likes.
+
+**Other components send you here when**
+
+- A person follows a pace: in, hold, out (Rather than [Meter](meter.md): a meter shows how loud it is and is never said aloud; a ring shows where a breath is, with its word)
+- One number of a breath is all that is shown (Rather than [Scenes](scenes.md): a ring is one element and one custom property)
+
+## How to use it
+
+### Forms
+
+- **halo**: A thin ring round another thing that is larger while a person breathes in and smaller while they breathe out, with no word.
+
+### Your app gives
+
+- The clock: where the breath is, from 0 to 1, and which phase
+- The words of the phases, in the form of a command: "in", "hold", "out"
+- The line under the ring
+- What a tap on the ring does, and its name
+- A vibration at a new phase, if it wants one
+
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
 ### A quiet ring round another thing
 
 **Good.** No word and no touch: it is beside the main thing.
@@ -101,6 +161,33 @@ breathe(); setInterval(breathe, 10000);
 mount(document);
 </script>
 ```
+
+**The markup alone, with no script**
+
+breath-ring.html:
+
+```html
+<div data-part="breath-ring" data-el="breath-ring">
+<button type="button" data-el="ring" aria-label="Stop"></button>
+<b data-el="word" aria-live="polite">in</b>
+<span data-el="text">Unwind · 4:32 left</span>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- One or two words for a phase
+- The line under the ring says what runs and how long it still runs
+- No health claim in a word
+
+### Limits
+
+- One app has it: esc
+- Not tested: a screen reader over ten minutes of words
+- The halo of esc moves in 4 s and 6 s whatever the pattern is: the times are in its theme, and the component gives no length of a phase yet
+- The box must be a size container: the layout reads its width and height
 
 ### A ring as a loading sign
 
@@ -132,69 +219,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-breath-ring.html:
-
-```html
-<div data-part="breath-ring" data-el="breath-ring">
-<button type="button" data-el="ring" aria-label="Stop"></button>
-<b data-el="word" aria-live="polite">in</b>
-<span data-el="text">Unwind · 4:32 left</span>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py breath-ring --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/breath-ring.js`](../try/lib/instruments/breath-ring.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/breath-ring.css`](../try/lib/instruments/breath-ring.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The clock: where the breath is, from 0 to 1, and which phase
-- The words of the phases, in the form of a command: "in", "hold", "out"
-- The line under the ring
-- What a tap on the ring does, and its name
-- A vibration at a new phase, if it wants one
-
-## Words
-
-- One or two words for a phase
-- The line under the ring says what runs and how long it still runs
-- No health claim in a word
+[Meter](../parts/meter.md), [Scenes](../parts/scenes.md), [Dial](../parts/dial.md)
 
 ## Keys and access
 
@@ -206,26 +233,26 @@ index.html:
 
 ### Elements
 
-- **breath-ring**: any element in a box that is a size container; it is the part. `data-form="halo"`: the small form, the part is the ring and has no element in it
-- **ring**: optional, for the small form has none: there the part itself is the ring. Else each breath ring has it. A button with a name, when a tap on it does something: the click is native and the app's
+- **breath-ring**: any element in a box that is a size container; it is the component. `data-form="halo"`: the small form, the component is the ring and has no element in it
+- **ring**: optional, for the small form has none: there the component itself is the ring. Else each breath ring has it. A button with a name, when a tap on it does something: the click is native and the app's
 - **word**: optional: the word of the phase. It is a live region
 - **text**: optional: a line of the app, as its name and the time left
 
 #### It is also
 
-halo: the same part with `data-form="halo"`. `halo.html` is its bare markup
+halo: the same component with `data-form="halo"`. `halo.html` is its bare markup
 
 #### Layout
 
-`breath-ring.css`, the same in each look: the ring in the middle, as wide as the smaller side of the box at `--at`: 1 and half of that at `--at`: 0, moved with a transform; the word in the middle, the line under it. The halo has its place and its size from the app
+`breath-ring.css`, the same in each theme: the ring in the middle, as wide as the smaller side of the box at `--at`: 1 and half of that at `--at`: 0, moved with a transform; the word in the middle, the line under it. The halo has its place and its size from the app
 
 ### States
 
 - **rest**: `--at`: 0 on the ring, no word
 - **runs**: `--at` on the ring, 0 to 1, in steps of 0.0002; the word of the phase
-- **halo: phase**: `data-phase="in"`, "out" or "hold" on the part; none at rest
+- **halo: phase**: `data-phase="in"`, "out" or "hold" on the component; none at rest
 - **focus**: `ring:focus-visible`
-- **pressed**: of the look, as a button
+- **pressed**: of the theme, as a button
 
 ### Events
 
@@ -262,7 +289,7 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 
 `data-controlled` changes nothing: the app gives each value already
 
-#### A look draws
+#### A theme draws
 
 - the ring: a line, a material, a light, with no place and no size of its own
 - the type of the word and of the line
@@ -270,19 +297,11 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 - the halo: how it looks in each phase, and how long the way there is (a transition)
 - all of it with less motion: the ring still grows and shrinks, for that is what it says; nothing else moves
 
-## Limits
+### Status
 
-- Esc alone has it
-- Not tested: a screen reader over ten minutes of words
-- The halo of esc moves in 4 s and 6 s whatever the pattern is: the times are in its look, and the part gives no length of a phase yet
-- The box must be a size container: the layout reads its width and height
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`014954e`](https://github.com/apcanario/toolkit/commit/014954e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Meter](../parts/meter.md), [Scenes](../parts/scenes.md), [Dial](../parts/dial.md)
 
 **In the changelog**
 
@@ -292,4 +311,8 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 
 https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `guide()` (the ring, the word, the time left, the vibration of a phase) and `breathe()` (the halo); `style.css`:93-109 and :46-48. The maths of the breath are `engine/breath.js` there, and stay in the app
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+- **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

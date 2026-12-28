@@ -1,39 +1,14 @@
-[Lists and data](../index.md#lists-and-data)
+[Lists and data](../components.md#lists-and-data)
 
 # Thread
 
-Trial
+(Done)
 
 A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- Things have dates over many years, and a person goes down them in order (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i7/cases.md), thread 1: many years in order, full ones and empty ones)
-- A year must open in its place, with the others still there (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i7/cases.md), thread 2: one year opens between the others)
-
-## Not when
-
-- All is in one month or one day
-  
-  **Then: [Row](../parts/row.md)**. One year is one disc: there is nothing to compare.
-- What is linked to what is the point
-  
-  **Then: [Sphere](../parts/sphere.md)**. The thread knows an order and no links.
-- A person looks for one thing by its name
-  
-  **Then: [Field](../parts/field.md)**. A closed year does not show what is in it.
-- How long a thing went on is the point
-  
-  **Then: Nothing here**. A thing has one date and no end. A chart with bars does it, and the library has none yet.
-
-**Other parts send you here when**
-
-- Dates are the point (Rather than [Sphere](sphere.md): a place on the ball says a group, and never a time)
-- The things have dates and no order that one climbs (Rather than [Ladder](ladder.md): a stage has no date, and nobody climbs a year)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### The diary of a garden
 
@@ -81,6 +56,117 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Thread from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py thread --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/thread.js`](../try/lib/instruments/thread.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/thread.css`](../try/lib/instruments/thread.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- Things have dates over many years, and a person goes down them in order (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i7/cases.md), thread 1: many years in order, full ones and empty ones)
+- A year must open in its place, with the others still there (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i7/cases.md), thread 2: one year opens between the others)
+
+### Not when
+
+- All is in one month or one day, and the hour matters
+  
+  **Then: [History](../parts/history.md)**. One year is one disc: there is nothing to compare. A history has the time of each event.
+- What is linked to what is the point
+  
+  **Then: [Sphere](../parts/sphere.md)**. The thread knows an order and no links.
+- A person looks for one thing by its name
+  
+  **Then: [Field](../parts/field.md)**. A closed year does not show what is in it.
+- How long a thing went on is the point
+  
+  **Then: Nothing here**. A thing has one date and no end. A chart with bars does it, and the library has none yet.
+
+**Other components send you here when**
+
+- The things go over many years, and the empty years matter (Rather than [History](history.md): there a year is a place on a line; here only the order counts)
+- Dates are the point (Rather than [Sphere](sphere.md): a place on the ball says a group, and never a time)
+- The things have dates and no order that one climbs (Rather than [Ladder](ladder.md): a stage has no date, and nobody climbs a year)
+
+## How to use it
+
+### Your app gives
+
+- The things as plain data, each with a date and a name
+- A weight for the most important thing of a year
+- ~ before a year that is a guess
+- `data-gaps`, when a silence must be seen
+- The words, when they are not English
+- A listener that shows the thing that was chosen
+
+**The markup alone, with no script**
+
+thread.html:
+
+```html
+<div data-part="thread" data-el="thread" aria-label="Garden diary" data-gaps>
+<div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
+<ol data-el="years"></ol>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The title has up to 14 letters on a phone, for it stands beside the button
+- The name of a thing has up to 34 letters: two lines beside its year
+- The button says the other order in two words: Oldest first
+
+### Limits
+
+- 5 to 100 years, 20 to 5,000 things
+- 1 to 150 things in a year are best: all of them come into the page when it opens
+- In a box with a height a swipe scrolls the years, and the page only from the first or the last year on. Where a person must get past it fast, give it no height: then the page scrolls and nothing holds a finger
+- No hours, no spans of time
+
 ### The plan of one day
 
 **Not so.** All things have one date: the line has one disc, and what matters is the hour, which the thread does not know.
@@ -119,69 +205,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-thread.html:
-
-```html
-<div data-part="thread" data-el="thread" aria-label="Garden diary" data-gaps>
-<div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
-<ol data-el="years"></ol>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py thread --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/thread.js`](../try/lib/instruments/thread.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/thread.css`](../try/lib/instruments/thread.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The things as plain data, each with a date and a name
-- A weight for the most important thing of a year
-- ~ before a year that is a guess
-- `data-gaps`, when a silence must be seen
-- The words, when they are not English
-- A listener that shows the thing that was chosen
-
-## Words
-
-- The title has up to 14 letters on a phone, for it stands beside the button
-- The name of a thing has up to 34 letters: two lines beside its year
-- The button says the other order in two words: Oldest first
+[Sphere](../parts/sphere.md), [Disclosure](../parts/disclosure.md), [Row](../parts/row.md), [History](../parts/history.md)
 
 ## Keys and access
 
@@ -211,7 +237,7 @@ index.html:
 
 ### Elements
 
-- **thread**: any element with an `aria-label`; it is the part. `data-gaps`: years with nothing between two others are shown, as high as they are long. `data-still`: less motion
+- **thread**: any element with an `aria-label`; it is the component. `data-gaps`: years with nothing between two others are shown, as high as they are long. `data-still`: less motion
 - **head**: optional: the line over the years
 - **title**: optional: the name
 - **turn**: optional: the button that turns the order round; pressed is: the oldest first
@@ -221,13 +247,13 @@ index.html:
 #### Data
 
 - **items**: [{ id, date, name, group, weight }]: date is "2019", "2019-05", "2019-05-12" or "~2019" (about). weight says which thing stands beside the year: the highest
-- **groups**: [{ id, name, role }]: role 1 to 6 is the number of a colour of the look (`--r1` to `--r6`), and of a sign (`--sign`)
+- **groups**: [{ id, name, role }]: role 1 to 6 is the number of a colour of the theme (`--r1` to `--r6`), and of a sign (`--sign`)
 - **order**: "back" (now, going back) or "start"
-- **words**: what the part says, when it is not English: lang, things, more, year, about, some, day, item, gap; things, more and gap have the plural of the language. The names of the months come from the browser. WORDS has the English ones
+- **words**: what the component says, when it is not English: lang, things, more, year, about, some, day, item, gap; things, more and gap have the plural of the language. The names of the months come from the browser. WORDS has the English ones
 
 #### Layout
 
-`thread.css`, the same in each look: the line 20 px from the left, a stem of half to all of a third of the width, the disc at its end, the words at the right. A year is 96 px high or more, a day 44 px. In a box with a height the years scroll in it; with none the page scrolls
+`thread.css`, the same in each theme: the line 20 px from the left, a stem of half to all of a third of the width, the disc at its end, the words at the right. A year is 96 px high or more, a day 44 px. In a box with a height the years scroll in it; with none the page scrolls
 
 ### States
 
@@ -237,7 +263,7 @@ index.html:
 - **chosen**: `aria-current="true"` on a day
 - **nothing**: `data-gap` on a row, with `--years`
 - **focus**: `:focus-visible` on a year or a day
-- **off**: `aria-disabled="true"` on the part
+- **off**: `aria-disabled="true"` on the component
 
 ### Events
 
@@ -266,17 +292,17 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 
 #### The library writes
 
-- `role="group"` on the part, `role="list"` on years
+- `role="group"` on the component, `role="list"` on years
 - all that is in years
 - `aria-pressed` on turn
-- `data-calm` on the part: less motion
+- `data-calm` on the component: less motion
 - `--thread-r` and `--thread-long` on a row, `--years` on a gap
 
 #### When your app draws the state (data-controlled)
 
 `data-controlled`: a tap and a key only send `partchange`; the app calls `open()`, `select()` and `order()`
 
-#### A look draws
+#### A theme draws
 
 - the line, and the line where there is nothing
 - the stem
@@ -286,19 +312,11 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 - a focus mark with 3:1
 - words with 4.5:1
 
-## Limits
+### Status
 
-- 5 to 100 years, 20 to 5,000 things
-- 1 to 150 things in a year are best: all of them come into the page when it opens
-- In a box with a height a swipe scrolls the years, and the page only from the first or the last year on. Where a person must get past it fast, give it no height: then the page scrolls and nothing holds a finger
-- No hours, no spans of time
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`cc1dbce`](https://github.com/apcanario/toolkit/commit/cc1dbce), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Sphere](../parts/sphere.md), [Disclosure](../parts/disclosure.md), [Row](../parts/row.md)
 
 **In the changelog**
 
@@ -308,4 +326,6 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 
 An app of the same person that is not public: the line, the stem and its length, the disc as large as the year is full, the small points that go round it, the opening of a year in its place, the days that come in one after the other, the order that turns round. New here: the arrows, the words for a date that is not exact, the years with nothing, the words of the app
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

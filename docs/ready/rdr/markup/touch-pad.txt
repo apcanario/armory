@@ -1,0 +1,14 @@
+<div data-cell="touch-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay" class="instrument">
+    <div data-el="surface" class="plot">
+      <span class="pitch"></span>
+      <canvas class="ink" aria-hidden="true"></canvas>
+      <i data-el="finger" class="ring-of"></i>
+      <span data-el="y-label" class="tiny">Edge</span>
+      <span data-el="x-label" class="tiny">Tone</span>
+      <span class="numbers"><output data-el="x-value">70</output><output data-el="y-value">20</output></span>
+      <input data-el="x" type="range" min="0" max="100" value="70">
+      <input data-el="y" type="range" min="0" max="100" value="20">
+    </div>
+  </div>
+</div>

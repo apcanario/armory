@@ -1,51 +1,14 @@
-[Music](../index.md#music)
+[Music](../components.md#music)
 
 # Touch pad
 
-Trial
+(Done)
 
 A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 
-## Forms
+It works, each theme draws it, and no change is planned.
 
-- **pad**: A free field for two amounts, such as the tone and the edge of a sound.
-- **harmony-pad**: The same field cut into lanes, one for each note: up is the note, right is how it sounds.
-
-## Use it when
-
-- Two amounts of one sound belong together, and the ear looks for the place where both are right (pad) (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `FilterXY()`, cutoff and resonance under one finger)
-- Some fingers play at the same time: the height is the note, the side is how bright it is (pad) (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): `aim()`, and up to four fingers in touches)
-- A finger slides over notes that fit the song, and the main ones of the chord are easier to hit (harmony-pad) (Seen in [groovebox src/ui/harmony.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/harmony.tsx): `HarmonyPad()`, with wide lanes for the root, the third and the fifth of the chord and thin ones for the other notes)
-
-## Not when
-
-- It is one amount, or two that are set one after the other
-  
-  **Then: [Dial](../parts/dial.md)**. On a pad nobody can hold one amount still while the other one moves.
-- Each place is one note with a name, and a hit is short
-  
-  **Then: [Handpan](../parts/handpan.md)**. There each note is a button that a screen reader finds by its name.
-- The two amounts are exact numbers, such as a width and a height
-  
-  **Then: [Field](../parts/field.md)**. A finger is about 40 px wide.
-- The lanes are commands or answers
-  
-  **Then: [Choice](../parts/choice.md)**. A lane hears a finger that slides through; a command wants one clear tap.
-- A person draws a line, or moves a picture
-  
-  **Then: Nothing here**. The pad knows where a finger is, and keeps no line.
-
-**Other parts send you here when**
-
-- One finger sets two amounts at the same time (Rather than [Dial](dial.md): two dials need two fingers)
-- One finger sets two amounts at the same time (Rather than [Slider](slider.md): two lines need two drags)
-- The height of the finger sets a value with no steps (Rather than [Bands](bands.md): a pad gives each place; the bands give nine notes)
-- A person draws or drags the lines (Rather than [Bloom](bloom.md): a tap here only picks; it moves nothing)
-- A person drags for two values at once (Rather than [Handpan](handpan.md): a field says where a hit landed; it holds no value that stays)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Five notes to slide over
 
@@ -57,7 +20,7 @@ touch-pad.lanes.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/touch-pad.css">
 <style>
-/* a look draws the lanes and the fingers. With no look these lines do */
+/* a theme draws the lanes and the fingers. With no theme these lines do */
 [data-el="surface"] { box-shadow: inset 0 0 0 1px; }
 [data-focus] [data-el="surface"] { outline: 3px solid; }
 [data-el="lane"][data-chosen] { text-decoration: underline; }
@@ -115,6 +78,106 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Touch pad from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py touch-pad --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/touch-pad.js`](../try/lib/instruments/touch-pad.js)
+- [`strokes.js`](../try/lib/strokes.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/touch-pad.css`](../try/lib/instruments/touch-pad.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- Two amounts of one sound belong together, and the ear looks for the place where both are right (pad) (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `FilterXY()`, cutoff and resonance under one finger)
+- Some fingers play at the same time: the height is the note, the side is how bright it is (pad) (Seen in [rdr main.js](https://github.com/apcanario/rdr/blob/db0bd61/main.js): `aim()`, and up to four fingers in touches)
+- A finger slides over notes that fit the song, and the main ones of the chord are easier to hit (harmony-pad) (Seen in [groovebox src/ui/harmony.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/harmony.tsx): `HarmonyPad()`, with wide lanes for the root, the third and the fifth of the chord and thin ones for the other notes)
+
+### Not when
+
+- It is one amount, or two that are set one after the other
+  
+  **Then: [Dial](../parts/dial.md)**. On a pad nobody can hold one amount still while the other one moves.
+- Each place is one note with a name, and a hit is short
+  
+  **Then: [Handpan](../parts/handpan.md)**. There each note is a button that a screen reader finds by its name.
+- The two amounts are exact numbers, such as a width and a height
+  
+  **Then: [Field](../parts/field.md)**. A finger is about 40 px wide.
+- The lanes are commands or answers
+  
+  **Then: [Choice](../parts/choice.md)**. A lane hears a finger that slides through; a command wants one clear tap.
+- A person draws a line, or moves a picture
+  
+  **Then: Nothing here**. The pad knows where a finger is, and keeps no line.
+
+**Other components send you here when**
+
+- One finger sets two amounts at the same time (Rather than [Dial](dial.md): two dials need two fingers)
+- One finger sets two amounts that have nothing to do with each other (Rather than [Range slider](range-slider.md): here the one is always the end of the other)
+- One finger sets two amounts at the same time (Rather than [Slider](slider.md): two lines need two drags)
+- The height of the finger sets a value with no steps (Rather than [Bands](bands.md): a pad gives each place; the bands give nine notes)
+- A person draws or drags the lines (Rather than [Bloom](bloom.md): a tap here only picks; it moves nothing)
+- A person drags for two values at once (Rather than [Handpan](handpan.md): a field says where a hit landed; it holds no value that stays)
+
+## How to use it
+
+### Forms
+
+- **pad**: A free field for two amounts, such as the tone and the edge of a sound.
+- **harmony-pad**: The same field cut into lanes, one for each note: up is the note, right is how it sounds.
+
+### Your app gives
+
+- The sound: the library makes none. In the listener of `partchange`: down starts it, move changes it, up ends it, for each finger by its number. Stop all of them when the pad leaves the page
+- Two native ranges, x and y, each with a name and its limits
+- One element finger for each finger that the pad takes: one more finger is not heard
+- `data-release`: stay (the value stays), home (it goes back), none (a sound that ends with the finger)
+- A place with a height: the surface fills it
+- For lanes: the notes from low to high with `data-value`, and new lanes when the chord changes. A finger that is held stays where it is
+
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
 ### A free pad beside the lanes
 
 **Good.** The upper pad keeps its values when the finger goes; the lower one ends its note. That is the whole of `data-release`.
@@ -125,7 +188,7 @@ touch-pad.two.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/touch-pad.css">
 <style>
-/* a look draws the lanes and the fingers. With no look these lines do */
+/* a theme draws the lanes and the fingers. With no theme these lines do */
 [data-el="surface"] { box-shadow: inset 0 0 0 1px; }
 [data-focus] [data-el="surface"] { outline: 3px solid; }
 [data-el="lane"][data-chosen] { text-decoration: underline; }
@@ -192,6 +255,38 @@ mount(document);
 </script>
 ```
 
+**The markup alone, with no script**
+
+touch-pad.html:
+
+```html
+<div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay">
+<div data-el="surface">
+<i data-el="finger"></i>
+<span data-el="x-label">Tone</span><output data-el="x-value">70</output>
+<span data-el="y-label">Edge</span><output data-el="y-value">20</output>
+<input data-el="x" type="range" min="0" max="100" value="70">
+<input data-el="y" type="range" min="0" max="100" value="20">
+</div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- Each axis has one word: "Tone", "Edge"
+- A lane has the name of its note, and what it is in the chord when that helps: "A · 5th"
+
+### Limits
+
+- Little use yet: two public apps have it, each with code of its own
+- A finger on the pad does not scroll the page: leave room beside it on a phone
+- On a phone the first touch is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up
+- No pressure of a pen or a finger
+- The themes are not tested from right to left
+- No person has played it with a screen reader
+
 ### A menu made of lanes
 
 **Not so.** A finger that slides goes through "Throw away": a lane is not a button.
@@ -202,7 +297,7 @@ touch-pad.bad-menu.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/touch-pad.css">
 <style>
-/* a look draws the lanes and the fingers. With no look these lines do */
+/* a theme draws the lanes and the fingers. With no theme these lines do */
 [data-el="surface"] { box-shadow: inset 0 0 0 1px; }
 [data-focus] [data-el="surface"] { outline: 3px solid; }
 [data-el="lane"][data-chosen] { text-decoration: underline; }
@@ -235,74 +330,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-touch-pad.html:
-
-```html
-<div data-part="touch-pad" data-el="touch-pad" aria-label="Filter" data-release="stay">
-<div data-el="surface">
-<i data-el="finger"></i>
-<span data-el="x-label">Tone</span><output data-el="x-value">70</output>
-<span data-el="y-label">Edge</span><output data-el="y-value">20</output>
-<input data-el="x" type="range" min="0" max="100" value="70">
-<input data-el="y" type="range" min="0" max="100" value="20">
-</div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py touch-pad --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/touch-pad.js`](../try/lib/instruments/touch-pad.js)
-- [`strokes.js`](../try/lib/strokes.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/touch-pad.css`](../try/lib/instruments/touch-pad.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The sound: the library makes none. In the listener of `partchange`: down starts it, move changes it, up ends it, for each finger by its number. Stop all of them when the pad leaves the page
-- Two native ranges, x and y, each with a name and its limits
-- One element finger for each finger that the pad takes: one more finger is not heard
-- `data-release`: stay (the value stays), home (it goes back), none (a sound that ends with the finger)
-- A place with a height: the surface fills it
-- For lanes: the notes from low to high with `data-value`, and new lanes when the chord changes. A finger that is held stays where it is
-
-## Words
-
-- Each axis has one word: "Tone", "Edge"
-- A lane has the name of its note, and what it is in the chord when that helps: "A · 5th"
+[Dial](../parts/dial.md), [Handpan](../parts/handpan.md)
 
 ## Keys and access
 
@@ -324,39 +354,39 @@ index.html:
 
 ### Elements
 
-- **touch-pad**: any element with an `aria-label`; it is the part
+- **touch-pad**: any element with an `aria-label`; it is the component
 - **surface**: where the fingers play. Its box is 0 to 1 of both axes: from the left, and from the foot
 - **x, y**: input type=range, one for each axis: its name, min, max, step and value. The attribute value is its home. `data-text`: its words, with {value} in them; the listener of the app can write it in the event
 - **finger**: one for each finger that the pad takes; none is one
 - **x-label, y-label**: optional: the names; a range with no `aria-label` takes its name from them
 - **x-value, y-value**: optional: output, the words of the values
-- **lane**: optional, low to high. `data-value`: what the app hears. `data-wide`: it fits the chord, and is as high as three others. `data-at`, on each lane: its place on y, in the units of the range; the look has it as `--at`, 0 to 1, and the lane goes halfway to the next
+- **lane**: optional, low to high. `data-value`: what the app hears. `data-wide`: it fits the chord, and is as high as three others. `data-at`, on each lane: its place on y, in the units of the range; the theme has it as `--at`, 0 to 1, and the lane goes halfway to the next
 - **name**: in a lane: what it is called. It stands over the marks of the fingers
 - **chord, now, next**: optional: words of the app
 
 #### It is also
 
-harmony-pad: the same part with lanes. `harmony-pad.html` is its bare markup; a look draws it in a file of its own
+harmony-pad: the same component with lanes. `harmony-pad.html` is its bare markup; a theme draws it in a file of its own
 
 #### Layout
 
-of the library, the same in each look: the surface 12 px from the edges of the part; over it a line of 40 px for the chord; the lanes from the foot up, over the whole surface. Right and up are more. The name of y is at the top left, the name of x at the foot left, both numbers at the foot right. A target never moves and never changes its size, and nothing goes away from under a finger. A look decides the material, the colour, the line, the letters, the light and how a finger shows
+of the library, the same in each theme: the surface 12 px from the edges of the component; over it a line of 40 px for the chord; the lanes from the foot up, over the whole surface. Right and up are more. The name of y is at the top left, the name of x at the foot left, both numbers at the foot right. A target never moves and never changes its size, and nothing goes away from under a finger. A theme decides the material, the colour, the line, the letters, the light and how a finger shows
 
 #### When a finger goes up
 
 - **stay**: `data-release`: the value stays where the finger left it (when there is no attribute, too)
 - **home**: the last finger is up: both values go home
-- **none**: as stay, and a look shows no value when no finger is down: a sound that ends with the finger
+- **none**: as stay, and a theme shows no value when no finger is down: a sound that ends with the finger
 - **why stay**: rdr ends the note with the finger, groovebox keeps the value. A pad for two values keeps them, as a range does, and one sees where they are; a pad that ends with the finger is a setting of the app. The harmony pad is a note: its markup has none
 
 ### States
 
 - **rest**: as it is
-- **down**: `data-down` on the part and on each finger that is down, with its `--x` and `--y`, 0 to 1
-- **hit**: `data-hit="hand"` on the part and on each lane with a finger in it, or "app" for a value that the app plays
-- **value**: `--x` and `--y` on the part, 0 to 1
-- **focus**: `data-focus="x"` or "y" on the part: the axis that has the keys. After a tap the range has the focus and there is no mark, until a key: a browser says `:focus-visible` there, for the script moved the focus. With lanes `data-chosen` on the lane that Enter would play
-- **off**: `aria-disabled="true"` on the part, or one of the ranges is disabled
+- **down**: `data-down` on the component and on each finger that is down, with its `--x` and `--y`, 0 to 1
+- **hit**: `data-hit="hand"` on the component and on each lane with a finger in it, or "app" for a value that the app plays
+- **value**: `--x` and `--y` on the component, 0 to 1
+- **focus**: `data-focus="x"` or "y" on the component: the axis that has the keys. After a tap the range has the focus and there is no mark, until a key: a browser says `:focus-visible` there, for the script moved the focus. With lanes `data-chosen` on the lane that Enter would play
+- **off**: `aria-disabled="true"` on the component, or one of the ranges is disabled
 
 ### Events
 
@@ -365,8 +395,8 @@ of the library, the same in each look: the surface 12 px from the edges of the p
 #### Calls
 
 - **place(part, x, y)**: a value of the app itself: drawn, and no event; while a hand is on the pad nothing happens. `place(part)`: the app is done
-- **wear(part, look)**: the drawing of a look: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back `off()`
-- **`fingersOf(part)`, `lanesOf(part)`, `isStill(part)`**: for a look
+- **wear(part, look)**: the drawing of a theme: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back `off()`
+- **`fingersOf(part)`, `lanesOf(part)`, `isStill(part)`**: for a theme
 
 ```js
 import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touch-pad.js';
@@ -383,16 +413,16 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 #### The library writes
 
 - `role="group"`, when the app has no other
-- `data-focus` on the part
+- `data-focus` on the component
 - tabindex, `aria-valuetext` and the value of the ranges, `aria-orientation` of y
 - `aria-live="off"` on the values
-- `--x` and `--y` on the part and on a finger
+- `--x` and `--y` on the component and on a finger
 
 #### When your app draws the state (data-controlled)
 
 `data-controlled`: the library shows nothing and writes no value; the app calls `place()` after it
 
-#### A look draws
+#### A theme draws
 
 - the ground of the surface and of each lane, with no box of its own for them
 - each finger that is down, seen round a thumb and quiet: with all fingers down and fast drags no line, no name and no number is covered, and no trail fills the pad
@@ -403,21 +433,11 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 - off
 - all of it with less motion: nothing goes from place to place by itself
 
-## Limits
+### Status
 
-- Little use yet: two public apps have it, each with code of its own. So it is a trial
-- A finger on the pad does not scroll the page: leave room beside it on a phone
-- On a phone the first touch is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up
-- No pressure of a pen or a finger
-- The looks are not tested from right to left
-- No person has played it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`7b3d78c`](https://github.com/apcanario/toolkit/commit/7b3d78c), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Dial](../parts/dial.md), [Handpan](../parts/handpan.md)
 
 **In the changelog**
 
@@ -427,4 +447,6 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 
 https://github.com/apcanario/rdr at 95e9adf, `index.html`:261-288, `screen.js`:75 (up to four fingers, the nearest note); https://github.com/apcanario/groovebox at 807c215, src/ui/components.tsx:259 (XYPad: one finger, the value stays), src/ui/harmony.tsx:53 and src/ui/harmonyPad.ts (lanes, a finger that is held when the chord changes, the end of a pad that goes away)
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

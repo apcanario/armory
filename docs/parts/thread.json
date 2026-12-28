@@ -105,9 +105,9 @@
   ],
   "not_when": [
    {
-    "say": "all is in one month or one day",
-    "instead": "row",
-    "why": "one year is one disc: there is nothing to compare"
+    "say": "all is in one month or one day, and the hour matters",
+    "instead": "history",
+    "why": "one year is one disc: there is nothing to compare. A history has the time of each event"
    },
    {
     "say": "what is linked to what is the point",
@@ -168,10 +168,11 @@
   "related": [
    "sphere",
    "disclosure",
-   "row"
+   "row",
+   "history"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "cc1dbce",
    "reviewed": null
   }

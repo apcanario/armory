@@ -65,7 +65,7 @@
    "none of its own": "the links, the button and the details are native"
   },
   "calls": {
-   "reveal(element)": "shows the step that an element is in, opens each details round it and scrolls to it: for an address with a part in it. It works outside a reader too"
+   "reveal(element)": "shows the step that an element is in, opens each details round it and scrolls to it: for an address with a place in it. It works outside a reader too"
   },
   "layout": "reader.css, one for all looks: as soon as the reader has data-count, only the step with data-on is shown, and the end at the end. Before the script runs it has none, and all of the text is there; on paper all is there and the bar is not; the bar stays at the head of the page (another place: `top` of a class); progress is as wide as --at; what a link goes to stops under the bar: --reader-bar, 72 px without it",
   "sets": [
@@ -115,14 +115,14 @@
     "why": "a list of the places is enough; steps would cut it for nothing"
    },
    {
-    "say": "the parts have no order",
+    "say": "the sections have no order",
     "instead": "tabs",
     "why": "a reader says next and previous"
    },
    {
     "say": "a person fills in a form in steps",
-    "instead": "none",
-    "why": "a form must hold a person back at a mistake, and the library has no part for that"
+    "instead": "form-steps",
+    "why": "a form must hold a person back at a mistake"
    },
    {
     "say": "it turns through pictures or records",
@@ -132,9 +132,9 @@
   ],
   "app_gives": [
    "the text cut into steps, with links to the next and the previous one",
-   "the list of the steps (the part contents)",
+   "the list of the steps (the component contents)",
    "where the place is kept: listen to partchange, and write data-at before mount()",
-   "for an address with a part in it: reveal() after the page is there",
+   "for an address with a place in it: reveal() after the page is there",
    "the words round the number: \"Section 3 of 9\"",
    "tabindex=\"-1\" on the headings of the steps, or the focus is lost with each step"
   ],
@@ -163,7 +163,7 @@
    "on paper all of it is there"
   ],
   "limits": [
-   "trial: one app has it",
+   "one app has it",
    "with no tabindex on the headings the focus is lost with the link that went away",
    "one reader on a page scrolls the page; two are not tested",
    "before the script runs all steps are shown"
@@ -175,7 +175,7 @@
    "continue"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "12b62dc",
    "reviewed": null
   }

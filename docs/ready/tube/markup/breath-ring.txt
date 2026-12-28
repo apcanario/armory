@@ -1,0 +1,11 @@
+<div data-cell="breath-ring" data-played>
+  <div class="tube x-g">
+    <div class="x-stage">
+      <div data-part="breath-ring" data-el="breath-ring" class="x-breath">
+        <button type="button" data-el="ring" aria-label="Stop" class="x-ring"></button>
+        <b data-el="word" aria-live="polite" class="x-word">in</b>
+        <span data-el="text" class="x-left">Unwind · 4:32 left</span>
+      </div>
+    </div>
+  </div>
+</div>

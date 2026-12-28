@@ -26,7 +26,8 @@
   },
   "states": {
    "rest": "",
-   "of keep and act": "hover, focus, pressed, disabled and busy as button"
+   "of keep and act": "hover, focus, pressed, disabled and busy as button",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "click": "native, on each of the two"
@@ -69,7 +70,7 @@
    {
     "say": "the person stands in the middle of other work, and must answer now",
     "instead": "sheet",
-    "why": "the page waits then; put this part into the sheet"
+    "why": "the page waits then; put this component into the sheet"
    }
   ],
   "app_gives": [
@@ -102,19 +103,20 @@
    "both are buttons, in the order: the way back, then the act"
   ],
   "limits": [
-   "no public app runs on this part yet: so it is a trial",
+   "no public app runs on this component yet",
    "it does not ask a second time, and does not hold a tap back",
    "in a row of a list write the button alone, with the name of the thing in it",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "small-question",
    "button",
    "sheet",
    "toast"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "ffec0da",
    "reviewed": null
   }

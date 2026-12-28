@@ -1,0 +1,19 @@
+<div data-cell="harmony-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="air">
+    <p data-el="chord" class="hp-chord"> <span data-el="now" class="hp-now">D</span><span data-el="next" class="hp-next">A</span></p>
+    <div data-el="surface" class="hp">
+      <span data-el="lane" data-value="62" data-wide class="hp-lane"><span data-el="name" class="hp-name">D · root</span></span>
+      <span data-el="lane" data-value="64" class="hp-lane"><span data-el="name" class="hp-name">E</span></span>
+      <span data-el="lane" data-value="66" data-wide class="hp-lane"><span data-el="name" class="hp-name">F# · 3rd</span></span>
+      <span data-el="lane" data-value="67" class="hp-lane"><span data-el="name" class="hp-name">G</span></span>
+      <span data-el="lane" data-value="69" data-wide class="hp-lane"><span data-el="name" class="hp-name">A · 5th</span></span>
+      <span data-el="lane" data-value="71" class="hp-lane"><span data-el="name" class="hp-name">B</span></span>
+      <span data-el="lane" data-value="73" class="hp-lane"><span data-el="name" class="hp-name">C#</span></span>
+      <span data-el="lane" data-value="74" data-wide class="hp-lane"><span data-el="name" class="hp-name">D · root</span></span>
+      <canvas class="ink" aria-hidden="true"></canvas>
+      <i data-el="finger" class="hp-bead"></i>
+      <input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
+      <input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
+    </div>
+  </div>
+</div>

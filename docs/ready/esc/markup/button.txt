@@ -1,0 +1,10 @@
+<div data-cell="button">
+  <div class="page pool-a">
+    <button type="button" data-part="button" data-el="button" class="raise pill wide light">Start</button>
+    <div class="chips two">
+      <button type="button" data-part="button" data-el="button" aria-pressed="true" class="raise chip">Repeat<i class="sweep"></i></button>
+      <button type="button" data-part="button" data-el="button" disabled class="raise chip">Later<i class="sweep"></i></button>
+    </div>
+    <button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="raise go"><i class="ring"></i><i class="tri"></i><i class="bars"></i></button>
+  </div>
+</div>

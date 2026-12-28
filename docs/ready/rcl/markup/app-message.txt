@@ -1,0 +1,45 @@
+<div data-cell="app-message">
+  <div class="tile">
+    <div data-part="app-message" data-el="app-message" id="for-all" class="d-overall">
+      <div data-el="message" data-kind="fault" data-when="offline" data-is="on" class="d-notice">
+        <i class="d-seal" aria-hidden="true"></i>
+        <div data-el="body">
+          <div data-el="words" class="d-news">
+            <p data-el="title" class="d-headline">No network</p>
+            <p data-el="text" class="d-detail">What you write is kept on this computer.</p>
+            <p data-el="again" hidden class="d-detail">Still no network. What you write is kept.</p>
+          </div>
+          <button type="button" data-el="action" class="d-retry">Try again</button>
+        </div>
+      </div>
+      <div data-el="message" data-kind="warning" hidden class="d-notice">
+        <i class="d-seal" aria-hidden="true"></i>
+        <div data-el="body">
+          <div data-el="words" class="d-news">
+            <p data-el="title" class="d-headline">Card payments do not work now</p>
+            <p data-el="text" class="d-detail">Take cash until it is repaired.</p>
+          </div>
+          <a data-el="action" href="#cash" class="d-retry">What to do</a>
+        </div>
+      </div>
+      <div data-el="message" data-kind="info" hidden class="d-notice">
+        <i class="d-seal" aria-hidden="true"></i>
+        <div data-el="body">
+          <div data-el="words" class="d-news">
+            <p data-el="title" class="d-headline">Closed on Friday from 20:00 to 21:00</p>
+            <p data-el="text" class="d-detail">We move to a new server.</p>
+          </div>
+        </div>
+        <button type="button" data-el="shut" aria-label="Close" class="d-out"></button>
+      </div>
+      <div data-el="message" data-kind="success" data-when="back" hidden class="d-notice">
+        <i class="d-seal" aria-hidden="true"></i>
+        <div data-el="body">
+          <div data-el="words" class="d-news">
+            <p data-el="title" class="d-headline">The network is back</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

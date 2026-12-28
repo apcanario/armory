@@ -1,39 +1,14 @@
-[Navigation](../index.md#navigation)
+[Navigation](../components.md#navigation)
 
 # Drawer
 
-Trial
+(Needs an update)
 
 The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
 
-## Use it when
+It works, and it has a known fault or a planned change: the first of its [limits](#limits) says it.
 
-- A site has more pages than a top bar can hold, in groups (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): .drawer, `openDrawer()` and `openGroup()`, a menu of 16 courses and 269 units)
-- The same list stands beside the text on a wide screen (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): `syncWide()`, the drawer is a sidebar from 1100 px)
-
-## Not when
-
-- A person must answer before they go on
-  
-  **Then: [Sheet](../parts/sheet.md)**. A sheet holds the focus and the page behind it is dead; a drawer is a way round.
-- Settings of the page open for a moment, on each screen
-  
-  **Then: [Sheet](../parts/sheet.md)**. There is nothing to stand at the side, and a sheet is what the other settings use.
-- There are four pages or less
-  
-  **Then: The native `<nav>`**. A row of links in the top bar is seen; a menu is not.
-- One block of a page opens and closes
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. A drawer is for the way through a site.
-
-**Other parts send you here when**
-
-- The links go to other pages (Rather than [Contents](contents.md): this part measures places of the page that is shown)
-- It is the way through a site with many pages (Rather than [Sheet](sheet.md): a person goes on from it and answers nothing; on a wide screen it is a list in the page)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A small manual
 
@@ -60,7 +35,7 @@ drawer.manual.html:
 </div>
 <div data-el="group">
 <button type="button" data-el="head" aria-expanded="false">Go on</button>
-<div data-el="body"><a href="#looks">Looks</a><a href="#keys">Keys</a></div>
+<div data-el="body"><a href="#looks">Themes</a><a href="#keys">Keys</a></div>
 </div>
 </aside>
 <main><h1 id="install">Install</h1><p>From 700 px the list stands beside the text. Under that it is a menu.</p></main>
@@ -73,6 +48,131 @@ import { mount } from './lib/core.js';
 mount(document);
 </script>
 ```
+
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Drawer from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py drawer --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`drawer.js`](../try/lib/drawer.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`drawer.css`](../try/lib/drawer.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A site has more pages than a top bar can hold, in groups (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): .drawer, `openDrawer()` and `openGroup()`, a menu of 16 courses and 269 units)
+- The same list stands beside the text on a wide screen (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): `syncWide()`, the drawer is a sidebar from 1100 px)
+
+### Not when
+
+- A person must answer before they go on
+  
+  **Then: [Sheet](../parts/sheet.md)**. A sheet holds the focus and the page behind it is dead; a drawer is a way round.
+- Settings of the page open for a moment, on each screen
+  
+  **Then: [Sheet](../parts/sheet.md)**. There is nothing to stand at the side, and a sheet is what the other settings use.
+- There are seven pages or less
+  
+  **Then: [Top bar](../parts/top-bar.md)**. A row of links in the top bar is seen; a menu is not.
+- It is the menu of an app, and each main page has a picture that people know
+  
+  **Then: [Side nav](../parts/side-nav.md)**. It can fold to a rail of pictures and leave its width to the page.
+- One block of a page opens and closes
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. A drawer is for the way through a site.
+
+**Other components send you here when**
+
+- The entries are the pages of the site (Rather than [Menu](menu.md): a page is a link: one opens it in a new window, and it says which one is open)
+- The entries are pages (Rather than [Toolbar](toolbar.md): a page is a link, and a tool is no way through a site)
+- The links go to other pages (Rather than [Contents](contents.md): this component measures places of the page that is shown)
+- It is a site or a course to read, with hundreds of pages (Rather than [Side nav](side-nav.md): nobody knows a picture for each of them, so a rail says nothing; a list of words does)
+- It is the way through a site with many pages (Rather than [Sheet](sheet.md): a person goes on from it and answers nothing; on a wide screen it is a list in the page)
+
+## How to use it
+
+### Your app gives
+
+- A name for it
+- The links, and `aria-current` on the one of the page that is shown: the drawer brings it into view when it opens
+- `shut()` before it shows another page without a load; a link with an address of its own closes it alone
+- Where the groups that a person opened are kept: write `aria-expanded` before `mount()`, and listen to `partchange`
+- At the width where it stands at the side: the place for it in the page, and no opener
+- For a page with no script: a second way, a page with all links, for nothing opens it then
+
+**The markup alone, with no script**
+
+drawer.html:
+
+```html
+<button type="button" data-part="button" data-el="opener" data-drawer="drawer" aria-expanded="false" aria-controls="drawer">Contents</button>
+<div data-el="scrim" data-scrim="drawer"></div>
+<aside id="drawer" data-part="drawer" data-el="drawer" data-accordion aria-labelledby="drawer-name" aria-hidden="true">
+<h2 data-el="heading" id="drawer-name">Contents</h2>
+<button type="button" data-el="close">Close</button>
+<div data-el="group">
+<button type="button" data-el="head" aria-expanded="true">The land</button>
+<div data-el="body"><a data-el="link" href="#rivers" aria-current="page">Rivers</a><a data-el="link" href="#hills">Hills</a></div>
+</div>
+<div data-el="group">
+<button type="button" data-el="head" aria-expanded="false">The city</button>
+<div data-el="body"><a data-el="link" href="#walls">Walls</a><a data-el="link" href="#roads">Roads</a></div>
+</div>
+</aside>
+```
+
+## Get the most out of it
+
+### Words
+
+- The name of a group is a noun, and says what is in it
+- The opener says what it opens: "Open contents", not "Menu button"
+
+### Limits
+
+- An open drawer that is taken out of the page leaves its scrim until the next tap, and with `data-behind` the page dead: call `shut()` first
+- One app has it
+- In a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still
+- `stop()` does not end the listener of the media query
+- An element of `data-behind` that the app draws anew while the drawer is open is inert after `sync(drawer)`
+- No person has tested it with a screen reader
 
 ### A form in a drawer
 
@@ -106,76 +206,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-drawer.html:
-
-```html
-<button type="button" data-part="button" data-el="opener" data-drawer="drawer" aria-expanded="false" aria-controls="drawer">Contents</button>
-<div data-el="scrim" data-scrim="drawer"></div>
-<aside id="drawer" data-part="drawer" data-el="drawer" data-accordion aria-labelledby="drawer-name" aria-hidden="true">
-<h2 data-el="heading" id="drawer-name">Contents</h2>
-<button type="button" data-el="close">Close</button>
-<div data-el="group">
-<button type="button" data-el="head" aria-expanded="true">The land</button>
-<div data-el="body"><a data-el="link" href="#rivers" aria-current="page">Rivers</a><a data-el="link" href="#hills">Hills</a></div>
-</div>
-<div data-el="group">
-<button type="button" data-el="head" aria-expanded="false">The city</button>
-<div data-el="body"><a data-el="link" href="#walls">Walls</a><a data-el="link" href="#roads">Roads</a></div>
-</div>
-</aside>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py drawer --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`drawer.js`](../try/lib/drawer.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`drawer.css`](../try/lib/drawer.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- A name for it
-- The links, and `aria-current` on the one of the page that is shown: the drawer brings it into view when it opens
-- `shut()` before it shows another page without a load; a link with an address of its own closes it alone
-- Where the groups that a person opened are kept: write `aria-expanded` before `mount()`, and listen to `partchange`
-- At the width where it stands at the side: the place for it in the page, and no opener
-- For a page with no script: a second way, a page with all links, for nothing opens it then
-
-## Words
-
-- The name of a group is a noun, and says what is in it
-- The opener says what it opens: "Open contents", not "Menu button"
+[Sheet](../parts/sheet.md), [Disclosure](../parts/disclosure.md), [Contents](../parts/contents.md), [Top bar](../parts/top-bar.md), [Side nav](../parts/side-nav.md)
 
 ## Keys and access
 
@@ -193,8 +226,8 @@ index.html:
 
 ### Elements
 
-- **drawer**: any element with an id, best an aside with a name; it is the part
-- **heading**: optional: its title, best the name of the part (`aria-labelledby`)
+- **drawer**: any element with an id, best an aside with a name; it is the component
+- **heading**: optional: its title, best the name of the component (`aria-labelledby`)
 - **close**: a button, 1 or more. It is away where the drawer stands at the side
 - **group**: optional: a block of the list that folds. No group in a group
 - **head**: optional: a button in the group, `aria-expanded="true"` when it begins unfolded
@@ -211,7 +244,7 @@ index.html:
 
 #### Layout
 
-`drawer.css`, one for all looks: over the page at the side where a line begins, 360 px wide at the most, out of sight and out of the way of the keyboard when it is closed; a list in the page where it stands at the side; a folded group shows its head alone; the page behind the open drawer does not scroll. In a shadow root the page writes that last rule itself
+`drawer.css`, one for all themes: over the page at the side where a line begins, 360 px wide at the most, out of sight and out of the way of the keyboard when it is closed; a list in the page where it stands at the side; a folded group shows its head alone; the page behind the open drawer does not scroll. In a shadow root the page writes that last rule itself
 
 ### States
 
@@ -258,7 +291,7 @@ import { shut, unfold } from './lib/drawer.js';
 
 the app writes `data-open`, `aria-hidden` and `aria-expanded`, and inert on the page behind it, and moves the focus; the library sends `partchange`
 
-#### A look draws
+#### A theme draws
 
 - the open drawer, with a ground that nothing shines through, and its scrim
 - the way in and out, if there is one: a transition of translate, and visibility after it on the way out
@@ -269,21 +302,11 @@ the app writes `data-open`, `aria-hidden` and `aria-expanded`, and inert on the 
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- Trial: one app has it
-- In a shadow root the keyboard closes it only while the focus is in that root, and the page itself keeps what is behind it still
-- `stop()` does not end the listener of the media query
-- An open drawer that is taken out of the page leaves its scrim until the next tap, and with `data-behind` the page dead: call `shut()` first
-- An element of `data-behind` that the app draws anew while the drawer is open is inert after `sync(drawer)`
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Needs an update)
 - **Since**: [`12b62dc`](https://github.com/apcanario/toolkit/commit/12b62dc), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Sheet](../parts/sheet.md), [Disclosure](../parts/disclosure.md), [Contents](../parts/contents.md)
 
 **In the changelog**
 
@@ -293,4 +316,6 @@ the app writes `data-open`, `aria-hidden` and `aria-expanded`, and inert on the 
 
 https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:42 to :73 (openDrawer, closeDrawer, syncWide, openGroup). Of the library: the layout, the sides from right to left
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

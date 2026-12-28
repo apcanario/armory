@@ -1,0 +1,16 @@
+<div data-cell="fader" data-played>
+  <div data-part="dial" data-el="dial" data-form="fader" data-text="{value}" class="page v">
+    <span data-el="label" class="v-name">Bass</span>
+    <output data-el="value" class="v-val">70</output>
+    <div data-el="surface" class="v-fader">
+      <i data-thumb></i>
+      <i class="v-run"></i>
+      <i class="v-thumb" data-thumb></i>
+      <input data-el="input" type="range" min="0" max="100" value="70">
+    </div>
+    <div data-part="meter" data-el="meter" aria-label="Level of bass" class="v-meter">
+      <i data-el="level" class="v-level"></i>
+      <i data-el="peak" class="v-peak"></i>
+    </div>
+  </div>
+</div>

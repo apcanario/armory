@@ -1,0 +1,23 @@
+<div data-cell="toolbar">
+  <div class="tile d-strip">
+    <div data-part="toolbar" data-el="toolbar" aria-label="Tools for the plan" class="d-bar">
+      <div data-part="menu" data-el="menu" id="rest" popover class="d-box d-menu">
+        <button type="button" data-el="item" value="new" class="d-item">New</button>
+        <button type="button" data-el="item" value="grid" aria-checked="true" class="d-item">Grid</button>
+        <hr data-el="line" class="d-line">
+        <button type="button" data-el="item" value="undo" class="d-item">Undo</button>
+        <button type="button" data-el="item" value="redo" aria-disabled="true" class="d-item">Redo</button>
+        <hr data-el="line" class="d-line">
+        <button type="button" data-el="item" value="print" class="d-item">Print</button>
+      </div>
+      <button type="button" data-part="button" data-el="tool" value="new" class="d-tool">New</button>
+      <button type="button" data-part="button" data-el="tool" value="grid" aria-pressed="true" class="d-tool">Grid</button>
+      <hr data-el="line" class="d-rule">
+      <button type="button" data-part="button" data-el="tool" value="undo" class="d-tool">Undo</button>
+      <button type="button" data-part="button" data-el="tool" value="redo" aria-disabled="true" class="d-tool">Redo</button>
+      <hr data-el="line" class="d-rule">
+      <button type="button" data-part="button" data-el="tool" value="print" class="d-tool">Print</button>
+      <button type="button" data-part="button" data-el="more" popovertarget="rest" data-away class="d-tool d-more">More</button>
+    </div>
+  </div>
+</div>

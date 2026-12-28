@@ -1,0 +1,19 @@
+<div data-cell="history">
+  <div class="tile d-seek">
+    <section data-part="history" data-el="history" aria-labelledby="history-title" class="d-past">
+
+
+
+
+
+
+
+<h3 data-el="title" id="history-title" class="d-tale">History of invoice 1042</h3><h4 data-el="day" class="d-date">Today, 28 December</h4><ol data-el="events" class="d-events">
+
+
+<li data-el="event" data-kind="work" class="d-event"><time data-el="when" datetime="2026-12-28T14:05" class="d-when">14:05</time><div data-el="what"><p data-el="line">The bank checks the payment</p></div></li><li data-el="event" class="d-event"><time data-el="when" datetime="2026-12-28T09:12" class="d-when">09:12</time><div data-el="what"><p data-el="line"> paid 240.00<b data-el="who" class="d-doer">Mill Bakery</b></p><p data-el="note" class="d-aside">By bank, with the number of the invoice</p></div></li></ol><h4 data-el="day" class="d-date">Monday, 21 December</h4><ol data-el="events" class="d-events">
+
+
+<li data-el="event" data-kind="fault" class="d-event"><time data-el="when" datetime="2026-12-21T08:30" class="d-when">08:30</time><div data-el="what"><p data-el="line">The reminder did not reach <b data-el="who" class="d-doer">Mill Bakery</b></p><p data-el="note" class="d-aside">The address of the office is wrong</p></div></li><li data-el="event" class="d-event"><time data-el="when" datetime="2026-12-21T08:29" class="d-when">08:29</time><div data-el="what"><p data-el="line"> sent a reminder<b data-el="who" class="d-doer">The office</b></p></div></li></ol><button type="button" data-part="button" data-el="more" class="btn d-earlier">Show earlier</button><p data-el="said" class="d-heard"><span data-el="start" hidden>The earlier ones are on their way</span><span data-el="failed" hidden class="d-lost">The earlier ones did not come. Try it again.</span></p></section>
+  </div>
+</div>

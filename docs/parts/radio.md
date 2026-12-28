@@ -1,39 +1,14 @@
-[Inputs and selection](../index.md#inputs-and-selection)
+[Inputs and selection](../components.md#inputs-and-selection)
 
 # Radio
 
-Trial
+(Done)
 
 One of a few answers, with all of them in sight and words beside each.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A person picks one of a few answers in a form, and each needs some words (A pattern of [WAI-ARIA: radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/))
-
-## Not when
-
-- The values are short, stand beside each other and act at once
-  
-  **Then: [Choice](../parts/choice.md)**. It is the same group with less place, and it acts now; radios are sent with a form.
-- There are more than about seven, or the list grows
-  
-  **Then: [Select](../parts/select.md)**. A long column of circles pushes the rest of the form away.
-- More than one can be on
-  
-  **Then: [Checkbox](../parts/checkbox.md)**. A radio that is on goes off only when another one goes on.
-- It is one thing that is on or off
-  
-  **Then: [Checkbox](../parts/checkbox.md)**. Two radios with yes and no are one box.
-
-**Other parts send you here when**
-
-- Only one of them can be on (Rather than [Checkbox](checkbox.md): two boxes that turn each other off do what nobody expects of a box)
-- A form sends the value to a server (Rather than [Choice](choice.md): the items are buttons, and a form does not send them)
-- Each answer needs some words before one can pick it (Rather than [Select](select.md): an option has one short line, and it is out of sight until one opens the list)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### When to say it
 
@@ -52,6 +27,103 @@ radio.remind.html:
 </fieldset>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Radio from armory to build: [what you want]
+```
+
+## Install
+
+This component has no script: it is markup, and a theme draws it. It needs one file, [lib.css](../try/lib/lib.css).
+
+Then put an example into an empty page beside `lib/`. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A person picks one of a few answers in a form, and each needs some words (A pattern of [WAI-ARIA: radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/))
+
+### Not when
+
+- The values are short, stand beside each other and act at once
+  
+  **Then: [Choice](../parts/choice.md)**. It is the same group with less place, and a tap acts now; radios have room for words, and `required`.
+- There are more than about seven, or the list grows
+  
+  **Then: [Select](../parts/select.md)**. A long column of circles pushes the rest of the form away.
+- More than one can be on
+  
+  **Then: [Checkbox](../parts/checkbox.md)**. A radio that is on goes off only when another one goes on.
+- It is one thing that is on or off
+  
+  **Then: [Checkbox](../parts/checkbox.md)**. Two radios with yes and no are one box.
+
+**Other components send you here when**
+
+- Only one of them can be on (Rather than [Checkbox](checkbox.md): two boxes that turn each other off do what nobody expects of a box)
+- A form must have an answer, and none is chosen at the start (Rather than [Choice](choice.md): radios have required, and the browser stops the form; a choice has no error of its own)
+- Each answer needs some words before one can pick it (Rather than [Select](select.md): an option has one short line, and it is out of sight until one opens the list)
+- The two values have names of their own (Rather than [Switch field](switch-field.md): "By post" and "by hand": nobody can say which of them is "on", and both go out with the form)
+- It is an answer in a form (Rather than [List to select](list-to-select.md): radios go out with the form and can be required; this value is for the page alone)
+
+## How to use it
+
+### Your app gives
+
+- A native input in a label, with its words: a tap on the words counts too
+- A fieldset with a legend that asks the question
+- One name for all inputs of the set, and a value on each
+- One that is on at the start, when there is a good answer; if not, required and none
+
+**The markup alone, with no script**
+
+radio.html:
+
+```html
+<fieldset data-part="radio" data-el="set">
+<legend data-el="label">Remind me</legend>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="0"><span data-el="words">When it starts</span></label>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="10" checked><span data-el="words">10 minutes before</span></label>
+<label data-el="item"><input data-el="box" type="radio" name="when" value="60"><span data-el="words">1 hour before</span></label>
+</fieldset>
+```
+
+## Get the most out of it
+
+### Words
+
+- The legend is the question: "Remind me"
+- The answers have one form, and the usual one comes first
+- No answer needs another one to be understood
+
+### Limits
+
+- No public app runs on this component yet
+- Nobody can go back to none of them
+- No error of its own: with required the browser shows one, in its own words
+- The themes are not tested from right to left
+- No person has tested it with a screen reader
+
 ### No name for the set
 
 **Not so.** Each input has a name of its own: all three can be on, and nobody can turn one off.
@@ -69,35 +141,9 @@ radio.bad-name.html:
 </fieldset>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-radio.html:
-
-```html
-<fieldset data-part="radio" data-el="set">
-<legend data-el="label">Remind me</legend>
-<label data-el="item"><input data-el="box" type="radio" name="when" value="0"><span data-el="words">When it starts</span></label>
-<label data-el="item"><input data-el="box" type="radio" name="when" value="10" checked><span data-el="words">10 minutes before</span></label>
-<label data-el="item"><input data-el="box" type="radio" name="when" value="60"><span data-el="words">1 hour before</span></label>
-</fieldset>
-```
-
-## Take it
-
-This part has no script: it is markup, and a look draws it. It needs one file, [lib.css](../try/lib/lib.css).
-
-## Your app gives
-
-- A native input in a label, with its words: a tap on the words counts too
-- A fieldset with a legend that asks the question
-- One name for all inputs of the set, and a value on each
-- One that is on at the start, when there is a good answer; if not, required and none
-
-## Words
-
-- The legend is the question: "Remind me"
-- The answers have one form, and the usual one comes first
-- No answer needs another one to be understood
+[Choice](../parts/choice.md), [Checkbox](../parts/checkbox.md), [Select](../parts/select.md)
 
 ## Keys and access
 
@@ -113,7 +159,7 @@ This part has no script: it is markup, and a look draws it. It needs one file, [
 
 ### Elements
 
-- **set**: a fieldset; it is the part
+- **set**: a fieldset; it is the component
 - **label**: the legend: the question
 - **item**: a label: it holds the box and its words, and all of it can be tapped
 - **box**: an input of the type radio; all of one set have one name
@@ -127,6 +173,7 @@ This part has no script: it is markup, and a look draws it. It needs one file, [
 - **focus**: `input:focus-visible`
 - **pressed**: `item:active`
 - **disabled**: `input:disabled`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -138,33 +185,28 @@ This part has no script: it is markup, and a look draws it. It needs one file, [
 
 - has code for it: the contract is this file
 
-#### A look draws
+#### A theme draws
 
 - chosen and not chosen, so that one sees which is which without colour
-- a mark that is not the one of the checkbox: it is round where the look has round things, or it is full where the checkbox has a check
+- a mark that is not the one of the checkbox: it is round where the theme has round things, or it is full where the checkbox has a check
 - a mark of 24 to 28 px, and an edge with 3:1
 - a focus mark with 3:1 against the ground
 - a height of 44 px or more for each item
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- No public app runs on this part yet: so it is a trial
-- Nobody can go back to none of them
-- No error of its own: with required the browser shows one, in its own words
-- The looks are not tested from right to left
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`ffec0da`](https://github.com/apcanario/toolkit/commit/ffec0da), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Choice](../parts/choice.md), [Checkbox](../parts/checkbox.md), [Select](../parts/select.md)
 
 **In the changelog**
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+- **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

@@ -1,0 +1,21 @@
+<div data-cell="choice">
+  <div class="tile blue">
+    <div data-part="choice" data-el="choice" aria-label="Level" class="tree">
+      <i class="root"></i>
+      <svg class="wires" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M60 0V20H20V40M60 0V40M60 0V20H100V40"></path>
+        <path class="on w1" pathLength="1" d="M60 0V20H20V40"></path>
+        <path class="on w2" pathLength="1" d="M60 0V40"></path>
+        <path class="on w3" pathLength="1" d="M60 0V20H100V40"></path>
+      </svg>
+      <button type="button" data-el="item" value="low" class="leaf a orange">Low</button>
+      <button type="button" data-el="item" value="mid" aria-checked="true" class="leaf b orange">Mid</button>
+      <button type="button" data-el="item" value="high" class="leaf c orange">High</button>
+    </div>
+    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="cells">
+      <button type="button" data-el="item" value="rain" aria-pressed="true" class="cell teal">Rain</button>
+      <button type="button" data-el="item" value="wind" class="cell teal">Wind</button>
+      <button type="button" data-el="item" value="sea" aria-pressed="true" class="cell teal">Sea</button>
+    </div>
+  </div>
+</div>

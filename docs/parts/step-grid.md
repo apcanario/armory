@@ -1,50 +1,14 @@
-[Music](../index.md#music)
+[Music](../components.md#music)
 
 # Step grid
 
-Trial
+(Done)
 
 Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A person makes a beat: on which steps of the bar a voice sounds (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `DrumBeat()`, eight cells for one voice, with a mark on the one that plays)
-- Some voices over the parts of a song: who plays when (Seen in [groovebox src/ui/tabs/DeskPads.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/DeskPads.tsx): `DeskGrid()`, a row for each instrument and a column for each section)
-
-## Not when
-
-- It is one group of things with no order in time
-  
-  **Then: [Choice](../parts/choice.md)**. A grid of one row says that the third one comes after the second.
-- It must sound when the hand comes, and nothing stays
-  
-  **Then: [Handpan](../parts/handpan.md)**. A step stays on, and it sounds when the clock comes there.
-- One wrong step does harm, as in a plan of medicines
-  
-  **Then: [Checkbox](../parts/checkbox.md)**. One stroke turns many steps, and nothing asks.
-- A step has more than on and off: soft, loud, long
-  
-  **Then: Nothing here**. A step knows two states.
-- An instrument is on or off as a whole, from the next bar on
-  
-  **Then: [Queued switch](../parts/queued-switch.md)**. One switch for it, and not eight steps.
-- A cell holds words or a number
-  
-  **Then: [Table](../parts/table.md)**. A step has place for one short sign.
-- Things turn at their own speeds, and one set of places counts for all of them
-  
-  **Then: [Radar](../parts/radar.md)**. In a grid all rows go at one speed.
-
-**Other parts send you here when**
-
-- The things come in the order of time, in rows of the same steps (Rather than [Choice](choice.md): there one stroke draws over many, and a mark shows what plays now)
-- An instrument sounds on some steps of the bar only (Rather than [Queued switch](queued-switch.md): a switch is for the whole instrument)
-- Things are on or off at a time, with nothing between (Rather than [Bloom](bloom.md): a line says that there is a way from one value to the next)
-- Each row has its own steps (Rather than [Radar](radar.md): a mark is for all rings; a grid has a step for each row)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A beat of three voices
 
@@ -56,7 +20,7 @@ step-grid.beat.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/step-grid.css">
 <style>
-/* a look draws the steps. With no look these lines do: on is full, and a line stands under the step that plays */
+/* a theme draws the steps. With no theme these lines do: on is full, and a line stands under the step that plays */
 [data-el="step"] { box-shadow: inset 0 0 0 1px #999; background: none; color: inherit; }
 [data-el="step"][aria-pressed="true"] { background: #555; color: #fff; }
 [data-el="step"][data-now] { box-shadow: inset 0 -8px #e07000; }
@@ -113,6 +77,133 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Step grid from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py step-grid button --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`button.js`](../try/lib/button.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/step-grid.js`](../try/lib/instruments/step-grid.js)
+- [`strokes.js`](../try/lib/strokes.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/step-grid.css`](../try/lib/instruments/step-grid.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A person makes a beat: on which steps of the bar a voice sounds (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `DrumBeat()`, eight cells for one voice, with a mark on the one that plays)
+- Some voices over the parts of a song: who plays when (Seen in [groovebox src/ui/tabs/DeskPads.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/DeskPads.tsx): `DeskGrid()`, a row for each instrument and a column for each section)
+
+### Not when
+
+- It is one group of things with no order in time
+  
+  **Then: [Choice](../parts/choice.md)**. A grid of one row says that the third one comes after the second.
+- It must sound when the hand comes, and nothing stays
+  
+  **Then: [Handpan](../parts/handpan.md)**. A step stays on, and it sounds when the clock comes there.
+- One wrong step does harm, as in a plan of medicines
+  
+  **Then: [Checkbox](../parts/checkbox.md)**. One stroke turns many steps, and nothing asks.
+- A step has more than on and off: soft, loud, long
+  
+  **Then: Nothing here**. A step knows two states.
+- An instrument is on or off as a whole, from the next bar on
+  
+  **Then: [Queued switch](../parts/queued-switch.md)**. One switch for it, and not eight steps.
+- A cell holds words or a number
+  
+  **Then: [Table](../parts/table.md)**. A step has place for one short sign.
+- Things turn at their own speeds, and one set of places counts for all of them
+  
+  **Then: [Radar](../parts/radar.md)**. In a grid all rows go at one speed.
+
+**Other components send you here when**
+
+- The things come in the order of time, in rows of the same steps (Rather than [Choice](choice.md): there one stroke draws over many, and a mark shows what plays now)
+- An instrument sounds on some steps of the bar only (Rather than [Queued switch](queued-switch.md): a switch is for the whole instrument)
+- Things are on or off at a time, with nothing between (Rather than [Bloom](bloom.md): a line says that there is a way from one value to the next)
+- Each row has its own steps (Rather than [Radar](radar.md): a mark is for all rings; a grid has a step for each row)
+
+## How to use it
+
+### Your app gives
+
+- The sound and the clock: the library has none. The clock calls now(part, step) at each step, and now(part, null) when it stands still
+- The rows, each with a name and the same number of buttons, and `aria-pressed="true"` on those that are on
+- `data-beat`: how many steps are one beat
+- `data-text`, the name of a step for a screen reader: "{row}, step {step}"
+- A place with a height: 44 px and more for each line, and on a phone eight steps take two lines for a row
+- An end: stop the clock when the component leaves the page
+- A sound at the tap itself, when the clock stands still: a person wants to hear what they turned on
+
+**The markup alone, with no script**
+
+step-grid.html:
+
+```html
+<div data-part="step-grid" data-el="step-grid" data-beat="2" data-text="{row}, step {step}" aria-label="Beat">
+<div data-el="row"><span data-el="name">Kick</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="false">2</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" data-now type="button" aria-pressed="true">3</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="false">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
+<div data-el="row"><span data-el="name">Snare</span><button data-el="step" type="button" aria-pressed="false">1</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">2</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" data-now type="button" aria-pressed="false">3</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">4</button><button data-el="step" type="button" aria-pressed="false"></button></div>
+<div data-el="row"><span data-el="name">Hats</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">2</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" data-now type="button" aria-pressed="true">3</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The name of a row is one short word: there are 56 px for it
+- A step shows the number of its beat, one letter of its day, or nothing
+
+### Limits
+
+- Little use yet: one public app has it, with code of its own. A plan of a week is drawn in this repo only
+- A step turns when the finger comes down, so a finger on the grid does not scroll the page: leave room beside it on a phone
+- A stroke goes over into the next row when the finger shakes, and the way back repairs nothing in the same stroke
+- Sixteen steps and more take two or four lines on a phone
+- The setInterval of the example is not a clock for music: it waits when the page is busy. engines/clock looks ahead
+- The themes are not tested from right to left
+- No person has tested it with a screen reader
+
 ### What goes on a pizza
 
 **Not so.** Nothing comes after another here, and a finger that slips turns three on: a choice with `data-many`.
@@ -141,72 +232,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-step-grid.html:
-
-```html
-<div data-part="step-grid" data-el="step-grid" data-beat="2" data-text="{row}, step {step}" aria-label="Beat">
-<div data-el="row"><span data-el="name">Kick</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="false">2</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" data-now type="button" aria-pressed="true">3</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="false">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
-<div data-el="row"><span data-el="name">Snare</span><button data-el="step" type="button" aria-pressed="false">1</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">2</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" data-now type="button" aria-pressed="false">3</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">4</button><button data-el="step" type="button" aria-pressed="false"></button></div>
-<div data-el="row"><span data-el="name">Hats</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">2</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" data-now type="button" aria-pressed="true">3</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py step-grid button --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`button.js`](../try/lib/button.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/step-grid.js`](../try/lib/instruments/step-grid.js)
-- [`strokes.js`](../try/lib/strokes.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/step-grid.css`](../try/lib/instruments/step-grid.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The sound and the clock: the library has none. The clock calls now(part, step) at each step, and now(part, null) when it stands still
-- The rows, each with a name and the same number of buttons, and `aria-pressed="true"` on those that are on
-- `data-beat`: how many steps are one beat
-- `data-text`, the name of a step for a screen reader: "{row}, step {step}"
-- A place with a height: 44 px and more for each line, and on a phone eight steps take two lines for a row
-- An end: stop the clock when the part leaves the page
-- A sound at the tap itself, when the clock stands still: a person wants to hear what they turned on
-
-## Words
-
-- The name of a row is one short word: there are 56 px for it
-- A step shows the number of its beat, one letter of its day, or nothing
+[Choice](../parts/choice.md), [Queued switch](../parts/queued-switch.md), [Handpan](../parts/handpan.md)
 
 ## Keys and access
 
@@ -231,14 +259,14 @@ index.html:
 
 ### Elements
 
-- **step-grid**: any element; it is the part. `aria-label`: its name. `data-beat`: how many steps are one beat, 4 when it is not there; a week is 5, so the weekend stands apart. `data-text`: the name of a step for a screen reader, "{row}, step {step}". `data-names="over"`: the name of a row stands over it and not at its left
+- **step-grid**: any element; it is the component. `aria-label`: its name. `data-beat`: how many steps are one beat, 4 when it is not there; a week is 5, so the weekend stands apart. `data-text`: the name of a step for a screen reader, "{row}, step {step}". `data-names="over"`: the name of a row stands over it and not at its left
 - **row**: one row; `data-value`, for the app
 - **name**: in the row: its name
 - **step**: in the row: a native button. `aria-pressed` is its state. Its words are of the app: the number of the beat, a day, or none. `data-name`: its name for {step}, when it is not its number ("Monday")
 
 #### Layout
 
-`step-grid.css`, the same in each look: a step is 44 px or more each way, and no hole is between two of them. When not all fit in one line, a row has two lines of one length, or four, each of whole beats. A look draws in a step: `--step-wide` and `--step-high` are its size
+`step-grid.css`, the same in each theme: a step is 44 px or more each way, and no hole is between two of them. When not all fit in one line, a row has two lines of one length, or four, each of whole beats. A theme draws in a step: `--step-wide` and `--step-high` are its size
 
 ### States
 
@@ -248,7 +276,7 @@ index.html:
 - **first**: `data-first`: the first of a beat, for the eye
 - **down**: `data-down`: a finger is on it
 - **focus**: `:focus-visible`
-- **disabled**: `button:disabled`, or `aria-disabled="true"` on the part
+- **disabled**: `button:disabled`, or `aria-disabled="true"` on the component
 
 ### Events
 
@@ -278,14 +306,14 @@ import { now } from './lib/instruments/step-grid.js';
 - `aria-pressed`, when it is not there
 - one tab stop
 - `data-first`
-- `--steps` and `--rows` on the part
+- `--steps` and `--rows` on the component
 - `aria-hidden` on name: it is in the name of each step
 
 #### When your app draws the state (data-controlled)
 
 `data-controlled`: the library writes nothing; the app writes `aria-pressed`, the names, tabindex, `data-first`, `data-down`, `--steps` and `--rows`
 
-#### A look draws
+#### A theme draws
 
 - off, on, now, and now on one that is on
 - the beat: `data-first`
@@ -294,22 +322,11 @@ import { now } from './lib/instruments/step-grid.js';
 - disabled
 - all of it with less motion
 
-## Limits
+### Status
 
-- Little use yet: one public app has it, with code of its own. A plan of a week is drawn in this repo only. So it is a trial
-- A step turns when the finger comes down, so a finger on the grid does not scroll the page: leave room beside it on a phone
-- A stroke goes over into the next row when the finger shakes, and the way back repairs nothing in the same stroke
-- Sixteen steps and more take two or four lines on a phone
-- The setInterval of the example is not a clock for music: it waits when the page is busy. engines/clock looks ahead
-- The looks are not tested from right to left
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`0390c7e`](https://github.com/apcanario/toolkit/commit/0390c7e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Choice](../parts/choice.md), [Queued switch](../parts/queued-switch.md), [Handpan](../parts/handpan.md)
 
 **In the changelog**
 
@@ -319,4 +336,6 @@ import { now } from './lib/instruments/step-grid.js';
 
 https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx:193 (DrumBeat: a tap turns a step, the mark of the step that plays), src/ui/tabs/DeskPads.tsx:70 (DeskGrid: rows with their names). Of the library: the stroke that draws over many, the arrows, one tab stop, the names
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

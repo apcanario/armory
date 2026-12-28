@@ -1,0 +1,16 @@
+<div data-cell="menu">
+  <div data-part="menu" data-el="menu" id="actions" popover class="d-box d-menu">
+    <button type="button" data-el="item" value="rename" class="d-item">Rename</button>
+    <button type="button" data-el="item" value="move" aria-disabled="true" class="d-item">Move</button>
+    <button type="button" data-el="item" popovertarget="send-to" class="d-item">Send to</button>
+    <div data-part="menu" data-el="menu" id="send-to" popover class="d-box d-menu">
+      <button type="button" data-el="item" value="print" class="d-item">Printer</button>
+      <button type="button" data-el="item" value="mail" class="d-item">Email</button>
+    </div>
+    <hr data-el="line" class="d-line">
+    <button type="button" data-el="item" value="grid" aria-checked="true" class="d-item">Show the grid</button>
+  </div>
+  <div class="tile d-tile">
+    <button type="button" data-part="button" data-el="opener" popovertarget="actions" class="btn">Actions</button>
+  </div>
+</div>

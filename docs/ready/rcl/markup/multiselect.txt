@@ -1,0 +1,33 @@
+<div data-cell="multiselect">
+  <div class="tile d-seek">
+    <div data-part="multiselect" data-el="multiselect" data-text="{count} picked" class="d-field">
+      <div data-el="box" popover="manual" class="d-box d-picks">
+        <ul data-el="list" class="d-ones">
+          <li data-el="option" data-value="bga" class="d-one d-tick">Braga</li>
+          <li data-el="option" data-value="evr" aria-disabled="true" class="d-one d-tick">Évora</li>
+          <li data-el="option" data-value="fao" class="d-one d-tick">Faro</li>
+          <li data-el="option" data-value="lis" class="d-one d-tick">Lisbon</li>
+          <li data-el="option" data-value="opo" class="d-one d-tick">Porto</li>
+        </ul>
+        <div data-el="said">
+          <p data-el="wait" hidden class="d-told">Looking for towns…</p>
+          <p data-el="none" hidden class="d-told">No town has these letters</p>
+        </div>
+        <div data-el="acts" class="d-acts">
+          <button type="button" data-el="all" class="d-act">Pick all of these</button>
+          <button type="button" data-el="clear" class="d-act">Pick none</button>
+        </div>
+      </div>
+      <label data-el="label" for="towns" class="k">Towns</label>
+      <div class="p-hold d-hold">
+        <input data-el="input" id="towns" type="text" autocomplete="off" class="q p-in d-in d-type">
+        <span data-el="count" class="d-count">2 picked</span>
+        <button type="button" data-el="open" aria-label="Show the towns" class="d-open"></button>
+      </div>
+      <textarea data-el="value" name="towns" autocomplete="off" hidden>fao
+opo</textarea>
+      <p data-el="names" class="d-names">Faro · Porto</p>
+      <p data-el="error" hidden class="k wrong d-foot">Choose towns from the list.</p>
+    </div>
+  </div>
+</div>

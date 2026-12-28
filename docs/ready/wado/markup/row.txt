@@ -1,0 +1,18 @@
+<div data-cell="row">
+  <div class="tile bare">
+    <ul data-el="list" class="techniques">
+      <li data-part="row" data-el="row" class="technique">
+        <span data-el="name" class="tname">Stretch</span>
+        <span data-el="meta" class="time">07:30</span>
+      </li>
+      <li data-part="row" data-el="row" aria-current="true" class="technique">
+        <span data-el="name" class="tname">Write</span>
+        <span data-el="meta" class="time">09:00</span>
+      </li>
+      <li data-part="row" data-el="row" class="technique">
+        <span data-el="name" class="tname">Long run</span>
+        <span data-el="meta" class="time">18:30</span>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<div data-cell="switch">
+  <div class="page calm even">
+    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="switch">Haptics<i class="rail"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="switch">Motion<i class="rail"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="switch">Timer<i class="rail"></i></button>
+  </div>
+</div>

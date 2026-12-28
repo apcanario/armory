@@ -1,0 +1,12 @@
+<div data-cell="disclosure">
+  <div class="tile bare">
+    <details data-part="disclosure" data-el="disclosure" name="more" open class="expand on1">
+      <summary data-el="summary" class="expand-head">Sound<i class="chev"></i></summary>
+      <div data-el="body" class="body">Rain, wind and the sea, in any mix.</div>
+    </details>
+    <details data-part="disclosure" data-el="disclosure" name="more" class="expand on2">
+      <summary data-el="summary" class="expand-head">Motion<i class="chev"></i></summary>
+      <div data-el="body" class="body">The light moves with each note.</div>
+    </details>
+  </div>
+</div>

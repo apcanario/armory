@@ -1,0 +1,8 @@
+<div data-cell="button">
+  <div class="block sheet-of at-button">
+    <button type="button" data-part="button" data-el="button" class="inked">Start</button>
+    <button type="button" data-part="button" data-el="button" aria-pressed="true" class="plate one">Repeat<i class="cut"></i></button>
+    <button type="button" data-part="button" data-el="button" disabled class="plate two">Later<i class="cut"></i></button>
+    <button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="plate play"><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5l11 7-11 7z"></path><path class="hold" d="M7 6h3v12H7zM14 6h3v12h-3z"></path></svg><i class="cut"></i></button>
+  </div>
+</div>

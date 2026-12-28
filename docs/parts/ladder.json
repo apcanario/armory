@@ -112,14 +112,14 @@
     "why": "the ladder says that one comes after the other"
    },
    {
-    "say": "it is a form with some parts, done in five minutes",
-    "instead": "none",
-    "why": "a form with steps holds what one types and says what is wrong; the library has no part for it"
+    "say": "it is a form with some sections, done in five minutes",
+    "instead": "form-steps",
+    "why": "a form with steps holds what one types and says what is wrong"
    }
   ],
   "app_gives": [
    "the stages in their order, the first one first",
-   "where the person stands: the part never decides it",
+   "where the person stands: the component never decides it",
    "what each stage asks, and which of it is done",
    "a listener that shows more of a stage, when it has a page of its own",
    "the words, when they are not English"
@@ -151,7 +151,7 @@
    "not tested: a person who uses it with a screen reader"
   ],
   "limits": [
-   "3 to 15 stages: more do not stand in one look",
+   "3 to 15 stages: more do not stand in one view",
    "one way only: a ladder does not branch",
    "one stage is open at a time",
    "nobody can tick a thing here: the app says what is done",
@@ -163,7 +163,7 @@
    "disclosure"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "143d9bb",
    "reviewed": null
   }

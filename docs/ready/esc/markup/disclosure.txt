@@ -1,0 +1,12 @@
+<div data-cell="disclosure">
+  <div class="page calm even">
+    <details data-part="disclosure" data-el="disclosure" name="more" open class="more">
+      <summary data-el="summary" class="raise">Sound<i class="chev"></i></summary>
+      <div data-el="body" class="note">Rain, wind and the sea, in any mix.</div>
+    </details>
+    <details data-part="disclosure" data-el="disclosure" name="more" class="more">
+      <summary data-el="summary" class="raise">Motion<i class="chev"></i></summary>
+      <div data-el="body" class="note">The light moves with each note.</div>
+    </details>
+  </div>
+</div>

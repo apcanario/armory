@@ -156,8 +156,8 @@
   "app_gives": [
    "a native input in the surface: a range, or a number for data-form=\"number\", with min, max, step and value. The value in the markup is the standard value, and two taps go back to it",
    "a name (label), and a unit for a number",
-   "a place with a height: the part fills it. 124 by 174 px is enough for a dial, and with 172 by 222 px it is larger",
-   "a drawing: with no look the surface is an empty box. The boxes data-turn, data-thumb and data-mark move with the value",
+   "a place with a height: the component fills it. 124 by 174 px is enough for a dial, and with 172 by 222 px it is larger",
+   "a drawing: with no theme the surface is an empty box. The boxes data-turn, data-thumb and data-mark move with the value",
    "what it does, in the listener of partchange, at each step of the drag. The native change comes one time, when the finger is up: save the value there",
    "the way back: a browser puts old values in after your script, and the library brings the drawing and the words in line with them. An app that keeps the value too reads it from the input in pageshow, or writes autocomplete=\"off\" on the input",
    "for a fader with a meter: the call level() of the meter, as often as the sound changes"
@@ -194,12 +194,12 @@
    "a finger that covers the value sees it beside the finger"
   ],
   "limits": [
-   "little use yet: one public app has it, with code of its own. So it is a trial",
+   "little use yet: one public app has it, with code of its own",
    "it does not turn with a circle: up is more, and a person who draws a circle gets nothing useful. Say it in the first help",
    "a finger on it does not scroll the page: leave room beside it on a phone",
    "one finger for each dial; a second one on the same dial is not heard",
    "on a phone the first drag is silent in a page that has not sounded yet: a browser lets it sound when the finger goes up",
-   "the looks are not tested from right to left",
+   "the themes are not tested from right to left",
    "no person has tested it with a screen reader"
   ],
   "related": [
@@ -208,7 +208,7 @@
    "meter"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "f35c960",
    "reviewed": null
   }
@@ -218,13 +218,13 @@
    "name": "a knob that one hears",
    "good": true,
    "page": "try/dial.tone.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<style>\n/* a look draws the knob. With no look these lines do: a frame, and a pointer that turns with the value */\n[data-el=\"surface\"] { border: 2px solid; }\n[data-turn] { background: linear-gradient(currentColor, currentColor) 50% 8px / 4px 28px no-repeat; }\n[data-focus] [data-el=\"surface\"] { outline: 3px solid; }\n</style>\n\n<div style=\"height: 240px\">\n<div data-part=\"dial\" data-el=\"dial\" data-text=\"{value} %\">\n<span data-el=\"label\">Tone</span>\n<output data-el=\"value\">40 %</output>\n<div data-el=\"surface\"><i data-turn></i><input data-el=\"input\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" autocomplete=\"off\"></div>\n</div>\n</div>\n<p>Drag it up and down. On a phone the first drag can be silent: it wakes the sound.</p>\n\n<script type=\"module\">\nimport './lib/instruments/dial.js';\nimport { mount } from './lib/core.js';\n\nconst dial = document.querySelector('[data-part=\"dial\"]');\nlet sound, filter, loud;\nfunction build() {\n  sound = new AudioContext();\n  const note = new OscillatorNode(sound, { type: 'sawtooth', frequency: 110 });\n  filter = new BiquadFilterNode(sound, { Q: 6 });\n  loud = new GainNode(sound, { gain: 0 });\n  note.connect(filter).connect(loud).connect(sound.destination);\n  note.start();\n}\n// a low note sounds while the knob turns, and the knob opens it from dark to bright\ndial.addEventListener('partchange', e => {\n  if (!sound) build();\n  sound.resume();\n  const now = sound.currentTime;\n  filter.frequency.setTargetAtTime(100 * 2 ** (6 * e.detail.at), now, 0.02);\n  loud.gain.cancelScheduledValues(now);\n  loud.gain.setTargetAtTime(0.25, now, 0.02);\n});\n// `change` is the end: the finger is up, or a key is done\ndial.addEventListener('change', () => loud?.gain.setTargetAtTime(0, sound.currentTime + 0.3, 0.15));\n// a phone lets a page sound when a finger goes up, not when it comes down\naddEventListener('pointerup', () => sound?.resume());\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<style>\n/* a theme draws the knob. With no theme these lines do: a frame, and a pointer that turns with the value */\n[data-el=\"surface\"] { border: 2px solid; }\n[data-turn] { background: linear-gradient(currentColor, currentColor) 50% 8px / 4px 28px no-repeat; }\n[data-focus] [data-el=\"surface\"] { outline: 3px solid; }\n</style>\n\n<div style=\"height: 240px\">\n<div data-part=\"dial\" data-el=\"dial\" data-text=\"{value} %\">\n<span data-el=\"label\">Tone</span>\n<output data-el=\"value\">40 %</output>\n<div data-el=\"surface\"><i data-turn></i><input data-el=\"input\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" autocomplete=\"off\"></div>\n</div>\n</div>\n<p>Drag it up and down. On a phone the first drag can be silent: it wakes the sound.</p>\n\n<script type=\"module\">\nimport './lib/instruments/dial.js';\nimport { mount } from './lib/core.js';\n\nconst dial = document.querySelector('[data-part=\"dial\"]');\nlet sound, filter, loud;\nfunction build() {\n  sound = new AudioContext();\n  const note = new OscillatorNode(sound, { type: 'sawtooth', frequency: 110 });\n  filter = new BiquadFilterNode(sound, { Q: 6 });\n  loud = new GainNode(sound, { gain: 0 });\n  note.connect(filter).connect(loud).connect(sound.destination);\n  note.start();\n}\n// a low note sounds while the knob turns, and the knob opens it from dark to bright\ndial.addEventListener('partchange', e => {\n  if (!sound) build();\n  sound.resume();\n  const now = sound.currentTime;\n  filter.frequency.setTargetAtTime(100 * 2 ** (6 * e.detail.at), now, 0.02);\n  loud.gain.cancelScheduledValues(now);\n  loud.gain.setTargetAtTime(0.25, now, 0.02);\n});\n// `change` is the end: the finger is up, or a key is done\ndial.addEventListener('change', () => loud?.gain.setTargetAtTime(0, sound.currentTime + 0.3, 0.15));\n// a phone lets a page sound when a finger goes up, not when it comes down\naddEventListener('pointerup', () => sound?.resume());\nmount(document);\n</script>"
   },
   {
    "name": "a tempo to drag or to type",
    "good": true,
    "page": "try/dial.tempo.html",
-   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<style>\n/* a look draws the scale. With no look these lines do */\n[data-el=\"surface\"] { border: 2px solid; }\n[data-el=\"input\"] { font-size: 48px; }\n[data-mark] { border-top: 4px solid; }\n[data-typing] [data-el=\"surface\"] { outline: 3px solid; }\n</style>\n\n<div style=\"height: 160px\">\n<div data-part=\"dial\" data-el=\"dial\" data-form=\"number\">\n<span data-el=\"label\">Tempo</span>\n<span data-el=\"unit\">bpm</span>\n<div data-el=\"surface\"><i data-scale><i data-mark></i></i><input data-el=\"input\" type=\"number\" inputmode=\"decimal\" min=\"60\" max=\"180\" value=\"96\" autocomplete=\"off\"></div>\n</div>\n</div>\n<p>One beat takes 0.63 s.</p>\n\n<script type=\"module\">\nimport './lib/instruments/dial.js';\nimport { mount } from './lib/core.js';\n\ndocument.querySelector('[data-part=\"dial\"]').addEventListener('partchange', e => { document.querySelector('p').textContent = `One beat takes ${(60 / e.detail.value).toFixed(2)} s.`; });\nmount(document);\n</script>"
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/dial.css\">\n<style>\n/* a theme draws the scale. With no theme these lines do */\n[data-el=\"surface\"] { border: 2px solid; }\n[data-el=\"input\"] { font-size: 48px; }\n[data-mark] { border-top: 4px solid; }\n[data-typing] [data-el=\"surface\"] { outline: 3px solid; }\n</style>\n\n<div style=\"height: 160px\">\n<div data-part=\"dial\" data-el=\"dial\" data-form=\"number\">\n<span data-el=\"label\">Tempo</span>\n<span data-el=\"unit\">bpm</span>\n<div data-el=\"surface\"><i data-scale><i data-mark></i></i><input data-el=\"input\" type=\"number\" inputmode=\"decimal\" min=\"60\" max=\"180\" value=\"96\" autocomplete=\"off\"></div>\n</div>\n</div>\n<p>One beat takes 0.63 s.</p>\n\n<script type=\"module\">\nimport './lib/instruments/dial.js';\nimport { mount } from './lib/core.js';\n\ndocument.querySelector('[data-part=\"dial\"]').addEventListener('partchange', e => { document.querySelector('p').textContent = `One beat takes ${(60 / e.detail.value).toFixed(2)} s.`; });\nmount(document);\n</script>"
   },
   {
    "name": "a knob for three names",

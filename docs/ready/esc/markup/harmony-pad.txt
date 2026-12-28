@@ -1,0 +1,18 @@
+<div data-cell="harmony-pad" data-played>
+  <div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="pool-of pool-c">
+    <p data-el="chord" class="tune"> <span data-el="now" class="chord-is">D</span><span data-el="next" class="then-is">A</span></p>
+    <div data-el="surface" class="steps">
+      <span data-el="lane" data-value="62" data-wide class="step-of"><span data-el="name" class="nm">D · root</span></span>
+      <span data-el="lane" data-value="64" class="step-of"><span data-el="name" class="nm">E</span></span>
+      <span data-el="lane" data-value="66" data-wide class="step-of"><span data-el="name" class="nm">F# · 3rd</span></span>
+      <span data-el="lane" data-value="67" class="step-of"><span data-el="name" class="nm">G</span></span>
+      <span data-el="lane" data-value="69" data-wide class="step-of"><span data-el="name" class="nm">A · 5th</span></span>
+      <span data-el="lane" data-value="71" class="step-of"><span data-el="name" class="nm">B</span></span>
+      <span data-el="lane" data-value="73" class="step-of"><span data-el="name" class="nm">C#</span></span>
+      <span data-el="lane" data-value="74" data-wide class="step-of"><span data-el="name" class="nm">D · root</span></span>
+      <i data-el="finger" class="halo"></i>
+      <input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
+      <input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<div data-cell="switch">
+  <div class="tile ranges purple">
+    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="range-of teal">Haptics<i class="span"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="range-of blue">Motion<i class="span"></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="range-of purple">Timer<i class="span"></i></button>
+  </div>
+</div>

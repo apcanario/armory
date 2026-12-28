@@ -1,0 +1,45 @@
+<div data-cell="row">
+  <div class="air agenda">
+    <ul data-el="list" class="lines">
+      <li data-part="row" data-el="row" class="line">
+        <i class="lock"></i>
+        <svg class="ring dawn" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle class="far" r="92"></circle>
+          <path class="apart" d="M-60 36.1A70 70 0 1 1 -36.1 60"></path>
+          <path class="shut" d="M6.1 -69.7A70 70 0 0 1 6.1 69.7M-6.1 69.7A70 70 0 0 1 -6.1 -69.7"></path>
+          <path class="mark" d="M-12.7 12.7L-67.9 67.9"></path>
+          <circle class="core" r="20"></circle>
+        </svg>
+        <span data-el="name" class="name">Stretch</span>
+        <i class="lead"></i>
+        <span data-el="meta" class="hour">07:30</span>
+      </li>
+      <li data-part="row" data-el="row" aria-current="true" class="line">
+        <i class="lock"></i>
+        <svg class="ring dawn" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle class="far" r="92"></circle>
+          <path class="apart" d="M-67.9 -16.9A70 70 0 1 1 -67.9 16.9"></path>
+          <path class="shut" d="M6.1 -69.7A70 70 0 0 1 6.1 69.7M-6.1 69.7A70 70 0 0 1 -6.1 -69.7"></path>
+          <path class="mark" d="M-18 0L-96 0"></path>
+          <circle class="core" r="20"></circle>
+        </svg>
+        <span data-el="name" class="name">Write</span>
+        <i class="lead"></i>
+        <span data-el="meta" class="hour">09:00</span>
+      </li>
+      <li data-part="row" data-el="row" class="line">
+        <i class="lock"></i>
+        <svg class="ring dawn" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle class="far" r="92"></circle>
+          <path class="apart" d="M-33.9 61.2A70 70 0 1 1 -1.2 70"></path>
+          <path class="shut" d="M6.1 -69.7A70 70 0 0 1 6.1 69.7M-6.1 69.7A70 70 0 0 1 -6.1 -69.7"></path>
+          <path class="mark" d="M-4.7 17.4L-24.8 92.7"></path>
+          <circle class="core" r="20"></circle>
+        </svg>
+        <span data-el="name" class="name">Long run</span>
+        <i class="lead"></i>
+        <span data-el="meta" class="hour">18:30</span>
+      </li>
+    </ul>
+  </div>
+</div>

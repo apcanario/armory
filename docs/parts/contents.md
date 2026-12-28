@@ -1,36 +1,14 @@
-[Navigation](../index.md#navigation)
+[Navigation](../components.md#navigation)
 
 # Contents
 
-Trial
+(Done)
 
 A list of links to the places of one page, that marks the place where a person reads.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A long page has headings, and a person jumps between them (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), The page: breadcrumbs, contents: sees the place; jumps to a part)
-- The list stands beside the text and goes with it (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): `inView()` and `barState()`, the outline of a unit while the whole unit scrolls)
-
-## Not when
-
-- The links go to other pages
-  
-  **Then: [Drawer](../parts/drawer.md)**. This part measures places of the page that is shown.
-- One place is shown at a time
-  
-  **Then: [Tabs](../parts/tabs.md)**. A scroll has nothing to follow then; for a text with an order take a reader.
-- It is a way back up through the pages
-  
-  **Then: The native `<nav>`**. Breadcrumbs are links and need no code.
-
-**Other parts send you here when**
-
-- The names are headings of one long page (Rather than [Tabs](tabs.md): all of the text stays there, and the list goes along with the scroll)
-- The page is read in one go (Rather than [Reader](reader.md): a list of the places is enough; steps would cut it for nothing)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### On this page
 
@@ -55,7 +33,7 @@ section { min-height: 20rem; }
 </nav>
 <main tabindex="0" aria-label="The text">
 <section><h2 id="take">Take the files</h2><p>One command brings them, with a lock.</p></section>
-<section><h2 id="write">Write the markup</h2><p>A name on the part, a name on each element.</p></section>
+<section><h2 id="write">Write the markup</h2><p>A name on the component, a name on each element.</p></section>
 <section><h2 id="draw">Draw it</h2><p>The state is in attributes.</p></section>
 </main>
 
@@ -67,47 +45,19 @@ mount(document);
 </script>
 ```
 
-### A list of other pages
+## Build with AI
 
-**Not so.** No place of this page has these ids, so nothing is ever marked.
+Give your AI this address and tell it what you want.
 
-contents.bad-pages.html:
-
-```html
-<link rel="stylesheet" href="./lib/lib.css">
-
-<nav data-part="contents" data-el="contents" data-follow aria-label="Pages">
-<a data-el="link" href="/install">Install</a>
-<a data-el="link" href="/looks">Looks</a>
-</nav>
-<main><h1>Home</h1></main>
-
-<script type="module">
-import './lib/contents.js';
-import { mount } from './lib/core.js';
-
-mount(document);
-</script>
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Contents from armory to build: [what you want]
 ```
 
-**The markup alone, with no script**
+## Install
 
-contents.html:
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
 
-```html
-<nav data-part="contents" data-el="contents" data-at="1" data-follow aria-label="On this page"><a data-el="link" href="#c-land">The land</a><a data-el="link" href="#c-river">The river</a><a data-el="link" href="#c-city">The city</a></nav>
-<div data-el="pane" tabindex="0" role="region" aria-label="The text">
-<h3 id="c-land">The land</h3><p>Two hills and a plain between them.</p>
-<h3 id="c-river">The river</h3><p>It floods in the third month of each year, and the plain is a lake for nine days.</p>
-<h3 id="c-city">The city</h3><p>Its walls are older than its name. Nobody knows who was here before.</p>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
+Install:
 
 ```sh
 git clone https://github.com/apcanario/armory ../armory
@@ -120,7 +70,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 - [`contents.js`](../try/lib/contents.js)
 - [`lib.css`](../try/lib/lib.css)
 
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
 
 index.html:
 
@@ -138,16 +88,92 @@ index.html:
 </html>
 ```
 
-## Your app gives
+## Why use it
+
+### Use it when
+
+- A long page has headings, and a person jumps between them (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), The page: breadcrumbs, contents: sees the place; jumps to a heading)
+- The list stands beside the text and goes with it (Seen in [learning kit/shell.js](https://github.com/apcanario/learning/blob/9daef92/kit/shell.js): `inView()` and `barState()`, the outline of a unit while the whole unit scrolls)
+
+### Not when
+
+- The links go to other pages
+  
+  **Then: [Drawer](../parts/drawer.md)**. This component measures places of the page that is shown.
+- One place is shown at a time
+  
+  **Then: [Tabs](../parts/tabs.md)**. A scroll has nothing to follow then; for a text with an order take a reader.
+- It is a way back up through the pages
+  
+  **Then: The native `<nav>`**. Breadcrumbs are links and need no code.
+
+**Other components send you here when**
+
+- The links lead to the headings of one page (Rather than [Side nav](side-nav.md): it follows the reading, and this menu does not)
+- The names are headings of one long page (Rather than [Tabs](tabs.md): all of the text stays there, and the list goes along with the scroll)
+- The links lead to the headings of one page (Rather than [Top bar](top-bar.md): it follows the reading, and this bar does not)
+- The page is read in one go (Rather than [Reader](reader.md): a list of the places is enough; steps would cut it for nothing)
+
+## How to use it
+
+### Your app gives
 
 - The links with the words of the headings, in the order of the page
 - An id on each heading
 - What covers the head of the page, when something does
 
-## Words
+**The markup alone, with no script**
+
+contents.html:
+
+```html
+<nav data-part="contents" data-el="contents" data-at="1" data-follow aria-label="On this page"><a data-el="link" href="#c-land">The land</a><a data-el="link" href="#c-river">The river</a><a data-el="link" href="#c-city">The city</a></nav>
+<div data-el="pane" tabindex="0" role="region" aria-label="The text">
+<h3 id="c-land">The land</h3><p>Two hills and a plain between them.</p>
+<h3 id="c-river">The river</h3><p>It floods in the third month of each year, and the plain is a lake for nine days.</p>
+<h3 id="c-city">The city</h3><p>Its walls are older than its name. Nobody knows who was here before.</p>
+</div>
+```
+
+## Get the most out of it
+
+### Words
 
 - The words of the link are the words of the heading, or the first part of them
 - A name for the list: "On this page"
+
+### Limits
+
+- One app has it
+- In a shadow root it follows a pane that scrolls, and not the page itself
+- A last place that is too short never gets to the head of the page, so the one before it stays marked
+
+### A list of other pages
+
+**Not so.** No place of this page has these ids, so nothing is ever marked.
+
+contents.bad-pages.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+
+<nav data-part="contents" data-el="contents" data-follow aria-label="Pages">
+<a data-el="link" href="/install">Install</a>
+<a data-el="link" href="/looks">Themes</a>
+</nav>
+<main><h1>Home</h1></main>
+
+<script type="module">
+import './lib/contents.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+```
+
+### Beside it
+
+[Reader](../parts/reader.md), [Drawer](../parts/drawer.md), [Tabs](../parts/tabs.md)
 
 ## Keys and access
 
@@ -162,7 +188,7 @@ index.html:
 
 ### Elements
 
-- **contents**: any element round the links, best a nav or an ol with a name; it is the part
+- **contents**: any element round the links, best a nav or an ol with a name; it is the component
 - **link**: an a with `href="#<id of the place>"`, in the order of the page, 2 or more
 - **pane**: optional: what scrolls, when it is not the page: any element round the places
 
@@ -207,7 +233,7 @@ index.html:
 
 the app writes `aria-current`; the library sends nothing
 
-#### A look draws
+#### A theme draws
 
 - current in more than its colour
 - a place that is not under the bar when one goes to it: scroll-margin-top on the headings
@@ -216,18 +242,11 @@ the app writes `aria-current`; the library sends nothing
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- Trial: one app has it
-- In a shadow root it follows a pane that scrolls, and not the page itself
-- A last place that is too short never gets to the head of the page, so the one before it stays marked
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`12b62dc`](https://github.com/apcanario/toolkit/commit/12b62dc), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Reader](../parts/reader.md), [Drawer](../parts/drawer.md), [Tabs](../parts/tabs.md)
 
 **In the changelog**
 
@@ -237,4 +256,6 @@ the app writes `aria-current`; the library sends nothing
 
 https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:121 (barState), :145 (inView) and :147
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

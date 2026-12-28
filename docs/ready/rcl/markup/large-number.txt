@@ -1,0 +1,42 @@
+<div data-cell="large-number">
+  <div class="tile d-seek">
+    <ul data-el="group" role="list" aria-label="December in numbers" class="d-band">
+      <li data-el="place">
+        <div data-part="large-number" data-el="large-number" class="d-sum-up">
+          <p data-el="name" class="d-number-of">Sales</p>
+          <p data-el="value" class="d-digits">12,480 <span data-el="unit" class="d-measure">€</span></p>
+          <p data-el="trend" data-way="up" class="d-moved">8 % more than in November</p>
+        </div>
+      </li>
+      <li data-el="place">
+        <a data-part="large-number" data-el="large-number" href="#late" class="d-sum-up"><p data-el="name" class="d-number-of">Late invoices</p><p data-el="value" class="d-digits">7</p><p data-el="trend" data-way="up" data-bad class="d-moved">3 more than in November</p></a>
+      </li>
+      <li data-el="place">
+        <div data-part="large-number" data-el="large-number" class="d-sum-up">
+          <p data-el="name" class="d-number-of">Orders sent back</p>
+          <p data-el="value" class="d-digits">4</p>
+          <p data-el="trend" data-way="down" class="d-moved">2 fewer than in November</p>
+        </div>
+      </li>
+      <li data-el="place">
+        <div data-part="large-number" data-el="large-number" class="d-sum-up">
+          <p data-el="name" class="d-number-of">Time until paid</p>
+          <p data-el="value" class="d-digits">19 <span data-el="unit" class="d-measure">days</span></p>
+          <p data-el="trend" data-way="same" class="d-moved">The same as in November</p>
+        </div>
+      </li>
+      <li data-el="place">
+        <div data-part="large-number" data-el="large-number" data-is="work" class="d-sum-up">
+          <p data-el="name" class="d-number-of">New customers</p>
+          <p data-el="value" class="d-digits">On its way</p>
+        </div>
+      </li>
+      <li data-el="place">
+        <div data-part="large-number" data-el="large-number" class="d-sum-up">
+          <p data-el="name" class="d-number-of">Orders from the shop</p>
+          <p data-el="value" data-none class="d-digits">The shop opens in January</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

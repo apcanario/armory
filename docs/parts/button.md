@@ -1,18 +1,97 @@
-[Actions](../index.md#actions)
+[Actions](../components.md#actions)
 
 # Button
 
-Stable
+(Done)
 
 Something to do here and now, or a tool that stays on while a person works with it.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
+
+## The component
+
+### One to start, one that stays on
+
+**Good.** The first does something at each tap; the second is a tool, and its word is the same in both states.
+
+button.start.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the state. With no theme this line does */
+[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<button type="button" data-part="button" data-el="button" value="water">Water the plant</button>
+<button type="button" data-part="button" data-el="button" value="remind" aria-pressed="false">Remind me</button>
+<p>Water today: 0.</p>
+
+<script type="module">
+import './lib/button.js';
+import { mount } from './lib/core.js';
+
+let times = 0, remind = false;
+const water = document.querySelector('[value="water"]'), say = () => { document.querySelector('p').textContent = `Water today: ${times}.${remind ? ' A reminder comes tomorrow.' : ''}`; };
+water.addEventListener('click', () => { times += 1; say(); });
+// a button with aria-pressed says its new state before it changes
+document.querySelector('[value="remind"]').addEventListener('partchange', e => { remind = e.detail.on; say(); });
+mount(document);
+</script>
+```
+
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Button from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py button --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`button.js`](../try/lib/button.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
 
 - A tap starts something on this page (Seen in [rstr src/app/App.tsx](https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx): the button `data-testid="shuffle"`, which makes a new design)
 - A tool stays on while a person works, and its word does not change (Seen in [rstr src/app/App.tsx](https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx): the row "Locks", four buttons with `aria-pressed` that hold a part of the design)
 - An action that each person knows by its picture, in a row that has no room for its word (Seen in [esc index.html](https://github.com/apcanario/esc/blob/070c8f4/index.html): #go, a round button with the name "Play or pause" and no word in it)
 
-## Not when
+### Not when
 
 - A tap goes to another page or another address
   
@@ -34,55 +113,70 @@ Something to do here and now, or a tool that stays on while a person works with 
   **Then: [Queued switch](../parts/queued-switch.md)**. A button has no picture for "it waits".
 - One thing has a second, rarer action, and there is no room for another button
   
-  **Then: [Long press](../parts/long-press.md)**. A button does one thing at a tap; that part adds what a hold does.
+  **Then: [Long press](../parts/long-press.md)**. A button does one thing at a tap; that component adds what a hold does.
 - The words of the button come from a person, and its place is fixed
   
-  **Then: [Fit](../parts/fit.md)**. A long name is cut in a button; that part makes the words smaller until they are in it.
+  **Then: [Fit](../parts/fit.md)**. A long name is cut in a button; that component makes the words smaller until they are in it.
 - It copies a text that stands beside it
   
-  **Then: [Copy](../parts/copy.md)**. That part says that it is done, and selects the text when the browser refuses.
+  **Then: [Copy](../parts/copy.md)**. That component says that it is done, and selects the text when the browser refuses.
+- There are three or more tools for one thing, side by side
+  
+  **Then: [Toolbar](../parts/toolbar.md)**. The keyboard passes them in one step, and what has no room goes into a menu.
+- One button stands for five actions
+  
+  **Then: [Menu](../parts/menu.md)**. Each action has its word there, and the row stays short.
 
-**Other parts send you here when**
+**Other components send you here when**
 
 - It is the usual end of a task (Rather than [Danger](danger.md): a form that means danger each day means nothing after a week)
 - It is the only way to something that a person needs (Rather than [Long press](long-press.md): nobody sees that a thing can be held)
+- There is room for the two or three buttons (Rather than [Menu](menu.md): what is behind a menu is not seen, and costs one more tap)
+- There is one action (Rather than [Right click](right-click.md): a menu with one item is a tap too many)
+- There are two actions (Rather than [Split button](split-button.md): two buttons are both seen, and need one press each)
+- There are one or two buttons (Rather than [Toolbar](toolbar.md): a row of its own needs three or more; two buttons have their two stops and need no name for the group)
 - It waits for a server (Rather than [Queued switch](queued-switch.md): a button has `aria-busy` for work that takes a time that nobody knows)
 - It is a tool in a row of tools, and a person puts it away after the work (Rather than [Switch](switch.md): a button with `aria-pressed` is a tool in the hand; a switch is a setting that is still there tomorrow)
 - It does something and the address stays (Rather than [Link](link.md): a person opens a link in a new window, copies it and sends it: nothing of that works with "Save")
+- It does something else than go (Rather than [Tag](tag.md): a tag with a cross has one act, and its words have none)
+- A button does something (Rather than [Grey forms](grey-forms.md): it says itself that it is busy)
+- A button does its work in a moment (Rather than [Progress](progress.md): the button itself can say that it is busy)
+- The wait belongs to one button, and is short (Rather than [Waiting](waiting.md): the button can say that it is busy, and then nothing new comes into the page)
 
-## Examples
+## How to use it
 
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+### Your app gives
 
-### One to start, one that stays on
+- `type="button"`, or in a form it sends the form
+- `aria-pressed="false"` or "true" in the markup, when it stays on. With no `aria-pressed` the library does nothing, and it is a plain button
+- `aria-label`, when there is only a picture in it
+- `aria-busy="true"` while its work goes on, and what happens to a second tap then: the library lets it through
 
-**Good.** The first does something at each tap; the second is a tool, and its word is the same in both states.
+**The markup alone, with no script**
 
-button.start.html:
+button.html:
 
 ```html
-<link rel="stylesheet" href="./lib/lib.css">
-<style>
-/* a look draws the state. With no look this line does */
-[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
-</style>
-
-<button type="button" data-part="button" data-el="button" value="water">Water the plant</button>
-<button type="button" data-part="button" data-el="button" value="remind" aria-pressed="false">Remind me</button>
-<p>Water today: 0.</p>
-
-<script type="module">
-import './lib/button.js';
-import { mount } from './lib/core.js';
-
-let times = 0, remind = false;
-const water = document.querySelector('[value="water"]'), say = () => { document.querySelector('p').textContent = `Water today: ${times}.${remind ? ' A reminder comes tomorrow.' : ''}`; };
-water.addEventListener('click', () => { times += 1; say(); });
-// a button with aria-pressed says its new state before it changes
-document.querySelector('[value="remind"]').addEventListener('partchange', e => { remind = e.detail.on; say(); });
-mount(document);
-</script>
+<button type="button" data-part="button" data-el="button">Start</button>
+<button type="button" data-part="button" data-el="button" aria-pressed="true">Repeat</button>
+<button type="button" data-part="button" data-el="button" disabled>Later</button>
+<button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play"></button>
 ```
+
+## Get the most out of it
+
+### Words
+
+- A verb, or a verb and a noun, in one to three words: "Save day"
+- A button that stays on keeps its word: "Repeat", and not "Repeat on" and "Repeat off"
+- No "OK": say what it does
+
+### Limits
+
+- Main, quiet and round are classes of a theme, so a button changes its weight with the theme: the library has no word for it
+- With no script a button that stays on does not turn
+- The themes are not tested from right to left
+- No person has tested it with a screen reader
 
 ### A button that is a link
 
@@ -105,64 +199,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-button.html:
-
-```html
-<button type="button" data-part="button" data-el="button">Start</button>
-<button type="button" data-part="button" data-el="button" aria-pressed="true">Repeat</button>
-<button type="button" data-part="button" data-el="button" disabled>Later</button>
-<button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play"></button>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py button --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`button.js`](../try/lib/button.js)
-- [`lib.css`](../try/lib/lib.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- `type="button"`, or in a form it sends the form
-- `aria-pressed="false"` or "true" in the markup, when it stays on. With no `aria-pressed` the library does nothing, and it is a plain button
-- `aria-label`, when there is only a picture in it
-- `aria-busy="true"` while its work goes on, and what happens to a second tap then: the library lets it through
-
-## Words
-
-- A verb, or a verb and a noun, in one to three words: "Save day"
-- A button that stays on keeps its word: "Repeat", and not "Repeat on" and "Repeat off"
-- No "OK": say what it does
+[Switch](../parts/switch.md), [Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Split button](../parts/split-button.md)
 
 ## Keys and access
 
@@ -174,11 +213,11 @@ index.html:
 
 ### Elements
 
-- **button**: one button or a; it is the part. A variant (main, quiet, icon) is the front end's own class: the library does not read it
+- **button**: one button or a; it is the component. A variant (main, quiet, icon) is the front end's own class: the library does not read it
 
 #### Order
 
-- **button**: as one reads: the main button first, above the others or at their left. The place of the group is the look's own
+- **button**: as one reads: the main button first, above the others or at their left. The place of the group is the theme's own
 
 ### States
 
@@ -189,6 +228,7 @@ index.html:
 - **disabled**: `:disabled`, `[aria-disabled="true"]`
 - **busy**: `[aria-busy="true"]`
 - **on**: `[aria-pressed="true"]`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -211,7 +251,7 @@ index.html:
 
 the app writes `aria-pressed`
 
-#### A look draws
+#### A theme draws
 
 - each state above in each mode
 - a focus mark with 3:1 against the ground
@@ -219,22 +259,16 @@ the app writes `aria-pressed`
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- Main, quiet and round are classes of a look, so a button changes its weight with the look: the library has no word for it
-- With no script a button that stays on does not turn
-- The looks are not tested from right to left
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: stable
+- **State**: (Done)
 - **Since**: [`034ebda`](https://github.com/apcanario/toolkit/commit/034ebda), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Switch](../parts/switch.md), [Choice](../parts/choice.md), [Sheet](../parts/sheet.md)
 
 **In the changelog**
 
 - Version 0.1.0 (2026-12-25)
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

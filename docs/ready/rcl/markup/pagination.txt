@@ -1,0 +1,22 @@
+<div data-cell="pagination">
+  <div class="tile d-tile">
+    <nav data-part="pagination" data-el="pagination" data-at="2" data-count="400" aria-label="Pages of invoices" class="d-turns">
+
+
+
+
+
+
+<button type="button" data-el="step" data-step="-1" aria-label="Page before" class="d-turn"></button><button type="button" data-el="step" data-step="1" aria-label="Page after" class="d-turn"></button><div data-el="pages" data-text="Page {at}" class="d-nums">
+
+
+
+
+
+
+
+
+
+<button type="button" data-el="page" aria-label="Page 1" class="d-num">1</button><span data-el="gap" aria-hidden="true" hidden class="d-left">…</span><button type="button" data-el="page" aria-label="Page 2" aria-current="page" class="d-num">2</button><button type="button" data-el="page" aria-label="Page 3" class="d-num">3</button><button type="button" data-el="page" aria-label="Page 4" class="d-num">4</button><button type="button" data-el="page" aria-label="Page 5" class="d-num">5</button><button type="button" data-el="page" hidden class="d-num"></button><span data-el="gap" aria-hidden="true" class="d-left">…</span><button type="button" data-el="page" aria-label="Page 400" class="d-num">400</button></div><div data-el="go" class="d-jump"><label data-el="label" for="to-page">Go to page</label><input data-el="input" id="to-page" type="number" inputmode="numeric" min="1" max="400" class="d-to-page"><button type="button" data-el="take" class="d-tool">Go</button></div><label data-el="rows" class="d-rows">Rows <span class="d-pick"><select data-el="size" class="d-size"><option>20</option><option>50</option><option>100</option></select></span></label><output data-el="output" class="d-place">21 to 40 of 7,990</output></nav>
+  </div>
+</div>

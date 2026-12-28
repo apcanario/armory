@@ -106,7 +106,7 @@
   "not_when": [
    {
     "say": "it is known how long it takes, or how many there are",
-    "instead": "native:progress",
+    "instead": "progress",
     "why": "a bar says how far it is; a line of words does not"
    },
    {
@@ -158,7 +158,7 @@
    "not tested: a person who uses it with a screen reader"
   ],
   "limits": [
-   "one work at a time in one part",
+   "one work at a time in one component",
    "2 to 20 steps are best; the list has no end",
    "the steps are gone when the page is loaded again, until the app gives them again",
    "the answer is read whole at the end: a long one takes long",
@@ -170,7 +170,7 @@
    "cited-answer"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "68a2c9f",
    "reviewed": null
   }

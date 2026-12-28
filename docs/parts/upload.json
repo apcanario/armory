@@ -1,0 +1,227 @@
+{
+ "part": "upload",
+ "group": "inputs",
+ "page": "parts/upload.md",
+ "take": [
+  "upload",
+  "field",
+  "progress"
+ ],
+ "files": [
+  "core.js",
+  "entry.js",
+  "field.js",
+  "progress.js",
+  "said.js",
+  "upload.js",
+  "lib.css",
+  "upload.css"
+ ],
+ "import": "import { itemsOf, went, arrived, failed } from './lib/upload.js';\nimport { sync } from './lib/core.js';",
+ "contract": {
+  "part": "upload",
+  "group": "inputs",
+  "source": "The line \"File upload\" of docs/plans/ar-17/README.md, and the file uploader of Carbon. No app has it yet",
+  "elements": {
+   "upload": "any element round all of it; it is the part",
+   "field": "in it: the part `field`, with its label, its hint and its error, and with all of its contract",
+   "area": "in the field: the place for the files, round the input and the words",
+   "input": "in it: a native input type=\"file\". accept, multiple, required and name as in any other. One that the app sends itself has no name",
+   "call": "in it, after the input: a second label of the input, with what one can do here: \"Choose files, or drop them here\". The name of the input is that of both",
+   "full": "optional: an empty p. The library writes in it how many files did not fit, and why one was refused that found no row",
+   "rows": "a list with a name and with hidden",
+   "row": "one for each file that there can be, empty and with hidden. As many as there are, so many files fit",
+   "progress": "in each row: the part `progress` with no data-is, with all of its contract",
+   "label": "in it: the library writes the name of the file",
+   "value": "in it: the library writes how far it is, in percent",
+   "bar": "in it: a native progress",
+   "said": "in it: the three lines",
+   "start": "\"On its way\"",
+   "done": "\"Is here\"",
+   "failed": "round `why`",
+   "of": "in each of the three: an empty span. The library writes the name of the file in it, for the ear alone",
+   "why": "in failed: an empty span. The library writes in it why",
+   "size": "optional, in the row: the library writes how large the file is",
+   "again": "optional, in the row: a native button with aria-label: \"Try again\". It is there after a file failed on its way",
+   "remove": "in the row: a native button with aria-label: \"Remove\". One reads it with the name of its file"
+  },
+  "takes": {
+   "data-most": "on the part, optional: how large a file can be, in bytes",
+   "data-wrong-type": "on the part: the words at a file that `accept` does not take",
+   "data-too-large": "on the part: the words at a file that is larger than data-most",
+   "data-failed": "on the part: the words at a file that did not arrive",
+   "data-text": "on full: \"There is room for 3 files. Left out: {count}\""
+  },
+  "layout": "upload.css: the input lies over the whole area, and nobody sees it",
+  "states": {
+   "rest": "",
+   "hover": "area:hover, and the buttons :hover",
+   "focus": "input:focus-visible, to be drawn at the area; the buttons :focus-visible",
+   "pressed": "area:active, and the buttons :active",
+   "dragging over": "area[data-over]",
+   "not valid": "input[aria-invalid=\"true\"]",
+   "disabled": "input:disabled, and remove[aria-disabled=\"true\"]",
+   "with no files": "rows[hidden]",
+   "picked": "a row whose progress has no data-is: nothing is sent yet, and there is no bar",
+   "on its way": "progress[data-is=\"work\"]",
+   "there": "progress[data-is=\"done\"]",
+   "failed": "progress[data-is=\"failed\"]: again is there",
+   "refused": "row[data-refused]: a wrong type, or too large. There is no bar and no again, and it goes when the next files come",
+   "full": "full:not(:empty)",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "progress, remove": "as one reads"
+  },
+  "events": {
+   "partchange": "{what: \"add\", items, refused, left, replaces}, before the files are there: items are those that get in, refused those that do not (row is null when none was free), left is how many right ones had no place, replaces is a list: the old item when only one can be there, else it is empty. {what: \"remove\", item} and {what: \"again\", item}, before it happens. An item is {file, row, why}. preventDefault() leaves it as it is",
+   "input, change": "native, at the input, when it has all files that are kept"
+  },
+  "calls": {
+   "went(item, share)": "so much of it is sent, 0 to 1; with no share nobody knows how much there is",
+   "arrived(item)": "it is there",
+   "failed(item, why)": "it did not arrive. why: words for this one, or those of data-failed. All three give false when the file is not in the list any more",
+   "itemsOf(part)": "the items of the rows, in the order of the page",
+   "sync(part)": "the app calls it after it writes the files of the input in code"
+  },
+  "keys": {
+   "Tab": "native: the place for the files, then the buttons of each row",
+   "Enter, Space": "on the place: opens the window with the files of the device (native). On a button of a row: tries the file again, or takes it away; then the focus is on the same button of the next file, of the one before, or on the place"
+  },
+  "rule": "files that come later are added to those that are there; one that is there already is not added twice. With no multiple a new file takes the place of the old one. The input has the files that are kept, so they go with the form: not one that was refused, and not one that failed. A file that is dropped beside the place is not opened by the browser. A refused file with no free row is told in full. After a reset the picked files are gone, and those that stood in the page stay",
+  "sets": [
+   "the files of the input",
+   "hidden on rows, on each row, on its bar and on again; data-refused on a row",
+   "the order of the rows: an empty one goes to the end",
+   "the text of label, value, of, why, size and full",
+   "data-is, and the value of the bar",
+   "data-over on the area",
+   "aria-labelledby on again and remove, aria-disabled on both"
+  ],
+  "controlled": "the app draws the rows and writes the files of the input. The library sends partchange with what was picked or dropped, sorted into items, refused and left, and writes data-over. With remove and again the item has the row alone; replaces is empty, and left does not know which rows the app has filled",
+  "front_draws": [
+   "a place that one sees as one: at least as high as two lines of words, and larger than the button of a form",
+   "a file that is over it, in more than its colour",
+   "the focus of the input, at the place",
+   "what `field` and `progress` ask for",
+   "a refused and a failed file told from the others with no colour",
+   "a mark on again and on remove"
+  ],
+  "library_never": [
+   "sends a file, or reads what is in it",
+   "makes a row",
+   "writes a word: percent and size are written by the browser, in the language of the page",
+   "says how far a file is at each step"
+  ]
+ },
+ "guide": {
+  "part": "upload",
+  "is": "A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.",
+  "use_when": [
+   {
+    "say": "a person adds bills, pictures or papers to a record, some at a time",
+    "seen": "docs/plans/ar-17/README.md, the line \"File upload\": lets a person add files with a button or by dropping them"
+   },
+   {
+    "say": "files take a while to go, or can fail on their way",
+    "seen": "docs/plans/ar-17/short-list.md, the line \"Upload\": drop files, see how far"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "it is one small file, sent with a form and seldom",
+    "instead": "native:input[type=file]",
+    "why": "the browser has all of it, and a field round it has the label and the error"
+   },
+   {
+    "say": "the app makes the file, or brings it from another place",
+    "instead": "progress",
+    "why": "nobody picks a file there: how far it is is all there is to say"
+   },
+   {
+    "say": "the pictures are there to be looked at",
+    "instead": "gallery",
+    "why": "a row says the name of a file and does not show it"
+   },
+   {
+    "say": "a person puts things of the app in an order",
+    "instead": "edit-list",
+    "why": "this place takes files of the device, and its rows do not move"
+   }
+  ],
+  "app_gives": [
+   "one empty row for each file that there can be; a loop writes them",
+   "what may come in: accept, data-most, and multiple. The hint says the same in words",
+   "the words for a wrong type, for one that is too large, and for one that did not arrive",
+   "the sending: a listener of partchange takes the items and calls went(), arrived() and failed(). With no listener the files go with the form",
+   "a stop of its request, when it hears that a file is taken away or finds it in replaces",
+   "the check on the server: accept and data-most are help for a person, and no lock",
+   "to get the most out of it: send at once, so that a file that fails is seen while the person is still there"
+  ],
+  "words": [
+   "the label says what for: \"Bills\". The place says what one can do: \"Choose files, or drop them here\"",
+   "the hint has the types, the size and the number: \"PDF or picture, up to 5 MB. At most 5 files\"",
+   "an error says what is so: \"Larger than 5 MB\", and at a bad end what to do: \"Did not arrive. Try it again\"",
+   "a line in a row is read after the name of its file: \"may.pdf Is here\""
+  ],
+  "examples": [
+   {
+    "name": "bills, one of which fails",
+    "good": true,
+    "markup": "upload.bills.html",
+    "why": "each file has its own way and its own end, and the one that failed can be tried again in its place"
+   },
+   {
+    "name": "a file is refused, and nobody says why",
+    "good": false,
+    "markup": "upload.bad-silent.html",
+    "why": "the words for a wrong type and for a size are missing: the row is there with an empty line, and the person tries the same file again"
+   }
+  ],
+  "access": [
+   "the place is a native file input with the label and what one can do as its name: by key, by voice and by finger",
+   "a drop is never the only way: by key the window of the device opens",
+   "each button of a row is read with the name of its file: \"Remove may.pdf\"",
+   "a file that did not get in, one that arrived and one that failed are said with their name. The steps between are not said",
+   "after a file is taken away the focus is on the next one"
+  ],
+  "limits": [
+   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "it sends nothing itself",
+   "as many files as there are rows. A file that did not get in needs a row too; where none is free one line under the place says why. For one file write two rows",
+   "a folder is not opened: it is refused",
+   "a file that failed and is picked again has two rows until one is taken away",
+   "the form can be sent while a file is on its way: an app that sends the files itself holds it back",
+   "a file that was in the page from the start and is taken away does not come back with a reset",
+   "no picture of the file",
+   "before the script runs it is the file input of the browser: it takes the last pick alone, and shows no names",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "field",
+   "progress",
+   "edit-list",
+   "form"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "b9924ba7",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "bills, one of which fails",
+   "good": true,
+   "page": "try/upload.bills.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/upload.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"upload\"] { max-width: 420px; }\n[data-el=\"area\"] { display: grid; place-items: center; min-height: 88px; border: 1px dashed; }\n[data-el=\"area\"][data-over] { border-style: solid; background: #ddd; color: #000; }\n[data-el=\"area\"]:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }\n[data-el=\"again\"], [data-el=\"remove\"] { min-width: 44px; min-height: 44px; }\n</style>\n\n<main>\n<div data-part=\"upload\" data-el=\"upload\" data-most=\"5000000\" data-wrong-type=\"This is no PDF and no picture\" data-too-large=\"Larger than 5 MB\" data-failed=\"Did not arrive. Try it again\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"bills\">Bills</label>\n<div data-el=\"area\"><input data-el=\"input\" id=\"bills\" type=\"file\" multiple accept=\".pdf,image/*\"><label data-el=\"call\" for=\"bills\">Choose files, or drop them here</label></div>\n<p data-el=\"hint\">PDF or picture, up to 5 MB. At most 3 files</p>\n</div>\n<p data-el=\"full\" role=\"status\" data-text=\"There is room for 3 files. Left out: {count}\"></p>\n<ul data-el=\"rows\" aria-label=\"Files\" hidden>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n</ul>\n</div>\n</main>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/progress.js';\nimport { arrived, failed, went } from './lib/upload.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n// a server that is made up: each second file fails the first time. In an app: XMLHttpRequest, whose upload.onprogress says how far it is\nlet sent = 0;\nconst send = (item, fails) => {\n  let share = 0;\n  const step = setInterval(() => {\n    share += .1;\n    // false: the file was taken away in the meantime\n    if (!went(item, share)) clearInterval(step);\n    else if (fails && share > .5) { clearInterval(step); failed(item); }\n    else if (share >= 1) { clearInterval(step); arrived(item); }\n  }, 200);\n};\ndocument.addEventListener('partchange', ({ detail }) => {\n  if (detail.what === 'add') for (const item of detail.items) send(item, ++sent % 2 === 0);\n  if (detail.what === 'again') setTimeout(send, 0, detail.item, false);\n});\n</script>"
+  },
+  {
+   "name": "a file is refused, and nobody says why",
+   "good": false,
+   "page": "try/upload.bad-silent.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/upload.css\">\n<style>\n/* a theme draws it. With no theme these lines do */\n[data-part=\"upload\"] { max-width: 420px; }\n[data-el=\"area\"] { display: grid; place-items: center; min-height: 88px; border: 1px dashed; }\n[data-el=\"area\"][data-over] { border-style: solid; background: #ddd; color: #000; }\n[data-el=\"area\"]:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }\n[data-el=\"again\"], [data-el=\"remove\"] { min-width: 44px; min-height: 44px; }\n</style>\n\n<main>\n<div data-part=\"upload\" data-el=\"upload\" data-most=\"5000000\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"bills\">Bills</label>\n<div data-el=\"area\"><input data-el=\"input\" id=\"bills\" type=\"file\" multiple accept=\".pdf,image/*\"><label data-el=\"call\" for=\"bills\">Choose files, or drop them here</label></div>\n<p data-el=\"hint\">PDF or picture, up to 5 MB. At most 3 files</p>\n</div>\n<p data-el=\"full\" role=\"status\" data-text=\"There is room for 3 files. Left out: {count}\"></p>\n<ul data-el=\"rows\" aria-label=\"Files\" hidden>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n<li data-el=\"row\" hidden><div data-part=\"progress\" data-el=\"progress\"><span data-el=\"label\"></span> <span data-el=\"value\"></span> <progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress><p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p></div><span data-el=\"size\"></span> <button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden>↻</button> <button type=\"button\" data-el=\"remove\" aria-label=\"Remove\">✕</button></li>\n</ul>\n</div>\n</main>\n\n<script type=\"module\">\nimport './lib/field.js';\nimport './lib/progress.js';\nimport './lib/upload.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"upload\" data-el=\"upload\" data-most=\"5000000\" data-wrong-type=\"This is no PDF and no picture\" data-too-large=\"Larger than 5 MB\" data-failed=\"Did not arrive. Try it again\">\n<div data-part=\"field\" data-el=\"field\">\n<label data-el=\"label\" for=\"bills\">Bills</label>\n<div data-el=\"area\"><input data-el=\"input\" id=\"bills\" name=\"bills\" type=\"file\" multiple accept=\".pdf,image/*\"><label data-el=\"call\" for=\"bills\">Choose files, or drop them here</label></div>\n<p data-el=\"hint\">PDF or picture, up to 5 MB. At most 4 files</p>\n<p data-el=\"error\" hidden>Add at least one bill</p>\n</div>\n<p data-el=\"full\" role=\"status\" data-text=\"There is room for 4 files. Left out: {count}\"></p>\n<ul data-el=\"rows\" aria-label=\"Files\">\n<li data-el=\"row\">\n<div data-part=\"progress\" data-el=\"progress\" data-is=\"done\">\n<span data-el=\"label\">may.pdf</span><span data-el=\"value\">100%</span>\n<progress data-el=\"bar\" max=\"100\" value=\"100\"></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\">may.pdf</span> On its way</span><span data-el=\"done\"><span data-el=\"of\">may.pdf</span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\">may.pdf</span> <span data-el=\"why\"></span></span></p>\n</div>\n<span data-el=\"size\">0.4 MB</span>\n<button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden></button>\n<button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button>\n</li>\n<li data-el=\"row\">\n<div data-part=\"progress\" data-el=\"progress\" data-is=\"work\">\n<span data-el=\"label\">june.pdf</span><span data-el=\"value\">40%</span>\n<progress data-el=\"bar\" max=\"100\" value=\"40\"></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\"><span data-el=\"of\">june.pdf</span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\">june.pdf</span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\">june.pdf</span> <span data-el=\"why\"></span></span></p>\n</div>\n<span data-el=\"size\">2.4 MB</span>\n<button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden></button>\n<button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button>\n</li>\n<li data-el=\"row\">\n<div data-part=\"progress\" data-el=\"progress\" data-is=\"failed\">\n<span data-el=\"label\">july.png</span><span data-el=\"value\">70%</span>\n<progress data-el=\"bar\" max=\"100\" value=\"70\"></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\">july.png</span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\">july.png</span> Is here</span><span data-el=\"failed\"><span data-el=\"of\">july.png</span> <span data-el=\"why\">Did not arrive. Try it again</span></span></p>\n</div>\n<span data-el=\"size\">1.2 MB</span>\n<button type=\"button\" data-el=\"again\" aria-label=\"Try again\"></button>\n<button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button>\n</li>\n<li data-el=\"row\" hidden>\n<div data-part=\"progress\" data-el=\"progress\">\n<span data-el=\"label\"></span><span data-el=\"value\"></span>\n<progress data-el=\"bar\" max=\"100\" value=\"0\" hidden></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden><span data-el=\"of\"></span> On its way</span><span data-el=\"done\" hidden><span data-el=\"of\"></span> Is here</span><span data-el=\"failed\" hidden><span data-el=\"of\"></span> <span data-el=\"why\"></span></span></p>\n</div>\n<span data-el=\"size\"></span>\n<button type=\"button\" data-el=\"again\" aria-label=\"Try again\" hidden></button>\n<button type=\"button\" data-el=\"remove\" aria-label=\"Remove\"></button>\n</li>\n</ul>\n</div>"
+}

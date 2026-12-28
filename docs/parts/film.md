@@ -1,39 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Film
 
-Trial
+(Done)
 
 A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A text explains a movement, and a film of another host shows it (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): KataDetailView, a frame of YouTube under the text of a kata)
-- A person reads with no network, or with little of it, and the text must stay where it is (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Film: with no network the frame is an empty box, and no word says why)
-- Nobody should be counted by another firm for reading a page (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Film: the frame is asked for when a person scrolls near it, with no tap)
-
-## Not when
-
-- A film of the page itself is the page, and there is no text to it
-  
-  **Then: The native `<video>`**. The browser has the picture, the buttons and the words already.
-- It is only heard
-  
-  **Then: The native `<audio>`**. A place of 16 by 9 for a sound is an empty box.
-- A movement of some seconds with no sound says it all
-  
-  **Then: Nothing here**. Such a picture should move by itself and stop for a person who wants less motion. The library does not have it.
-- Some films stand side by side to be chosen
-  
-  **Then: [Card](../parts/card.md)**. A wall of stills with a button on each asks for a choice, and a card opens the page of one.
-
-**Other parts send you here when**
-
-- The sign is a movement that three pictures do not show (Rather than [Picture dictionary](picture-dictionary.md): a person cannot see from still pictures how quick it is, and where it stops)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A knot, and the steps to it
 
@@ -45,7 +20,7 @@ film.knot.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/film.css">
 <style>
-/* a look draws all of it. With no look these lines do */
+/* a theme draws all of it. With no theme these lines do */
 body { margin: 0; font: 16px/1.45 system-ui, sans-serif; }
 [data-el="frame"] { background: #1c3a46; }
 [data-play] > * { background: white; color: black; } [data-play]:focus-visible { outline: 4px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 7px black; }
@@ -81,6 +56,122 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Film from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py film --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`instruments/film.js`](../try/lib/instruments/film.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/film.css`](../try/lib/instruments/film.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A text explains a movement, and a film of another host shows it (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): KataDetailView, a frame of YouTube under the text of a kata)
+- A person reads with no network, or with little of it, and the text must stay where it is (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Film: with no network the frame is an empty box, and no word says why)
+- Nobody should be counted by another firm for reading a page (Seen in [cases.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/i10/cases.md), Film: the frame is asked for when a person scrolls near it, with no tap)
+
+### Not when
+
+- A film of the page itself is the page, and there is no text to it
+  
+  **Then: The native `<video>`**. The browser has the picture, the buttons and the words already.
+- It is only heard
+  
+  **Then: The native `<audio>`**. A place of 16 by 9 for a sound is an empty box.
+- A movement of some seconds with no sound says it all
+  
+  **Then: Nothing here**. Such a picture should move by itself and stop for a person who wants less motion. The library does not have it.
+- Some films stand side by side to be chosen
+  
+  **Then: [Card](../parts/card.md)**. A wall of stills with a button on each asks for a choice, and a card opens the page of one.
+
+**Other components send you here when**
+
+- The sign is a movement that three pictures do not show (Rather than [Picture dictionary](picture-dictionary.md): a person cannot see from still pictures how quick it is, and where it stops)
+
+## How to use it
+
+### Your app gives
+
+- The address of the player; at YouTube the one of youtube-nocookie.com
+- A still as a file beside the page, with the rights for it
+- The page of the film, for a person who wants it there or whose browser blocks the player
+- The text: what to look for, and the steps
+- The words in the language of the page
+- A place with a width; with a height too the text scrolls in it
+
+**The markup alone, with no script**
+
+film.html:
+
+```html
+<div data-part="film" data-el="film">
+<div data-el="box">
+<div data-el="frame"></div>
+<div data-el="beside">
+<h3 data-el="name"></h3>
+<p data-el="said" role="status"></p>
+<div data-el="ways"></div>
+<div data-el="text"></div>
+</div>
+</div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The line says where the film comes from and that nothing loads before the tap; it does not ask to agree to something
+- The name says what one sees: The paper boat, and not Video 1
+
+### Limits
+
+- Little use yet: one public app has the case, with code of its own
+- A player that is refused, or shows a fault in its own frame, cannot be told from one that plays: so the words say what to do when nothing shows, and the link is always there
+- After the tap the other host knows that the film is seen
+- Before the script runs there is no film and no link: write the address in the text when that counts
+
 ### A film that has to say it all
 
 **Not so.** With no text a person with no network, or with no sound, has nothing.
@@ -91,7 +182,7 @@ film.bad-alone.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/film.css">
 <style>
-/* a look draws all of it. With no look these lines do */
+/* a theme draws all of it. With no theme these lines do */
 body { margin: 0; font: 16px/1.45 system-ui, sans-serif; }
 [data-el="frame"] { background: #1c3a46; }
 [data-play] > * { background: white; color: black; } [data-play]:focus-visible { outline: 4px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 7px black; }
@@ -119,75 +210,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-film.html:
-
-```html
-<div data-part="film" data-el="film">
-<div data-el="box">
-<div data-el="frame"></div>
-<div data-el="beside">
-<h3 data-el="name"></h3>
-<p data-el="said" role="status"></p>
-<div data-el="ways"></div>
-<div data-el="text"></div>
-</div>
-</div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py film --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`instruments/film.js`](../try/lib/instruments/film.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/film.css`](../try/lib/instruments/film.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The address of the player; at YouTube the one of youtube-nocookie.com
-- A still as a file beside the page, with the rights for it
-- The page of the film, for a person who wants it there or whose browser blocks the player
-- The text: what to look for, and the steps
-- The words in the language of the page
-- A place with a width; with a height too the text scrolls in it
-
-## Words
-
-- The line says where the film comes from and that nothing loads before the tap; it does not ask to agree to something
-- The name says what one sees: The paper boat, and not Video 1
+[Card](../parts/card.md), [Disclosure](../parts/disclosure.md), [Picture dictionary](../parts/picture-dictionary.md)
 
 ## Keys and access
 
@@ -211,7 +236,7 @@ index.html:
 
 ### Elements
 
-- **film**: any element; it is the part, and has the name of the film
+- **film**: any element; it is the component, and has the name of the film
 - **box**: what holds the place and the text
 - **frame**: empty: the place of the film
 - **beside**: what stands beside it
@@ -240,11 +265,11 @@ book
 
 #### Layout
 
-`film.css`, the same in each look. The place has the ratio of the film from the first moment, and a film that stands is not higher than 68 % of the screen. Narrow: the text under it; from 640 px beside it. The lines under the place do not move when the words change
+`film.css`, the same in each theme. The place has the ratio of the film from the first moment, and a film that stands is not higher than 68 % of the screen. Narrow: the text under it; from 640 px beside it. The lines under the place do not move when the words change
 
 ### States
 
-- **rest, back**: `data-state` on the part: the still with its button
+- **rest, back**: `data-state` on the component: the still with its button
 - **waits, plays**: the film is in the place, and Stop is there
 - **offline, late**: the still, and words that say why
 - **a still that did not come**: the img is hidden; the button is there
@@ -270,11 +295,11 @@ import { fill, play, stop, state } from './lib/instruments/film.js';
 - asks another host for anything before a tap, also not for a picture or for a connection
 - plays by itself, also not when the network comes back
 - knows how long a film was seen
-- plays again by itself when the part left the page and is put back
+- plays again by itself when the component left the page and is put back
 
 #### The library writes
 
-- `role="group"`, `aria-label` and `data-state` on the part
+- `role="group"`, `aria-label` and `data-state` on the component
 - all that is in frame and ways
 - the words of name and said, and of text when it is in the data
 
@@ -282,7 +307,7 @@ import { fill, play, stop, state } from './lib/instruments/film.js';
 
 no: the library draws the state. An app that refuses the event can play the film itself
 
-#### A look draws
+#### A theme draws
 
 - the place when there is no still
 - the button on the still: its sign, its word and the length, each on its own ground, for the still has any colour
@@ -291,19 +316,11 @@ no: the library draws the state. An app that refuses the event can play the film
 - the text and the steps
 - a focus mark on any still: a light line in a dark one
 
-## Limits
+### Status
 
-- Little use yet: one public app has the case, with code of its own. So it is a trial
-- A player that is refused, or shows a fault in its own frame, cannot be told from one that plays: so the words say what to do when nothing shows, and the link is always there
-- After the tap the other host knows that the film is seen
-- Before the script runs there is no film and no link: write the address in the text when that counts
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`0e99c2b`](https://github.com/apcanario/toolkit/commit/0e99c2b), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Card](../parts/card.md), [Disclosure](../parts/disclosure.md), [Picture dictionary](../parts/picture-dictionary.md)
 
 **In the changelog**
 
@@ -313,4 +330,6 @@ no: the library draws the state. An app that refuses the event can play the film
 
 wado-ryu `site/index.html`, KataDetailView and KumiteFormDetailView at 5b5b03a: a frame of a video host under the text, in a place of 16 by 9. New here: the still, nothing from another host before a tap, the words, no network, one film at a time, the text beside it
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

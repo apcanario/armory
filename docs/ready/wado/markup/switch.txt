@@ -1,0 +1,7 @@
+<div data-cell="switch">
+  <div class="tile aqua lines">
+    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="line">Haptics<i class="sky"><i class="moon"></i></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="line">Motion<i class="sky"><i class="moon"></i></i></button>
+    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="line">Timer<i class="sky"><i class="moon"></i></i></button>
+  </div>
+</div>

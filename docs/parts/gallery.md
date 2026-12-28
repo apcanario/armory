@@ -1,39 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Gallery
 
-Trial
+(Done)
 
 Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A product has three to six pictures, and a person looks at them in any order beside its text (Seen in [shomen-sports index.html](https://github.com/apcanario/shomen-sports/blob/0722cd5/index.html): #prod-kit, .product__gallery, one large picture with its .thumbs)
-- There are more pictures than fit beside the text, and a person wants to see all of them side by side (Seen in [shomen-sports index.html](https://github.com/apcanario/shomen-sports/blob/ff30b81/index.html): #galeria, a sheet with all pictures of a product as equal squares)
-
-## Not when
-
-- The pictures come in an order, as the pages of a story
-  
-  **Then: [Pager](../parts/pager.md)**. Small pictures say that any order is right.
-- All pictures are of the same weight and there is room for them
-  
-  **Then: Nothing here**. A grid of pictures needs no script; the person needs only a link on each.
-- The choice sets a colour or a size of the thing
-  
-  **Then: [Choice](../parts/choice.md)**. That is a value; let the listener change the picture.
-- A person must see a small detail
-  
-  **Then: Nothing here**. The part does not zoom; give the link to the whole file.
-
-**Other parts send you here when**
-
-- The items are small pictures, and the chosen one shows large (Rather than [Choice](choice.md): it is this choice with the large place, its words and its link)
-- The pages are pictures of one thing, and any order is right (Rather than [Pager](pager.md): small pictures show all of them, and one tap goes to any)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Five pictures of a tent
 
@@ -94,31 +69,89 @@ mount(document);
 </script>
 ```
 
-### Small pictures with no words
+## Build with AI
 
-**Not so.** A button with a picture and no words has no name, and the large picture loses its words with it.
+Give your AI this address and tell it what you want.
 
-gallery.bad-no-words.html:
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Gallery from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Choice and Sheet come too: the examples have them. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py gallery choice sheet --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`choice.js`](../try/lib/choice.js)
+- [`gallery.js`](../try/lib/gallery.js)
+- [`sheet.js`](../try/lib/sheet.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
 
 ```html
-<div data-part="gallery" data-el="gallery">
-<a data-el="full" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"><img data-el="picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" alt="The tent on a field, closed" width="800" height="600"></a>
-<div data-part="choice" data-el="choice">
-<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" aria-checked="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" alt="The tent on a field, closed" width="100" height="100"></button>
-<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E" aria-checked="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E" alt="" width="100" height="100"></button>
-<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E" aria-checked="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E" alt="" width="100" height="100"></button>
-</div>
-</div>
-
-<script type="module">
-import './lib/choice.js';
-import './lib/gallery.js';
-import { mount } from './lib/core.js';
-
-// two small pictures have alt="": they are buttons with no name, and the large picture then has none too
-mount(document);
-</script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
 ```
+
+## Why use it
+
+### Use it when
+
+- A product has three to six pictures, and a person looks at them in any order beside its text (Seen in [shomen-sports index.html](https://github.com/apcanario/shomen-sports/blob/0722cd5/index.html): #prod-kit, .product__gallery, one large picture with its .thumbs)
+- There are more pictures than fit beside the text, and a person wants to see all of them side by side (Seen in [shomen-sports index.html](https://github.com/apcanario/shomen-sports/blob/ff30b81/index.html): #galeria, a sheet with all pictures of a product as equal squares)
+
+### Not when
+
+- The pictures come in an order, as the pages of a story
+  
+  **Then: [Pager](../parts/pager.md)**. Small pictures say that any order is right.
+- All pictures are of the same weight and there is room for them
+  
+  **Then: Nothing here**. A grid of pictures needs no script; the person needs only a link on each.
+- The choice sets a colour or a size of the thing
+  
+  **Then: [Choice](../parts/choice.md)**. That is a value; let the listener change the picture.
+- A person must see a small detail
+  
+  **Then: Nothing here**. The component does not zoom; give the link to the whole file.
+
+**Other components send you here when**
+
+- The items are small pictures, and the chosen one shows large (Rather than [Choice](choice.md): it is this choice with the large place, its words and its link)
+- The pictures are there to be looked at (Rather than [Upload](upload.md): a row says the name of a file and does not show it)
+- The pages are pictures of one thing, and any order is right (Rather than [Pager](pager.md): small pictures show all of them, and one tap goes to any)
+- The picture is what one came for (Rather than [Person](person.md): here it is as small as a button)
+
+## How to use it
+
+### Your app gives
+
+- For each small picture the file of the large one, its words, and the link to the whole file when there is one
+- Hidden on each item that is not shown, for example after the first six, and a sheet that has all of them
+- How the old picture goes: a rule for the change, and a promise with the same time
+- A place with a fixed shape (aspect-ratio), or the page jumps with each picture
+- The sheet with all pictures: its markup, or the fill of one sheet that serves several galleries, before it opens
 
 **The markup alone, with no script**
 
@@ -151,63 +184,58 @@ gallery.html:
 </dialog>
 ```
 
-## Take it
+## Get the most out of it
 
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Choice and Sheet come too: the examples have them. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py gallery choice sheet --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`choice.js`](../try/lib/choice.js)
-- [`gallery.js`](../try/lib/gallery.js)
-- [`sheet.js`](../try/lib/sheet.js)
-- [`lib.css`](../try/lib/lib.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- For each small picture the file of the large one, its words, and the link to the whole file when there is one
-- Hidden on each item that is not shown, for example after the first six, and a sheet that has all of them
-- How the old picture goes: a rule for the change, and a promise with the same time
-- A place with a fixed shape (aspect-ratio), or the page jumps with each picture
-- The sheet with all pictures: its markup, or the fill of one sheet that serves several galleries, before it opens
-
-## Words
+### Words
 
 - The words of a picture say what is on it, and not that it is a picture
 - A name for the group: the thing on the pictures
 - The button that opens the sheet says how many there are: "All 5 pictures"
+
+### Limits
+
+- With no script the first picture stays
+- On a slow line the place is empty until the file is there, when the theme fades the old picture out
+- The large picture can have no srcset: a small phone gets the same file as a desk
+- A file that does not come leaves its words and the sign of the browser, and the component tells nobody
+- No person has tested it with a screen reader
+
+### Small pictures with no words
+
+**Not so.** A button with a picture and no words has no name, and the large picture loses its words with it.
+
+gallery.bad-no-words.html:
+
+```html
+<div data-part="gallery" data-el="gallery">
+<a data-el="full" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"><img data-el="picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" alt="The tent on a field, closed" width="800" height="600"></a>
+<div data-part="choice" data-el="choice">
+<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" aria-checked="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E" alt="The tent on a field, closed" width="100" height="100"></button>
+<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E" aria-checked="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E" alt="" width="100" height="100"></button>
+<button type="button" data-el="item" value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E" aria-checked="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E" alt="" width="100" height="100"></button>
+</div>
+</div>
+
+<script type="module">
+import './lib/choice.js';
+import './lib/gallery.js';
+import { mount } from './lib/core.js';
+
+// two small pictures have alt="": they are buttons with no name, and the large picture then has none too
+mount(document);
+</script>
+```
+
+### Beside it
+
+[Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Pager](../parts/pager.md)
 
 ## Keys and access
 
 | Key | What it does |
 |---|---|
 | `arrows, Home, End, Tab` | those of the choice: an arrow key chooses, so it changes the large picture too, and it passes over an item that is hidden |
-| `Escape` | closes the sheet, as in the part sheet |
+| `Escape` | closes the sheet, as in the component sheet |
 
 - The small pictures are one group with one stop, and the chosen one is said
 - The large picture gets the words of the small one, but nothing reads them out by itself
@@ -219,13 +247,13 @@ index.html:
 
 ### Elements
 
-- **gallery**: any element; it is the part
+- **gallery**: any element; it is the component
 - **picture**: an img with src and alt, and no srcset: the large place
 - **full**: optional: a link round the picture or beside it, to the whole file
-- **choice**: the part choice with its items, one of many, named by `aria-label` or `aria-labelledby`
+- **choice**: the component choice with its items, one of many, named by `aria-label` or `aria-labelledby`
 - **item**: a button of the choice; its `value` is the file of the large picture, its `data-alt` (or the alt of the img in it) the words, its `data-full` the link
 - **more**: optional: a button with `data-opens="<id>"` of the sheet with all pictures
-- **sheet**: optional: the part sheet, anywhere in the same root; one sheet can serve many galleries when the app fills it before it opens
+- **sheet**: optional: the component sheet, anywhere in the same root; one sheet can serve many galleries when the app fills it before it opens
 - **heading**: optional: of the sheet, and its name
 - **close**: optional: of the sheet
 - **body**: optional: of the sheet; it scrolls
@@ -242,6 +270,7 @@ index.html:
 - **pressed**: `item:active`
 - **chosen**: `item[aria-checked="true"]`
 - **disabled**: `item:disabled`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -275,7 +304,7 @@ import { show } from './lib/gallery.js';
 
 the app writes src, alt and href; the library sends `partchange`
 
-#### A look draws
+#### A theme draws
 
 - the small pictures as equal squares, also in the sheet, whatever the files are; the large one whole
 - the picture while it changes: with no rule the old one stays until the new one is there
@@ -284,20 +313,11 @@ the app writes src, alt and href; the library sends `partchange`
 - a hit area of 44 by 44 px or more
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- With no script the first picture stays
-- On a slow line the place is empty until the file is there, when the look fades the old picture out
-- The large picture can have no srcset: a small phone gets the same file as a desk
-- A file that does not come leaves its words and the sign of the browser, and the part tells nobody
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`ead3d27`](https://github.com/apcanario/toolkit/commit/ead3d27), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Pager](../parts/pager.md)
 
 **In the changelog**
 
@@ -305,6 +325,8 @@ the app writes src, alt and href; the library sends `partchange`
 
 **Where it comes from**
 
-https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/gallery.js`, and `index.html`:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the part choice, the whole set is the part sheet: the gallery has no choice and no dialog of its own
+https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/gallery.js`, and `index.html`:634 (.product__gallery) and :929 (#galeria, the whole set). The small pictures are the component choice, the whole set is the component sheet: the gallery has no choice and no dialog of its own
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

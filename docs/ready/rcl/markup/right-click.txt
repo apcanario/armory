@@ -1,0 +1,26 @@
+<div data-cell="right-click">
+  <div class="tile d-seek">
+    <div data-part="right-click" data-el="right-click">
+      <div data-part="menu" data-el="menu" id="file-actions" popover class="d-box d-menu">
+        <button type="button" data-el="item" value="open" class="d-item">Open</button>
+        <button type="button" data-el="item" value="copy" class="d-item">Make a copy</button>
+        <hr data-el="line" class="d-line">
+        <button type="button" data-el="item" value="bin" class="d-item">Put in the bin</button>
+      </div>
+      <ul data-el="things" aria-label="Files" class="d-things">
+        <li data-el="thing" class="d-thing">
+          <span data-el="name" class="d-called">Letter to the bank</span>
+          <button type="button" data-el="opener" value="letter" popovertarget="file-actions" aria-label="Actions for Letter to the bank" class="d-dots"></button>
+        </li>
+        <li data-el="thing" class="d-thing">
+          <span data-el="name" class="d-called">Plan of the garden</span>
+          <button type="button" data-el="opener" value="plan" popovertarget="file-actions" aria-label="Actions for Plan of the garden" class="d-dots"></button>
+        </li>
+        <li data-el="thing" class="d-thing">
+          <span data-el="name" class="d-called">Rent for March</span>
+          <button type="button" data-el="opener" value="rent" popovertarget="file-actions" aria-label="Actions for Rent for March" class="d-dots"></button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

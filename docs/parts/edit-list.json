@@ -81,7 +81,7 @@
    },
    {
     "say": "the order of the rows matters",
-    "seen": "docs/plans/2026-12-23-components.md, part 1, \"list to edit\": ram and grv have one"
+    "seen": "docs/plans/2026-12-23-components.md, section 1, \"list to edit\": ram and grv have one"
    }
   ],
   "not_when": [
@@ -93,7 +93,7 @@
    {
     "say": "the list is long and only the newest rows matter",
     "instead": "grouped-list",
-    "why": "this part shows all rows, each with its buttons"
+    "why": "this component shows all rows, each with its buttons"
    },
    {
     "say": "each row has more than one value",
@@ -104,6 +104,11 @@
     "say": "the rows are there to be read",
     "instead": "row",
     "why": "a field says that the words can change"
+   },
+   {
+    "say": "only the order changes, and by more than a place or two",
+    "instead": "move-by-hand",
+    "why": "a handle to drag, and one key to the top"
    }
   ],
   "app_gives": [
@@ -143,12 +148,15 @@
    "only the last removed row can come back with undo()"
   ],
   "related": [
+   "edit-in-place",
    "field",
    "row",
-   "tick-row"
+   "tick-row",
+   "move-by-hand"
   ],
   "status": {
-   "state": "trial",
+   "state": "update",
+   "plan": "docs/plans/ar-17/README.md",
    "since": "014954e",
    "reviewed": null
   }

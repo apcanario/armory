@@ -1,47 +1,14 @@
-[Inputs and selection](../index.md#inputs-and-selection)
+[Inputs and selection](../components.md#inputs-and-selection)
 
 # Queued switch
 
-Trial
+(Done)
 
 On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A voice comes in or goes out on the beat, and the tap can come early (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `InstToggle()`, a Toggle that says "Next bar" while it waits)
-- Some voices wait for the same bar, and each says so (Seen in [groovebox src/ui/desk.ts](https://github.com/apcanario/groovebox/blob/762b969/src/ui/desk.ts): `padLabel()`, "switching on the next bar", for each instrument of a section)
-
-## Not when
-
-- It can turn at once
-  
-  **Then: [Switch](../parts/switch.md)**. A wait with no reason looks like a fault.
-- It is one of some named values, and it can count at once
-  
-  **Then: [Choice](../parts/choice.md)**. This part knows on and off only.
-- It is one of some named values, and it waits for the bar
-  
-  **Then: Nothing here**. No part has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar.
-- It waits for a person who taps Save
-  
-  **Then: [Checkbox](../parts/checkbox.md)**. Nobody knows when that is: a bar comes by itself, and soon.
-- It waits for a server
-  
-  **Then: [Button](../parts/button.md)**. A button has `aria-busy` for work that takes a time that nobody knows.
-- An instrument sounds on some steps of the bar only
-  
-  **Then: [Step grid](../parts/step-grid.md)**. A switch is for the whole instrument.
-
-**Other parts send you here when**
-
-- It turns a thing on or off, and that waits for the next bar of the music (Rather than [Button](button.md): a button has no picture for "it waits")
-- It is on or off, and it waits for the next bar of the music (Rather than [Choice](choice.md): a choice counts at once)
-- It changes at the next bar of the music and not now (Rather than [Switch](switch.md): a switch that is on and does not sound yet is a lie; that part shows "it waits")
-- An instrument is on or off as a whole, from the next bar on (Rather than [Step grid](step-grid.md): one switch for it, and not eight steps)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Two voices that come in on the bar
 
@@ -53,7 +20,7 @@ queued-switch.voices.html:
 <link rel="stylesheet" href="./lib/lib.css">
 <link rel="stylesheet" href="./lib/instruments/queued-switch.css">
 <style>
-/* a look draws the lamp. With no look these lines do: off is empty, on is full. Waiting has stripes: thin ones when it is off and comes, thick ones when it is on and goes */
+/* a theme draws the lamp. With no theme these lines do: off is empty, on is full. Waiting has stripes: thin ones when it is off and comes, thick ones when it is on and goes */
 [data-el="switch"] { border: 1px solid; background: none; }
 [data-lamp] { border: 2px solid; }
 [aria-checked="true"] [data-lamp] { background: currentColor; }
@@ -113,6 +80,130 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Queued switch from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py queued-switch button --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`button.js`](../try/lib/button.js)
+- [`instruments/frames.js`](../try/lib/instruments/frames.js)
+- [`instruments/queued-switch.js`](../try/lib/instruments/queued-switch.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
+- [`instruments/queued-switch.css`](../try/lib/instruments/queued-switch.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A voice comes in or goes out on the beat, and the tap can come early (Seen in [groovebox src/ui/tabs/InstrumentTab.tsx](https://github.com/apcanario/groovebox/blob/762b969/src/ui/tabs/InstrumentTab.tsx): `InstToggle()`, a Toggle that says "Next bar" while it waits)
+- Some voices wait for the same bar, and each says so (Seen in [groovebox src/ui/desk.ts](https://github.com/apcanario/groovebox/blob/762b969/src/ui/desk.ts): `padLabel()`, "switching on the next bar", for each instrument of a section)
+
+### Not when
+
+- It can turn at once
+  
+  **Then: [Switch](../parts/switch.md)**. A wait with no reason looks like a fault.
+- It is one of some named values, and it can count at once
+  
+  **Then: [Choice](../parts/choice.md)**. This component knows on and off only.
+- It is one of some named values, and it waits for the bar
+  
+  **Then: Nothing here**. No component has it. The app shows what waits beside a choice, refuses its change, and makes it at the bar.
+- It waits for a person who taps Save
+  
+  **Then: [Checkbox](../parts/checkbox.md)**. Nobody knows when that is: a bar comes by itself, and soon.
+- It waits for a server
+  
+  **Then: [Button](../parts/button.md)**. A button has `aria-busy` for work that takes a time that nobody knows.
+- An instrument sounds on some steps of the bar only
+  
+  **Then: [Step grid](../parts/step-grid.md)**. A switch is for the whole instrument.
+
+**Other components send you here when**
+
+- It turns a thing on or off, and that waits for the next bar of the music (Rather than [Button](button.md): a button has no picture for "it waits")
+- It is on or off, and it waits for the next bar of the music (Rather than [Choice](choice.md): a choice counts at once)
+- It changes at the next bar of the music and not now (Rather than [Switch](switch.md): a switch that is on and does not sound yet is a lie; that component shows "it waits")
+- An instrument is on or off as a whole, from the next bar on (Rather than [Step grid](step-grid.md): one switch for it, and not eight steps)
+
+## How to use it
+
+### Your app gives
+
+- The clock: call `bar(part)` at each bar line. All that wait turn together
+- What is heard: in the listener of `partchange`, only when phase is "turn"
+- The clock stands still: then call `bar(part)` after the event, in a microtask, or the switch waits for ever
+- The three words, `data-words="Off|On|Next bar"`, and a name for each switch
+- A place with a height: 56 px and more for each switch
+- An end: stop the clock and the sound when the component leaves the page
+- A sign of the clock near it, a light or a count, so that a person sees how long it takes
+
+**The markup alone, with no script**
+
+queued-switch.html:
+
+```html
+<div data-part="queued-switch" data-el="queued-switch" data-words="Off|On|Next bar" aria-label="Instruments">
+<div data-el="channel"><button data-el="switch" type="button" aria-checked="true"><i data-lamp></i></button><p data-el="words"><span data-el="label">Drums</span><span data-el="state">On</span></p></div>
+<div data-el="channel"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Bass</span><span data-el="state">Off</span></p></div>
+<div data-el="channel" data-waiting="on"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Keys</span><span data-el="state">Next bar</span></p></div>
+<div data-el="channel" data-waiting="off"><button data-el="switch" type="button" aria-checked="true"><i data-lamp></i></button><p data-el="words"><span data-el="label">Voice</span><span data-el="state">Next bar</span></p></div>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- The word for the wait says for what: "Next bar", and not "Pending"
+- The name is the voice: "Bass"
+
+### Limits
+
+- Little use yet: one public app has it, with code of its own
+- On and off only: no named values
+- It does not say how long it waits
+- With many that turn at the same bar a screen reader says each of them
+- The setInterval of the example is not a clock for music: engines/clock looks ahead
+- The themes are not tested from right to left
+- No person has tested it with a screen reader
+
 ### Settings that wait for Save
 
 **Not so.** The wait has no end that a person can see: these are boxes to tick in a form.
@@ -146,72 +237,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-queued-switch.html:
-
-```html
-<div data-part="queued-switch" data-el="queued-switch" data-words="Off|On|Next bar" aria-label="Instruments">
-<div data-el="channel"><button data-el="switch" type="button" aria-checked="true"><i data-lamp></i></button><p data-el="words"><span data-el="label">Drums</span><span data-el="state">On</span></p></div>
-<div data-el="channel"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Bass</span><span data-el="state">Off</span></p></div>
-<div data-el="channel" data-waiting="on"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Keys</span><span data-el="state">Next bar</span></p></div>
-<div data-el="channel" data-waiting="off"><button data-el="switch" type="button" aria-checked="true"><i data-lamp></i></button><p data-el="words"><span data-el="label">Voice</span><span data-el="state">Next bar</span></p></div>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Button comes too: the examples have it. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py queued-switch button --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`button.js`](../try/lib/button.js)
-- [`instruments/frames.js`](../try/lib/instruments/frames.js)
-- [`instruments/queued-switch.js`](../try/lib/instruments/queued-switch.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`instruments/instruments.css`](../try/lib/instruments/instruments.css)
-- [`instruments/queued-switch.css`](../try/lib/instruments/queued-switch.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The clock: call `bar(part)` at each bar line. All that wait turn together
-- What is heard: in the listener of `partchange`, only when phase is "turn"
-- The clock stands still: then call `bar(part)` after the event, in a microtask, or the switch waits for ever
-- The three words, `data-words="Off|On|Next bar"`, and a name for each switch
-- A place with a height: 56 px and more for each switch
-- An end: stop the clock and the sound when the part leaves the page
-- A sign of the clock near it, a light or a count, so that a person sees how long it takes
-
-## Words
-
-- The word for the wait says for what: "Next bar", and not "Pending"
-- The name is the voice: "Bass"
+[Switch](../parts/switch.md), [Step grid](../parts/step-grid.md), [Choice](../parts/choice.md)
 
 ## Keys and access
 
@@ -229,7 +257,7 @@ index.html:
 
 ### Elements
 
-- **queued-switch**: any element; it is the part. `aria-label`: its name. `data-words`: "Off|On|Next bar", the three words
+- **queued-switch**: any element; it is the component. `aria-label`: its name. `data-words`: "Off|On|Next bar", the three words
 - **channel**: one switch with its words; `data-value`, for the app. `data-waiting="on"` or "off" in the markup: it waits from the start
 - **switch**: a native button. `aria-checked` is what is on now
 - **words**: holds label and state, beside the button: a button cannot hold a live region
@@ -238,7 +266,7 @@ index.html:
 
 #### Layout
 
-`queued-switch.css`, the same in each look: the whole row is the target, 56 px high or more. A look draws in the switch and in its box `data-lamp`, 56 by 32 px
+`queued-switch.css`, the same in each theme: the whole row is the target, 56 px high or more. A theme draws in the switch and in its box `data-lamp`, 56 by 32 px
 
 ### States
 
@@ -247,7 +275,7 @@ index.html:
 - **waiting for on**: `data-waiting="on"` on the channel; `aria-checked` is still false
 - **waiting for off**: `data-waiting="off"` on the channel; `aria-checked` is still true
 - **focus**: `:focus-visible`
-- **disabled**: `button:disabled`, or `aria-disabled="true"` on the part
+- **disabled**: `button:disabled`, or `aria-disabled="true"` on the component
 
 ### Events
 
@@ -256,7 +284,7 @@ index.html:
 #### Calls
 
 - **`sync(part)`**: of `core.js`: after the app wrote `data-waiting`
-- **`bar(within)`**: of the app, at each bar line: all that wait in this part, or in this element, turn in one task. When the clock of the app stands still, the app calls it after the event, in a microtask
+- **`bar(within)`**: of the app, at each bar line: all that wait in this component, or in this element, turn in one task. When the clock of the app stands still, the app calls it after the event, in a microtask
 
 ```js
 import { bar } from './lib/instruments/queued-switch.js';
@@ -278,13 +306,13 @@ import { sync } from './lib/core.js';
 - `role="switch"` and `aria-checked`
 - `aria-labelledby` from label, `aria-describedby` from state while it waits
 - `role="status"` and `aria-atomic` on words: a screen reader hears "Bass, Next bar" and then "Bass, On"
-- `--items` on the part
+- `--items` on the component
 
 #### When your app draws the state (data-controlled)
 
 `data-controlled`: the library writes nothing; the app writes `aria-checked`, `data-waiting`, the words and `--items`
 
-#### A look draws
+#### A theme draws
 
 - on, off, waiting for on, waiting for off: four pictures that differ with no colour
 - a finger that is down (`:active`), quiet
@@ -292,22 +320,11 @@ import { sync } from './lib/core.js';
 - disabled
 - all of it with less motion
 
-## Limits
+### Status
 
-- Little use yet: one public app has it, with code of its own. So it is a trial
-- On and off only: no named values
-- It does not say how long it waits
-- With many that turn at the same bar a screen reader says each of them
-- The setInterval of the example is not a clock for music: engines/clock looks ahead
-- The looks are not tested from right to left
-- No person has tested it with a screen reader
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`0390c7e`](https://github.com/apcanario/toolkit/commit/0390c7e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Switch](../parts/switch.md), [Step grid](../parts/step-grid.md), [Choice](../parts/choice.md)
 
 **In the changelog**
 
@@ -317,4 +334,6 @@ import { sync } from './lib/core.js';
 
 https://github.com/apcanario/groovebox at 762b969: src/ui/components.tsx:398 (Toggle: on, off, and "Next bar" while it waits), src/ui/desk.ts:58 (padLabel: a screen reader hears the state and that it waits). Of the library: some switches that share one bar, the live words
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

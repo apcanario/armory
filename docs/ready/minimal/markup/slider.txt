@@ -1,0 +1,11 @@
+<div data-cell="slider">
+  <div class="page">
+    <div data-part="slider" data-el="slider" data-text="{value} %" class="scale">
+      <label data-el="label" for="level" class="what">Background</label>
+      <i class="run"></i>
+      <i class="index"></i>
+      <output data-el="output" for="level" class="value">70 %</output>
+      <input data-el="input" id="level" type="range" min="0" max="100" value="70" class="pull">
+    </div>
+  </div>
+</div>

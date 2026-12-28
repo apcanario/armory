@@ -1,5 +1,5 @@
 {
-  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
+  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }\n[data-board-tiles] > [data-item=\"popover\"], [data-board-tiles] > [data-item=\"menu\"], [data-board-tiles] > [data-item=\"tooltip\"], [data-board-tiles] > [data-item=\"toolbar\"], [data-board-tiles] > [data-item=\"tag\"], [data-board-tiles] > [data-item=\"top-bar\"], [data-board-tiles] > [data-item=\"breadcrumbs\"], [data-board-tiles] > [data-item=\"many-tabs\"], [data-board-tiles] > [data-item=\"dialog\"] { min-height: 172px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"], [data-item=\"combobox\"], [data-item=\"multiselect\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"waiting\"] { min-height: 246px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"form\"] { min-height: 550px; } [data-board-tiles] > [data-item=\"side-nav\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"pagination\"] { min-height: 282px; } [data-board-tiles] > [data-item=\"nothing-here\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"work-table\"] { min-height: 506px; } [data-board-tiles] > [data-item=\"pick-rows\"] { min-height: 516px; } [data-board-tiles] > [data-item=\"side-panel\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"table-bar\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"record-facts\"] { min-height: 530px; } [data-board-tiles] > [data-item=\"right-click\"] { min-height: 206px; } [data-board-tiles] > [data-item=\"field-extras\"] { min-height: 360px; } [data-board-tiles] > [data-item=\"date-range\"] { min-height: 226px; } [data-board-tiles] > [data-item=\"range-slider\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"edit-in-place\"] { min-height: 256px; } [data-board-tiles] > [data-item=\"upload\"] { min-height: 520px; } [data-board-tiles] > [data-item=\"page-head\"] { min-height: 340px; } [data-board-tiles] > [data-item=\"form-steps\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"tree\"] { min-height: 280px; } [data-board-tiles] > [data-item=\"open-rows\"] { min-height: 440px; } [data-board-tiles] > [data-item=\"two-panes\"] { min-height: 230px; } [data-board-tiles] > [data-item=\"large-number\"] { min-height: 570px; } [data-board-tiles] > [data-item=\"history\"] { min-height: 590px; } [data-board-tiles] > [data-item=\"number-field\"] { min-height: 262px; } [data-board-tiles] > [data-item=\"switch-field\"] { min-height: 294px; } [data-board-tiles] > [data-item=\"tag-field\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"huge-table\"] { min-height: 430px; } [data-board-tiles] > [data-item=\"list-to-select\"] { min-height: 310px; } [data-board-tiles] > [data-item=\"person\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"grey-forms\"] { min-height: 296px; } [data-board-tiles] > [data-item=\"cut-words\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"message-to-close\"] { min-height: 596px; } [data-board-tiles] > [data-item=\"app-message\"] { min-height: 186px; } [data-board-tiles] > [data-item=\"move-by-hand\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"count\"] { min-height: 260px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item=\"toolbar\"] { min-height: 264px; } }\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
   const names = [...live.querySelectorAll('.played-cap')].map(cap => cap.slot);
   if (names.length) data.played.bare = Object.fromEntries(names.map(name => [name, data.played.bare[name]])); else delete data.played;
   document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'fronts', textContent: JSON.stringify(data) }));
@@ -19,7 +19,7 @@
     },
     shown({ theme, mode }) {
       const look = data.fronts[theme], chip = bar.querySelector(`[value="${theme}"]`);
-      const text = look.invented ? 'A playground look, yours to take' : 'The look of an app, yours to take';
+      const text = look.invented ? 'A theme made for armory, yours to take' : 'The theme of an app, yours to take';
       if (line.textContent !== text) line.textContent = text;
       try { sessionStorage.setItem(KEY, JSON.stringify({ theme, mode })); } catch { /* private: the look stays for this page */ }
       if (chip && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: chip.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - (bar.clientWidth - chip.offsetWidth) / 2 });
@@ -31,7 +31,7 @@
 const $core = (() => {
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
-const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-controlled'];
+const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
 let ids = 0;
 
 function define(name, part) { PARTS.set(name, part); }
@@ -108,10 +108,10 @@ function mount(root = document) {
   roots.add(root);
   const off = new AbortController(), { signal } = off;
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
-    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid'].includes(type) });
+    root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
   sync(root);
-  root.addEventListener('reset', ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
+  root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
   addEventListener('pageshow', () => sync(root), { signal });
   const seen = new MutationObserver(records => {
     const added = new Set(), changed = new Set();
@@ -121,6 +121,7 @@ function mount(root = document) {
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) PARTS.get(el.dataset.part)?.gone?.(el);
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     const inAdded = el => !!el && (added.has(el) || inAdded(el.parentElement));
@@ -134,6 +135,8 @@ return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isC
 })();
 const $entry = (() => {
 const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+
+const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
 
 const judge = (el, late) => {
   const input = el && named(el, 'input'), error = el && named(el, 'error');
@@ -158,10 +161,170 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset({ target }) { setTimeout(() => { for (const el of all(target, `[data-part="${name}"]`)) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { entry };
+return { outside, judge, entry };
+})();
+const $hang = (() => {
+const { all, isControlled, send, set } = $core;
+
+const GAP = 4, EDGE = 8, OPEN = ':popover-open'; // px: between the button and the box, and from the box to the edge of the window
+const hung = new WeakMap(); // box -> what ends its hold
+const used = new WeakMap(); // box -> what it was opened at: the focus goes back to there
+const pressed = new WeakMap(); // box -> the one of its buttons that opened it
+const given = new WeakSet(); // the boxes that hide() has closed: the focus is back already, and the browser tells of it later
+const alone = new WeakSet(); // the boxes that had one button when they opened: the next one that is alone is that one, whatever its value
+const open = []; // the boxes that are open, the last one on top: { box, close }
+
+const openersOf = (box, root) => all(root, `[popovertarget="${CSS.escape(box.id)}"]`).filter(button => box.id && !box.contains(button));
+const kindOf = name => name.startsWith('[') ? name : `[data-part="${name}"]`;
+const boxOf = (button, name, root) => { const box = button && root.getElementById(button.getAttribute('popovertarget')); return box?.matches(kindOf(name)) && !box.contains(button) ? box : null; };
+const isOpen = box => box.matches(OPEN);
+
+const PAIR = '[data-part="split-button"]';
+const holderOf = (box, at) => { const pair = box.matches(`${PAIR} > [data-part="menu"]`) && box.parentElement; return pair && at.nodeType === 1 && pair.contains(at) ? pair : at; };
+const above = el => el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
+function inView(at) {
+  let { left, top, right, bottom } = at.getBoundingClientRect();
+  const cut = r => { left = Math.max(left, r.left); top = Math.max(top, r.top); right = Math.min(right, r.right); bottom = Math.min(bottom, r.bottom); };
+  const { clientWidth, clientHeight } = document.documentElement;
+  cut({ left: 0, top: 0, right: clientWidth, bottom: clientHeight });
+  const point = at.nodeType !== 1;
+  for (let el = point ? at.of : at, on = true, out = false; on && el; el = above(el)) {
+    const s = getComputedStyle(el);
+    if (out && s.position === 'static' && s.transform === 'none' && s.translate === 'none' && s.scale === 'none' && s.rotate === 'none' && s.filter === 'none' && !/paint|layout|strict|content/.test(s.contain)) continue;
+    out = s.position === 'absolute';
+    if (el !== at && el !== document.body && el !== document.documentElement && (s.overflowX !== 'visible' || s.overflowY !== 'visible')) cut(el.getBoundingClientRect());
+    on = s.position !== 'fixed'; // what is over the page is fixed too
+  }
+  return point ? right >= left && bottom >= top : right > left && bottom > top;
+}
+
+const own = new WeakMap(); // box -> its own size, with no limit but the window
+function measure(box, put) {
+  const scrolled = [box, ...all(box, '*')].filter(el => el.scrollTop || el.scrollLeft).map(el => [el, el.scrollTop, el.scrollLeft]);
+  put('--hang-high', 'none');
+  own.set(box, [box.offsetWidth, box.offsetHeight]);
+  return () => { for (const [el, top, left] of scrolled) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; } };
+}
+function place(box, at, anew = true) {
+  const r = holderOf(box, at).getBoundingClientRect(), { clientWidth: wide, clientHeight: high } = document.documentElement, rtl = getComputedStyle(at.nodeType === 1 ? at : box).direction === 'rtl';
+  const fits = { over: r.top - GAP - EDGE, under: high - EDGE - r.bottom - GAP, left: r.left - GAP - EDGE, right: wide - EDGE - r.right - GAP };
+  const put = (name, value) => { if (box.style.getPropertyValue(name) !== value) box.style.setProperty(name, value); };
+  put('--hang-wide', `${Math.max(0, wide - 2 * EDGE)}px`);
+  put('--hang-at', `${r.width}px`); // for a box that is as wide as what it hangs on
+  const restore = anew || !own.has(box) ? measure(box, put) : null, [w, h] = own.get(box), [ahead, back] = rtl ? ['left', 'right'] : ['right', 'left'];
+  const beside = box.dataset.side === 'beside' ? fits[ahead] >= w ? ahead : fits[back] >= w ? back : null : null;
+  const [first, other] = box.dataset.side === 'over' ? ['over', 'under'] : ['under', 'over'], side = beside ?? (fits[first] >= h || fits[first] >= fits[other] ? first : other);
+  const most = Math.max(0, beside ? high - 2 * EDGE : fits[side]), tall = Math.min(h, most);
+  const keep = (v, size, room) => Math.round(Math.max(EDGE, Math.min(v, room - EDGE - size)));
+  put('--hang-high', `${Math.floor(most)}px`);
+  put('left', `${keep(side === 'left' ? r.left - GAP - w : side === 'right' ? r.right + GAP : rtl !== (at.nodeType === 1 && box.dataset.from === 'end') ? r.right - w : r.left, w, wide)}px`);
+  put('top', `${keep(side === 'over' ? r.top - GAP - tall : side === 'under' ? r.bottom + GAP : r.top, tall, high)}px`);
+  restore?.();
+  set(box, 'data-hangs', side);
+}
+
+const usedBy = box => pressed.get(box) ?? used.get(box);
+const press = (box, button) => { used.set(box, button); pressed.set(box, button); };
+function drawn(old, all) {
+  const value = old.getAttribute('value'), same = all.filter(button => value !== null ? button.getAttribute('value') === value : !button.hasAttribute('value'));
+  return (old.id && all.find(button => button.id === old.id)) || (same.length === 1 ? same[0] : null);
+}
+const tell = (box, root, on) => { if (isControlled(box)) return; const all = openersOf(box, root), one = pressed.get(box); for (const button of all) set(button, 'aria-expanded', on && (button === one || !all.includes(one))); };
+function hang(box, at, close = () => hide(box)) {
+  hung.get(box)?.();
+  const off = new AbortController();
+  const isEl = at.nodeType === 1, home = (isEl ? at : box).getRootNode();
+  let asked = 0, looked = 0, last = '';
+  const stop = () => { off.abort(); sizes.disconnect(); cancelAnimationFrame(asked); cancelAnimationFrame(looked); hung.delete(box); leave(box); };
+  const again = (anew = true) => {
+    if (!box.isConnected) { tell(box, home, false); return stop(); }
+    if (!isOpen(box)) return stop();
+    const old = pressed.get(box);
+    if (old && !old.isConnected) {
+      const all = openersOf(box, home), now = alone.has(box) && all.length === 1 ? all[0] : drawn(old, all), held = used.get(box);
+      if (!now) return close();
+      pressed.set(box, now);
+      if (!held || held.nodeType === 1 && !held.isConnected) used.set(box, now);
+      if (isEl && !at.isConnected) at = now;
+      tell(box, home, true);
+    }
+    if (inView(at)) place(box, at, anew); else close();
+  };
+  const look = () => { looked = requestAnimationFrame(look); const r = holderOf(box, at).getBoundingClientRect(), now = [r.x, r.y, r.width, r.height, at.isConnected, pressed.get(box)?.isConnected, box.isConnected].join(); if (now !== last) { const first = !last; last = now; if (!first) again(false); } };
+  const sizes = new ResizeObserver(() => { cancelAnimationFrame(asked); asked = requestAnimationFrame(() => again()); });
+  hung.set(box, stop);
+  enter(box, close);
+  addEventListener('resize', () => again(), { signal: off.signal });
+  box.addEventListener('beforetoggle', e => { if (e.target === box && e.newState === 'closed') stop(); }, { signal: off.signal });
+  sizes.observe(box);
+  place(box, at);
+  look();
+  return stop;
+}
+const leave = box => { const i = open.findIndex(one => one.box === box); if (i >= 0) open.splice(i, 1); if (!open.length) document.removeEventListener('keydown', escape, true); };
+function enter(box, close) { leave(box); open.push({ box, close }); document.addEventListener('keydown', escape, true); }
+function escape(e) {
+  while (open.length && !isOpen(open.at(-1).box)) leave(open.at(-1).box);
+  const top = open.at(-1);
+  if (e.key !== 'Escape' || e.isComposing || !top || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  top.close();
+}
+
+function show(box, at) {
+  if (at) used.set(box, at);
+  if (at && !isOpen(box)) { if (at.nodeType === 1 && openersOf(box, box.getRootNode()).includes(at)) pressed.set(box, at); else pressed.delete(box); }
+  if (!isOpen(box)) box.showPopover(at?.nodeType === 1 ? { source: at } : {});
+  if (!isOpen(box)) return false;
+  if (!hung.has(box)) hold(box, box.getRootNode());
+  return true;
+}
+function hide(box) {
+  if (!isOpen(box)) return;
+  box.hidePopover();
+  back(box);
+  given.add(box);
+}
+const openerOf = (box, root) => { const at = used.get(box); return at && (at.nodeType !== 1 || at.isConnected) ? at : openersOf(box, root)[0]; };
+function hold(box, root) {
+  const all = openersOf(box, root);
+  if (pressed.get(box)?.isConnected === false) pressed.delete(box);
+  const at = openerOf(box, root);
+  if (!pressed.has(box) && all.includes(at)) pressed.set(box, at);
+  if (all.length === 1) alone.add(box); else alone.delete(box);
+  if (at) hang(box, at);
+}
+function back(box) {
+  const root = box.getRootNode(), at = root.activeElement, opener = openerOf(box, root);
+  if ((!at || at === document.body || box.contains(at)) && (root.nodeType !== 9 || !document.activeElement || document.activeElement === document.body || box.contains(document.activeElement))) opener?.focus?.({ preventScroll: true });
+}
+
+const holds = (box, el) => box.contains(el) || open.some(one => one.box !== box && one.box.contains(el) && used.get(one.box)?.nodeType === 1 && box.contains(used.get(one.box)));
+const listens = (name, refuses = () => false, more = _ => ({})) => ({
+  click(e, root) { const button = e.target.closest?.('[popovertarget]'), box = boxOf(button, name, root); if (box) press(box, button); },
+  beforetoggle(e, root) {
+    const box = e.target, on = e.newState === 'open';
+    if (!box.matches?.(kindOf(name)) || on && isOpen(box)) return;
+    if (on && refuses(box)) return e.preventDefault();
+    const go = send(box, { open: on, ...more(box) });
+    if (on && !go && !isControlled(box)) return e.preventDefault();
+    tell(box, root, on);
+    if (on) { given.delete(box); enter(box, () => hide(box)); }
+    if (on) requestAnimationFrame(() => { if (box.isConnected && isOpen(box) && !hung.has(box)) hold(box, root); });
+    else { hung.get(box)?.(); leave(box); }
+  },
+  toggle(e) { if (e.target.matches?.(kindOf(name)) && e.newState === 'closed' && !isOpen(e.target) && !given.delete(e.target)) back(e.target); },
+  focusout(e, root) {
+    const to = e.relatedTarget;
+    if (!to) return;
+    for (let box = e.target.closest?.(kindOf(name)); box; box = box.parentElement?.closest(kindOf(name))) if (isOpen(box) && !holds(box, to) && !openersOf(box, root).includes(to)) box.hidePopover();
+  },
+});
+return { openersOf, boxOf, isOpen, usedBy, hang, show, hide, listens };
 })();
 const $button = (() => {
 const { define, partOf, turn } = $core;
@@ -172,21 +335,57 @@ define('button', {
 return {  };
 })();
 const $choice = (() => {
-const { all, arrows, chosen, define, give, partOf, pick, rove } = $core;
+const { all, arrows, chosen, define, give, isControlled, named, partOf, pick, rove, set, sync } = $core;
 
-const ITEMS = '[data-el="item"]';
+const PART = 'choice', ITEMS = '[data-el="item"]';
 const kind = el => { const many = el.hasAttribute('data-many'); return { items: ITEMS, state: many ? 'aria-pressed' : 'aria-checked', many, upDown: true }; };
+const valueOf = item => item.getAttribute('value') ?? item.dataset.value ?? (item.id || item.textContent.trim());
+const carrierOf = el => { const one = named(el, 'value'); return one?.localName === 'textarea' ? one : null; };
+const linesOf = carrier => carrier.value.split('\n').filter(Boolean);
+const said = new WeakMap(); // the textarea -> the lines that it and the items last said
 
-define('choice', {
+function agree(el, items, { state, many }) {
+  const carrier = carrierOf(el), on = () => items.filter(item => item.getAttribute(state) === 'true').map(valueOf).join('\n');
+  if (!carrier || !items.length) return;
+  give(carrier, 'autocomplete', 'off');
+  const had = said.get(carrier);
+  if (had === undefined && !carrier.value) carrier.defaultValue = on();
+  else if (carrier.value !== had) {
+    const lines = linesOf(carrier), now = items.filter(item => lines.includes(valueOf(item)));
+    for (const item of items) set(item, state, many ? now.includes(item) : item === now[0]);
+  }
+  if (carrier.value !== on()) carrier.value = on();
+  said.set(carrier, carrier.value);
+}
+function heard(el, does) {
+  if (!isControlled(el)) agree(el, all(el, ITEMS), kind(el));
+  const carrier = carrierOf(el), had = carrier?.value;
+  does();
+  if (carrier?.isConnected && !isControlled(el) && carrier.value !== had) carrier.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+define(PART, {
   sync(el) {
-    const { state, many } = kind(el), items = all(el, ITEMS);
+    const how = kind(el), { state, many } = how, items = all(el, ITEMS);
     give(el, 'role', many ? 'group' : 'radiogroup');
     for (const item of items) { if (!many) give(item, 'role', 'radio'); give(item, state, false); }
+    agree(el, items, how);
     if (!many) rove(items, chosen(items, state));
   },
   on: {
-    click(e, root) { const el = partOf(e, 'choice'), item = el && e.target.closest(ITEMS); if (item) pick(el, item, root, kind(el)); },
-    keydown(e, root) { const el = partOf(e, 'choice'); if (el) arrows(e, el, root, kind(el)); },
+    click(e, root) { const el = partOf(e, PART), item = el && e.target.closest(ITEMS); if (item) heard(el, () => pick(el, item, root, kind(el))); },
+    keydown(e, root) { const el = partOf(e, PART); if (el) heard(el, () => arrows(e, el, root, kind(el))); },
+    formdata(e, root) {
+      for (const el of all(root, `[data-part="${PART}"]`)) {
+        const carrier = carrierOf(el), name = carrier?.name;
+        if (!name || carrier.form !== e.target || carrier.disabled) continue;
+        const had = e.formData.getAll(name), at = had.findIndex(one => typeof one === 'string' && one.replaceAll('\r\n', '\n') === carrier.value);
+        if (at < 0) continue;
+        e.formData.delete(name);
+        for (const one of [...had.slice(0, at), ...linesOf(carrier), ...had.slice(at + 1)]) e.formData.append(name, one);
+      }
+    },
+    reset({ target }, root) { setTimeout(() => { for (const el of all(root, `[data-part="${PART}"]`)) if (carrierOf(el)?.form === target && !target.contains(el)) sync(el); }); },
   },
 });
 return {  };
@@ -287,50 +486,88 @@ const stopsIn = sheet => {
   const list = all(sheet, FOCUS).filter(x => x.tabIndex >= 0 && !x.matches(':disabled') && !x.closest('[inert]') && isSeen(x));
   return list.filter(x => x.type !== 'radio' || x.checked || !list.some(y => y.type === 'radio' && y.checked && y.name === x.name && y.form === x.form));
 };
-const onScrim = e => {
-  if (!e.target.matches?.(`[data-part="sheet"]${MODAL}`)) return false;
+const isModal = el => el.matches(MODAL);
+const onScrim = (e, name) => {
+  if (!e.target.matches?.(`[data-part="${name}"]${MODAL}`)) return false;
   const r = e.target.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
-const ask = sheet => { if (isControlled(sheet)) send(sheet, { open: false }); else if (sheet.requestClose) sheet.requestClose(); else sheet.close(); };
-let down = false;
+const used = new WeakMap();
+const openerOf = (el, root) => { const was = used.get(el); return was && !was.isConnected ? was.id && root.getElementById(was.id) || null : was ?? null; };
+const openersOf = (el, root) => all(root, `[data-opens="${CSS.escape(el.id)}"]`);
 const listens = () => {};
+function begin(el, opener) {
+  if (!opener) return;
+  used.set(el, opener);
+  const root = el.getRootNode(), at = openerOf(el, root);
+  if (root.activeElement !== at) at?.focus({ preventScroll: true });
+}
+function back(el, root) {
+  const takes = to => { to?.focus(); return !!to && root.activeElement === to; };
+  const opener = openerOf(el, root), menu = opener?.closest('[popover]');
+  if ([opener, ...menu?.id ? all(root, `[popovertarget="${CSS.escape(menu.id)}"]`) : [], ...openersOf(el, root)].some(takes)) return;
+  all(root, 'dialog[open]').filter(other => other !== el).some(other => takes(named(other, 'heading')) || takes(stopsIn(other)[0]));
+}
 
-define('sheet', {
-  sync(el, root) {
-    if (LIGHT) give(el, 'closedby', 'any');
-    const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
-    if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
-  },
-  opens(el) {
-    for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
-    for (const sheet of within(el, '[data-part="sheet"]')) sheet.addEventListener('click', listens);
-  },
-  on: {
-    pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e); },
-    click(e, root) {
-      if (down && onScrim(e)) return ask(e.target);
-      const opener = e.target.closest?.('[data-opens]'), sheet = opener && root.getElementById(opener.dataset.opens);
-      if (sheet && !sheet.open) { if (isControlled(sheet)) send(sheet, { open: true }); else sheet.showModal(); }
-      const close = e.target.closest?.('[data-el="close"]'), own = close?.closest('[data-part="sheet"], [data-part="toast"]');
-      if (own?.matches('dialog')) { if (isControlled(own)) ask(own); else own.close(close.value); }
+const drawnAgain = (el, root) => el.isConnected ? el : el.id && root.getElementById(el.id) || null;
+
+function modal(name, { open = el => el.showModal(), close = (el, value) => el.close(value), again, tells = false } = {}) {
+  const may = (el, detail) => tells ? send(el, detail) : !isControlled(el) || send(el, detail);
+  const shut = (el, root, value) => {
+    const now = drawnAgain(el, root);
+    if (!now) return;
+    if (now !== el && used.has(el)) used.set(now, used.get(el));
+    close(now, value);
+    if (now !== el && [null, document.body].includes(root.activeElement)) back(now, root);
+  };
+  const leave = (el, value) => { const root = el.getRootNode(); if (may(el, { open: false })) shut(el, root, value); };
+  const ask = el => { if (el.requestClose && !isControlled(el)) el.requestClose(); else leave(el); };
+  let down = false;
+  return {
+    may, leave,
+    sync(el, root) {
+      if (LIGHT) give(el, 'closedby', 'any');
+      const head = named(el, 'heading'), known = (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).some(id => id && root.getElementById(id));
+      if (head && !known && !el.hasAttribute('aria-label')) set(el, 'aria-labelledby', idOf(head, root));
     },
-    cancel(e) { if (e.target.dataset?.part === 'sheet' && isControlled(e.target)) { e.preventDefault(); send(e.target, { open: false }); } },
-    keydown(e, root) {
-      const sheet = partOf(e, 'sheet');
-      if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !sheet?.matches(MODAL)) return;
-      const stops = stopsIn(sheet), at = root.activeElement;
-      if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === sheet)) return;
-      e.preventDefault();
-      (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+    opens(el) {
+      for (const opener of within(el, '[data-opens]')) give(opener, 'aria-haspopup', 'dialog');
+      for (const one of within(el, `[data-part="${name}"]`)) one.addEventListener('click', listens);
     },
-    close(e, root) {
-      const sheet = e.target, at = root.activeElement;
-      if (sheet.dataset?.part === 'sheet' && (!at || at === document.body || sheet.contains(at))) root.querySelector(`[data-opens="${CSS.escape(sheet.id)}"]`)?.focus();
+    on: {
+      pointerdown(e) { down = !(LIGHT && e.target.closedBy === 'any') && onScrim(e, name) && (!tells || e.target.getAttribute('closedby') === 'any'); },
+      click(e, root) {
+        if (down && onScrim(e, name)) return ask(e.target);
+        const opener = e.target.closest?.('[data-opens]'), el = opener && root.getElementById(opener.dataset.opens);
+        if (el?.dataset.part === name) {
+          if (el.open) again?.(el, opener, e);
+          else if (may(el, tells ? { open: true, item: opener } : { open: true })) { const now = drawnAgain(el, root); if (now) { used.set(now, opener); open(now, opener); } }
+        }
+        const button = e.target.closest?.('[data-el="close"]'), own = button?.closest('dialog[data-part], [data-part="toast"]');
+        if (own?.dataset.part === name) leave(own, button.value);
+      },
+      cancel(e, root) {
+        if (e.target.dataset?.part !== name) return;
+        if (!may(e.target, { open: false })) e.preventDefault(); else if (!e.target.isConnected) shut(e.target, root);
+      },
+      keydown(e, root) {
+        const el = partOf(e, name);
+        if (e.key !== 'Tab' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !el?.matches(MODAL) || e.target.closest('dialog') !== el) return;
+        const stops = stopsIn(el), at = root.activeElement;
+        if (stops.length && at !== (e.shiftKey ? stops[0] : stops.at(-1)) && !(e.shiftKey && at === el)) return;
+        e.preventDefault();
+        (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+      },
+      close(e, root) {
+        const el = e.target, at = root.activeElement;
+        if (el.dataset?.part === name && !el.open && (!at || at === document.body || el.contains(at))) back(el, root);
+      },
     },
-  },
-});
-return {  };
+  };
+}
+
+define('sheet', modal('sheet'));
+return { stopsIn, isModal, used, openerOf, openersOf, begin, back, drawnAgain, modal };
 })();
 const $disclosure = (() => {
 const { all, define, give, idOf, isOff, partOf, send, set } = $core;
@@ -436,13 +673,16 @@ let later;
 const through = (value, e) => { clearTimeout(later); for (const note of shown) if (!e?.composedPath().includes(note)) note.style.pointerEvents = note.isConnected ? value : (shown.delete(note), ''); };
 const down = e => { through(''); through('none', e); }, click = () => through('');
 const up = () => { later = setTimeout(click, 400); }; // the click of a touch comes after this, and a swipe has none
+function slipsIn(note) {
+  shown.add(note);
+  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
+}
 function toast(el, text, opener) {
   if (opener) from.set(el, opener);
   if (!send(el, { open: true, text })) return;
   const note = noteOf(el);
   if (!isOpen(el)) note.showPopover();
-  shown.add(note);
-  for (const [type, on] of Object.entries({ pointerdown: down, click, pointerup: up, pointercancel: up })) document.addEventListener(type, on, true); // the same one is added one time only
+  slipsIn(note);
   if (text) write(named(el, 'text'), text);
   start(el);
 }
@@ -464,7 +704,7 @@ define('toast', {
     pointerout(e) { const el = inNote(e); if (el && !el.contains(e.relatedTarget)) queueMicrotask(() => start(el)); },
   },
 });
-return { toast };
+return { slipsIn, toast };
 })();
 const $contents = (() => {
 const { all, define, isControlled, send, set } = $core;
@@ -833,90 +1073,264 @@ define(PART, {
 });
 return {  };
 })();
-const $select = (() => {
-const { define } = $core;
-const { entry } = $entry;
+const $tooltip = (() => {
+const { define, give, isControlled, send } = $core;
+const { hang, isOpen } = $hang;
 
-define('select', entry('select'));
-return {  };
-})();
-const $search = (() => {
-const { define, give, isControlled, named, partOf, send } = $core;
+const WAIT = 500, LEAVE = 200, WARM = 400; // ms: the mouse rests this long, has this long for the way to the words, and the next control answers at once so long after one was read
+let now = null, next, end, warm = -Infinity, pressed = null, hand = null; // now: { el, at, stop }. hand: the control that a pointer took last, until a key is pressed
 
-const show = el => { const input = named(el, 'input'), clear = named(el, 'clear'); if (input && clear && clear.hidden !== !input.value) clear.hidden = !input.value; };
-function empty(el) {
-  const input = named(el, 'input');
-  if (!input.value || input.disabled || input.readOnly) return;
-  if (send(el, { value: '' })) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
-  input.focus();
+function of(e, root) {
+  for (let at = e.target.closest?.('[aria-describedby], [aria-labelledby]'); at; at = at.parentElement?.closest('[aria-describedby], [aria-labelledby]'))
+    for (const id of `${at.getAttribute('aria-describedby') ?? ''} ${at.getAttribute('aria-labelledby') ?? ''}`.split(/\s+/).filter(Boolean)) { const el = root.getElementById(id); if (el?.dataset.part === 'tooltip') return { el, at }; }
+  return null;
 }
+const same = one => one && now?.at === one.at;
+function show(el, at) {
+  clearTimeout(next); clearTimeout(end);
+  if (now?.el === el && now.at === at) return;
+  close();
+  if (!at.isConnected || !el.isConnected || !send(el, { open: true }) && !isControlled(el)) return;
+  el.showPopover();
+  now = { el, at };
+  now.stop = hang(el, at, close);
+}
+function close() {
+  clearTimeout(next); clearTimeout(end);
+  if (!now) return;
+  const { el, stop } = now;
+  now = null;
+  stop?.();
+  warm = performance.now();
+  if (!el.isConnected || !isOpen(el)) return;
+  send(el, { open: false });
+  el.hidePopover();
+}
+const inWords = (e, to = e.target) => !!now && to?.nodeType === 1 && now.el.contains(to);
 
-define('search', {
-  sync(el) { const found = named(el, 'found'); if (found) give(found, 'role', 'status'); show(el); },
+define('tooltip', {
+  sync(el) { give(el, 'role', 'tooltip'); },
   on: {
-    input(e) { const el = partOf(e, 'search'); if (el && !isControlled(el)) show(el); },
-    click(e) { if (e.target.closest?.('[data-el="clear"]')) { const el = partOf(e, 'search'); if (el) empty(el); } },
-    keydown(e) { const el = e.key === 'Escape' && !e.isComposing && !e.defaultPrevented && partOf(e, 'search'); if (el && e.target === named(el, 'input') && e.target.value) { e.preventDefault(); empty(el); } },
+    pointerover(e, root) {
+      if (e.pointerType === 'touch') return;
+      const one = of(e, root);
+      if (inWords(e) || same(one)) return clearTimeout(end);
+      if (!one || one.at === pressed || !one.el.hasAttribute('popover')) return;
+      clearTimeout(next);
+      next = setTimeout(show, now || performance.now() - warm < WARM ? 0 : WAIT, one.el, one.at);
+    },
+    pointerout(e, root) {
+      const one = of(e, root), to = e.relatedTarget;
+      if (one && one.at.contains(to) || inWords(e, to)) return;
+      if (one) { clearTimeout(next); pressed = null; }
+      if ((same(one) || inWords(e)) && !(now.at === root.activeElement && now.at.matches(':focus-visible'))) { clearTimeout(end); end = setTimeout(close, LEAVE); }
+    },
+    focusin(e, root) { const one = of(e, root); if (one && one.at === e.target && one.at !== hand && one.at.matches(':focus-visible')) { clearTimeout(next); next = setTimeout(() => { if (one.at.getRootNode().activeElement === one.at) show(one.el, one.at); }); } },
+    focusout(e) { if (now?.at === e.target) close(); },
+    pointerdown(e, root) { const one = of(e, root); clearTimeout(next); hand = one?.at ?? null; if (one) { pressed = one.at; if (same(one)) close(); } },
+    keydown() { hand = null; },
+    click(e, root) { const one = of(e, root); if (same(one)) close(); },
   },
 });
-return {  };
+return { show, close };
 })();
-const $checkbox = (() => {
-const { all, define, isControlled, partOf, send } = $core;
+const $top_bar = (() => {
+const { all, define, give, isControlled, named, partOf, set } = $core;
+const { hide, isOpen, listens } = $hang;
 
-const LEADER = '[data-el="box"][data-all]';
-const others = el => all(el, '[data-el="box"]:not([data-all])').filter(box => !box.disabled);
-const follow = el => {
-  const boxes = others(el), on = boxes.filter(box => box.checked).length, some = on > 0 && on < boxes.length;
-  if (boxes.length) for (const lead of all(el, LEADER)) { if (lead.checked !== (on === boxes.length)) lead.checked = !lead.checked; if (lead.indeterminate !== some) lead.indeterminate = some; }
-};
+const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
+const widths = new WeakMap(), shared = listens(FOLD);
+const NOW = '[aria-current]:not([aria-current="false"])';
+const buttonOf = (el, fold) => fold.id ? all(el, `[data-el="open"][popovertarget="${CSS.escape(fold.id)}"]`)[0] : undefined;
+const pairs = el => all(el, FOLD).flatMap(fold => { const button = buttonOf(el, fold); return button ? [[fold, button]] : []; });
+const put = (one, away) => { if (one.hasAttribute(AWAY) !== away) one.toggleAttribute(AWAY, away); };
+function fold(box, button, on) {
+  if (box.hasAttribute('popover') !== on) { if (on) box.setAttribute('popover', ''); else box.removeAttribute('popover'); }
+  put(button, !on);
+}
+function isOver(el) {
+  const s = getComputedStyle(el), r = el.getBoundingClientRect(), px = name => parseFloat(s[name]), left = r.left + px('borderLeftWidth') + px('paddingLeft'), right = r.right - px('borderRightWidth') - px('paddingRight');
+  return [...el.children].some(one => {
+    if (one.hasAttribute('popover') || !one.getClientRects().length || /absolute|fixed/.test(getComputedStyle(one).position)) return false;
+    const { left: a, right: b } = one.getBoundingClientRect();
+    return a < left - .5 || b > right + .5;
+  });
+}
+function fit(el) {
+  if (isControlled(el) || !el.getClientRects().length) return;
+  const list = pairs(el), wide = el.clientWidth;
+  if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
+  widths.set(el, wide);
+  el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
+  const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
+  for (const [box, button] of list) fold(box, button, false);
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
+}
+function tell(el) {
+  for (const [box, button] of pairs(el)) {
+    set(button, 'aria-expanded', box.hasAttribute('popover') && isOpen(box));
+    const now = named(button, 'now'), current = now && box.querySelector(NOW);
+    if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
+  }
+}
+function skip(e) {
+  const link = partOf(e, PART) && e.target.closest('[data-el="skip"]'), id = link?.getAttribute('href')?.split('#')[1], goal = id && link.getRootNode().getElementById(decodeURIComponent(id));
+  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  give(goal, 'tabindex', -1);
+  goal.focus({ preventScroll: true });
+  goal.scrollIntoView({ block: 'start' });
+}
 
-define('checkbox', {
-  sync: follow,
+const seen = new WeakSet(), waits = new Set();
+let sizes, marks, frame = 0;
+function watch(el) {
+  sizes ??= new ResizeObserver(records => {
+    for (const { target } of records) { if (target.isConnected) waits.add(target.closest(BAR)); else { sizes.unobserve(target); seen.delete(target); } }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
+  });
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) tell(one); });
+  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
+}
+
+define(PART, {
+  sync(el) { tell(el); fit(el); watch(el); },
   on: {
-    change(e) {
-      const el = partOf(e, 'checkbox');
-      if (!el) return;
-      const on = e.target.checked;
-      if (e.target.matches(LEADER) && send(el, { on })) for (const box of others(el)) box.checked = on;
-      if (!isControlled(el)) follow(el);
+    ...shared,
+    click(e, root) {
+      shared.click(e, root);
+      skip(e);
+      const box = e.target.closest?.(`${FOLD}[popover]`);
+      if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
+    },
+    toggle(e, root) {
+      shared.toggle(e, root);
+      const box = e.target, field = e.newState === 'open' && box.matches(FOLD) && isOpen(box) && !box.querySelector('a[href]') && box.querySelector('input:not([type="hidden"], :disabled)');
+      if (field) field.focus({ preventScroll: true });
     },
   },
 });
 return {  };
 })();
-const $table = (() => {
-const { all, define, give, idOf, named, partOf, send } = $core;
+const $side_nav = (() => {
+const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set, within } = $core;
+const { hide, isOpen, listens, openersOf } = $hang;
+const { close } = $tooltip;
 
-const word = (row, at) => { const cell = row.cells[at]; return cell?.dataset.value ?? cell?.textContent.trim() ?? ''; };
-function compare(a, b, number, down) {
-  const [x, y] = number ? [a, b].map(v => v === '' ? NaN : Number(v)) : [a, b], none = v => number ? Number.isNaN(v) : v === '';
-  if (none(x) || none(y)) return none(x) - none(y);
-  return (number ? x - y : x.localeCompare(y, undefined, { numeric: true })) * (down ? -1 : 1);
+const PART = 'side-nav', NAV = `[data-part="${PART}"]`, BODY = `${NAV} [data-el="body"]`, RAIL = 'data-rail', AWAY = 'data-away', NOW = '[aria-current]:not([aria-current="false"])';
+const kept = new WeakMap(); // the head of a group -> did it stand open before the menu became a rail?
+const heard = new WeakMap(); // root -> the media queries that it hears
+const shared = listens(BODY);
+const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
+const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
+const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
+const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
+function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
+const startOf = el => [...all(el, NOW), ...all(el, '[data-el="link"], [data-el="head"]')].find(isSeen);
+
+function stand(el, root) {
+  const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
+  if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
+  for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
+  if (!turns || !held && !openers.includes(at)) return;
+  const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
+  if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
+}
+function names(el, rail) {
+  for (const row of all(el, '[data-el="link"], [data-el="head"], [data-el="rail"]')) {
+    const words = named(row, 'words'), is = words?.dataset.part === 'tooltip';
+    if (!words || row.closest('[data-el="body"]') || is === rail) continue;
+    if (rail) { set(words, 'data-part', 'tooltip'); set(words, 'role', 'tooltip'); set(words, 'popover', 'manual'); give(words, 'data-side', 'beside'); set(row, 'aria-labelledby', idOf(words, el.getRootNode())); }
+    else { close(); drop(words, 'data-part', 'role', 'popover', 'data-side'); unhang(words); drop(row, 'aria-labelledby'); }
+  }
+}
+function boxes(el, rail) {
+  const at = el.getRootNode().activeElement;
+  for (const [head, body] of groups(el)) {
+    const is = body.hasAttribute('popover'), held = is !== rail && body.contains(at);
+    if (rail && !is) {
+      kept.set(head, head.getAttribute('aria-expanded') === 'true');
+      set(body, 'popover', ''); give(body, 'data-side', 'beside'); set(head, 'popovertarget', idOf(body, el.getRootNode()));
+    } else if (!rail && is) {
+      drop(body, 'popover', 'data-side'); unhang(body); drop(head, 'popovertarget');
+      set(head, 'aria-expanded', !!kept.get(head));
+    }
+    if (rail) set(head, 'aria-expanded', isOpen(body)); else give(head, 'aria-expanded', false);
+    if (held && !isSeen(at)) head.focus({ preventScroll: true });
+  }
+}
+function tell(el) {
+  for (const [head, body] of groups(el)) {
+    if (body.querySelector(NOW) && (isRail(el) || head.getAttribute('aria-expanded') !== 'true')) set(head, 'aria-current', 'true');
+    else if (head.getAttribute('aria-current') === 'true') head.removeAttribute('aria-current');
+  }
+}
+function draw(el, root = el.getRootNode()) {
+  stand(el, root);
+  const rail = isRail(el), button = named(el, 'rail');
+  if (button) set(button, 'aria-expanded', !rail);
+  names(el, rail);
+  boxes(el, rail);
+  tell(el);
 }
 
-define('table', {
+const seen = new WeakSet();
+let marks;
+function watch(el) {
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(NAV)))) if (one?.isConnected && !isControlled(one)) draw(one); });
+  if (!seen.has(el)) { seen.add(el); marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', RAIL] }); }
+}
+const navOf = e => e.target.matches?.(NAV) ? e.target : null;
+
+define(PART, {
   sync(el, root) {
-    const caption = named(el, 'grid')?.caption;
-    give(el, 'tabindex', 0);
-    give(el, 'role', 'region');
-    if (caption && !el.hasAttribute('aria-label')) give(el, 'aria-labelledby', idOf(caption, root));
+    const media = el.dataset.side, known = heard.get(root) ?? heard.set(root, new Set()).get(root);
+    if (media && !known.has(media)) { known.add(media); matchMedia(media).addEventListener('change', () => { for (const one of all(root, NAV)) if (one.dataset.side === media && !isControlled(one)) draw(one, root); }); }
+    draw(el, root);
+    watch(el);
   },
+  opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
   on: {
-    click(e) {
-      const el = partOf(e, 'table'), head = e.target.closest?.('button') && e.target.closest('thead th');
-      if (!el || !head) return;
-      const at = head.cellIndex, order = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
-      if (!send(el, { column: at, order })) return;
-      for (const th of all(el, 'thead th')) if (th === head) th.setAttribute('aria-sort', order); else th.removeAttribute('aria-sort');
-      const number = head.hasAttribute('data-number');
-      for (const body of head.closest('table').tBodies) body.append(...[...body.rows].sort((a, b) => compare(word(a, at), word(b, at), number, order === 'descending')));
+    ...shared,
+    click(e, root) {
+      shared.click(e, root);
+      const el = partOf(e, PART);
+      if (!el || e.button) return;
+      const head = e.target.closest('[data-el="head"]'), body = head && named(head.closest('[data-el="group"]'), 'body');
+      if (e.target.closest('[data-el="rail"]')) { const rail = !el.hasAttribute(RAIL); if (send(el, { rail })) el.toggleAttribute(RAIL, rail); }
+      else if (e.target.closest('[data-el="close"]')) hide(el);
+      else if (body && !body.hasAttribute('popover')) { const open = head.getAttribute('aria-expanded') !== 'true'; if (send(body, { open }) && !isControlled(el)) { set(head, 'aria-expanded', open); tell(el); } }
+      else if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const box = e.target.closest(`${BODY}[popover]`); if (box) hide(box); else if (el.hasAttribute('popover')) hide(el); }
+    },
+    partchange(e) { if (e.detail?.open && e.target.dataset.part === 'tooltip' && e.target.closest(`${NAV} [data-el="head"][aria-expanded="true"]`)) e.preventDefault(); },
+    beforetoggle(e, root) {
+      const el = navOf(e), open = e.newState === 'open';
+      if (!el) return shared.beforetoggle(e, root);
+      const go = send(el, { open });
+      if (open && !go && !isControlled(el)) return e.preventDefault();
+      if (!isControlled(el)) for (const button of openersOf(el, root)) set(button, 'aria-expanded', open);
+    },
+    toggle(e, root) {
+      const el = navOf(e);
+      if (!el) return shared.toggle(e, root);
+      const on = isOpen(el), at = root.activeElement;
+      if (e.newState === 'open' && on && !el.contains(at)) startOf(el)?.focus();
+      else if (e.newState === 'closed' && !on && (!at || at === document.body || el.contains(at)) && [null, document.body, root.host].includes(document.activeElement)) openersOf(el, root).find(isSeen)?.focus({ preventScroll: true });
+    },
+    focusout(e, root) {
+      shared.focusout(e, root);
+      const el = partOf(e, PART), to = e.relatedTarget;
+      if (to && el?.hasAttribute('popover') && isOpen(el) && !el.contains(to) && !openersOf(el, root).includes(to)) el.hidePopover();
     },
   },
 });
 return {  };
 })();
 const $board = (() => {
+
 const { mount } = $core;
 
 const FACES = 600, LATE = 10_000, PAUSE = 300, SLOW = 1000, READ = 8000; // ms: how long a look waits for its faces, a person for a look, what is under the grid for a pause; when a slow look is said, and how long words stay
@@ -994,7 +1408,7 @@ const load = name => fronts[name].sheet ? Promise.resolve() : loads[name] ??= (a
 })().catch(e => { delete loads[name]; throw e; });
 const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () => {}); };
 
-const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !('own' in el.dataset)); // the options and the rows are the app's, and what says so (data-own): no look stamps them
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them
 const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
@@ -1010,7 +1424,7 @@ function dress(one, name) {
   for (const place of places) {
     const name = place.dataset.el, el = live[name][used[name] = (used[name] ?? -1) + 1];
     el.className = place.className;
-    if (!el.matches('dialog, [popover], [data-part="toast"]')) move(place.parentNode, el, place);
+    if (!el.matches('dialog, [popover], [data-part="toast"]') || el.matches('[popover] [popover]:not(:popover-open)')) move(place.parentNode, el, place);
     el.append(...place.childNodes);
     place.remove();
   }
@@ -1046,7 +1460,11 @@ function wear(root, cells, name, form) {
   if (all) late.clear();
   for (const one of cells) {
     const { cell, part } = one, has = draws(name, part), wait = all && has && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
-    if (all) { cell.parentElement.style.display = has ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : ''; }
+    if (all) {
+      const note = cell.parentElement.querySelector('[data-board-undrawn]');
+      cell.parentElement.style.display = has || note ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : '';
+      if (note) { cell.toggleAttribute('data-board-waits', !has); note.style.display = has ? 'none' : ''; }
+    }
     if (wait) late.add(one); else if (has) dress(one, name);
   }
   scripts.set(root, starts(root, name));
@@ -1058,7 +1476,7 @@ function atOnce(root) {
   put(CUT);
   requestAnimationFrame(() => setTimeout(put));
 }
-const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.open)).observe(sheet, { attributeFilter: ['open'] }); };
+const lock = root => { for (const sheet of root.querySelectorAll('dialog')) new MutationObserver(() => page.toggleAttribute('data-sheet-open', sheet.matches('dialog:modal'))).observe(sheet, { attributeFilter: ['open'] }); };
 
 const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', picked = {};
 const now = { theme: dressed, mode: host.dataset.mode, part: null, seed };
@@ -1202,6 +1620,10 @@ const { mount } = $core;
 const KEY = Symbol.for('toolkit.lib.roots');
 if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
 
+const onward = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && 'moved' in to.dataset) location.replace(to.href); };
+onward();
+addEventListener('hashchange', onward);
+
 const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.createElement(tag), more); el.append(...inside); return el; };
 
 const heard = make('p', { className: 'hush', role: 'status' });
@@ -1230,8 +1652,6 @@ document.addEventListener('click', async e => {
 document.addEventListener('click', e => {
   const more = e.target.closest('.more');
   if (more) { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.dataset.word ??= more.textContent; more.textContent = open ? 'Show less' : more.dataset.word; }
-  const sections = document.querySelector('.here[open]');
-  if (sections && (e.target.closest('.here a') || !e.target.closest('.here'))) sections.open = false;
 });
 
 const allLooks = document.getElementById('all-looks'), themes = document.getElementById('themes');
@@ -1239,7 +1659,7 @@ allLooks?.addEventListener('click', () => { const open = allLooks.getAttribute('
 if (themes) { const edges = () => { themes.toggleAttribute('data-before', themes.scrollLeft > 2); themes.toggleAttribute('data-after', themes.scrollLeft + themes.clientWidth < themes.scrollWidth - 2); }; themes.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(themes); }
 const forms = document.querySelector('.forms'), tiles = document.getElementById('played');
 if (forms) {
-  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.first');
+  const names = [...forms.children].map(item => item.value), first = document.querySelector('.copy.form');
   const follow = () => { const on = forms.querySelector('[aria-checked="true"]'); if (!first) return; first.hidden = !on?.dataset.of; if (on?.dataset.of) Object.assign(first.dataset, { of: on.dataset.of, from: on.dataset.from }); };
   new MutationObserver(follow).observe(forms, { subtree: true, attributeFilter: ['aria-checked'] });
   follow();
@@ -1247,95 +1667,27 @@ if (forms) {
   tiles.addEventListener('scroll', () => { const at = Math.round(tiles.scrollLeft / (tiles.clientWidth + 12)); [...forms.children].forEach((item, i) => { if (item.getAttribute('aria-checked') !== String(i === at)) item.setAttribute('aria-checked', i === at); }); }, { passive: true });
 }
 
-const EMPTY = new Set('a an and are as at be by can for from i in is it its me my need of on or person so something that the their then there they this to want what when which who will with you your'.split(' '));
-const wordsOf = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-const root = word => word.length > 4 ? word.replace(/(?:ings?|ed|es|s|e)$/, '') : word;
-const asked = text => { const all = wordsOf(text), some = all.filter(w => !EMPTY.has(w)); return [...new Set(some.length ? some : all)]; };
-const setOf = text => { const all = [...new Set(wordsOf(text))]; return { all, roots: new Set(all.map(root)) }; };
-const has = (words, word) => words.roots.has(root(word)) ? 1 : word.length > 2 && words.all.some(w => w.startsWith(word)) ? 0.7 : 0;
+const find = document.getElementById('find');
+let came = 'ready' in find.dataset;
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[data-opens="find"]')) return;
+  e.preventDefault();
+  if (came || 'ready' in find.dataset) return;
+  came = true;
+  document.head.append(make('script', { src: `${find.dataset.from}js/find.js`, onerror() { this.remove(); came = false; document.getElementById('found-now').textContent = 'The search did not load. Close it and open it again.'; } }));
+});
 
-const find = document.getElementById('find'), query = document.getElementById('query'), results = document.getElementById('results'), count = document.getElementById('count');
-let pages;
-const read = () => pages ??= fetch(`${find.dataset.from}search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(list => list.map(page => ({
-  ...page, sets: [[setOf(page.name), 8 / Math.sqrt(setOf(page.name).all.length || 1)], [setOf(page.names.join(' ')), 6], [setOf(page.is), 4], [setOf(page.group ?? ''), 3], [setOf(page.words), 1]], said: page.needs.map(need => [need, setOf(need)]),
-}))).catch(e => { pages = undefined; throw e; });
-function rank(list, text) {
-  const want = asked(text);
-  if (!want.length) return [];
-  const worth = want.map(w => Math.log(1 + list.length / (1 + list.filter(p => p.sets.some(([set]) => has(set, w)) || p.said.some(([, set]) => has(set, w))).length)));
-  return list.map(page => {
-    const needs = page.said.map(([need, set]) => [need, want.reduce((sum, w, i) => sum + has(set, w) * worth[i], 0)]).sort((a, b) => b[1] - a[1]);
-    let hit = 0, score = 0;
-    want.forEach((w, i) => {
-      const all = [...page.sets.map(([set, weight]) => has(set, w) * weight), ...page.said.map(([, set]) => has(set, w) * 5)], best = Math.max(...all);
-      if (best) hit += 1;
-      score += (best + new Set(all).size / 100) * worth[i];
-    });
-    if (hit * 2 < want.length) return { score: 0 };
-    return { page, need: needs[0]?.[1] ? needs[0][0] : '', score: score * (hit / want.length) ** 2 + (needs[0]?.[1] ?? 0) * 3 + (page.name.toLowerCase() === text.trim().toLowerCase() ? 100 : 0) };
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || a.need.length - b.need.length).slice(0, 6);
-}
-const rows = (list, text) => {
-  const want = asked(text).filter(w => w.length > 3), marked = line => line.split(/([\p{L}\p{N}]+)/u).map(w => want.some(one => wordsOf(w).length && has(setOf(w), one)) ? make('mark', { textContent: w }) : w);
-  return list.map(({ page, need }) => make('li', {}, make('a', { href: find.dataset.from + page.to, textContent: page.name }), ...page.group ? [make('small', { textContent: page.group })] : [], ...page.is ? [make('p', {}, ...marked(page.is))] : [], ...need ? [make('p', { className: 'need' }, 'When ', ...marked(need))] : []));
-};
-async function answer() {
-  const text = query.value;
-  let list;
-  try { list = rank(await read(), text); } catch { count.textContent = 'The list did not load. Try it again.'; return; }
-  if (text !== query.value) return;
-  if (!text.trim()) list = (await read()).filter(page => page.to.startsWith('parts/')).map(page => ({ page: { ...page, is: '' }, need: '' }));
-  results.replaceChildren(...rows(list, text).flatMap((row, i) => { const { group } = list[i].page; if (text.trim()) return [row]; row.querySelector('small')?.remove(); return group === list[i - 1]?.page.group ? [row] : [make('li', { className: 'of', textContent: group }), row]; }));
-  count.textContent = !text.trim() ? 'All parts' : list.length ? `${list.length} found` : 'Nothing has these words. Say it in another way, or ';
-  if (!list.length) count.append(make('a', { href: `${find.dataset.from}which.html`, textContent: 'see all needs' }));
-}
-document.addEventListener('click', e => { if (e.target.closest('a[data-opens="find"]')) { e.preventDefault(); answer(); if (query.value) query.select(); } });
-query.addEventListener('input', answer);
-query.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); results.querySelector('a')?.click(); } });
-results.addEventListener('click', e => { if (e.target.closest('a')) find.close(); });
-
-const marks = [...document.querySelectorAll(':is(.here, .side) a[href^="#"]')];
+const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
+if (own && !menu.hasAttribute('popover')) menu.scrollTop = own.offsetTop - menu.clientHeight / 3;
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));
   let wait = 0;
   const look = () => { wait = 0; const now = at.findLast(h => h.getBoundingClientRect().top < innerHeight / 3); for (const a of marks) a.toggleAttribute('data-now', !!now && a.hash === `#${now.id}`); };
   addEventListener('scroll', () => { wait ||= requestAnimationFrame(look); }, { passive: true });
-  const own = document.querySelector('.side [aria-current="page"]'), side = own?.closest('.side');
-  if (side) side.scrollTop = own.offsetTop - 120;
+  look();
 }
 
 for (const a of document.querySelectorAll('.files a')) a.download = '';
-
-const need = document.getElementById('need');
-if (need) {
-  need.closest('[data-part]').hidden = false;
-  const found = document.getElementById('found'), hint = found.textContent, groups = [...document.querySelectorAll('.needs')].map(box => ({ box, own: setOf(box.querySelector('h3').textContent + ' ' + (box.querySelector(':scope > p')?.textContent ?? '')), items: [...box.querySelectorAll('li')].map(li => [li, setOf(li.textContent)]) }));
-  const heads = [...document.querySelectorAll('main > h2')], near = make('ul', { className: 'results' });
-  need.closest('[data-part]').after(near);
-  const filter = async () => {
-    const text = need.value, want = asked(text);
-    near.replaceChildren();
-    let shown = 0, lines = 0;
-    for (const { box, own, items } of groups) {
-      const whole = want.every(w => has(own, w));
-      let some = whole;
-      for (const [li, set] of items) { li.hidden = !whole && !want.every(w => has(set, w) || has(own, w)); some ||= !li.hidden; lines += !li.hidden; }
-      box.hidden = !some;
-      shown += some;
-    }
-    if (!shown) {
-      const list = await read().then(all => rank(all, text), () => []);
-      if (text !== need.value) return;
-      near.replaceChildren(...rows(list, text));
-      for (const { box, items } of groups) { box.hidden = list.length > 0; for (const [li] of items) li.hidden = false; }
-      found.textContent = list.length ? 'No line has all these words. These come near' : 'Nothing has these words. This is the whole list';
-    }
-    for (const head of heads) { let el = head.nextElementSibling, any = false; while (el && el.localName !== 'h2') { any ||= !el.hidden; el = el.nextElementSibling; } head.hidden = !any; }
-    if (shown) found.textContent = want.length ? `${lines} ${lines === 1 ? 'need' : 'needs'}, ${shown} ${shown === 1 ? 'answer' : 'answers'}` : hint;
-  };
-  need.addEventListener('input', filter);
-  filter();
-}
 
 const frames = [...document.querySelectorAll('.live iframe')];
 const left = (frame, to) => { frame.closest('figure').querySelector('.left').textContent = to; };
@@ -1350,9 +1702,6 @@ for (const frame of frames) {
   let loads = 0;
   frame.addEventListener('load', () => { if ((loads += 1) % 2 === 0) { left(frame, 'It left the page'); frame.src = src; } });
 }
-
-const row = document.querySelector('#played[data-links]');
-if (row?.shadowRoot) for (const item of row.shadowRoot.children) if (item.firstElementChild) item.firstElementChild.inert = true;
 return {  };
 })();
 }

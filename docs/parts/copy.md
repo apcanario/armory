@@ -1,35 +1,14 @@
-[Actions](../index.md#actions)
+[Actions](../components.md#actions)
 
 # Copy
 
-Trial
+(Done)
 
 A text with a button that puts all of it on the clipboard.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A person takes a prompt or a command to another program (Seen in [learning kit/mdcourse.py](https://github.com/apcanario/learning/blob/9daef92/kit/mdcourse.py): `brief_box()`, a brief with "Copy brief")
-- A code is typed somewhere else, and a mistake costs time (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), The page: copy box: copies a text with one tap; code and coupon pages)
-
-## Not when
-
-- A person shares the page
-  
-  **Then: Nothing here**. The share sheet of the phone does that, and the library has no part for it.
-- The text is one word in a sentence
-  
-  **Then: Nothing here**. A button for each word is more to read than the word.
-- A person changes the text first
-  
-  **Then: [Field](../parts/field.md)**. Then it is a field; the copy part can stand round it.
-
-**Other parts send you here when**
-
-- It copies a text that stands beside it (Rather than [Button](button.md): that part says that it is done, and selects the text when the browser refuses)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### A command
 
@@ -55,6 +34,106 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Copy from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py copy --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`copy.js`](../try/lib/copy.js)
+- [`lib.css`](../try/lib/lib.css)
+- [`copy.css`](../try/lib/copy.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A person takes a prompt or a command to another program (Seen in [learning kit/mdcourse.py](https://github.com/apcanario/learning/blob/9daef92/kit/mdcourse.py): `brief_box()`, a brief with "Copy brief")
+- A code is typed somewhere else, and a mistake costs time (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), The page: copy box: copies a text with one tap; code and coupon pages)
+
+### Not when
+
+- A person shares the page
+  
+  **Then: Nothing here**. The share sheet of the phone does that, and the library has no component for it.
+- The text is one word in a sentence
+  
+  **Then: Nothing here**. A button for each word is more to read than the word.
+- A person changes the text first
+  
+  **Then: [Field](../parts/field.md)**. Then it is a field; the copy component can stand round it.
+
+**Other components send you here when**
+
+- It copies a text that stands beside it (Rather than [Button](button.md): that component says that it is done, and selects the text when the browser refuses)
+
+## How to use it
+
+### Your app gives
+
+- The text, in the page: with no script a person can still select it
+- A page from https or localhost: elsewhere the browser refuses, and the text is selected instead
+- The empty element that a screen reader hears it from
+
+**The markup alone, with no script**
+
+copy.html:
+
+```html
+<div data-part="copy" data-el="copy">
+<pre data-el="text">Write the first page of a course on rivers.</pre>
+<button type="button" data-el="button">Copy prompt</button>
+<span data-el="said" role="status"></span>
+</div>
+```
+
+## Get the most out of it
+
+### Words
+
+- A verb and what is copied: "Copy prompt"
+- The words after it are short, or the button jumps
+
+### Limits
+
+- One app has it
+- An old browser with no clipboard only selects the text
+- In a shadow root the browser does not say what is selected
+
 ### A button that says nothing
 
 **Not so.** A sign with no name: a screen reader says "button", and nobody sees what is copied.
@@ -77,64 +156,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-copy.html:
-
-```html
-<div data-part="copy" data-el="copy">
-<pre data-el="text">Write the first page of a course on rivers.</pre>
-<button type="button" data-el="button">Copy prompt</button>
-<span data-el="said" role="status"></span>
-</div>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py copy --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`copy.js`](../try/lib/copy.js)
-- [`lib.css`](../try/lib/lib.css)
-- [`copy.css`](../try/lib/copy.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, under the live part, has this page round the example already.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- The text, in the page: with no script a person can still select it
-- A page from https or localhost: elsewhere the browser refuses, and the text is selected instead
-- The empty element that a screen reader hears it from
-
-## Words
-
-- A verb and what is copied: "Copy prompt"
-- The words after it are short, or the button jumps
+[Button](../parts/button.md), [Field](../parts/field.md), [Toast](../parts/toast.md)
 
 ## Keys and access
 
@@ -149,7 +173,7 @@ index.html:
 
 ### Elements
 
-- **copy**: any element round the two; it is the part
+- **copy**: any element round the two; it is the component
 - **text**: what is copied: its text, or the value of a field
 - **button**: a button with words, a sign beside them if you like
 - **said**: optional: an empty element with `role="status"`. A screen reader hears from it what the button says
@@ -193,7 +217,7 @@ index.html:
 
 the app copies and says it; the library sends `partchange`
 
-#### A look draws
+#### A theme draws
 
 - copied in more than its colour: the words do that
 - a button that keeps its size when its words change
@@ -202,18 +226,11 @@ the app copies and says it; the library sends `partchange`
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- Trial: one app has it
-- An old browser with no clipboard only selects the text
-- In a shadow root the browser does not say what is selected
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`12b62dc`](https://github.com/apcanario/toolkit/commit/12b62dc), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Button](../parts/button.md), [Field](../parts/field.md), [Toast](../parts/toast.md)
 
 **In the changelog**
 
@@ -223,4 +240,6 @@ the app copies and says it; the library sends `partchange`
 
 https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:347 to :353. Of the library: the live region
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

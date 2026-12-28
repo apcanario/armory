@@ -139,7 +139,7 @@
   "limits": [
    "2 to 7 steps: more cannot be told apart at a glance",
    "2 to 8 roles; with more a person does not find their own",
-   "one scale for all rows of a part",
+   "one scale for all rows of a component",
    "nothing says that two roles change places"
   ],
   "related": [
@@ -148,7 +148,7 @@
    "slider"
   ],
   "status": {
-   "state": "trial",
+   "state": "done",
    "since": "143d9bb",
    "reviewed": null
   }

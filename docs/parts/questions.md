@@ -1,34 +1,14 @@
-[Reading and media](../index.md#reading-and-media)
+[Reading and media](../components.md#reading-and-media)
 
 # Questions
 
-Trial
+(Needs an update)
 
 Questions that a person answers in their head, and then opens the answer.
 
-## Use it when
+It works, and it has a known fault or a planned change: the first of its [limits](#limits) says it.
 
-- A unit ends, and a person wants to know what stayed (Seen in [learning kit/mdcourse.py](https://github.com/apcanario/learning/blob/9daef92/kit/mdcourse.py): `history_html()`, ol.quiz with a details for each answer)
-
-## Not when
-
-- The page says right or wrong
-  
-  **Then: [Choice](../parts/choice.md)**. A person must choose an answer then, and the app must know the right one.
-- They are questions of visitors with the answers of the site
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. The question itself opens then; here it stays in view and the answer is what one waits for.
-- The answer is written
-  
-  **Then: [Field](../parts/field.md)**. A text needs a field.
-
-**Other parts send you here when**
-
-- A person tries to answer before they look (Rather than [Disclosure](disclosure.md): the question stays in view and is not the thing that one taps)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Two questions
 
@@ -42,39 +22,24 @@ summary { padding: 12px 0; }
 </style>
 
 <ol data-part="questions" data-el="questions">
-<li data-el="question">Where is the state of a part?<details data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">In ARIA and in native attributes.</div></details></li>
-<li data-el="question">Who draws it?<details data-el="answer"><summary data-el="summary">Model answer</summary><div data-el="body">The look. The library has no colour.</div></details></li>
+<li data-el="question">Where is the state of a component?<details data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">In ARIA and in native attributes.</div></details></li>
+<li data-el="question">Who draws it?<details data-el="answer"><summary data-el="summary">Model answer</summary><div data-el="body">The theme. The library has no colour.</div></details></li>
 </ol>
 ```
 
-### An answer in sight
+## Build with AI
 
-**Not so.** A person reads the answer before they think.
+Give your AI this address and tell it what you want.
 
-questions.bad-open.html:
-
-```html
-<ol data-part="questions" data-el="questions">
-<li data-el="question">Who draws a part?<details data-el="answer" open><summary data-el="summary">Answer</summary><div data-el="body">The look.</div></details></li>
-</ol>
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Questions from armory to build: [what you want]
 ```
 
-**The markup alone, with no script**
+## Install
 
-questions.html:
+This component has no script: it is markup, and a theme draws it. It needs one file, [lib.css](../try/lib/lib.css).
 
-```html
-<ol data-part="questions" data-el="questions">
-<li data-el="question">Which month brings the flood?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The third.</div></details></li>
-<li data-el="question">What is older, the walls or the name?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The walls.</div></details></li>
-</ol>
-```
-
-## Take it
-
-This part has no script: it is markup, and a look draws it. It needs one file, [lib.css](../try/lib/lib.css).
-
-Then put an example into an empty page beside `lib/`. “Copy a whole page”, under the live part, has this page round the example already.
+Then put an example into an empty page beside `lib/`. “Copy a whole page”, over the live component, has this page round the example already.
 
 index.html:
 
@@ -92,14 +57,73 @@ index.html:
 </html>
 ```
 
-## Your app gives
+## Why use it
+
+### Use it when
+
+- A unit ends, and a person wants to know what stayed (Seen in [learning kit/mdcourse.py](https://github.com/apcanario/learning/blob/9daef92/kit/mdcourse.py): `history_html()`, ol.quiz with a details for each answer)
+
+### Not when
+
+- The page says right or wrong
+  
+  **Then: [Choice](../parts/choice.md)**. A person must choose an answer then, and the app must know the right one.
+- They are questions of visitors with the answers of the site
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. The question itself opens then; here it stays in view and the answer is what one waits for.
+- The answer is written
+  
+  **Then: [Field](../parts/field.md)**. A text needs a field.
+
+**Other components send you here when**
+
+- A person tries to answer before they look (Rather than [Disclosure](disclosure.md): the question stays in view and is not the thing that one taps)
+
+## How to use it
+
+### Your app gives
 
 - The questions and the answers, in the page: they work with no script
 
-## Words
+**The markup alone, with no script**
+
+questions.html:
+
+```html
+<ol data-part="questions" data-el="questions">
+<li data-el="question">Which month brings the flood?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The third.</div></details></li>
+<li data-el="question">What is older, the walls or the name?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The walls.</div></details></li>
+</ol>
+```
+
+## Get the most out of it
+
+### Words
 
 - The summary is "Answer", or "Model answer" when more than one is right
 - A question ends with a question mark, or asks for a list
+
+### Limits
+
+- Each "Answer" sounds the same in a list of buttons: the question before it says which one
+- One app has it
+- Nothing is counted: an app that counts puts the component disclosure on the answers and listens to it
+
+### An answer in sight
+
+**Not so.** A person reads the answer before they think.
+
+questions.bad-open.html:
+
+```html
+<ol data-part="questions" data-el="questions">
+<li data-el="question">Who draws a component?<details data-el="answer" open><summary data-el="summary">Answer</summary><div data-el="body">The theme.</div></details></li>
+</ol>
+```
+
+### Beside it
+
+[Disclosure](../parts/disclosure.md)
 
 ## Keys and access
 
@@ -113,7 +137,7 @@ index.html:
 
 ### Elements
 
-- **questions**: an ol; it is the part
+- **questions**: an ol; it is the component
 - **question**: li: the words of the question, then its answer
 - **answer**: a native details. With `data-part="disclosure"` on it the app hears each one that opens
 - **summary**: says what opens: "Answer" or "Model answer"
@@ -133,7 +157,7 @@ index.html:
 
 ### Events
 
-- **`partchange`**: of the part disclosure on an answer: {open}
+- **`partchange`**: of the component disclosure on an answer: {open}
 
 ### Rules
 
@@ -142,7 +166,7 @@ index.html:
 - has code for it: the contract is this file
 - says right or wrong: a person asks themselves
 
-#### A look draws
+#### A theme draws
 
 - the question larger than its answer
 - the number of the question
@@ -153,18 +177,11 @@ index.html:
 - text at 4.5:1
 - no motion with prefers-reduced-motion other than opacity
 
-## Limits
+### Status
 
-- Trial: one app has it
-- Each "Answer" sounds the same in a list of buttons: the question before it says which one
-- Nothing is counted: an app that counts puts the part disclosure on the answers and listens to it
-
-## Status
-
-- **State**: trial
+- **State**: (Needs an update)
 - **Since**: [`12b62dc`](https://github.com/apcanario/toolkit/commit/12b62dc), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Disclosure](../parts/disclosure.md)
 
 **In the changelog**
 
@@ -174,4 +191,6 @@ index.html:
 
 https://github.com/apcanario/learning at 9daef92: `kit/mdcourse.py`, ol.quiz with a details for each answer
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).

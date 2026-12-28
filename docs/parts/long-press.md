@@ -1,35 +1,14 @@
-[Actions](../index.md#actions)
+[Actions](../components.md#actions)
 
 # Long press
 
-Trial
+(Done)
 
 Hold a thing for half a second to get what else can be done with it; a key does the same.
 
-## Use it when
+It works, each theme draws it, and no change is planned.
 
-- A tap has its meaning already, and a second, rarer one is needed on the same thing (Seen in [ram www/js/app.js](https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js): `longPress()`, for Edit and Delete of an item that a tap ticks)
-- Small screens with no room for a button in each row (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), part 1, "Behaviour with no look of its own": grv, ram and rstr have it)
-
-## Not when
-
-- It is the only way to something that a person needs
-  
-  **Then: [Button](../parts/button.md)**. Nobody sees that a thing can be held.
-- There is room for a button in the row
-  
-  **Then: [Disclosure](../parts/disclosure.md)**. A row that opens shows what can be done.
-- A sound or a move goes on while the finger is down
-  
-  **Then: Nothing here**. A hold here is one moment, at its end nothing is sent.
-
-**Other parts send you here when**
-
-- One thing has a second, rarer action, and there is no room for another button (Rather than [Button](button.md): a button does one thing at a tap; that part adds what a hold does)
-
-## Examples
-
-Each one runs as you copy it: alone in an empty page, with `lib/` beside it and no look.
+## The component
 
 ### Two rows that can be held
 
@@ -57,6 +36,106 @@ mount(document);
 </script>
 ```
 
+## Build with AI
+
+Give your AI this address and tell it what you want.
+
+```
+Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Long press from armory to build: [what you want]
+```
+
+## Install
+
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
+
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py long-press --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`long-press.js`](../try/lib/long-press.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
+
+index.html:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A page</title>
+</head>
+<body>
+<!-- the example -->
+</body>
+</html>
+```
+
+## Why use it
+
+### Use it when
+
+- A tap has its meaning already, and a second, rarer one is needed on the same thing (Seen in [ram www/js/app.js](https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js): `longPress()`, for Edit and Delete of an item that a tap ticks)
+- Small screens with no room for a button in each row (Seen in [2026-12-23-components.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/2026-12-23-components.md), section 1, the behaviour that has no drawing of its own: grv, ram and rstr have it)
+
+### Not when
+
+- It is the only way to something that a person needs
+  
+  **Then: [Button](../parts/button.md)**. Nobody sees that a thing can be held.
+- The hold opens a menu that a button opens too
+  
+  **Then: [Right click](../parts/right-click.md)**. It opens that menu at the finger, at the mouse and by key, with no code of the app.
+- There is room for a button in the row
+  
+  **Then: [Disclosure](../parts/disclosure.md)**. A row that opens shows what can be done.
+- A sound or a move goes on while the finger is down
+  
+  **Then: Nothing here**. A hold here is one moment, at its end nothing is sent.
+
+**Other components send you here when**
+
+- One thing has a second, rarer action, and there is no room for another button (Rather than [Button](button.md): a button does one thing at a tap; that component adds what a hold does)
+- A hold does one single thing, and opens no menu (Rather than [Right click](right-click.md): it says that a thing was held, and the app does the rest)
+
+## How to use it
+
+### Your app gives
+
+- What opens: a sheet or a menu with its own way out
+- A second way to the same, that a person can see
+- A vibration, if it has one
+
+**The markup alone, with no script**
+
+long-press.html:
+
+```html
+<button type="button" data-part="long-press" data-el="held">Letter to the bank</button>
+<button type="button" data-part="tick-row" data-hold="700" data-el="held" aria-pressed="false">Order paper</button>
+```
+
+## Get the most out of it
+
+### Words
+
+- Say in a help text or a first use that a thing can be held
+- The sheet that opens names the thing
+
+### Limits
+
+- One finger at a time: a second finger is not heard
+- The menu of the browser does not open on this element, so on a text field paste needs another way
+- With a screen reader on a phone a hold is a gesture of the reader: not tested
+
 ### The only way to delete
 
 **Not so.** No focus, no button and no other way: a person with keys cannot reach it.
@@ -76,60 +155,9 @@ mount(document);
 </script>
 ```
 
-**The markup alone, with no script**
+### Beside it
 
-long-press.html:
-
-```html
-<button type="button" data-part="long-press" data-el="held">Letter to the bank</button>
-<button type="button" data-part="tick-row" data-hold="700" data-el="held" aria-pressed="false">Order paper</button>
-```
-
-## Take it
-
-In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Name all parts of your app in one call. With `--look minimal`, or another look to take, its drawing comes too, into `lib/look/`.
-
-Take it:
-
-```sh
-git clone https://github.com/apcanario/armory ../armory
-python3 ../armory/ui/take.py long-press --into lib
-```
-
-Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
-
-- [`core.js`](../try/lib/core.js)
-- [`long-press.js`](../try/lib/long-press.js)
-- [`lib.css`](../try/lib/lib.css)
-
-Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself.
-
-index.html:
-
-```html
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page</title>
-</head>
-<body>
-<!-- the example -->
-</body>
-</html>
-```
-
-## Your app gives
-
-- What opens: a sheet or a menu with its own way out
-- A second way to the same, that a person can see
-- A vibration, if it has one
-
-## Words
-
-- Say in a help text or a first use that a thing can be held
-- The sheet that opens names the thing
+[Button](../parts/button.md), [Sheet](../parts/sheet.md), [Tick row](../parts/tick-row.md)
 
 ## Keys and access
 
@@ -144,7 +172,7 @@ index.html:
 
 ### Elements
 
-- **held**: any element that can take the focus, with `data-part="long-press"`, or with `data-hold` when it is another part already, as a tick row. The number in `data-hold` is the time in ms; with none it is 500
+- **held**: any element that can take the focus, with `data-part="long-press"`, or with `data-hold` when it is another component already, as a tick row. The number in `data-hold` is the time in ms; with none it is 500
 
 ### States
 
@@ -174,24 +202,17 @@ index.html:
 
 no difference: there is no state
 
-#### A look draws
+#### A theme draws
 
 - -webkit-touch-callout: none and user-select: none on what is held, or the phone marks the words
 - a focus mark with 3:1 against the ground
 - a hit area of 44 by 44 px or more
 
-## Limits
+### Status
 
-- One finger at a time: a second finger is not heard
-- The menu of the browser does not open on this element, so on a text field paste needs another way
-- With a screen reader on a phone a hold is a gesture of the reader: not tested
-
-## Status
-
-- **State**: trial
+- **State**: (Done)
 - **Since**: [`014954e`](https://github.com/apcanario/toolkit/commit/014954e), 2026-12-25
 - **Tested by a person with a screen reader**: Not yet
-- **Beside it**: [Button](../parts/button.md), [Sheet](../parts/sheet.md), [Tick row](../parts/tick-row.md)
 
 **In the changelog**
 
@@ -201,4 +222,8 @@ no difference: there is no state
 
 https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:97 (longPress). Of the library: the key, and one press at a time
 
-Version 0.3.0. Commit [29442da](https://github.com/apcanario/toolkit/commit/29442dacda7034709a53872c3c536905cb96f76d).
+## Themes
+
+- **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
+
+Version 0.4.0. Commit [dbb97a7](https://github.com/apcanario/toolkit/commit/dbb97a777f2d6ef23c216ae23c1a09ac9b6cb35c).
