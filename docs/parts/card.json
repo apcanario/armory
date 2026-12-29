@@ -53,6 +53,11 @@
   ],
   "not_when": [
    {
+    "say": "it is a file, with a name and a size and no words of its own",
+    "instead": "file-preview",
+    "why": "it shows the picture or the first page, and says when there is none"
+   },
+   {
     "say": "there are many, and a person looks for one by its name or its number",
     "instead": "row",
     "why": "in lines the names stand under each other, and the eye goes down; cards make it jump"
@@ -128,7 +133,8 @@
   "related": [
    "row",
    "choice",
-   "disclosure"
+   "disclosure",
+   "file-preview"
   ],
   "status": {
    "state": "done",

@@ -116,6 +116,7 @@ index.html:
 - The words look for something and are not kept (Rather than [Field](field.md): it has a button that empties it, and says how much was found)
 - The button empties what one looks for (Rather than [Field extras](field-extras.md): it has that button, and says how much was found)
 - A person looks for one thing whose name they know (Rather than [Pagination](pagination.md): nobody knows on which page it is)
+- A person looks for one record by its name (Rather than [Filter rules](filter-rules.md): a word is quicker than a rule)
 - There is a search and nothing else (Rather than [Table bar](table-bar.md): it says by itself how many there are)
 
 ## How to use it
@@ -258,10 +259,11 @@ the app writes hidden on the button, and empties the input
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

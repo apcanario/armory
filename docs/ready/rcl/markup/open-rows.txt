@@ -1,9 +1,7 @@
-<div data-cell="open-rows">
-  <div class="tile d-seek">
-    <div data-part="open-rows" data-el="open-rows" class="d-opens">
-      <div data-part="work-table" data-el="work-table" class="d-work">
-        <div data-part="table" data-el="table" class="d-scroll">
-          <table data-el="grid" class="d-cells">
+<div data-part="open-rows" data-el="open-rows">
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
 <caption>Orders of today</caption>
 <thead><tr><td data-tick><button type="button" aria-label="What is in all orders"></button></td><th scope="col"><button type="button">Customer</button></th><th scope="col" aria-sort="ascending"><button type="button">Leaves at</button></th><th scope="col" data-number><button type="button">Price</button></th></tr></thead>
 <tbody>
@@ -15,9 +13,7 @@
 <tr data-more><td colspan="4"><div data-inner><div data-body><p>20 rolls, and no nuts in any of them.</p></div></div></td></tr>
 </tbody>
 </table>
-        </div>
-        <div data-el="foot" class="d-under-it"></div>
-      </div>
-    </div>
-  </div>
+</div>
+<div data-el="foot"></div>
+</div>
 </div>

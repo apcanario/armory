@@ -112,7 +112,9 @@ index.html:
 
 **Other components send you here when**
 
+- A person looks for help, or for a talk with someone (Rather than [Floating button](floating-button.md): the corner is for the main action, and two things there lie over each other)
 - The words help with one field, each time (Rather than [Tour](tour.md): it stays there, and a person opens it when they need it)
+- A word needs an explanation, and no machine is in it (Rather than [Machine mark](machine-mark.md): this sign has one meaning, and it is lost when it stands for help too)
 
 ## How to use it
 
@@ -184,7 +186,7 @@ mount(document);
 
 ### Beside it
 
-[Tooltip](../parts/tooltip.md), [Popover](../parts/popover.md), [Field](../parts/field.md), [Disclosure](../parts/disclosure.md), [Tour](../parts/tour.md)
+[Tooltip](../parts/tooltip.md), [Popover](../parts/popover.md), [Field](../parts/field.md), [Disclosure](../parts/disclosure.md), [Tour](../parts/tour.md), [Machine mark](../parts/machine-mark.md)
 
 ## Keys and access
 
@@ -275,6 +277,7 @@ it opens on a click and never on hover, so a finger has it too. It stays open un
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -283,7 +286,8 @@ The line "Help on a click (toggletip)" of docs/plans/ar-17/README.md, and the pa
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

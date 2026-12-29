@@ -150,7 +150,8 @@
    "popover",
    "field",
    "disclosure",
-   "tour"
+   "tour",
+   "machine-mark"
   ],
   "status": {
    "state": "progress",

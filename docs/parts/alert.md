@@ -101,6 +101,7 @@ index.html:
 - A whole sentence says that something worked or failed (Rather than [Tag](tag.md): a tag has one to three words and is not said aloud by itself)
 - Nobody may close it, for it is still so (Rather than [Message to close](message-to-close.md): it has no cross, and it stands there as long as the app says so)
 - It could not be loaded (Rather than [Nothing here](nothing-here.md): there may be a lot, and a person would believe that it is lost)
+- A person must do something before the work goes on (Rather than [Old notes](old-notes.md): behind a button nobody sees it)
 - It went wrong and the person must do something (Rather than [Several notes](several-notes.md): it must stand in the page, beside what went wrong, and stay there)
 - A person must read what happened and what to do (Rather than [State](state.md): a sentence has no room in one word)
 - It is always true, such as "no network" (Rather than [Toast](toast.md): it stays in the page as long as it is so)
@@ -217,4 +218,4 @@ None.
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

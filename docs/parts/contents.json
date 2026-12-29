@@ -35,7 +35,8 @@
    "current": "link[aria-current]",
    "hover": ":hover",
    "focus": ":focus-visible",
-   "pressed": ":active"
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{at, link, by: \"scroll\"}, before the change. Not when the app writes data-at"

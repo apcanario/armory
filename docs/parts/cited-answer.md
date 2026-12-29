@@ -116,6 +116,10 @@ index.html:
   
   **Then: [Disclosure](../parts/disclosure.md)**. A note opens in its place and is read with the text.
 
+**Other components send you here when**
+
+- Each fact of an answer has a source that one can open (Rather than [Machine mark](machine-mark.md): there each fact leads to its own place; this mark is for the whole)
+
 ## How to use it
 
 ### Your app gives
@@ -191,7 +195,7 @@ fill(document.querySelector('[data-part="cited-answer"]'), {
 
 ### Beside it
 
-[Trail reader](../parts/trail-reader.md), [Sheet](../parts/sheet.md), [Work steps](../parts/work-steps.md)
+[Trail reader](../parts/trail-reader.md), [Sheet](../parts/sheet.md), [Work steps](../parts/work-steps.md), [Machine mark](../parts/machine-mark.md)
 
 ## Keys and access
 
@@ -302,4 +306,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

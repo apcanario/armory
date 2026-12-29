@@ -125,8 +125,8 @@
    },
    {
     "say": "the lines are numbers of the past that a person reads",
-    "instead": "none",
-    "why": "a chart has axes with words, and the library does not have it yet"
+    "instead": "chart",
+    "why": "a chart has axes with words, and the numbers in a table"
    }
   ],
   "app_gives": [
@@ -167,6 +167,7 @@
    "lines nearer than 14 px to each other: the nearest one is picked, and a thumb cannot always say which; the keyboard can"
   ],
   "related": [
+   "chart",
    "radar",
    "strip",
    "touch-pad",

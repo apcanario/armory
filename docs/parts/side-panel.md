@@ -316,6 +316,7 @@ the app opens, closes and moves it, and writes `aria-expanded`. The library send
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -324,7 +325,8 @@ The line "Panel at the right that leaves the page in use" of docs/plans/ar-17/RE
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

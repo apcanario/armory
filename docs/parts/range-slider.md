@@ -308,6 +308,7 @@ the app writes `--low`, `--high`, the words, `aria-valuetext`, the role and the 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -316,7 +317,8 @@ The line "Slider with two thumbs" of docs/plans/ar-17/README.md, and the pattern
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

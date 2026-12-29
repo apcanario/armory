@@ -3,8 +3,8 @@
 You need Python 3.9 or newer and a browser. In an empty folder:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.5.0/ui/take.py
-python3 take.py tabs --look minimal --tag ui-v0.5.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.6.0/ui/take.py
+python3 take.py tabs --look minimal --tag ui-v0.6.0 --into lib
 ```
 
 The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`. In the code a theme has the name `look`, and a component `data-part`. Is the version not found? [Install](install.md) has another way.
@@ -67,7 +67,9 @@ The markup is a small demo. It is yours from the moment that you copy it:
 - **Drawing.** `<i>` and `<svg>` with no words are the drawing. Leave them, and leave each `class` and `data-el`. A picture beside the words, such as a clock for a day, you can delete.
 - **A second component.** Take it, copy its markup, and give it its own line in the script: `import './lib/slider.js';`. `mount(document)` stays one time, for all components, also those that come later.
 
-**The box.** Each piece begins with `<div data-cell="tabs">`. The theme touches nothing outside it; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
+**The box.** Many components, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. Their file does not begin with a `<div data-cell>`: they stand in your page as any element, as wide as their place and as high as what is in them, and the rest of this paragraph is not about them.
+
+The others, as the tabs, begin with `<div data-cell="tabs">`. For these the theme touches nothing outside the box; `lib.css`, which it brings, has three small rules for the page. A component fills its box: as wide as its place, 230 px high, an instrument 380 px. A theme is drawn for a width of 160 to 600 px: on a wide page give the box a `max-width`. The box does not grow with what is in it, so a component that stands in another one needs an outer box with the height of both. Your own text stands outside a box: inside, it loses its style. Another height is a line in your CSS:
 
 ```css
 [data-cell="tabs"] { height: 300px }
@@ -75,7 +77,13 @@ The markup is a small demo. It is yours from the moment that you copy it:
 
 **Your own CSS reaches into the box too.** A rule of yours for each `p`, `h3`, `label` or `button` meets the words of the component too, with its colour and its typeface. So write your rules on classes, and put your style sheet before `look.css`.
 
-**Colours.** A component paints its own ground, and your page round it keeps yours. The colours have names at the top of `look.css`, other ones in each theme, and your CSS can give them another value, one for each mode. The contrast is then yours to check. The ground of `minimal`:
+**Colours.** A component with no box takes its colours, corners and typefaces from names that begin with `--a-`. They are the same in each theme, and your CSS, after `look.css`, can give them another value:
+
+```css
+:root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff }
+```
+
+A component in a box paints its own ground, and your page round it keeps yours. The colours have names at the top of `look.css`, other ones in each theme, and your CSS can give them another value, one for each mode. The contrast is then yours to check. The ground of `minimal`:
 
 ```css
 [data-cell] { --paper: #fff4e0 }
@@ -144,4 +152,4 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - When your app sets a value itself, it says so: `import { sync } from './lib/core.js'; input.value = '40'; sync(part);`.
 - With no theme, link `lib/lib.css`, `lib/instruments/instruments.css` and `lib/instruments/handpan.css`, in this order.
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

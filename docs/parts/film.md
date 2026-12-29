@@ -127,6 +127,7 @@ index.html:
 
 **Other components send you here when**
 
+- It is a film (Rather than [Large picture](large-picture.md): it plays in its place)
 - The sign is a movement that three pictures do not show (Rather than [Picture dictionary](picture-dictionary.md): a person cannot see from still pictures how quick it is, and where it stops)
 
 ## How to use it
@@ -332,4 +333,4 @@ wado-ryu `site/index.html`, KataDetailView and KumiteFormDetailView at 5b5b03a: 
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

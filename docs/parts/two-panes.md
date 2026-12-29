@@ -116,6 +116,10 @@ index.html:
   
   **Then: Nothing here**. Two columns of CSS do it. A bar that nobody needs is one more stop for the keyboard.
 
+**Other components send you here when**
+
+- One compares what is in two of them (Rather than [Doors](doors.md): both are in view, and a bar says how large each is)
+
 ## How to use it
 
 ### Your app gives
@@ -145,7 +149,7 @@ two-panes.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - Two panes: for three put one inside another
 - One pointer with no drag closes and opens, and gives no size between: that needs buttons of your own
 - Only the first pane closes
@@ -185,7 +189,7 @@ mount(document);
 
 ### Beside it
 
-[List to select](../parts/list-to-select.md), [Tree](../parts/tree.md), [Side panel](../parts/side-panel.md), [Side nav](../parts/side-nav.md), [Tabs](../parts/tabs.md)
+[List to select](../parts/list-to-select.md), [Tree](../parts/tree.md), [Side panel](../parts/side-panel.md), [Side nav](../parts/side-nav.md), [Tabs](../parts/tabs.md), [Doors](../parts/doors.md)
 
 ## Keys and access
 
@@ -297,6 +301,7 @@ the app writes all of these. The library sends `partchange`
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -305,7 +310,8 @@ The line "Two panes with a bar to move" of docs/plans/ar-17/README.md, and of WA
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

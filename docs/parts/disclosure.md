@@ -141,6 +141,7 @@ index.html:
 
 - There is room for a button in the row (Rather than [Long press](long-press.md): a row that opens shows what can be done)
 - It only opens more settings under it (Rather than [Switch](switch.md): to open a place is not to turn a thing on. When it does both, take a switch and a disclosure)
+- A person wants two of them open at once, or none (Rather than [Doors](doors.md): here one is always open, and only one)
 - One block of a page opens and closes (Rather than [Drawer](drawer.md): a drawer is for the way through a site)
 - It opens more in the place where it is (Rather than [Link](link.md): a link goes away from here)
 - One block opens and closes (Rather than [Tabs](tabs.md): tabs always show one panel)
@@ -232,7 +233,7 @@ mount(document);
 
 ### Beside it
 
-[Open rows](../parts/open-rows.md), [Tree](../parts/tree.md), [Sheet](../parts/sheet.md), [Tabs](../parts/tabs.md), [Row](../parts/row.md), [Cited answer](../parts/cited-answer.md), [Help button](../parts/help-button.md), [Cut words](../parts/cut-words.md)
+[Open rows](../parts/open-rows.md), [Tree](../parts/tree.md), [Sheet](../parts/sheet.md), [Tabs](../parts/tabs.md), [Row](../parts/row.md), [Cited answer](../parts/cited-answer.md), [Help button](../parts/help-button.md), [Cut words](../parts/cut-words.md), [Doors](../parts/doors.md)
 
 ## Keys and access
 
@@ -308,4 +309,4 @@ the app writes `open`; with a button `aria-expanded`, `data-open` and inert
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

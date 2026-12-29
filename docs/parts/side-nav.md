@@ -144,6 +144,7 @@ index.html:
 - It is the way between the main pages (Rather than [Breadcrumbs](breadcrumbs.md): this line has only what stands over the page)
 - A person must find it with no help: the first way to a page (Rather than [Commands](commands.md): a menu shows what there is, and here one must know what to type)
 - It is the menu of an app, and each main page has a picture that people know (Rather than [Drawer](drawer.md): it can fold to a rail of pictures and leave its width to the page)
+- There are more than five places (Rather than [Foot bar](foot-bar.md): six words have no room beside each other, and in the menu they stand in groups)
 - There are more than about twelve, or groups of them (Rather than [Many tabs](many-tabs.md): most of them would be in the menu, where nobody sees that they exist)
 - There are many pages in groups (Rather than [Product menu](product-menu.md): it has room for them, and says where one is)
 - There are more than about seven pages, or groups of them (Rather than [Top bar](top-bar.md): a list at the side has room for groups; a row does not)
@@ -189,7 +190,7 @@ side-nav.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One level of groups: no group in a group
 - A finger sees no words in the rail: on a tablet it needs pictures that people know, or it begins in full
 - Before the script runs it stands in the page in full, on a phone over the content
@@ -229,7 +230,7 @@ mount(document);
 
 ### Beside it
 
-[Tree](../parts/tree.md), [Top bar](../parts/top-bar.md), [Drawer](../parts/drawer.md), [Breadcrumbs](../parts/breadcrumbs.md), [Tooltip](../parts/tooltip.md)
+[Tree](../parts/tree.md), [Top bar](../parts/top-bar.md), [Drawer](../parts/drawer.md), [Breadcrumbs](../parts/breadcrumbs.md), [Tooltip](../parts/tooltip.md), [Foot bar](../parts/foot-bar.md)
 
 ## Keys and access
 
@@ -339,6 +340,7 @@ the app writes all of these, but for the place of an open box. The library sends
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -347,7 +349,8 @@ The line "Main menu at the side" of docs/plans/ar-17/README.md, and the W3C exam
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

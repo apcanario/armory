@@ -1,5 +1,5 @@
 {
-  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }\n[data-board-tiles] > [data-item=\"popover\"], [data-board-tiles] > [data-item=\"menu\"], [data-board-tiles] > [data-item=\"tooltip\"], [data-board-tiles] > [data-item=\"toolbar\"], [data-board-tiles] > [data-item=\"tag\"], [data-board-tiles] > [data-item=\"top-bar\"], [data-board-tiles] > [data-item=\"breadcrumbs\"], [data-board-tiles] > [data-item=\"many-tabs\"], [data-board-tiles] > [data-item=\"dialog\"] { min-height: 172px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"], [data-item=\"combobox\"], [data-item=\"multiselect\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"waiting\"] { min-height: 246px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > :is([data-item=\"checkbox\"], [data-item=\"link\"]) { min-height: 266px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 222px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"form\"] { min-height: 550px; } [data-board-tiles] > [data-item=\"side-nav\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"pagination\"] { min-height: 282px; } [data-board-tiles] > [data-item=\"nothing-here\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"work-table\"] { min-height: 506px; } [data-board-tiles] > [data-item=\"pick-rows\"] { min-height: 516px; } [data-board-tiles] > [data-item=\"side-panel\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"table-bar\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"record-facts\"] { min-height: 530px; } [data-board-tiles] > [data-item=\"right-click\"] { min-height: 206px; } [data-board-tiles] > [data-item=\"field-extras\"] { min-height: 360px; } [data-board-tiles] > [data-item=\"date-range\"] { min-height: 226px; } [data-board-tiles] > [data-item=\"range-slider\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"edit-in-place\"] { min-height: 256px; } [data-board-tiles] > [data-item=\"upload\"] { min-height: 520px; } [data-board-tiles] > [data-item=\"page-head\"] { min-height: 340px; } [data-board-tiles] > [data-item=\"form-steps\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"tree\"] { min-height: 280px; } [data-board-tiles] > [data-item=\"open-rows\"] { min-height: 440px; } [data-board-tiles] > [data-item=\"two-panes\"] { min-height: 230px; } [data-board-tiles] > [data-item=\"large-number\"] { min-height: 570px; } [data-board-tiles] > [data-item=\"history\"] { min-height: 590px; } [data-board-tiles] > [data-item=\"number-field\"] { min-height: 262px; } [data-board-tiles] > [data-item=\"switch-field\"] { min-height: 294px; } [data-board-tiles] > [data-item=\"tag-field\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"huge-table\"] { min-height: 430px; } [data-board-tiles] > [data-item=\"list-to-select\"] { min-height: 310px; } [data-board-tiles] > [data-item=\"person\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"error-page\"] { min-height: 466px; } [data-board-tiles] > [data-item=\"used-space\"] { min-height: 576px; } [data-board-tiles] > [data-item=\"grey-forms\"] { min-height: 296px; } [data-board-tiles] > [data-item=\"button-group\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"pick-in-levels\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"time-field\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"cut-words\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"message-to-close\"] { min-height: 596px; } [data-board-tiles] > [data-item=\"app-message\"] { min-height: 186px; } [data-board-tiles] > [data-item=\"move-by-hand\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"count\"] { min-height: 260px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item=\"toolbar\"] { min-height: 264px; } }\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
+  const data = {"lib":"[hidden] { display: none !important; }\n:where(html:has([data-part=\"sheet\"]:modal)) { overflow: hidden; }\n:where(input:not([type=\"range\"], [type=\"checkbox\"], [type=\"radio\"]), textarea, select) { font-size: max(16px, 1em); }\n[data-part=\"search\"] input::-webkit-search-cancel-button { display: none; }\n:where([data-part=\"table\"]) { overflow: auto; max-width: 100%; }\n:where([data-part=\"table\"] table) { width: 100%; border-collapse: separate; border-spacing: 0; }\n:where([data-part=\"table\"]) :where(th, td) { text-align: start; white-space: nowrap; }\n:where([data-part=\"table\"]) :where(th, td)[data-number] { text-align: end; font-variant-numeric: tabular-nums; }\n:where([data-part=\"table\"] caption) { position: sticky; inset-inline-start: 0; width: max-content; text-align: start; }\n:where([data-part=\"table\"] thead th) { position: sticky; top: 0; z-index: 1; }\n:where([data-part=\"table\"] tr > :first-child) { position: sticky; inset-inline-start: 0; }\n:where([data-part=\"table\"] thead tr > :first-child) { z-index: 2; }\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n","frame":":host { all: initial; display: block; }\n[data-grid] { display: grid; height: 100%; gap: 4px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 230px 214px 214px 214px 214px 214px; }\n[data-item]:where(:not(button)) { display: grid; grid-template: minmax(0, 1fr) 24px / minmax(0, 1fr); gap: 6px; min-width: 0; min-height: 0; contain: size; content-visibility: auto; }\n[data-cell] { all: initial; forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }\n[data-cell] > [data-part=\"toast\"] { order: 1; }\n[data-form] { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 366px 366px 220px 158px 180px 180px 236px 266px 222px 266px 366px 320px; }\n:host([data-mode=\"dark\"]) [data-cell] [type=\"date\"] { color-scheme: dark; }\n:host([data-mode=\"light\"]) [data-cell] { color-scheme: light; }\n@media (min-width: 720px) { [data-form] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 394px 220px 180px 266px 266px 366px; } }\n@media (min-width: 1000px) { [data-form] { grid-template: \"a b c\" 220px \"a b d\" 158px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } [data-form] > [data-item] { grid-area: auto; } [data-form] > :nth-child(-n+2) { grid-row: 1 / 3; } [data-form] { grid-auto-rows: 236px 266px 366px; } [data-form] > [data-item=\"table\"] { grid-column: span 2; } }\n[data-board] { display: block; }\n[data-board-group] { display: block; }\n[data-board-name] { min-height: 82px; } [data-board-group=\"actions\"] > [data-board-name] { min-height: 44px; }\n[data-board-undrawn] { grid-area: 1 / 1; display: grid; place-content: center; } [data-board-undrawn] ~ [data-cell] { grid-area: 1 / 1; } [data-board-waits] > * { display: none !important; }\n[data-board-tiles] > [data-item=\"popover\"], [data-board-tiles] > [data-item=\"menu\"], [data-board-tiles] > [data-item=\"tooltip\"], [data-board-tiles] > [data-item=\"toolbar\"], [data-board-tiles] > [data-item=\"tag\"], [data-board-tiles] > [data-item=\"top-bar\"], [data-board-tiles] > [data-item=\"breadcrumbs\"], [data-board-tiles] > [data-item=\"many-tabs\"], [data-board-tiles] > [data-item=\"dialog\"] { min-height: 172px; }\n[data-board-tiles] { display: grid; gap: 8px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n[data-board-tiles] > [data-item] { grid-area: auto; min-height: 230px; }\n[data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: 1 / -1; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"alert\"]) { min-height: 366px; } [data-board-tiles] > [data-item=\"fixed-fields\"] { min-height: 232px; } [data-board-tiles] > [data-item=\"form-buttons\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"card\"] { min-height: 244px; }\n[data-board-tiles] > :is([data-item=\"select\"], [data-item=\"search\"], [data-item=\"combobox\"], [data-item=\"multiselect\"]) { min-height: 180px; } [data-board-tiles] > [data-item=\"waiting\"] { min-height: 246px; } [data-board-tiles] > [data-item=\"danger\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"link\"] { min-height: 266px; } [data-board-tiles] > [data-item=\"checkbox\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"radio\"] { min-height: 228px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"form\"] { min-height: 550px; } [data-board-tiles] > [data-item=\"side-nav\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"pagination\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"nothing-here\"] { min-height: 276px; } [data-board-tiles] > [data-item=\"work-table\"] { min-height: 506px; } [data-board-tiles] > [data-item=\"pick-rows\"] { min-height: 516px; } [data-board-tiles] > [data-item=\"side-panel\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"table-bar\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"record-facts\"] { min-height: 530px; } [data-board-tiles] > [data-item=\"right-click\"] { min-height: 206px; } [data-board-tiles] > [data-item=\"field-extras\"] { min-height: 368px; } [data-board-tiles] > [data-item=\"date-range\"] { min-height: 226px; } [data-board-tiles] > [data-item=\"range-slider\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"edit-in-place\"] { min-height: 264px; } [data-board-tiles] > [data-item=\"upload\"] { min-height: 520px; } [data-board-tiles] > [data-item=\"page-head\"] { min-height: 346px; } [data-board-tiles] > [data-item=\"form-steps\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"tree\"] { min-height: 292px; } [data-board-tiles] > [data-item=\"open-rows\"] { min-height: 440px; } [data-board-tiles] > [data-item=\"table-in-levels\"] { min-height: 540px; } [data-board-tiles] > [data-item=\"filter-rules\"] { min-height: 790px; } [data-board-tiles] > [data-item=\"two-lists\"] { min-height: 980px; } [data-board-tiles] > [data-item=\"comments\"] { min-height: 1070px; } [data-board-tiles] > [data-item=\"large-picture\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"machine-mark\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"month\"] { min-height: 418px; } [data-board-tiles] > [data-item=\"date\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"any-colour\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"at-name\"] { min-height: 240px; } [data-board-tiles] > [data-item=\"text-editor\"] { min-height: 470px; } [data-board-tiles] > [data-item=\"picture-row\"] { min-height: 380px; } [data-board-tiles] > [data-item=\"chart\"] { min-height: 660px; } [data-board-tiles] > [data-item=\"plan\"] { min-height: 730px; } [data-board-tiles] > [data-item=\"doors\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"compare\"] { min-height: 460px; } [data-board-tiles] > [data-item=\"stage\"] { min-height: 500px; } [data-board-tiles] > [data-item=\"handles\"] { min-height: 990px; } [data-board-tiles] > [data-item=\"page-strip\"] { min-height: 640px; } [data-board-tiles] > [data-item=\"signature\"] { min-height: 490px; } [data-board-tiles] > [data-item=\"file-preview\"] { min-height: 620px; } [data-board-tiles] > [data-item=\"foot-bar\"] { min-height: 172px; } [data-board-tiles] > [data-item=\"stars\"] { min-height: 320px; } [data-board-tiles] > [data-item=\"two-panes\"] { min-height: 230px; } [data-board-tiles] > [data-item=\"large-number\"] { min-height: 570px; } [data-board-tiles] > [data-item=\"history\"] { min-height: 590px; } [data-board-tiles] > [data-item=\"number-field\"] { min-height: 262px; } [data-board-tiles] > [data-item=\"switch-field\"] { min-height: 298px; } [data-board-tiles] > [data-item=\"tag-field\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"huge-table\"] { min-height: 430px; } [data-board-tiles] > [data-item=\"list-to-select\"] { min-height: 310px; } [data-board-tiles] > [data-item=\"person\"] { min-height: 306px; } [data-board-tiles] > [data-item=\"error-page\"] { min-height: 466px; } [data-board-tiles] > [data-item=\"used-space\"] { min-height: 576px; } [data-board-tiles] > [data-item=\"grey-forms\"] { min-height: 296px; } [data-board-tiles] > [data-item=\"button-group\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"pick-in-levels\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"time-field\"] { min-height: 180px; } [data-board-tiles] > [data-item=\"cut-words\"] { min-height: 236px; } [data-board-tiles] > [data-item=\"message-to-close\"] { min-height: 596px; } [data-board-tiles] > [data-item=\"app-message\"] { min-height: 186px; } [data-board-tiles] > [data-item=\"move-by-hand\"] { min-height: 330px; } [data-board-tiles] > [data-item=\"count\"] { min-height: 260px; }\n@media (prefers-reduced-motion: reduce) { [data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"], [data-item=\"fixed-fields\"], [data-item=\"checkbox\"], [data-item=\"radio\"]) :is(input, textarea) { will-change: transform; } }\n@media (max-width: 359px) { [data-board-tiles] { grid-template-columns: minmax(0, 1fr); } }\n@media (min-width: 720px) {\n[data-board-tiles] { gap: 12px 16px; } [data-board-tiles] > :is([data-board-plain], [data-board-wide]) { grid-column: auto; }\n[data-board-tiles] > :is([data-item=\"text-field\"], [data-item=\"typed-fields\"]) { min-height: 394px; } [data-board-tiles] > [data-item=\"table\"] { min-height: 366px; }\n}\n@media (min-width: 1000px) { [data-board-tiles] { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); } }\n@media (max-width: 359px) { [data-grid] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px; grid-auto-rows: 214px; } }\n@media (min-width: 720px) {\n[data-grid] { gap: 8px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 226px repeat(3, minmax(210px, 1fr)); }\n}\n@media (min-width: 1000px) {\n[data-grid] { grid-template-areas: \"button choice switch slider slider\" \"tabs tabs sheet disclosure pager\" \"field card sheet row toast\"; grid-template-rows: minmax(226px, 1.1fr) minmax(204px, 1fr) minmax(204px, 1fr); grid-template-columns: repeat(5, minmax(0, 1fr)); }\n[data-grid] > [data-item] { grid-area: var(--item); }\n}\n@media (min-width: 1700px) {\n[data-grid] { gap: 12px 20px; grid-template-areas: \"button choice switch slider slider tabs\" \"sheet disclosure disclosure pager field field\" \"sheet card card row row toast\"; grid-template-rows: minmax(226px, 1fr) minmax(214px, 1fr) minmax(214px, 1fr); grid-template-columns: repeat(6, minmax(0, 1fr)); }\n}\n@media (min-width: 720px) and (max-width: 999px) { [data-board-tiles] > [data-item=\"toolbar\"] { min-height: 264px; } }\n[data-board-tiles] > [data-item=\"qr-code\"] { min-height: 460px; }\n[data-item=\"button\"]{--item:button}[data-item=\"choice\"]{--item:choice}[data-item=\"switch\"]{--item:switch}[data-item=\"slider\"]{--item:slider}[data-item=\"tabs\"]{--item:tabs}[data-item=\"sheet\"]{--item:sheet}[data-item=\"disclosure\"]{--item:disclosure}[data-item=\"pager\"]{--item:pager}[data-item=\"field\"]{--item:field}[data-item=\"card\"]{--item:card}[data-item=\"row\"]{--item:row}[data-item=\"toast\"]{--item:toast}:where([data-part=\"slider\"]){--at:0.7}[data-grid]{display:block!important}[data-grid]>[data-item]{display:block!important;height:100%;contain:none!important;content-visibility:visible!important}[data-cell]{height:100%}[data-cell=\"drawer\"]{contain:layout paint}","fronts":{"minimal":{"name":"minimal","new":{"modes":[],"parts":[]},"invented":true},"esc":{"name":"esc","new":{"modes":["light"],"parts":["switch","pager","field","row","toast"]}},"ram":{"name":"ram","new":{"modes":["dark"],"parts":["switch","slider"]}},"wado":{"name":"wado","new":{"modes":[],"parts":["switch","slider","tabs","pager","toast"]}},"rdr":{"name":"rdr","new":{"modes":["light"],"parts":["switch","sheet","disclosure","field","row","toast"]}},"academy":{"name":"academy","new":{"modes":[],"parts":["choice","switch","slider","field","toast"]}},"rstr":{"name":"rstr","new":{"modes":["light"],"parts":["disclosure","row","toast"]}},"rlx":{"name":"rlx","new":{"modes":[],"parts":["button","choice","switch","slider","tabs","sheet","disclosure","pager","field","card","row","toast"]}},"grv":{"name":"grv","new":{"modes":["dark"],"parts":["disclosure","row","toast"]}},"portfolio":{"name":"portfolio","new":{"modes":[],"parts":["choice","switch","slider","sheet","field","toast"]}},"rcl":{"name":"rcl","new":{"modes":[],"parts":["slider","toast"]}},"fantasy":{"name":"fantasy","new":{"modes":[],"parts":[]},"invented":true},"scifi":{"name":"scifi","new":{"modes":[],"parts":[]},"invented":true},"eightbit":{"name":"eightbit","new":{"modes":[],"parts":[]},"invented":true},"tube":{"name":"tube","new":{"modes":[],"parts":[]},"invented":true}}}, base = new URL('../looks/', document.currentScript.src), live = document.getElementById('live');
   const names = [...live.querySelectorAll('.played-cap')].map(cap => cap.slot);
   if (names.length) data.played.bare = Object.fromEntries(names.map(name => [name, data.played.bare[name]])); else delete data.played;
   document.head.append(Object.assign(document.createElement('script'), { type: 'application/json', id: 'fronts', textContent: JSON.stringify(data) }));
@@ -44,6 +44,7 @@ const give = (el, name, value) => { if (!el.hasAttribute(name)) el.setAttribute(
 const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
 const isSeen = el => el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('details:not([open]) > :not(summary)');
+const holdTop = (box, top = box.scrollTop) => { setTimeout(() => setTimeout(() => { if (box.scrollTop !== top) box.scrollTop = top; })); };
 const is = (el, name) => el.getAttribute(name) === 'true';
 const isOff = el => el.disabled || is(el, 'aria-disabled');
 const isControlled = el => el.hasAttribute('data-controlled');
@@ -95,11 +96,33 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+const owed = new Set();
+const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
+function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
+const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
+
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 function sync(el) {
+  resetDone();
   const root = el.getRootNode();
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
+}
+
+function turned(e) {
+  const at = e.target, back = e.key === 'ArrowRight';
+  if (!back && e.key !== 'ArrowLeft' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !at.matches?.('input:is([type="range"], [type="radio"])') || getComputedStyle(at).direction !== 'rtl' || getComputedStyle(at).writingMode !== 'horizontal-tb') return; // one that stands upright has its least value below with rtl
+  if (at.type === 'radio') {
+    const list = all(at.getRootNode(), 'input[type="radio"]').filter(one => one === at || one.name && one.name === at.name && one.form === at.form && !one.matches(':disabled') && isSeen(one)), to = list[(list.indexOf(at) + (back ? -1 : 1) + list.length) % list.length];
+    e.preventDefault();
+    if (to !== at) { to.focus(); to.click(); }
+    return;
+  }
+  if (at.step === 'any') return;
+  e.preventDefault();
+  const was = at.value;
+  if (back) at.stepDown(); else at.stepUp();
+  if (at.value !== was) for (const type of ['input', 'change']) at.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
 }
 
 function mount(root = document) {
@@ -107,13 +130,16 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
+  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
+  root.addEventListener('keydown', turned, { signal });
   sync(root);
   root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
   addEventListener('pageshow', () => sync(root), { signal });
   const seen = new MutationObserver(records => {
+    resetDone();
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
@@ -131,12 +157,22 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, holdTop, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
 const $entry = (() => {
-const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+
+function withSets(selector, again) {
+  const watched = new WeakSet();
+  return el => { for (let set = el.parentElement?.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) {
+    if (watched.has(set)) continue;
+    const here = set;
+    watched.add(here);
+    new MutationObserver(() => all(here, selector).forEach(again)).observe(here, { attributeFilter: ['disabled'] });
+  } };
+}
 
 const judge = (el, late) => {
   const input = el && named(el, 'input'), error = el && named(el, 'error');
@@ -161,10 +197,10 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { outside, judge, entry };
+return { outside, withSets, judge, entry };
 })();
 const $hang = (() => {
 const { all, isControlled, send, set } = $core;
@@ -1345,7 +1381,7 @@ const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
 const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
-const CUT = sheetOf(':host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
+const CUT = sheetOf('@layer cut; :host, *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }');
 
 const read = text => /^[0-9a-f]{1,4}-?[0-9a-f]{0,4}$/i.test(text ?? '') ? parseInt(text.replace('-', ''), 16) >>> 0 : null, chance = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const said = seed => seed.toString(16).toUpperCase().padStart(8, '0').replace(/^(....)/, '$1-'), seeds = [];
@@ -1396,13 +1432,19 @@ function take(name, { css, markup, under, instruments: own }) {
   front.worn = {};
   const made = new Map(), once = css => made.get(css) ?? made.set(css, sheetOf(css)).get(css);
   for (const [part, { html, css }] of Object.entries(own ?? {})) if (instruments.bare[part]) { front.markup[part] = spread(html, instruments.bare[part]); front.worn[part] = once(css); }
-  [front.sheet, front.form] = css.split('/*form*/').map(sheetOf);
+  const [mine, form] = css.split('/*form*/');
+  front.sheet = sheetOf(mine);
+  if (form !== undefined) {
+    front.form = sheetOf(form);
+    const cut = ['', ...form.split(/\/\*part:([\w -]*)\*\//)];
+    front.pieces = cut.flatMap((names, i) => i % 2 || !cut[i + 1].trim() ? [] : [{ parts: names ? names.split(' ') : null, css: cut[i + 1], sheet: null }]);
+  }
   front.own = globalThis.switchboardFronts?.[name];
   if (front.own?.draw) later(() => throwOf(front));
 }
 for (const name of names) if (fronts[name].markup) take(name, { css: still.textContent, ...fronts[name] });
 
-const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { late = setTimeout(no, ms, new Error('too late')); })]).finally(() => clearTimeout(late)); };
+const within = (ms, promise) => { let late; return Promise.race([promise, new Promise((_, no) => { const wait = more => { const from = performance.now(); late = setTimeout(() => { if (more && performance.now() - from > ms + 500) wait(false); else no(new Error('too late')); }, ms); }; wait(true); })]).finally(() => clearTimeout(late)); };
 const faces = name => Promise.all([...document.fonts].filter(f => f.family.replace(/["']/g, '').startsWith(`${name}/`)).map(f => f.load().catch(() => {})));
 const loads = {};
 const load = name => fronts[name].sheet ? Promise.resolve() : loads[name] ??= (async () => {
@@ -1412,7 +1454,7 @@ const load = name => fronts[name].sheet ? Promise.resolve() : loads[name] ??= (a
 })().catch(e => { delete loads[name]; throw e; });
 const near = name => { if (fronts[name]) load(name).then(() => warm([name]), () => {}); };
 
-const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them
+const outer = (root, places) => [root, ...places].flatMap(at => [...at.children]).filter(el => !el.dataset.el && !el.parentElement?.matches('select, table, [data-place] [data-el]') && !['own', 'line', 'field'].some(name => name in el.dataset)); // the options, the rows, a line for a column and a field for a column are the app's, and what says so (data-own): no look stamps them. In a part that the base draws ([data-place]) all of it is the app's, as the cells of a row
 const cellsOf = root => [...root.querySelectorAll('[data-cell]')].map(cell => {
   const live = {};
   for (const el of cell.querySelectorAll('[data-el]')) (live[el.dataset.el] ??= []).push(el);
@@ -1435,7 +1477,17 @@ function dress(one, name) {
   for (const old of stamped) old.remove();
 }
 const plain = part => whole && !!grid.querySelector(`[data-board-plain] > [data-cell="${part}"]`);
+const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
+const partly = new WeakMap(); // root -> puts the whole sheet there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
+function inFrame(root, name, form, shown) {
+  const { pieces } = fronts[name];
+  partly.delete(root);
+  if (!form || !pieces || pieces.length < 2) return sheets(name, form);
+  const parts = new Set(shown.flatMap(cell => [...cell.querySelectorAll('[data-part]')].map(el => el.dataset.part)));
+  partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
+  return [...sheets(name), ...pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css))];
+}
 const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];
 const draws = (name, part) => !fronts[name].markup || !!fronts[name].markup[part];
 const invented = name => !!fronts[name].invented;
@@ -1443,27 +1495,35 @@ const scripts = new WeakMap(); // root -> what stops the script of the look in i
 const far = new Set(), late = new Set(), OPEN = 'dialog[open], :popover-open';
 function overtake(list) {
   if (!list.length) return;
+  partly.get(grid)?.(); // these are not in the drawings of the frame
   atOnce(grid);
   for (const one of list) { late.delete(one); dress(one, now.theme); one.cell.style.contentVisibility = ''; }
   scripts.get(grid)?.();
   scripts.set(grid, starts(grid, now.theme));
 }
+function inSight(all, meet) {
+  const bar = document.getElementById('bar'), covered = () => bar && getComputedStyle(bar).position === 'fixed' ? `${16 - bar.offsetHeight}px` : '10%';
+  let seen, foot;
+  const watch = () => { const now = covered(); if (now === foot) return; foot = now; seen?.disconnect(); seen = new IntersectionObserver(meet, { rootMargin: `10% 0px ${now}` }); for (const one of all) seen.observe(one); };
+  watch();
+  addEventListener('resize', watch);
+}
 if (whole) {
-  const seen = new IntersectionObserver(list => {
+  inSight(cells.map(one => one.cell.parentElement), list => {
     for (const { target, isIntersecting, boundingClientRect } of list) if (isIntersecting || !boundingClientRect.height) far.delete(target); else far.add(target);
     overtake([...late].filter(one => !far.has(one.cell.parentElement)));
-  }, { rootMargin: '10% 0px' });
-  for (const { cell } of cells) seen.observe(cell.parentElement);
+  });
 }
 function wear(root, cells, name, form) {
+  form ||= cells.some(one => placed(name, one.part));
   const focus = root.activeElement, caret = focus?.matches('input[type="text"], input[type="password"], input[type="search"], textarea') && [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
-  root.adoptedStyleSheets = [...sheets(name, form), CUT];
+  const all = whole && root === grid, waits = ({ cell, part }) => all && draws(name, part) && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN), waiting = new Set(cells.filter(waits));
+  root.adoptedStyleSheets = [...inFrame(root, name, form, cells.filter(one => !waiting.has(one) && draws(name, one.part)).map(one => one.cell)), CUT];
   for (const el of [...root.children]) if (el.matches('style, link')) el.remove();
   scripts.get(root)?.();
-  const all = whole && root === grid;
   if (all) late.clear();
   for (const one of cells) {
-    const { cell, part } = one, has = draws(name, part), wait = all && has && far.has(cell.parentElement) && !(focus && cell.contains(focus)) && !cell.querySelector(OPEN);
+    const { cell, part } = one, has = draws(name, part), wait = waiting.has(one);
     if (all) {
       const note = cell.parentElement.querySelector('[data-board-undrawn]');
       cell.parentElement.style.display = has || note ? '' : 'none'; cell.style.contentVisibility = wait ? 'hidden' : '';
@@ -1474,7 +1534,7 @@ function wear(root, cells, name, form) {
   scripts.set(root, starts(root, name));
   if (focus && root.activeElement !== focus) { focus.focus({ preventScroll: true }); if (caret) focus.setSelectionRange(...caret); }
 }
-const settled = (root, name, form) => { if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form); };
+const settled = (root, name, form) => { partly.get(root)?.(); if (root.adoptedStyleSheets.includes(CUT)) root.adoptedStyleSheets = sheets(name, form || [...root.querySelectorAll('[data-cell]')].some(cell => placed(name, cell.dataset.cell))); };
 function atOnce(root) {
   const put = (...cut) => { root.adoptedStyleSheets = [...root.adoptedStyleSheets.filter(s => s !== CUT), ...cut]; };
   put(CUT);
@@ -1489,7 +1549,20 @@ const modeOf = name => { const has = ['light', 'dark'].filter(m => !fronts[name]
 const address = () => `?${new URLSearchParams({ theme: now.theme, mode: now.mode, ...now.part && { part: now.part }, ...(throws(now.theme) || now.part && Object.keys(fronts).some(throws)) && { seed } })}${location.hash}`;
 const stay = () => { try { history.replaceState(history.state, '', address()); } catch { /* a frame with no address of its own */ } };
 
-let turn = 0, rest, below = dressed, fresh = true;
+function rested(then) {
+  let mine = 0, rest;
+  return () => {
+    const one = ++mine;
+    clearTimeout(rest);
+    requestAnimationFrame(() => setTimeout(() => { if (one === mine) rest = setTimeout(then, PAUSE); }));
+  };
+}
+const calm = rested(() => {
+  overtake([...late]);
+  const under = document.getElementById('under'), front = fronts[now.theme];
+  if (under && front.under && below !== now.theme) { under.innerHTML = front.under; below = now.theme; }
+});
+let turn = 0, below = dressed, fresh = true;
 function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
   const front = fronts[theme], other = theme !== now.theme, swap = other || (still.isConnected && !!front.sheet);
   if (fresh && !swap && mode !== host.dataset.mode) atOnce(grid);
@@ -1510,12 +1583,7 @@ function show(theme, mode = now.part ? now.mode : modeOf(theme)) {
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(page).getPropertyValue('--ground');
     settled(grid, theme, whole);
   }));
-  clearTimeout(rest);
-  rest = setTimeout(() => {
-    overtake([...late]);
-    const under = document.getElementById('under');
-    if (under && front.under && below !== theme) { under.innerHTML = front.under; below = theme; }
-  }, PAUSE);
+  calm();
 }
 
 let wanted = null, words = 0;
@@ -1587,8 +1655,8 @@ async function warm(list) {
   document.body.append(away);
   for (const name of list) {
     away.dataset.mode = modeOf(name);
-    root.adoptedStyleSheets = [...sheets(name, whole), CUT];
-    for (const one of copies) if (draws(name, one.part)) dress(one, name);
+    root.adoptedStyleSheets = [...sheets(name, whole || copies.some(one => placed(name, one.part))), CUT];
+    for (const one of copies) { const has = draws(name, one.part); one.cell.toggleAttribute('data-board-waits', !has); if (has) dress(one, name); }
     await drawn();
     await drawn();
   }
@@ -1599,7 +1667,7 @@ Promise.all(here.map(faces)).then(() => warm(here));
 load(dressed).then(() => { if (now.theme === dressed && still.isConnected && fronts[dressed].own) { scripts.get(grid)?.(); scripts.set(grid, starts(grid, dressed)); seedShown(); stay(); } if (now.theme === dressed) for (const follow of after) follow(false); }, () => {});
 function begun() { requestAnimationFrame(() => requestAnimationFrame(() => { for (const id of ['grid', 'form']) { const root = document.getElementById(id)?.shadowRoot; if (root?.host.getBoundingClientRect()) root.querySelector('[data-begin]')?.remove(); } })); }
 if (document.readyState === 'complete') begun(); else addEventListener('load', begun, { once: true });
-return { asked, hosts, starts, instruments, load, cellsOf, dress, plain, sheets, worn, draws, invented, wear, settled, atOnce, lock, now, after, address, stay, want };
+return { asked, hosts, starts, instruments, load, cellsOf, dress, plain, placed, sheets, worn, draws, invented, inSight, wear, settled, atOnce, lock, now, after, address, stay, rested, want };
 })();
 const $beside = (() => {
 

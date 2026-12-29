@@ -96,10 +96,14 @@ index.html:
 - A person changes the text first
   
   **Then: [Field](../parts/field.md)**. Then it is a field; the copy component can stand round it.
+- A person wants it on the phone, and not on this computer
+  
+  **Then: [Qr code](../parts/qr-code.md)**. The clipboard does not reach the phone; a camera does.
 
 **Other components send you here when**
 
 - It copies a text that stands beside it (Rather than [Button](button.md): that component says that it is done, and selects the text when the browser refuses)
+- The person needs the text on the same computer (Rather than [Qr code](qr-code.md): one press puts it on the clipboard)
 
 ## How to use it
 
@@ -158,7 +162,7 @@ mount(document);
 
 ### Beside it
 
-[Button](../parts/button.md), [Field](../parts/field.md), [Toast](../parts/toast.md)
+[Button](../parts/button.md), [Field](../parts/field.md), [Toast](../parts/toast.md), [Qr code](../parts/qr-code.md)
 
 ## Keys and access
 
@@ -194,6 +198,7 @@ mount(document);
 - **hover**: `:hover`
 - **focus**: `:focus-visible`
 - **pressed**: `:active`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -234,6 +239,7 @@ the app copies and says it; the library sends `partchange`
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -242,4 +248,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:347 to :353. Of
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

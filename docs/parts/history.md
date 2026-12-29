@@ -125,7 +125,10 @@ index.html:
 
 **Other components send you here when**
 
+- One wants to read who changed what last week (Rather than [Undo](undo.md): the steps here are gone when the page is closed)
+- It is what happened, and nobody answers (Rather than [Comments](comments.md): a line for each thing that happened, with no field)
 - All is in one month or one day, and the hour matters (Rather than [Thread](thread.md): one year is one disc: there is nothing to compare. A history has the time of each event)
+- It is about one record: who changed it, and when (Rather than [Old notes](old-notes.md): that stands at the record, and all people see the same)
 - One wants to read next week what was done (Rather than [Several notes](several-notes.md): a note that is closed is gone)
 
 ## How to use it
@@ -171,7 +174,7 @@ history.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - The button stands under the events, so the newest first: with the oldest first the new ones of today would come under it
 - A press with the mouse in Safari gives a button no focus, and then no event takes it
 - All of it stays in the page: after some hundred events take a table with pages
@@ -207,7 +210,7 @@ mount(document);
 
 ### Beside it
 
-[Thread](../parts/thread.md), [Record facts](../parts/record-facts.md), [State](../parts/state.md), [Work table](../parts/work-table.md), [Grouped list](../parts/grouped-list.md), [Person](../parts/person.md)
+[Comments](../parts/comments.md), [Thread](../parts/thread.md), [Record facts](../parts/record-facts.md), [State](../parts/state.md), [Work table](../parts/work-table.md), [Grouped list](../parts/grouped-list.md), [Person](../parts/person.md)
 
 ## Keys and access
 
@@ -310,6 +313,7 @@ the library sends `partchange` and does nothing more: the app writes `aria-busy`
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -318,7 +322,8 @@ The line "What happened, in order" of docs/plans/ar-17/README.md, and "History" 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

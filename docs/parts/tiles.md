@@ -45,12 +45,16 @@ tiles.shop.html:
 import './lib/tiles.js';
 import { mount } from './lib/core.js';
 
-// on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is
+// on a phone the panel can open under the screen: the app goes to it. In the listener it is not there yet, in the next moment it is.
+// The place opens in a motion, and has no height before its end: who goes there sooner stops at the first line
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('[data-part="tiles"]').addEventListener('partchange', e => {
   if (e.target !== e.currentTarget) return; // a component in a panel tells its own change
-  const { open, item } = e.detail;
-  if (open) queueMicrotask(() => document.getElementById(item.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }));
+  const { open, item } = e.detail, panel = document.getElementById(item.getAttribute('aria-controls'));
+  if (open) queueMicrotask(async () => {
+    await Promise.allSettled(panel.parentElement.getAnimations().map(motion => motion.finished));
+    if (item.getAttribute('aria-expanded') === 'true') panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  });
 });
 mount(document);
 </script>
@@ -139,7 +143,7 @@ index.html:
 
 - For each tile the id of its panel (`aria-controls`), and hidden on each panel that is closed at the start
 - A name in each panel: a heading, and `aria-labelledby` when the panel is an article or a section
-- The way to the panel: when the tiles are more than one screen high the panel opens out of sight, so the app scrolls to it
+- The way to the panel: when the tiles are more than one screen high the panel opens out of sight, so the app scrolls to it. When the place opens in a motion, after its end: before that the panel has no height
 - What a link to one panel does: the library never reads or writes the address
 - A menu of the app that lies over the tiles closes first: its listener keeps the key for itself
 
@@ -294,6 +298,7 @@ the app writes `aria-expanded`, hidden and `data-open`; the library sends `partc
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -302,4 +307,4 @@ https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/t
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

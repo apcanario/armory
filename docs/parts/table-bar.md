@@ -156,10 +156,14 @@ index.html:
 - The tools are for the whole app
   
   **Then: [Top bar](../parts/top-bar.md)**. It stays on each page; this one goes with its table.
+- The filter needs an "or", or a person saves it
+  
+  **Then: [Filter rules](../parts/filter-rules.md)**. It is built from rules, and it is read as one sentence.
 
 **Other components send you here when**
 
 - A person looks for a record, and wants to compare what is found (Rather than [Commands](commands.md): the rows stay and get fewer, and here the list closes with the first choice)
+- A few filters are enough, and all of them are true together (Rather than [Filter rules](filter-rules.md): one press for each, and what is on stands there as a tag)
 - A person wants to see fewer rows (Rather than [Own columns](own-columns.md): a search and filters take rows away, and not columns)
 
 ## How to use it
@@ -217,7 +221,7 @@ table-bar.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - It filters nothing
 - Filters with no room take more lines, and the table goes down: on a phone from the second one. There is no "+3"
 - The actions for ticked rows are not in it, only their place
@@ -255,7 +259,7 @@ mount(document);
 
 ### Beside it
 
-[Own columns](../parts/own-columns.md), [Work table](../parts/work-table.md), [Search](../parts/search.md), [Toolbar](../parts/toolbar.md), [Tag](../parts/tag.md), [Facets](../parts/facets.md), [Table](../parts/table.md)
+[Own columns](../parts/own-columns.md), [Work table](../parts/work-table.md), [Search](../parts/search.md), [Toolbar](../parts/toolbar.md), [Tag](../parts/tag.md), [Facets](../parts/facets.md), [Table](../parts/table.md), [Filter rules](../parts/filter-rules.md)
 
 ## Keys and access
 
@@ -349,6 +353,7 @@ the app writes hidden on all-off, takes the filters out and moves the focus. The
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -357,7 +362,8 @@ The line "Bar over the table" of docs/plans/ar-17/README.md; the actions that ta
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

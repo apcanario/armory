@@ -1,26 +1,22 @@
-<div data-cell="page-head">
-  <div class="tile d-seek">
-    <header data-part="page-head" data-el="page-head" class="d-masthead">
-
-
-
-<nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb" class="d-path">
-
-<ol data-el="path" class="d-steps">
-
-
-<li data-el="step" class="d-step"><a data-el="link" href="#customers" class="d-up">Customers</a></li><li data-el="step" class="d-step"><a data-el="link" href="#mill" class="d-up">Mill Bakery</a></li></ol></nav><div data-el="words" class="d-titled">
-
-
-
-<h1 data-el="title" tabindex="-1" class="h d-big">Invoice 1042</h1><span data-part="state" data-el="state" data-kind="fault" class="d-state">Late</span><p data-el="about" class="d-gloss">1,240 € for 40 loaves of rye, due on 14 December</p></div><div data-el="actions" class="d-deeds">
-
-
-
-<button type="button" data-part="button" data-el="main" class="btn pri">Record payment</button><div data-el="fold" id="more-acts" class="d-spare">
-
-
-
-<button type="button" data-part="button" data-el="action" class="btn d-deed">Edit</button><button type="button" data-part="button" data-el="action" class="btn d-deed">Send again</button><button type="button" data-part="button" data-el="action" class="btn d-deed">Download</button></div><button type="button" data-el="open" popovertarget="more-acts" aria-expanded="false" data-away class="btn d-others">More</button></div></header>
-  </div>
+<header data-part="page-head" data-el="page-head">
+<nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb">
+<ol data-el="path">
+<li data-el="step"><a data-el="link" href="#customers">Customers</a></li>
+<li data-el="step"><a data-el="link" href="#mill">Mill Bakery</a></li>
+</ol>
+</nav>
+<div data-el="words">
+<h1 data-el="title" tabindex="-1">Invoice 1042</h1>
+<span data-part="state" data-el="state" data-kind="fault">Late</span>
+<p data-el="about">1,240 € for 40 loaves of rye, due on 14 December</p>
 </div>
+<div data-el="actions">
+<button type="button" data-part="button" data-el="main" data-kind="main">Record payment</button>
+<div data-el="fold" id="more-acts">
+<button type="button" data-part="button" data-el="action">Edit</button>
+<button type="button" data-part="button" data-el="action">Send again</button>
+<button type="button" data-part="button" data-el="action">Download</button>
+</div>
+<button type="button" data-part="button" data-el="open" popovertarget="more-acts" aria-expanded="false" data-away>More</button>
+</div>
+</header>

@@ -130,6 +130,7 @@ index.html:
 
 **Other components send you here when**
 
+- It acts on rows that are ticked (Rather than [Floating button](floating-button.md): it says how many, and has room for more than one act)
 - It says how many rows are ticked (Rather than [Count](count.md): there it is heard at each change, and beside it stands what one can do)
 - A person picks many things and does one thing to all of them (Rather than [Several notes](several-notes.md): then one note with one way back is for all of them, and not twenty notes)
 
@@ -153,10 +154,10 @@ act-on-many.html:
 <button type="button" data-el="clear" aria-label="Take all ticks away"></button>
 <button type="button" data-el="every" hidden>All 214</button>
 <div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices">
-<button type="button" data-el="tool" value="remind">Remind</button>
-<button type="button" data-el="tool" value="paid">Mark as paid</button>
-<button type="button" data-el="tool" value="void">Make void</button>
-<button type="button" data-el="more" popovertarget="many-rest" data-away>More</button>
+<button type="button" data-part="button" data-el="tool" value="remind">Remind</button>
+<button type="button" data-part="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-part="button" data-el="tool" value="void">Make void</button>
+<button type="button" data-part="button" data-el="more" popovertarget="many-rest" data-away>More</button>
 <div data-part="menu" data-el="menu" id="many-rest" popover>
 <button type="button" data-el="item" value="remind">Remind</button>
 <button type="button" data-el="item" value="paid">Mark as paid</button>
@@ -176,7 +177,7 @@ act-on-many.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - It takes the height of one line also with none ticked
 - No question before it takes something away for good: the app asks
 - No person has tested it with a screen reader
@@ -321,6 +322,7 @@ the app writes the words and hidden; the library says what was pressed
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -329,7 +331,8 @@ The line "Actions for the selected rows" of docs/plans/ar-17/README.md, the patt
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

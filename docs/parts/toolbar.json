@@ -179,7 +179,9 @@
    "choice",
    "act-on-many",
    "table-bar",
-   "split-button"
+   "split-button",
+   "text-editor",
+   "undo"
   ],
   "status": {
    "state": "progress",

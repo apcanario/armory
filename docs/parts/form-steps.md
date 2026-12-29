@@ -157,6 +157,7 @@ index.html:
 **Other components send you here when**
 
 - It is long because it has steps that come in an order (Rather than [Form](form.md): it stands round this component, shows one step at a time and asks for its answers before the next one)
+- The steps must be done in an order (Rather than [Doors](doors.md): each strip here can be opened at any time)
 - A person fills in one step after another (Rather than [Tour](tour.md): a tour takes nothing in, and is gone when it is closed)
 - It is a form with some sections, done in five minutes (Rather than [Ladder](ladder.md): a form with steps holds what one types and says what is wrong)
 - A person fills in a form in steps (Rather than [Reader](reader.md): a form must hold a person back at a mistake)
@@ -210,7 +211,7 @@ form-steps.html:
 </section>
 <div data-el="foot">
 <button type="button" data-part="button" data-el="back">Back</button>
-<button data-part="button" data-el="ahead"><span data-el="onward">Next</span><span data-el="last" hidden>Send the order</span></button>
+<button data-part="button" data-el="ahead" data-kind="main"><span data-el="onward">Next</span><span data-el="last" hidden>Send the order</span></button>
 </div>
 </form>
 </div>
@@ -407,6 +408,7 @@ the app writes all of these. The library sends `partchange`, stops the submit of
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -415,7 +417,8 @@ The line "Form in steps (wizard)" of docs/plans/ar-17/README.md, and the page on
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

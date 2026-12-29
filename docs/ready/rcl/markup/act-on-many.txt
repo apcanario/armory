@@ -1,20 +1,16 @@
-<div data-cell="act-on-many">
-  <div class="tile d-strip">
-    <div data-part="act-on-many" data-el="act-on-many" data-count="3" data-none="Tick rows to act on them" data-one="1 ticked" data-text="{count} ticked" class="d-doing">
-      <p data-el="said" role="status" class="d-sum">3 ticked</p>
-      <button type="button" data-el="clear" aria-label="Take all ticks away" class="d-tool d-off"></button>
-      <button type="button" data-el="every" hidden class="d-tool d-every">All 214</button>
-      <div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices" class="d-bar">
-        <div data-part="menu" data-el="menu" id="many-rest" popover class="d-box d-menu">
-          <button type="button" data-el="item" value="remind" class="d-item">Remind</button>
-          <button type="button" data-el="item" value="paid" class="d-item">Mark as paid</button>
-          <button type="button" data-el="item" value="void" class="d-item">Make void</button>
-        </div>
-        <button type="button" data-el="tool" value="remind" class="d-tool">Remind</button>
-        <button type="button" data-el="tool" value="paid" class="d-tool">Mark as paid</button>
-        <button type="button" data-el="tool" value="void" class="d-tool">Make void</button>
-        <button type="button" data-el="more" popovertarget="many-rest" data-away class="d-tool d-more">More</button>
-      </div>
-    </div>
-  </div>
+<div data-part="act-on-many" data-el="act-on-many" data-count="3" data-none="Tick rows to act on them" data-one="1 ticked" data-text="{count} ticked">
+<p data-el="said" role="status">3 ticked</p>
+<button type="button" data-el="clear" aria-label="Take all ticks away"></button>
+<button type="button" data-el="every" hidden>All 214</button>
+<div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices">
+<button type="button" data-part="button" data-el="tool" value="remind">Remind</button>
+<button type="button" data-part="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-part="button" data-el="tool" value="void">Make void</button>
+<button type="button" data-part="button" data-el="more" popovertarget="many-rest" data-away>More</button>
+<div data-part="menu" data-el="menu" id="many-rest" popover>
+<button type="button" data-el="item" value="remind">Remind</button>
+<button type="button" data-el="item" value="paid">Mark as paid</button>
+<button type="button" data-el="item" value="void">Make void</button>
+</div>
+</div>
 </div>

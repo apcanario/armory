@@ -127,6 +127,7 @@ index.html:
 - It is what a machine did for an answer, and it says what it does now (Rather than [Disclosure](disclosure.md): the line of now stands where the fold comes after it, and nothing moves)
 - An answer is made in steps that have words (Rather than [Progress](progress.md): it tells which step it is, and not how many are left)
 - An answer is made in steps that have words (Rather than [Waiting](waiting.md): it tells the step of now, and keeps the list for later)
+- A person watches a machine at its work, step by step (Rather than [Machine mark](machine-mark.md): it shows what goes on now; this mark says who made what is done)
 
 ## How to use it
 
@@ -317,4 +318,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

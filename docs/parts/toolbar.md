@@ -235,7 +235,7 @@ mount(document);
 
 ### Beside it
 
-[Button](../parts/button.md), [Button group](../parts/button-group.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md)
+[Button](../parts/button.md), [Button group](../parts/button-group.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md), [Text editor](../parts/text-editor.md), [Undo](../parts/undo.md)
 
 ## Keys and access
 
@@ -336,6 +336,7 @@ the app writes all of these, and so it decides what is in the menu. The library 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -344,7 +345,8 @@ The line "Toolbar" of docs/plans/ar-17/README.md, and the pattern toolbar of WAI
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

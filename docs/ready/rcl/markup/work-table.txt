@@ -1,14 +1,6 @@
-<div data-cell="work-table">
-  <div class="tile d-seek">
-    <div data-part="work-table" data-el="work-table" data-fixed="2" class="d-work">
-      <div data-part="menu" data-el="menu" id="row-actions" popover class="d-box d-menu">
-        <button type="button" data-el="item" value="open" class="d-item">Open</button>
-        <button type="button" data-el="item" value="remind" class="d-item">Send a reminder</button>
-        <hr data-el="line" class="d-line">
-        <button type="button" data-el="item" value="void" class="d-item">Make it void</button>
-      </div>
-      <div data-part="table" data-el="table" class="d-scroll">
-        <table data-el="grid" class="d-cells">
+<div data-part="work-table" data-el="work-table" data-fixed="2">
+<div data-part="table" data-el="table">
+<table data-el="grid">
 <caption>Invoices of this year</caption>
 <thead><tr><th scope="col"><button type="button">Customer</button></th><th scope="col"><button type="button">Number</button></th><th scope="col">For what</th><th scope="col" aria-sort="descending"><button type="button">Day</button></th><th scope="col" data-number><button type="button">Price</button></th><td data-act></td></tr></thead>
 <tbody>
@@ -19,20 +11,24 @@
 <tr><th scope="row">West Clinic</th><td>1034</td><td data-long>Lamps for the hall</td><td data-value="20260202">2 Feb</td><td data-number data-value="96.20">96.20</td><td data-act><button type="button" value="1034" aria-label="Actions for invoice 1034"></button></td></tr>
 </tbody>
 </table>
-      </div>
-      <div data-part="nothing-here" data-el="none" hidden class="d-void">
-        <h3 data-el="title" class="d-lead">No invoices this year</h3>
-        <p data-el="text" class="d-why">The first one comes with the first order.</p>
-        <button type="button" data-part="button" data-el="offer" class="btn">Write an invoice</button>
-      </div>
-      <div data-el="foot" class="d-under-it">
-        <div data-part="waiting" data-el="waiting" class="d-wait">
-          <span data-el="sign" aria-hidden="true" hidden class="d-beat"></span>
-          <p data-el="said" role="status" class="d-tell"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>5 invoices are there</span><span data-el="failed" hidden class="d-bad">The invoices did not come</span></p>
-        </div>
-        <button type="button" data-el="again" hidden class="d-tool d-again">Load again</button>
-        <button type="button" data-el="whole" aria-pressed="false" class="d-tool d-whole">Whole words</button>
-      </div>
-    </div>
-  </div>
+</div>
+<div data-part="nothing-here" data-el="none" hidden>
+<h3 data-el="title">No invoices this year</h3>
+<p data-el="text">The first one comes with the first order.</p>
+<button type="button" data-part="button" data-el="offer">Write an invoice</button>
+</div>
+<div data-el="foot">
+<div data-part="waiting" data-el="waiting">
+<span data-el="sign" aria-hidden="true" hidden></span>
+<p data-el="said" role="status"><span data-el="start" hidden>The invoices are on their way</span><span data-el="done" hidden>5 invoices are there</span><span data-el="failed" hidden>The invoices did not come</span></p>
+</div>
+<button type="button" data-el="again" hidden>Load again</button>
+<button type="button" data-el="whole" aria-pressed="false">Whole words</button>
+</div>
+<div data-part="menu" data-el="menu" id="row-actions" popover>
+<button type="button" data-el="item" value="open">Open</button>
+<button type="button" data-el="item" value="remind">Send a reminder</button>
+<hr data-el="line">
+<button type="button" data-el="item" value="void">Make it void</button>
+</div>
 </div>

@@ -135,6 +135,7 @@ index.html:
 
 - The value is read most of the time, and changed now and then (Rather than [Field](field.md): it stands there as words, and a press makes this part of it)
 - One value on a page changes now and then (Rather than [Cells to edit](cells-to-edit.md): it has its label over it, and a button to save)
+- One person writes one note about a record, and changes it later (Rather than [Comments](comments.md): one text needs no names and no thread)
 
 ## How to use it
 
@@ -247,7 +248,7 @@ document.addEventListener('partchange', e => { if ('was' in e.detail) e.detail.u
 
 ### Beside it
 
-[Cells to edit](../parts/cells-to-edit.md), [Field](../parts/field.md), [Edit list](../parts/edit-list.md), [Form](../parts/form.md), [Waiting](../parts/waiting.md)
+[Comments](../parts/comments.md), [Cells to edit](../parts/cells-to-edit.md), [Field](../parts/field.md), [Edit list](../parts/edit-list.md), [Form](../parts/form.md), [Waiting](../parts/waiting.md)
 
 ## Keys and access
 
@@ -358,6 +359,7 @@ the app opens and closes it: it writes hidden, the words, the name and the value
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -366,7 +368,8 @@ The line "Edit in place" of docs/plans/ar-17/short-list.md, and the line "Cells 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

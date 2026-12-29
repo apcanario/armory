@@ -24,7 +24,7 @@ error-page.orders.html:
 <span data-el="sign" aria-hidden="true"></span>
 <h1 data-el="title" tabindex="-1">The orders do not open</h1>
 <div data-el="said" role="status"><p data-el="text">The fault is ours. What you wrote is saved.</p><p data-el="again" hidden>It still does not open. We know about it. Try again in some minutes.</p></div>
-<div data-el="ways"><button type="button" data-part="button" data-el="action">Try again</button><a data-el="offer" href="#start">Go to the start</a></div>
+<div data-el="ways"><button type="button" data-part="button" data-kind="main" data-el="action">Try again</button><a data-part="button" data-el="offer" href="#start">Go to the start</a></div>
 <p data-el="trace">When you write to us, send this number: <span data-el="number">7F3-19</span></p>
 </section>
 </main>
@@ -149,7 +149,7 @@ error-page.html:
 <span data-el="sign" aria-hidden="true"></span>
 <h2 data-el="title" tabindex="-1">The orders do not open</h2>
 <div data-el="said" role="status"><p data-el="text">The fault is ours. What you wrote is saved.</p><p data-el="again" hidden>It still does not open. We know about it. Try again in some minutes.</p></div>
-<div data-el="ways"><button type="button" data-part="button" data-el="action">Try again</button><a data-el="offer" href="#start">Go to the start</a></div>
+<div data-el="ways"><button type="button" data-part="button" data-kind="main" data-el="action">Try again</button><a data-part="button" data-el="offer" href="#start">Go to the start</a></div>
 <p data-el="trace">When you write to us, send this number: <span data-el="number">7F3-19</span></p>
 </section>
 ```
@@ -166,7 +166,7 @@ error-page.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - When nothing of your app loads, no script runs either: let the server send a plain page with the same words
 - Keep the same element while it tries: one that is drawn anew does not know that the try was in vain
 - It does not try again by itself, and does not say when it works again
@@ -223,8 +223,8 @@ mount(document);
 - **text**: why, or what is still safe
 - **again**: optional, hidden, in said: other words, that stand in the place of text after a try that did not work
 - **ways**: a div with one or two ways on, the best one first
-- **action**: optional, in ways: one native button that tries again
-- **offer**: optional, in ways: a native a that leads on
+- **action**: optional, in ways: one native button that tries again, with `data-kind="main"`
+- **offer**: optional, in ways: a native a that leads on, with `data-part="button"`, so that a theme draws both ways as buttons
 - **trace**: optional: a line for the one who helps, with number in it
 - **number**: optional, in trace: the number of the fault. One press marks all of it
 
@@ -297,6 +297,7 @@ the app writes all of these. The library sends `partchange`, and one held key is
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 
 **Where it comes from**
@@ -305,7 +306,8 @@ The line "Not found, no right to see" of docs/plans/ar-17/README.md: the pages "
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

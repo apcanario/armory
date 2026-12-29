@@ -56,7 +56,8 @@
    "on": "whole[aria-pressed=\"true\"]",
    "hover": ":hover",
    "focus": ":focus-visible",
-   "pressed": ":active"
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{at, count, by} for a move, by \"link\" or \"scroll\"; {whole, at} for all steps. Before the change. The button and the contents in it send their own, so look at e.target"

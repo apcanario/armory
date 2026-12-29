@@ -125,7 +125,7 @@ index.html:
   **Then: [Side panel](../parts/side-panel.md)**. The rows stay where they are, and there is room for a form.
 - What opens has its own rows with the same columns
   
-  **Then: Nothing here**. Rows in levels are a table of their own kind, and the library has none yet.
+  **Then: [Table in levels](../parts/table-in-levels.md)**. Its rows stand under each other, as deep as there are levels.
 - There are no columns
   
   **Then: [Disclosure](../parts/disclosure.md)**. One line of words and a text need no table.
@@ -135,6 +135,10 @@ index.html:
 - The words of one column are only long
   
   **Then: [Work table](../parts/work-table.md)**. It has one button that shows all long words whole.
+
+**Other components send you here when**
+
+- What opens is a text or a list, and has not the same columns (Rather than [Table in levels](table-in-levels.md): what is below a row there is as wide as the box)
 
 ## How to use it
 
@@ -181,7 +185,7 @@ open-rows.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - What is below all rows is in the page, open or not: with hundreds of rows bring it when it is asked for
 - A row that opens at the lower edge of the box shows below it, and the box does not scroll by itself
 - One level: no table that opens in one that is open
@@ -230,7 +234,7 @@ mount(document);
 
 ### Beside it
 
-[Work table](../parts/work-table.md), [Pick rows](../parts/pick-rows.md), [Disclosure](../parts/disclosure.md), [Side panel](../parts/side-panel.md), [Tree](../parts/tree.md)
+[Work table](../parts/work-table.md), [Pick rows](../parts/pick-rows.md), [Disclosure](../parts/disclosure.md), [Side panel](../parts/side-panel.md), [Tree](../parts/tree.md), [Table in levels](../parts/table-in-levels.md)
 
 ## Keys and access
 
@@ -343,6 +347,7 @@ the app writes `aria-expanded`, `aria-controls`, hidden, tabindex and `data-is`.
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -351,7 +356,8 @@ The line "Row that opens" of docs/plans/ar-17/README.md, and the pattern disclos
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

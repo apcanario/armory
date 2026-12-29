@@ -155,6 +155,7 @@ index.html:
 - One of some buttons stays chosen (Rather than [Button](button.md): a person must hear how many there are and which one it is)
 - One of them stays chosen (Rather than [Button group](button-group.md): a person must hear which one it is, and its value can go out with a form)
 - One of some values stays chosen (Rather than [Toolbar](toolbar.md): a person must hear how many there are and which one it is, and there an arrow chooses)
+- There are a few colours, and no other one is right (Rather than [Any colour](any-colour.md): all of them are in sight, and one press is enough)
 - A few short values stand beside each other, and each acts at once (Rather than [Checkbox](checkbox.md): a box and its words need a line of their own)
 - There are up to about seven answers (Rather than [Combobox](combobox.md): all of them are in sight, and one tap is enough)
 - Nearly all take the same few spans: today, this week, this month (Rather than [Date range](date-range.md): one press is enough. Put this component behind the last answer, "Other days")
@@ -163,6 +164,7 @@ index.html:
 - All good answers are known, and there are up to about seven (Rather than [Field](field.md): to pick is faster than to type, and nobody can write it wrong)
 - There are three or four groups and nothing else to filter (Rather than [Filter rail](filter-rail.md): all of them have room as buttons, and one tap less)
 - It is about units, a currency or a country (Rather than [Language](language.md): the words stay in the same language, and nothing has to hold the place)
+- One of the next three days is right (Rather than [Month](month.md): all of them are in sight, with their names)
 - A few words are turned on and off over a list (Rather than [Multiselect](multiselect.md): one tap each, and one sees at once which are on)
 - There are five answers or less (Rather than [Number field](number-field.md): all of them are in view, with one press for each)
 - It is one of some named values, and it can count at once (Rather than [Queued switch](queued-switch.md): this component knows on and off only)
@@ -182,6 +184,7 @@ index.html:
 - A person turns filters on and off in one row (Rather than [Tag](tag.md): all of them stay in view there; a tag that is taken away is gone)
 - It picks some things for a next step (Rather than [Tick row](tick-row.md): many of a set that a button then uses are choices)
 - The choice sets a colour or a size of the thing (Rather than [Gallery](gallery.md): that is a value; let the listener change the picture)
+- The thing has a few good places, as the four corners (Rather than [Handles](handles.md): one press on a name is quicker than a drag, and each result is a good one)
 - One picks one of the pictures, and it stays chosen (Rather than [Picture dictionary](picture-dictionary.md): here a tap shows a sign and chooses nothing)
 - The page says right or wrong (Rather than [Questions](questions.md): a person must choose an answer then, and the app must know the right one)
 - The fields are choices that stay (Rather than [Bands](bands.md): a hit is not a choice: nothing stays chosen)
@@ -314,7 +317,7 @@ mount(document);
 
 ### Beside it
 
-[List to select](../parts/list-to-select.md), [Radio](../parts/radio.md), [Tag](../parts/tag.md), [Switch](../parts/switch.md), [Tabs](../parts/tabs.md), [Slider](../parts/slider.md), [Step grid](../parts/step-grid.md)
+[List to select](../parts/list-to-select.md), [Radio](../parts/radio.md), [Tag](../parts/tag.md), [Switch](../parts/switch.md), [Tabs](../parts/tabs.md), [Slider](../parts/slider.md), [Step grid](../parts/step-grid.md), [Any colour](../parts/any-colour.md)
 
 ## Keys and access
 
@@ -404,4 +407,4 @@ the app writes the roles, `aria-checked` or `aria-pressed`, tabindex and the val
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

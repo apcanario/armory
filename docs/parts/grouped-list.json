@@ -29,7 +29,8 @@
    "open": "[data-open] on the group: all rows, no button",
    "row out of view": "row[hidden]",
    "focus": "more:focus-visible",
-   "pressed": "more:active"
+   "pressed": "more:active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{ open: true, value, item (the group), until } before the rows come; preventDefault() keeps them away. until: only with data-controlled, the promise that ends when the app has drawn the rows"

@@ -121,6 +121,7 @@ index.html:
 **Other components send you here when**
 
 - They stand in a column beside what they are about, and each has a second line (Rather than [Choice](choice.md): a button of a choice has room for one or two words, and an arrow chooses at once)
+- There are more than about seven (Rather than [Doors](doors.md): the strips take the room of the open one, and names on their side are slow to read)
 - One of the rows is picked, and the page shows it (Rather than [Move by hand](move-by-hand.md): there a press chooses, and here it takes the row in the hand)
 - One of the lines is chosen, and the page beside it is about that one (Rather than [Row](row.md): it holds which one is chosen, and one goes through it with the arrows)
 - There are no levels (Rather than [Tree](tree.md): a screen reader hears a list there, and not a tree with one level)
@@ -157,7 +158,7 @@ list-to-select.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One row at a time, and no groups in the list
 - No button, link or field in a row: what one does with the chosen one stands beside the list
 - It sends nothing with a form
@@ -285,6 +286,7 @@ the app writes `aria-selected` and tabindex. The library sends `partchange` and 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -293,7 +295,8 @@ The line "List of rows to select" of docs/plans/ar-17/README.md, and of WAI-ARIA
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

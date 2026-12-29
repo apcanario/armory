@@ -112,9 +112,11 @@ index.html:
 - More than one can be on (Rather than [Radio](radio.md): a radio that is on goes off only when another one goes on)
 - It is one thing that is on or off (Rather than [Radio](radio.md): two radios with yes and no are one box)
 - A person picks some of them, not one (Rather than [Select](select.md): a list where one picks many needs a key that is held, and nobody finds it)
+- A yes is enough: "I have read this" (Rather than [Signature](signature.md): one press, and nobody has to draw)
 - A person agrees to something in a form, or ticks what is true (Rather than [Switch](switch.md): "I have read it" is ticked, and not turned on)
 - A person agrees to something, or ticks what is true (Rather than [Switch field](switch-field.md): "I have read it" is ticked, and not turned on)
 - A person picks some of a list (Rather than [Switch field](switch-field.md): a list of ticks is read faster, and one box can lead the others)
+- There are seven things or fewer (Rather than [Two lists](two-lists.md): all of them are in view, and a tick is the whole work)
 - There are five things to say yes or no to (Rather than [Pick rows](pick-rows.md): a set of boxes with one that leads: no line for many)
 - One wrong step does harm, as in a plan of medicines (Rather than [Step grid](step-grid.md): one stroke turns many steps, and nothing asks)
 
@@ -182,7 +184,7 @@ mount(document);
 
 ### Beside it
 
-[Radio](../parts/radio.md), [Switch](../parts/switch.md), [Switch field](../parts/switch-field.md), [Choice](../parts/choice.md), [Multiselect](../parts/multiselect.md), [Pick rows](../parts/pick-rows.md)
+[Radio](../parts/radio.md), [Switch](../parts/switch.md), [Switch field](../parts/switch-field.md), [Choice](../parts/choice.md), [Multiselect](../parts/multiselect.md), [Pick rows](../parts/pick-rows.md), [Signature](../parts/signature.md)
 
 ## Keys and access
 
@@ -253,10 +255,11 @@ the app writes checked and indeterminate
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

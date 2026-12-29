@@ -137,8 +137,8 @@
    },
    {
     "say": "it is a date",
-    "instead": "native:input[type=date]",
-    "why": "the browser has the calendar and the order of day and month of the person"
+    "instead": "date",
+    "why": "one types the day, or picks it from a month beside the field"
    },
    {
     "say": "it is a first and a last day",
@@ -222,7 +222,10 @@
    "help-button",
    "field-extras",
    "number-field",
-   "time-field"
+   "time-field",
+   "any-colour",
+   "at-name",
+   "text-editor"
   ],
   "status": {
    "state": "done",

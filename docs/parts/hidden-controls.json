@@ -22,7 +22,8 @@
   "states": {
    "off": "no data-armed: the part does nothing",
    "shown": "data-armed",
-   "hidden": "data-armed and data-hidden: the controls are away"
+   "hidden": "data-armed and data-hidden: the controls are away",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "keys": {
    "any key but one with Control, Alt or Meta, a function key and a key of the machine (volume, media)": "while the controls are away: it brings them back, and the focus goes back to the control that had it. Enter, Space, Escape and Tab do nothing else then. While they are shown: the seconds begin again"

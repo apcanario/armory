@@ -98,10 +98,11 @@ index.html:
   **Then: [Progress](../parts/progress.md)**. A job has an end, and a bar shows how far it is.
 - How it went over a year is the point
   
-  **Then: Nothing here**. One trend has two points in time. A chart does it, and the library has none yet.
+  **Then: [Chart](../parts/chart.md)**. One trend has two points in time, and a line shows all of them.
 
 **Other components send you here when**
 
+- One number says it, and how it stands now is the point (Rather than [Chart](chart.md): a number is read faster than an axis)
 - The number is what one came for (Rather than [Count](count.md): it is large, has a name, and says which way it goes)
 - There is no limit (Rather than [Used space](used-space.md): a bar needs an end)
 
@@ -173,7 +174,7 @@ mount(document);
 
 ### Beside it
 
-[Used space](../parts/used-space.md), [Record facts](../parts/record-facts.md), [Table](../parts/table.md), [Progress](../parts/progress.md), [State](../parts/state.md), [Count](../parts/count.md)
+[Chart](../parts/chart.md), [Used space](../parts/used-space.md), [Record facts](../parts/record-facts.md), [Table](../parts/table.md), [Progress](../parts/progress.md), [State](../parts/state.md), [Count](../parts/count.md)
 
 ## Keys and access
 
@@ -257,6 +258,7 @@ None.
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -265,7 +267,8 @@ The line "Large number with its trend" of docs/plans/ar-17/README.md. No app has
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

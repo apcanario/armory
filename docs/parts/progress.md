@@ -68,6 +68,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 - [`progress.js`](../try/lib/progress.js)
 - [`said.js`](../try/lib/said.js)
 - [`lib.css`](../try/lib/lib.css)
+- [`progress.css`](../try/lib/progress.css)
 
 Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
 
@@ -138,6 +139,48 @@ index.html:
 - That it is done or failed: a full bar alone says nothing
 - What a person can do after a bad end, as a button beside it
 - One bar for all steps of one job, so that it does not go back
+- To get the most out of it: a drawing of your own from the share, a number from 0 to 1 that stands on the component. A ring, or a line at the edge of a card, needs no code
+
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
+### A ring that is drawn from the share
+
+**Good.** The bar is still there for a screen reader, and the drawing takes one number from the component.
+
+progress.ring.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* --at is 0 to 1. The component writes it each time that the bar has a new value */
+.ring { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, #fff 76%, transparent 78%), conic-gradient(#101014 calc(var(--at, 0) * 360deg), #ccc 0); color: #101014; }
+/* the bar is heard and not seen: the ring is drawn from it */
+[data-el="bar"] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+</style>
+
+<div data-part="progress" data-el="progress">
+<label data-el="label" for="bar">Files for July</label>
+<div class="ring"><span data-el="value">0 of 12</span></div>
+<progress data-el="bar" id="bar" max="12" value="0"></progress>
+<p data-el="said" role="status"><span data-el="start" hidden>Sending 12 files</span><span data-el="done" hidden>12 files are sent</span><span data-el="failed" hidden>Stopped. The other files are still here</span></p>
+</div>
+<button type="button" id="send">Send 12 files</button>
+
+<script type="module">
+import './lib/progress.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+const part = document.querySelector('[data-part="progress"]'), bar = document.getElementById('bar'), words = part.querySelector('[data-el="value"]');
+const at = n => { bar.value = n; words.textContent = `${n} of 12`; };
+document.getElementById('send').addEventListener('click', () => {
+  if (part.dataset.is === 'work') return;
+  at(0);
+  part.dataset.is = 'work';
+  const time = setInterval(() => { at(bar.value + 1); if (bar.value === 12) { clearInterval(time); part.dataset.is = 'done'; } }, 400);
+});
+</script>
+```
 
 **The markup alone, with no script**
 
@@ -167,7 +210,7 @@ progress.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - Some screen readers make a sound of their own for a bar that fills: that is the person's setting, and the component does not stop it
 - It says a good and a bad end with the same calm: for one that stops the person take the component alert
 - A framework that makes the element anew at each step says the start each time: it must keep it, and change the value in it
@@ -263,6 +306,7 @@ None.
 
 #### The library writes
 
+- `--at` on the component: how much is done, 0 to 1, as `slider` writes it. With no known end it is `initial`, so var(`--at`, 0) gives its second value
 - role status on said
 - hidden on start, done and failed
 - for on the label, or `aria-labelledby` on the bar
@@ -271,7 +315,7 @@ None.
 
 #### When your app draws the state (data-controlled)
 
-the app shows the line of what is so now, fills the bar at the end, and writes the roles and the names
+the app shows the line of what is so now, fills the bar at the end, writes `--at`, and writes the roles and the names
 
 #### A theme draws
 
@@ -289,6 +333,7 @@ the app shows the line of what is so now, fills the bar at the end, and writes t
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -297,7 +342,8 @@ The line "Progress bar" of docs/plans/ar-17/README.md, the roles progressbar and
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

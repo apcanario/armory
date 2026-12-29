@@ -144,9 +144,12 @@ index.html:
 
 ### Not when
 
+- Some pieces of work each have a first and a last day, and one sees them together
+  
+  **Then: [Plan](../parts/plan.md)**. It has a bar for each, on one line of time.
 - There is one day
   
-  **Then: The native `<input type=date>`**. The browser has a calendar for one day, and a field round it has the label and the error.
+  **Then: [Date](../parts/date.md)**. It has one field, and one press picks the day.
 - Nearly all take the same few spans: today, this week, this month
   
   **Then: [Choice](../parts/choice.md)**. One press is enough. Put this component behind the last answer, "Other days".
@@ -159,9 +162,12 @@ index.html:
 
 **Other components send you here when**
 
+- There is a first and a last day (Rather than [Date](date.md): one calendar picks both, and the last day is not before the first)
 - It is a first and a last day (Rather than [Field](field.md): one calendar picks both, and the last day is not before the first)
+- There is a first and a last day (Rather than [Month](month.md): two presses pick both, and the days between them are marked)
 - The two are days (Rather than [Range slider](range-slider.md): a day has a name and a place in a week, and a line shows neither)
 - A first and a last day belong together (Rather than [Time field](time-field.md): it holds the last one behind the first one)
+- One date is picked, or a first and a last one (Rather than [Plan](plan.md): a calendar shows the days of the week and which ones are not free)
 
 ## How to use it
 
@@ -446,6 +452,7 @@ with `data-controlled` on the component the app writes the values, the roles, th
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
 
@@ -455,7 +462,8 @@ The line "From date to date" of docs/plans/ar-17/README.md, and the date picker 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

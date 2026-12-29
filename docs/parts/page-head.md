@@ -37,9 +37,9 @@ button { min-width: 44px; min-height: 44px; }
 <nav data-part="breadcrumbs" data-el="breadcrumbs" aria-label="Breadcrumb"><ol data-el="path"><li data-el="step"><a data-el="link" href="#invoices">Invoices</a></li><li data-el="step"><a data-el="link" href="#mill">Mill Bakery</a></li></ol></nav>
 <div data-el="words"><h1 data-el="title" tabindex="-1">Invoice 1042</h1><span data-part="state" data-el="state" data-kind="fault">Late</span><p data-el="about">1,240 €, due on 14 December</p></div>
 <div data-el="actions">
-<button type="button" data-part="button" data-el="main" value="pay">Record payment</button>
+<button type="button" data-part="button" data-el="main" data-kind="main" value="pay">Record payment</button>
 <div data-el="fold" id="i-more"><button type="button" data-part="button" data-el="action" value="edit">Edit</button><button type="button" data-part="button" data-el="action" value="remind">Send a reminder</button><button type="button" data-part="button" data-el="action" value="copy">Make a copy</button></div>
-<button type="button" data-el="open" popovertarget="i-more" aria-expanded="false" data-away>More</button>
+<button type="button" data-part="button" data-el="open" popovertarget="i-more" aria-expanded="false" data-away>More</button>
 </div>
 </header>
 <p role="status"></p>
@@ -133,6 +133,10 @@ index.html:
   
   **Then: Nothing here**. A native h1 is enough: with no state and no action there is nothing to put in order.
 
+**Other components send you here when**
+
+- The window is wide, or the page is short (Rather than [Floating button](floating-button.md): there is room for the action at the title, and nothing has to lie over the page)
+
 ## How to use it
 
 ### Your app gives
@@ -161,13 +165,13 @@ page-head.html:
 <p data-el="about">1,240 € for 40 loaves of rye, due on 14 December</p>
 </div>
 <div data-el="actions">
-<button type="button" data-part="button" data-el="main">Record payment</button>
+<button type="button" data-part="button" data-el="main" data-kind="main">Record payment</button>
 <div data-el="fold" id="more-acts">
 <button type="button" data-part="button" data-el="action">Edit</button>
 <button type="button" data-part="button" data-el="action">Send again</button>
 <button type="button" data-part="button" data-el="action">Download</button>
 </div>
-<button type="button" data-el="open" popovertarget="more-acts" aria-expanded="false" data-away>More</button>
+<button type="button" data-part="button" data-el="open" popovertarget="more-acts" aria-expanded="false" data-away>More</button>
 </div>
 </header>
 ```
@@ -182,7 +186,7 @@ page-head.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - It goes away with the page: nothing of it stays at the top while one scrolls
 - All actions but the main one fold together; it does not keep two of them because two would fit
 - The box is no menu for a screen reader: its actions are buttons, and the arrows do nothing
@@ -206,7 +210,7 @@ button { min-height: 44px; background: CanvasText; color: Canvas; font-weight: 7
 <header data-part="page-head" data-el="page-head">
 <div data-el="words"><h1 data-el="title" tabindex="-1">Invoice details</h1></div>
 <div data-el="actions">
-<button type="button" data-part="button" data-el="main">PAYMENT</button>
+<button type="button" data-part="button" data-el="main" data-kind="main">PAYMENT</button>
 <div data-el="fold" id="l-more"><button type="button" data-part="button" data-el="action">EDIT</button><button type="button" data-part="button" data-el="action">REMINDER</button><button type="button" data-part="button" data-el="action">DELETE</button></div>
 </div>
 </header>
@@ -222,7 +226,7 @@ mount(document);
 
 ### Beside it
 
-[Breadcrumbs](../parts/breadcrumbs.md), [State](../parts/state.md), [Toolbar](../parts/toolbar.md), [Top bar](../parts/top-bar.md), [Split button](../parts/split-button.md)
+[Breadcrumbs](../parts/breadcrumbs.md), [State](../parts/state.md), [Toolbar](../parts/toolbar.md), [Top bar](../parts/top-bar.md), [Split button](../parts/split-button.md), [Floating button](../parts/floating-button.md)
 
 ## Keys and access
 
@@ -319,6 +323,7 @@ the app writes all of these, and so it decides what is folded. The library finds
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -327,7 +332,8 @@ The line "Head of a page: title, state, actions" of docs/plans/ar-17/README.md. 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

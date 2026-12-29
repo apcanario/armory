@@ -133,6 +133,7 @@ index.html:
 **Other components send you here when**
 
 - It is the usual end of a task (Rather than [Danger](danger.md): a form that means danger each day means nothing after a week)
+- It sends the form that one fills in (Rather than [Floating button](floating-button.md): that one belongs at the end of the form, where a person is when it is full)
 - It is the only way to something that a person needs (Rather than [Long press](long-press.md): nobody sees that a thing can be held)
 - There is room for the two or three buttons (Rather than [Menu](menu.md): what is behind a menu is not seen, and costs one more tap)
 - There is one action (Rather than [Right click](right-click.md): a menu with one item is a tap too many)
@@ -274,4 +275,4 @@ the app writes `aria-pressed`
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

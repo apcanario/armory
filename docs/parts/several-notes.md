@@ -146,9 +146,17 @@ index.html:
 - One wants to read next week what was done
   
   **Then: [History](../parts/history.md)**. A note that is closed is gone.
+- A person makes something in many steps, and goes back over some of them in their order
+  
+  **Then: [Undo](../parts/undo.md)**. One order for the whole tool, and it goes forward again too. A note brings back its own thing alone.
+- A person looked away, and wants to read it again
+  
+  **Then: [Old notes](../parts/old-notes.md)**. It keeps what the notes said, in a box at a button.
 
 **Other components send you here when**
 
+- A row was just taken off a list, and only that can come back (Rather than [Undo](undo.md): the note says which row it was and has the way back on it. Nobody has to know how many steps ago that was)
+- It was done just now, and can be taken back (Rather than [Old notes](old-notes.md): each note there has its Undo; here it can be read, and no more)
 - A second one can come while the first is there, and each has a way back (Rather than [Toast](toast.md): there each note keeps its own Undo)
 
 ## How to use it
@@ -234,7 +242,7 @@ mount(document);
 
 ### Beside it
 
-[Toast](../parts/toast.md), [Act on many](../parts/act-on-many.md), [History](../parts/history.md), [Alert](../parts/alert.md)
+[Toast](../parts/toast.md), [Act on many](../parts/act-on-many.md), [History](../parts/history.md), [Old notes](../parts/old-notes.md), [Alert](../parts/alert.md), [Undo](../parts/undo.md)
 
 ## Keys and access
 
@@ -359,6 +367,7 @@ the app draws the notes, opens and closes the box, writes told and has the time.
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -367,7 +376,8 @@ The line "Notes, more than one" of docs/plans/ar-17/README.md: the newest on top
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

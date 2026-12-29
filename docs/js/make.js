@@ -60,6 +60,8 @@ const partOf = (e, name) => e.target.closest?.(`[data-part="${name}"]`);
 const idOf = (el, root) => { while (!el.id) { const id = `part-${++ids}`; if (!root.getElementById(id)) el.id = id; } return el.id; };
 /** Can a person see it? Safari before 17.4 has no checkVisibility(). */
 const isSeen = el => el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('details:not([open]) > :not(summary)');
+/** A box that must not go up or down for the focus that came just now. Safari goes to it a moment later, also with preventScroll and for a head that sticks: then the place is put back. */
+const holdTop = (box, top = box.scrollTop) => { setTimeout(() => setTimeout(() => { if (box.scrollTop !== top) box.scrollTop = top; })); };
 const is = (el, name) => el.getAttribute(name) === 'true';
 const isOff = el => el.disabled || is(el, 'aria-disabled');
 const isControlled = el => el.hasAttribute('data-controlled');
@@ -117,12 +119,38 @@ function arrows(e, group, root, kind) {
   if (!kind.many) pick(group, goal, root, kind);
 }
 
+// what the parts still have to do for a reset: { e, run }
+const owed = new Set();
+const pay = one => { if (owed.delete(one) && !one.e.defaultPrevented) one.run(); };
+/** In a listener of reset: the browser puts the first values back after the event, and says nothing. run() lets go of what the part kept of the old ones. It runs when they are back: before the next event that a part hears, before sync() and before the library looks at a change of the page, else with a timer, and all parts together. The timer alone comes too late: a script that writes after its reset(), and on a busy machine a letter, are there before it. Not when the app stopped the reset. */
+function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(resetDone); }
+/** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
+const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
+
 const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
+  resetDone();
   const root = el.getRootNode();
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
+}
+
+/** From right to left an arrow goes to its own side in a native slider and in native radios. Chromium does that, Safari goes the other way: so it is done here, with the events of the browser. */
+function turned(e) {
+  const at = e.target, back = e.key === 'ArrowRight';
+  if (!back && e.key !== 'ArrowLeft' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !at.matches?.('input:is([type="range"], [type="radio"])') || getComputedStyle(at).direction !== 'rtl' || getComputedStyle(at).writingMode !== 'horizontal-tb') return; // one that stands upright has its least value below with rtl
+  if (at.type === 'radio') {
+    const list = all(at.getRootNode(), 'input[type="radio"]').filter(one => one === at || one.name && one.name === at.name && one.form === at.form && !one.matches(':disabled') && isSeen(one)), to = list[(list.indexOf(at) + (back ? -1 : 1) + list.length) % list.length];
+    e.preventDefault();
+    if (to !== at) { to.focus(); to.click(); }
+    return;
+  }
+  if (at.step === 'any') return;
+  e.preventDefault();
+  const was = at.value;
+  if (back) at.stepDown(); else at.stepUp();
+  if (at.value !== was) for (const type of ['input', 'change']) at.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
 }
 
 /** Put the listeners on a root: the document or a shadow root. Gives back stop(). A second mount on the same root throws, also from another copy of this file. */
@@ -131,16 +159,20 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
+  // before any part hears it
+  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
   for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
   }
+  root.addEventListener('keydown', turned, { signal });
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
   root.addEventListener('reset', /** @param {any} e */ ({ target }) => setTimeout(() => { if (target.isConnected) sync(target); }), { signal });
   addEventListener('pageshow', () => sync(root), { signal });
   // markup that comes later, and state that the app writes
   const seen = new MutationObserver(records => {
+    resetDone();
     // `added`: new, with all that is in it. `changed`: only the part itself is looked at, for an app may write a word for each step of a drag
     const added = new Set(), changed = new Set();
     const round = el => { for (let up = el?.closest(EACH); up; up = up.parentElement?.closest(EACH)) changed.add(up); };
@@ -161,7 +193,7 @@ function mount(root = document) {
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
   return () => { off.abort(); seen.disconnect(); roots.delete(root); };
 }
-return { define, all, within, named, set, give, partOf, idOf, isSeen, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, sync, mount };
+return { define, all, within, named, set, give, partOf, idOf, isSeen, holdTop, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
 const $hang = (() => {
 // Hang: finds the place of a box beside its button, and is no part of its own. It is for popover, tooltip and menu, and for each later part that opens a box: a list to pick from, a calendar, a menu at the mouse.
@@ -762,10 +794,21 @@ return {  };
 })();
 const $entry = (() => {
 // Entry: what field and select do in the same way. No part of its own: ui/take.py brings it with the two.
-const { all, give, idOf, isControlled, named, partOf, send, set } = $core;
+const { afterReset, all, give, idOf, isControlled, named, partOf, send, set } = $core;
 
 /** The parts of a form that stand outside it: their input has form="<id>". A field with the name "elements" hides the list of the form, so it is read from the class. */
 const outside = (form, selector) => form.localName !== 'form' ? [] : [...Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements').get.call(form)].filter(one => !form.contains(one)).map(one => one.closest(selector)).filter(Boolean);
+
+/** A fieldset round a part that goes on or off says no event, and takes all that is in it along: again(part) is called for each part in it. Gives back what a part calls in its sync(). */
+function withSets(selector, again) {
+  const watched = new WeakSet();
+  return el => { for (let set = el.parentElement?.closest('fieldset'); set; set = set.parentElement?.closest('fieldset')) {
+    if (watched.has(set)) continue;
+    const here = set;
+    watched.add(here);
+    new MutationObserver(() => all(here, selector).forEach(again)).observe(here, { attributeFilter: ['disabled'] });
+  } };
+}
 
 // One input with a label, a hint and an error: field and select
 /** late: the person has left it, so an error may show. */
@@ -795,10 +838,10 @@ const entry = name => ({
     input(e) { judge(partOf(e, name), false); },
     change(e) { judge(partOf(e, name), true); },
     invalid(e) { judge(partOf(e, name), true); },
-    reset(e) { const { target } = e; setTimeout(() => { if (e.defaultPrevented) return; const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
+    reset(e) { const { target } = e; afterReset(e, () => { const mine = `[data-part="${name}"]`; for (const el of [...all(target, mine), ...outside(target, mine)]) { const error = named(el, 'error'); if (error && !isControlled(el)) error.hidden = true; } }); },
   },
 });
-return { outside, judge, entry };
+return { outside, withSets, judge, entry };
 })();
 const $field = (() => {
 // Field: a native text input or textarea. What it does is in entry.js, for the select does the same: label, hint, error.
@@ -1775,7 +1818,7 @@ function effects(kit, look) {
 }`);
   // a browser that does not know how to make a colour from another one has no surface, and all the rest
   if (kit.surface !== 'matt' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-cell] { --fx-bi: ${layers(levelled(button, even), two?.(32))}; --fx-ti: ${layers(levelled(page, evenPage), two?.(34))};${two ? ` --fx-bm: ${mode(levelled(button, even))}; --fx-tm: ${mode(levelled(page, evenPage))};` : ''} } }`);
-  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${all('tile').map(s => `${cell} > ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
+  if (two) out.push(`${all('button').map(s => `${cell} ${s}`).join(', ') || '.none'} { background-blend-mode: var(--fx-bm); }\n${[...all('tile').map(s => `${cell} > ${s}`), ...placed(look)].join(', ') || '.none'} { background-blend-mode: var(--fx-tm); }`);
   // at night the grain is black, and the two colours are weaker and not on a button, so that the ground does not come nearer to the words
   if (kit.surface === 'paper' || two) out.push(`@supports (color: oklch(from red l c h)) { [data-mode="dark"] [data-cell] {${two ? ` --fx-bi: ${layers(button, '')}; --fx-bm: normal;` : ''} --fx-ti: ${layers(levelled(kit.surface === 'paper' ? `url("data:image/svg+xml,${grain(0)}")` : page, evenPage), two?.(20))}; } }`);
   // a switch is known by its edge, and a glow round it would take that away
@@ -1798,9 +1841,11 @@ function effects(kit, look) {
   out.push('@media (prefers-reduced-motion: reduce) { [data-cell][data-cell] { transform: none; transition: none; } [data-cell]:not([data-played]) button { translate: none !important; transition: none; } }');
   return out.join('\n');
 }
+/** The tile of a part that the base draws has no class: it is the place that the kit puts round it. */
+const placed = look => look.base?.names ? ['[data-cell] > [data-place]'] : [];
 const roundTiles = r => `[data-cell] { border-radius: ${r}px; }\n[data-cell] > :not(dialog, [data-part="toast"]) { border-radius: ${r}px; }`;
 /** What a plate has that the look gives no layer: a shadow, and the surface on a plain colour. It comes before the look and has no weight, so each rule of the look wins. */
-const ground = look => { const of = kind => look.plates[kind].filter(p => p[0].length).map(([list, pseudo]) => `:where([data-cell]) :where(${list.map(c => `.${c}`).join('')})${pseudo}`).join(', ') || '.none'; return `${of('button')} { box-shadow: var(--fx-bs); background-image: var(--fx-bi); }\n${of('tile')} { box-shadow: var(--fx-ts); background-image: var(--fx-ti); }\n`; };
+const ground = look => { const of = kind => look.plates[kind].filter(p => p[0].length).map(([list, pseudo]) => `:where([data-cell]) :where(${list.map(c => `.${c}`).join('')})${pseudo}`).join(', ') || '.none'; return `${of('button')} { box-shadow: var(--fx-bs); background-image: var(--fx-bi); }\n${of('tile')} { box-shadow: var(--fx-ts); background-image: var(--fx-ti); }\n${look.base?.names ? ':where([data-cell]) > :where([data-place]) { box-shadow: var(--fx-ts); }\n' : ''}`; };
 return { effective, unmark, effects, ground };
 })();
 const $pack = (() => {
@@ -1840,8 +1885,9 @@ function pieces(rules, words) {
 /** The drawing of a look for these parts, with no value in it: what a kit cannot change. */
 function drawing(data, look, parts) {
   const forms = formsOf(look, parts);
-  const words = new Set(forms.map(f => look.forms[f].html + (look.scripts[f] ?? '')).join('\n').match(/[\w-]+/g));
+  const words = new Set(forms.filter(f => !look.base.of?.[f]).map(f => look.forms[f].html + (look.scripts[f] ?? '')).join('\n').match(/[\w-]+/g));
   let css = '';
+  if (forms.every(f => look.base.of?.[f])) return css; // nothing here is drawn by hand
   for (const sheet of look.sheets) if (sheet.always || sheet.classes.some(c => words.has(c))) css += `${pieces(sheet.rules, words).trim()}\n`;
   for (const f of forms) if (look.own[f]) css += `${look.own[f].pages}${pieces(look.own[f].rules).trim()}\n`;
   return look.name === 'starter' ? `${css}${pieces(data.more.rules, words).trim()}\n` : css;
@@ -1849,8 +1895,13 @@ function drawing(data, look, parts) {
 const block = values => Object.entries(values).map(([name, value]) => `  --${name}: ${value};\n`).join('');
 /** The values of a kit: all that changes when a person moves something, but the effects. `made`: tokens(kit, look). */
 const values = made => `:where([data-cell]) {\n  color-scheme: light;\n${block(made.light)}}\n:where([data-mode="dark"]) :where([data-cell]) {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
+/** What the base draws of these parts in this look (ui/lib/draw/): names, then a file for each part, then the theme over them. In the order of base_of() in take.py. */
+function basis(look, parts) {
+  const forms = formsOf(look, parts).filter(f => look.base.of?.[f]), own = new Set(forms.flatMap(f => look.base.of[f]));
+  return forms.length ? `${look.base.names}${Object.entries(look.base.draw).filter(([name]) => own.has(name)).map(([, css]) => css).join('')}${look.base.theme}` : '';
+}
 /** The drawing as this kit needs it: with an effect its marks are variables. */
-const drawn = (data, look, parts, kit) => effective(kit) ? ground(look) + unmark(drawing(data, look, parts), true) : unmark(drawing(data, look, parts), false);
+const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts); return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
 function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);
@@ -2108,7 +2159,7 @@ function zip(all, folder) {
   for (const piece of [...parts, ...list, new Uint8Array(end.buffer)]) { out.set(piece, to); to += piece.length; }
   return out;
 }
-return { pageOf, madeOf, formsOf, drawing, values, drawn, cellOf, faceRules, underCss, oneScript, bare, files, sha256, zip };
+return { pageOf, madeOf, formsOf, drawing, values, basis, drawn, cellOf, faceRules, underCss, oneScript, bare, files, sha256, zip };
 })();
 const $maker = (() => {
 // The page "Make your kit". The kit is one object (kit.js); each control writes one field of it, and draw() brings all in line: the parts, the controls, the sentence, the address.

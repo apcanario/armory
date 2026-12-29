@@ -123,25 +123,37 @@ index.html:
 
 ### Not when
 
+- They are files, and one looks for the right one by its name too
+  
+  **Then: [File preview](../parts/file-preview.md)**. Each has its name and its size under it, and none is the large one.
 - The pictures come in an order, as the pages of a story
   
   **Then: [Pager](../parts/pager.md)**. Small pictures say that any order is right.
 - All pictures are of the same weight and there is room for them
   
   **Then: Nothing here**. A grid of pictures needs no script; the person needs only a link on each.
+- They are different things, as what goes with a product
+  
+  **Then: [Picture row](../parts/picture-row.md)**. Each of them has a page of its own, and none is the large one.
 - The choice sets a colour or a size of the thing
   
   **Then: [Choice](../parts/choice.md)**. That is a value; let the listener change the picture.
 - A person must see a small detail
   
-  **Then: Nothing here**. The component does not zoom; give the link to the whole file.
+  **Then: [Large picture](../parts/large-picture.md)**. This component does not zoom; that one does, and turns it too.
 
 **Other components send you here when**
 
 - The items are small pictures, and the chosen one shows large (Rather than [Choice](choice.md): it is this choice with the large place, its words and its link)
-- The pictures are there to be looked at (Rather than [Upload](upload.md): a row says the name of a file and does not show it)
+- The pictures are there to be looked at (Rather than [Upload](upload.md): here one brings files. A picture is shown only to say which file it is)
 - The pages are pictures of one thing, and any order is right (Rather than [Pager](pager.md): small pictures show all of them, and one tap goes to any)
+- The pictures belong together and one looks through them (Rather than [File preview](file-preview.md): there the picture is all, and its file name says nothing to anybody)
+- Pictures that one only looks at (Rather than [Page strip](page-strip.md): nothing is moved or deleted there)
 - The picture is what one came for (Rather than [Person](person.md): here it is as small as a button)
+- There are three states or more (Rather than [Compare](compare.md): a line has two sides. There one picture comes after the other in the same place)
+- One compares pictures of a thing that is for sale, beside its text (Rather than [Large picture](large-picture.md): the large one stands in the page, and nothing opens)
+- The pictures show one thing, and one of them is large (Rather than [Picture row](picture-row.md): a small one brings the large one, and the text beside it stays)
+- Pictures that one looks through (Rather than [Stage](stage.md): it goes from one to the next. The stage has one work and no next)
 
 ## How to use it
 
@@ -228,7 +240,7 @@ mount(document);
 
 ### Beside it
 
-[Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Pager](../parts/pager.md)
+[Choice](../parts/choice.md), [Sheet](../parts/sheet.md), [Pager](../parts/pager.md), [Large picture](../parts/large-picture.md), [Picture row](../parts/picture-row.md), [Compare](../parts/compare.md), [File preview](../parts/file-preview.md)
 
 ## Keys and access
 
@@ -329,4 +341,4 @@ https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/g
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

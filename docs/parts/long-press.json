@@ -22,7 +22,8 @@
    "rest": "",
    "pressed": ":active",
    "focus": ":focus-visible",
-   "disabled": ":disabled, [aria-disabled=\"true\"]: no hold"
+   "disabled": ":disabled, [aria-disabled=\"true\"]: no hold",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{ hold }: \"press\" when it was held, \"key\" when a key asked. It changes nothing: the app opens its menu or sheet. preventDefault() on a press: it was no hold, and the click at its end is a tap again"

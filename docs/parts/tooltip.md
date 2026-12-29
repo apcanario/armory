@@ -119,7 +119,7 @@ index.html:
 tooltip.html:
 
 ```html
-<button type="button" data-part="button" data-el="opener" aria-labelledby="put-away"></button>
+<button type="button" data-part="button" data-el="opener" data-kind="quiet" aria-labelledby="put-away"><svg data-own viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 1.500h13v3h-13zM2.500 4.500v10h11v-10M6 7.500h4"/></svg></button>
 <button type="button" data-part="button" data-el="opener" aria-describedby="when">Publish</button>
 <div data-part="tooltip" data-el="tooltip" id="put-away" popover="manual">Put away</div>
 <div data-part="tooltip" data-el="tooltip" id="when" popover="manual">It goes out at six in the evening</div>
@@ -250,6 +250,7 @@ the app writes the role. The library still opens, places and closes the words
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -258,7 +259,8 @@ The line "Tooltip" of docs/plans/ar-17/README.md, the pattern tooltip of WAI-ARI
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

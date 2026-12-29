@@ -149,7 +149,7 @@
    {
     "say": "amounts must be compared",
     "instead": "none",
-    "why": "what is far is drawn small: a size on a ball is no measure. A chart does it, and the library has none yet"
+    "why": "what is far is drawn small: a size on a ball is no measure. A chart with bars does it, and the library has none yet"
    }
   ],
   "app_gives": [

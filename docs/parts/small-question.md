@@ -119,6 +119,10 @@ index.html:
   
   **Then: [Dialog](../parts/dialog.md)**. It has room to say which ones, and that costs a slip of the hand more.
 
+**Other components send you here when**
+
+- It cannot be taken back, such as a letter that is sent (Rather than [Undo](undo.md): it asks before. A step that says it goes back and does not is worse than none)
+
 ## How to use it
 
 ### Your app gives
@@ -140,7 +144,7 @@ small-question.html:
 <p data-el="said" role="status"><span data-el="start" hidden>It is being deleted</span><span data-el="failed" hidden>It is still there. Try it again</span></p>
 <div data-el="foot">
 <button type="button" data-part="button" data-el="keep">Keep it</button>
-<button type="button" data-part="button" data-el="act">Delete it</button>
+<button type="button" data-part="button" data-kind="danger" data-el="act">Delete it</button>
 </div>
 </div>
 ```
@@ -307,6 +311,7 @@ the browser has the state of open and closed. The app writes the role, the names
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -315,7 +320,8 @@ The line "Small question before a delete" of docs/plans/ar-17/README.md, and the
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

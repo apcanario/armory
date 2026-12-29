@@ -28,7 +28,8 @@
    "no place yet": "link[hidden]",
    "hover": ":hover",
    "focus": ":focus-visible",
-   "pressed": ":active"
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {},
   "keys": {

@@ -23,7 +23,7 @@
    "head": "optional: the line over the years",
    "title": "optional: the name",
    "turn": "optional: the button that turns the order round; pressed is: the oldest first",
-   "years": "empty: the library writes the years in it",
+   "years": "empty: the library writes the years in it, and on each if it is in view (data-view: in, out); a look draws nothing for that",
    "data": "optional: script type=application/json with { items, groups, order, words }, for small data"
   },
   "data": {

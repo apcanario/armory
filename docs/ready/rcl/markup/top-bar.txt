@@ -1,19 +1,15 @@
-<div data-cell="top-bar">
-  <div class="tile">
-    <header data-part="top-bar" data-el="top-bar" class="d-top">
-
-
-
-
-
-
-
-<a data-el="skip" href="#content" class="d-skip">To the content</a><a data-el="name" href="#home" class="d-home">Tern</a><button type="button" data-el="open" popovertarget="pages" data-away class="d-tab d-fold">Pages: <span data-el="now" class="d-here">Invoices</span></button><nav data-el="fold" id="pages" aria-label="Pages" class="d-pages">
-
-
-
-<a data-el="link" href="#today" class="d-tab">Today</a><a data-el="link" href="#invoices" aria-current="page" class="d-tab">Invoices</a><a data-el="link" href="#people" class="d-tab">People</a></nav><button type="button" data-el="open" popovertarget="find" aria-label="Search" data-away class="d-tab d-sign"><i class="p-lens"></i></button><form data-el="fold" id="find" role="search" aria-label="All of Tern" class="d-find"><div class="p-hold"><input data-el="input" type="search" name="words" aria-label="Search" class="q p-in p-find d-in"><i class="p-lens"></i></div></form><div data-el="end" class="d-end">
-
-<button type="button" data-el="tool" aria-label="Help" class="d-tab">?</button></div></header>
-  </div>
+<header data-part="top-bar" data-el="top-bar">
+<a data-el="skip" href="#content">To the content</a>
+<a data-el="name" href="#home">Tern</a>
+<button type="button" data-el="open" popovertarget="pages" data-away>Pages: <span data-el="now">Invoices</span></button>
+<nav data-el="fold" id="pages" aria-label="Pages">
+<a data-el="link" href="#today">Today</a>
+<a data-el="link" href="#invoices" aria-current="page">Invoices</a>
+<a data-el="link" href="#people">People</a>
+</nav>
+<button type="button" data-el="open" data-sign="lens" popovertarget="find" aria-label="Search" data-away></button>
+<form data-el="fold" id="find" role="search" aria-label="All of Tern"><input data-el="input" type="search" name="words" aria-label="Search"></form>
+<div data-el="end">
+<button type="button" data-el="tool" aria-label="Help">?</button>
 </div>
+</header>

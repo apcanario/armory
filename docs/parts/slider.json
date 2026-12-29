@@ -198,7 +198,9 @@
    "dial",
    "choice",
    "meter",
-   "pager"
+   "pager",
+   "any-colour",
+   "compare"
   ],
   "status": {
    "state": "done",

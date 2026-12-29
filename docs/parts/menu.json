@@ -190,6 +190,7 @@
    "toolbar",
    "right-click",
    "split-button",
+   "floating-button",
    "commands"
   ],
   "status": {

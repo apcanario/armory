@@ -91,6 +91,11 @@
   ],
   "not_when": [
    {
+    "say": "they are files, and one looks for the right one by its name too",
+    "instead": "file-preview",
+    "why": "each has its name and its size under it, and none is the large one"
+   },
+   {
     "say": "the pictures come in an order, as the pages of a story",
     "instead": "pager",
     "why": "small pictures say that any order is right"
@@ -101,14 +106,19 @@
     "why": "a grid of pictures needs no script; the person needs only a link on each"
    },
    {
+    "say": "they are different things, as what goes with a product",
+    "instead": "picture-row",
+    "why": "each of them has a page of its own, and none is the large one"
+   },
+   {
     "say": "the choice sets a colour or a size of the thing",
     "instead": "choice",
     "why": "that is a value; let the listener change the picture"
    },
    {
     "say": "a person must see a small detail",
-    "instead": "none",
-    "why": "the component does not zoom; give the link to the whole file"
+    "instead": "large-picture",
+    "why": "this component does not zoom; that one does, and turns it too"
    }
   ],
   "app_gives": [
@@ -154,7 +164,11 @@
   "related": [
    "choice",
    "sheet",
-   "pager"
+   "pager",
+   "large-picture",
+   "picture-row",
+   "compare",
+   "file-preview"
   ],
   "status": {
    "state": "done",

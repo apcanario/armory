@@ -113,6 +113,11 @@
     "say": "the names are headings of one long page",
     "instead": "contents",
     "why": "all of the text stays there, and the list goes along with the scroll"
+   },
+   {
+    "say": "the row of them says something, as rooms or floors, and one should see what stands before and after the open one",
+    "instead": "doors",
+    "why": "each panel opens beside its own name, and the others stay in view as strips"
    }
   ],
   "app_gives": [

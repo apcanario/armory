@@ -41,7 +41,8 @@
    "current": "link[aria-current], which the app writes",
    "hover": ":hover",
    "focus": ":focus-visible",
-   "pressed": ":active"
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{open, group}, before the change; group is null for the drawer itself. For a group also closes: the groups that fold because this one opens. Not for unfold()"

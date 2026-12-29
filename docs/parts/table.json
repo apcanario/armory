@@ -94,6 +94,11 @@
     "why": "one types in the cells there, and the arrows go from one to the next"
    },
    {
+    "say": "how the numbers went over a time is the point",
+    "instead": "chart",
+    "why": "a line shows it at once, and the chart has this table below it"
+   },
+   {
     "say": "it is only there to put things beside each other",
     "instead": "none",
     "why": "that is a layout: a screen reader counts its rows and columns"

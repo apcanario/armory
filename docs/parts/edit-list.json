@@ -32,7 +32,8 @@
    "last": "down[aria-disabled=\"true\"]",
    "focus": ":focus-visible on a field or a button",
    "pressed": ":active",
-   "disabled": ":disabled"
+   "disabled": ":disabled",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{ what, value, item (the row), until } before the change; preventDefault() keeps it as it is. what: rename ({ text, was }), move ({ from, to }), remove ({ from, by: \"tap\" or \"empty\" }), add ({ text }, with no row). The listener sets e.detail.until to the promise of its write: when that fails, or gives false, the row goes back to its place. Words that were typed stay in their field, and are sent again with the next change of it or with commit()"
@@ -152,7 +153,8 @@
    "field",
    "row",
    "tick-row",
-   "move-by-hand"
+   "move-by-hand",
+   "undo"
   ],
   "status": {
    "state": "update",

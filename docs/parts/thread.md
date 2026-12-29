@@ -241,7 +241,7 @@ mount(document);
 - **head**: optional: the line over the years
 - **title**: optional: the name
 - **turn**: optional: the button that turns the order round; pressed is: the oldest first
-- **years**: empty: the library writes the years in it
+- **years**: empty: the library writes the years in it, and on each if it is in view (`data-view`: in, out); a theme draws nothing for that
 - **data**: optional: script type=application/json with { items, groups, order, words }, for small data
 
 #### Data
@@ -320,6 +320,7 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -328,4 +329,4 @@ An app of the same person that is not public: the line, the stem and its length,
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

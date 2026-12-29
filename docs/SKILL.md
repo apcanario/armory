@@ -35,7 +35,7 @@ A link in this file is relative to the address that you have it from. In the cod
 
 Each of these themes draws all components, but for these:
 
-- Drawn in `rcl` alone: `button-group`, `menu`, `right-click`, `split-button`, `toolbar`, `combobox`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `multiselect`, `number-field`, `pick-in-levels`, `range-slider`, `switch-field`, `tag-field`, `time-field`, `upload`, `breadcrumbs`, `commands`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `cut-words`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `person`, `pick-rows`, `record-facts`, `table-bar`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `progress`, `several-notes`, `state`, `used-space`, `waiting`.
+- Drawn in `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `scifi`, `tube`, `wado` alone: `button-group`, `floating-button`, `menu`, `right-click`, `split-button`, `toolbar`, `undo`, `any-colour`, `at-name`, `combobox`, `date`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `month`, `multiselect`, `number-field`, `pick-in-levels`, `range-slider`, `signature`, `stars`, `switch-field`, `tag-field`, `text-editor`, `time-field`, `two-lists`, `upload`, `breadcrumbs`, `commands`, `doors`, `foot-bar`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `file-preview`, `filter-rules`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `table-bar`, `table-in-levels`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `used-space`, `waiting`, `compare`, `handles`, `large-picture`, `machine-mark`, `picture-row`, `qr-code`, `stage`.
 
 **3. Take the files into `lib/`, beside your page.** With Python 3.9 or newer and Git, and the names of your components in one call. It writes a lock, which later says how to update them:
 
@@ -61,7 +61,7 @@ for f in look.css fonts/inter-tight-latin-500-normal.woff2 fonts/OFL-InterTight.
 curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
 ```
 
-**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there, for each theme has another one. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
+**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
 
 ```html
 <!doctype html>
@@ -112,7 +112,11 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 
 `scenes` is another case: its page says how it is drawn.
 
-**5. Know the box, or the page breaks.** The markup of each component stands in a `<div data-cell="…">`. The theme draws only what is in one. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
+**5. Know the box, or the page breaks.** Look at the first line of the markup.
+
+**No `<div data-cell`:** the component stands in the page as any element. Leave out the box, and give it no `height`: it grows with what is in it. Keep each `data-part` and `data-el`. It takes its colours, corners and typefaces from names that begin with `--a-`, the same in each theme: `:root, [data-mode], [data-size] { --a-accent: #0a5c36; --a-on-accent: #fff }`, after `look.css`. One that stands in the box of another component needs `data-place` on itself. Another theme needs no new markup for it, when its file there has no `<div data-cell` too. An app made of these alone can take the ground and the letters of its page from the same names: `body { background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.45 var(--a-font) }`.
+
+**A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
 - **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
@@ -189,6 +193,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person shares the page: **Nothing here**
   - The text is one word in a sentence: **Nothing here**
   - A person changes the text first: **[Field](parts/field.md)**
+  - A person wants it on the phone, and not on this computer: **[Qr code](parts/qr-code.md)**
 - **[Danger](parts/danger.md)**: The button for what cannot be taken back, with what goes away and the way back beside it.
   
   Not when:
@@ -196,6 +201,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person can take it back: **[Toast](parts/toast.md)**
   - It is the usual end of a task: **[Button](parts/button.md)**
   - The person stands in the middle of other work, and must answer now: **[Sheet](parts/sheet.md)**
+- **[Floating button](parts/floating-button.md)**: The one thing that most people come to a page for, always in reach at the foot of the window.
+  
+  Not when:
+  
+  - The window is wide, or the page is short: **[Page head](parts/page-head.md)**
+  - It sends the form that one fills in: **[Button](parts/button.md)**
+  - It acts on rows that are ticked: **[Act on many](parts/act-on-many.md)**
+  - A person looks for help, or for a talk with someone: **[Help button](parts/help-button.md)**
 - **[Long press](parts/long-press.md)**: Hold a thing for half a second to get what else can be done with it; a key does the same.
   
   Not when:
@@ -242,9 +255,31 @@ Start from what the person does, not from the name of a control. Read the line o
   - Each button shows another panel: **[Tabs](parts/tabs.md)**
   - The entries are pages: **[Drawer](parts/drawer.md)**
   - A person types in it, as in a search over a list: **[Search](parts/search.md)**
+- **[Undo](parts/undo.md)**: The steps of a whole tool go back and come again, one by one, by two buttons and by the keys.
+  
+  Not when:
+  
+  - A row was just taken off a list, and only that can come back: **[Several notes](parts/several-notes.md)**
+  - It is one text that a person writes: **[Text editor](parts/text-editor.md)**
+  - One wants to read who changed what last week: **[History](parts/history.md)**
+  - It cannot be taken back, such as a letter that is sent: **[Small question](parts/small-question.md)**
 
 ### Inputs and selection
 
+- **[Any colour](parts/any-colour.md)**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+  
+  Not when:
+  
+  - There are a few colours, and no other one is right: **[Choice](parts/choice.md)**
+  - The colour stands for a thing, such as a kind of work: **[Select](parts/select.md)**
+  - A person sets how strong one thing is: **[Slider](parts/slider.md)**
+- **[At name](parts/at-name.md)**: A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
+  
+  Not when:
+  
+  - The answer is one name and no text: **[Combobox](parts/combobox.md)**
+  - Several names are the answer: **[Tag field](parts/tag-field.md)**
+  - One looks for a thing to go there: **[Commands](parts/commands.md)**
 - **[Checkbox](parts/checkbox.md)**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
   
   Not when:
@@ -283,11 +318,20 @@ Start from what the person does, not from the name of a control. Read the line o
   - It finds pages or rows, and no value stays: **[Find all](parts/find-all.md)**
   - Letters make a list on the page shorter: **[Search](parts/search.md)**
   - A person picks some of them: **[Multiselect](parts/multiselect.md)**
+- **[Date](parts/date.md)**: One day: typed as in any field, or picked from a month that opens beside it.
+  
+  Not when:
+  
+  - The day is the main thing on the page: **[Month](parts/month.md)**
+  - There is a first and a last day: **[Date range](parts/date-range.md)**
+  - A time is asked for, and no day: **[Time field](parts/time-field.md)**
+  - Only the month or the year counts: **[Select](parts/select.md)**
 - **[Date range](parts/date-range.md)**: A first and a last day: two fields to type in, and one calendar where two presses pick both.
   
   Not when:
   
-  - There is one day: **The native `<input type=date>`**
+  - Some pieces of work each have a first and a last day, and one sees them together: **[Plan](parts/plan.md)**
+  - There is one day: **[Date](parts/date.md)**
   - Nearly all take the same few spans: today, this week, this month: **[Choice](parts/choice.md)**
   - It is a range of amounts, as a price: **[Range slider](parts/range-slider.md)**
   - Hours count too: **The native `<input type=datetime-local>`**
@@ -334,7 +378,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - The value is read most of the time, and changed now and then: **[Edit in place](parts/edit-in-place.md)**
   - It is a file, and more than one can come: **[Upload](parts/upload.md)**
   - It is how many of a thing, and one more or one less is a likely answer: **[Number field](parts/number-field.md)**
-  - It is a date: **The native `<input type=date>`**
+  - It is a date: **[Date](parts/date.md)**
   - It is a first and a last day: **[Date range](parts/date-range.md)**
   - A number is found by ear or by eye, and not known before: **[Dial: number](parts/dial.md#forms)**
   - More or less of something, with no exact number: **[Slider](parts/slider.md)**
@@ -392,6 +436,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are more than five languages: **The native `<select>`**
   - Each language is a page of its own with its own address: **The native `<a>`**
   - It is about units, a currency or a country: **[Choice](parts/choice.md)**
+- **[Month](parts/month.md)**: The days of one month in the page, to pick one from.
+  
+  Not when:
+  
+  - A person knows the day already, such as a date of birth: **[Date](parts/date.md)**
+  - It is one field of many in a form: **[Date](parts/date.md)**
+  - There is a first and a last day: **[Date range](parts/date-range.md)**
+  - One of the next three days is right: **[Choice](parts/choice.md)**
 - **[Multiselect](parts/multiselect.md)**: Some of many known answers in one field, each with a tick, found by typing some letters.
   
   Not when:
@@ -464,6 +516,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person picks some of them, not one: **[Checkbox](parts/checkbox.md)**
   - A person looks for one of hundreds by its letters: **[Combobox](parts/combobox.md)**
   - A tap does something, and no value stays: **[Menu](parts/menu.md)**
+- **[Signature](parts/signature.md)**: A person writes their name by hand, or types it, and the app gets a picture of it.
+  
+  Not when:
+  
+  - A yes is enough: "I have read this": **[Checkbox](parts/checkbox.md)**
+  - Only the name is needed, as text: **[Field](parts/field.md)**
+  - The signature is there already, as a file: **[Upload](parts/upload.md)**
+  - A person draws a sketch or marks a picture: **Nothing here**
 - **[Slider](parts/slider.md)**: One amount between a least and a most, which a person sets on a line, in a list of settings.
   
   Not when:
@@ -476,6 +536,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - It shows how loud something is, and nobody sets it: **[Meter](parts/meter.md)**
   - A person goes one on or one back, and looks at each: **[Pager](parts/pager.md)**
   - A person picks a least and a most on one line: **[Range slider](parts/range-slider.md)**
+- **[Stars](parts/stars.md)**: One to five stars: a person gives them, or reads what others gave.
+  
+  Not when:
+  
+  - The answers are no steps from bad to good: **[Radio](parts/radio.md)**
+  - It is yes or no: **[Switch field](parts/switch-field.md)**
+  - One must know what went wrong: **[Field](parts/field.md)**
+  - It is how hard a task is, or how sure a value: **[Role rows](parts/role-rows.md)**
 - **[Switch](parts/switch.md)**: One setting with a name that is on or off, and that acts at once.
   
   Not when:
@@ -505,6 +573,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - One answer is right: **[Combobox](parts/combobox.md)**
   - The words stand over a list or at a record, and nobody types there: **[Tag](parts/tag.md)**
   - A person writes words that nobody knows yet: **[Edit list](parts/edit-list.md)**
+- **[Text editor](parts/text-editor.md)**: A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
+  
+  Not when:
+  
+  - A few sentences are enough: **[Field](parts/field.md)**
+  - People talk about a thing, one after the other: **[Comments](parts/comments.md)**
+  - Somebody has to be named in the text and told: **[At name](parts/at-name.md)**
+  - Two people write in one text at the same time, or it has tables and pictures: **Nothing here**
 - **[Theme](parts/theme.md)**: A button that turns a page from dark to light and back, and begins at what the system asks for.
   
   Not when:
@@ -518,9 +594,18 @@ Start from what the person does, not from the name of a control. Read the line o
   
   - Each minute is as likely as the next one: when a train left, when a pain began: **[Field](parts/field.md)**
   - It is how long something takes: **[Number field](parts/number-field.md)**
-  - A day must be chosen, and not a time: **The native `<input type=date>`**
+  - A day must be chosen, and not a time: **[Date](parts/date.md)**
   - There are two or three times to choose from: **[Choice](parts/choice.md)**
   - A first and a last day belong together: **[Date range](parts/date-range.md)**
+- **[Two lists](parts/two-lists.md)**: What is there on one side, what a person chose from it on the other, and the way between them.
+  
+  Not when:
+  
+  - The order does not count, and a few are chosen: **[Multiselect](parts/multiselect.md)**
+  - There are seven things or fewer: **[Checkbox](parts/checkbox.md)**
+  - It is about the columns of the table on this page: **[Own columns](parts/own-columns.md)**
+  - All of them stay, and the order alone changes: **[Move by hand](parts/move-by-hand.md)**
+  - One must compare facts of each before one picks: **[Pick rows](parts/pick-rows.md)**
 - **[Upload](parts/upload.md)**: A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
   
   Not when:
@@ -529,6 +614,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - The app makes the file, or brings it from another place: **[Progress](parts/progress.md)**
   - The pictures are there to be looked at: **[Gallery](parts/gallery.md)**
   - A person puts things of the app in an order: **[Edit list](parts/edit-list.md)**
+  - The files are there already, and one looks at them or opens them: **[File preview](parts/file-preview.md)**
 
 ### Navigation
 
@@ -563,6 +649,15 @@ Start from what the person does, not from the name of a control. Read the line o
   - It goes to the next page of a row: **[Pager](parts/pager.md)**
   - It remembers the place inside one page: **[Reader](parts/reader.md)**
   - The browser's own way back is meant: **Nothing here**
+- **[Doors](parts/doors.md)**: A few panels side by side: one is open, and the others stay in view as strips with their names.
+  
+  Not when:
+  
+  - All names have room in one line over the panel, and the place of each says nothing: **[Tabs](parts/tabs.md)**
+  - A person wants two of them open at once, or none: **[Disclosure](parts/disclosure.md)**
+  - One compares what is in two of them: **[Two panes](parts/two-panes.md)**
+  - The steps must be done in an order: **[Form steps](parts/form-steps.md)**
+  - There are more than about seven: **[List to select](parts/list-to-select.md)**
 - **[Drawer](parts/drawer.md)**: The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
   
   Not when:
@@ -572,6 +667,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are seven pages or less: **[Top bar](parts/top-bar.md)**
   - It is the menu of an app, and each main page has a picture that people know: **[Side nav](parts/side-nav.md)**
   - One block of a page opens and closes: **[Disclosure](parts/disclosure.md)**
+- **[Foot bar](parts/foot-bar.md)**: The three to five main places of an app, in a bar at the foot of a phone.
+  
+  Not when:
+  
+  - There are more than five places: **[Side nav](parts/side-nav.md)**
+  - It does something and goes nowhere: **[Floating button](parts/floating-button.md)**
+  - It shows another part of the same page: **[Tabs](parts/tabs.md)**
+  - It is a window with a mouse: **[Top bar](parts/top-bar.md)**
 - **[Link](parts/link.md)**: Words that take a person to another place: a page, a part of a page, another site.
   
   Not when:
@@ -642,6 +745,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - One block opens and closes: **[Disclosure](parts/disclosure.md)**
   - The names do not fit in one row at 320 px: **[Many tabs](parts/many-tabs.md)**
   - The names are headings of one long page: **[Contents](parts/contents.md)**
+  - The row of them says something, as rooms or floors, and one should see what stands before and after the open one: **[Doors](parts/doors.md)**
 - **[Top bar](parts/top-bar.md)**: The head of an app: its name, its main pages, a search and some tools, in one row that stays.
   
   Not when:
@@ -666,6 +770,7 @@ Start from what the person does, not from the name of a control. Read the line o
   
   Not when:
   
+  - It is a file, with a name and a size and no words of its own: **[File preview](parts/file-preview.md)**
   - There are many, and a person looks for one by its name or its number: **[Row](parts/row.md)**
   - One of them stays chosen: **[Choice](parts/choice.md)**
   - More of it opens in the same place: **[Disclosure](parts/disclosure.md)**
@@ -845,6 +950,22 @@ Start from what the person does, not from the name of a control. Read the line o
   - A change asks for more than one value of a record: **[Side panel](parts/side-panel.md)**
   - Nobody changes anything in it: **[Work table](parts/work-table.md)**
   - People count with it, or paste whole columns: **Nothing here**
+- **[Chart](parts/chart.md)**: Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.
+  
+  Not when:
+  
+  - One number says it, and how it stands now is the point: **[Large number](parts/large-number.md)**
+  - A person looks for one number, or compares two of them exactly: **[Table](parts/table.md)**
+  - Parts of a whole that change by a little, as shares of 24 and 26 in a hundred: **[Table](parts/table.md)**
+  - The lines follow what happens now, many times a second: **[Bloom](parts/bloom.md)**
+  - Two things have different units, as orders and degrees: **Nothing here**
+- **[Comments](parts/comments.md)**: What people said about one thing, with the answers under it, and a field to say something.
+  
+  Not when:
+  
+  - It is what happened, and nobody answers: **[History](parts/history.md)**
+  - One person writes one note about a record, and changes it later: **[Edit in place](parts/edit-in-place.md)**
+  - The app itself says something: **[Message to close](parts/message-to-close.md)**
 - **[Cut words](parts/cut-words.md)**: A text that is cut after some lines, with a button that shows all of it.
   
   Not when:
@@ -862,6 +983,22 @@ Start from what the person does, not from the name of a control. Read the line o
   - Each row has more than one value: **The native `<table>`**
   - The rows are there to be read: **[Row](parts/row.md)**
   - Only the order changes, and by more than a place or two: **[Move by hand](parts/move-by-hand.md)**
+- **[File preview](parts/file-preview.md)**: One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
+  
+  Not when:
+  
+  - The thing is no file: an offer, a course, a place: **[Card](parts/card.md)**
+  - The pictures belong together and one looks through them: **[Gallery](parts/gallery.md)**
+  - One picture is to be seen large: **[Large picture](parts/large-picture.md)**
+  - Many files, and one looks for a name or a date: **[Work table](parts/work-table.md)**
+  - Files are on their way to a server: **[Upload](parts/upload.md)**
+- **[Filter rules](parts/filter-rules.md)**: A filter that a person builds from rules with "and" and "or", and reads as one sentence.
+  
+  Not when:
+  
+  - A few filters are enough, and all of them are true together: **[Table bar](parts/table-bar.md)**
+  - A person looks for one record by its name: **[Search](parts/search.md)**
+  - There is one thing to filter by: **[Select](parts/select.md)**
 - **[Grouped list](parts/grouped-list.md)**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
   
   Not when:
@@ -893,7 +1030,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are many numbers, and a person compares them: **[Table](parts/table.md)**
   - The number is one of the facts of a record: **[Record facts](parts/record-facts.md)**
   - It says how much of a job is done: **[Progress](parts/progress.md)**
-  - How it went over a year is the point: **Nothing here**
+  - How it went over a year is the point: **[Chart](parts/chart.md)**
 - **[Line in place](parts/line-in-place.md)**: One found line of a long record with its lines round it, and a button that brings more while it stays in view.
   
   Not when:
@@ -916,17 +1053,19 @@ Start from what the person does, not from the name of a control. Read the line o
   
   Not when:
   
+  - The rows have days, and what counts is when each one is done: **[Plan](parts/plan.md)**
   - A person renames the rows too, takes some away and adds new ones: **[Edit list](parts/edit-list.md)**
   - The order follows from the rows: by name, by day, by price: **[Work table](parts/work-table.md)**
   - It is the order of the columns of a table: **[Own columns](parts/own-columns.md)**
   - One of the rows is picked, and the page shows it: **[List to select](parts/list-to-select.md)**
   - Files come from outside the page: **[Upload](parts/upload.md)**
+  - The rows are pages, and one knows them by how they look: **[Page strip](parts/page-strip.md)**
 - **[Open rows](parts/open-rows.md)**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
   
   Not when:
   
   - A person looks at one record at a time, and works in it: **[Side panel](parts/side-panel.md)**
-  - What opens has its own rows with the same columns: **Nothing here**
+  - What opens has its own rows with the same columns: **[Table in levels](parts/table-in-levels.md)**
   - There are no columns: **[Disclosure](parts/disclosure.md)**
   - Each person needs what is below the row: **[Work table](parts/work-table.md)**
   - The words of one column are only long: **[Work table](parts/work-table.md)**
@@ -938,6 +1077,15 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person wants to see fewer rows: **[Table bar](parts/table-bar.md)**
   - Only the words of one column are cut: **[Work table](parts/work-table.md)**
   - There are three or four columns: **[Table](parts/table.md)**
+- **[Page strip](parts/page-strip.md)**: The pages of a document, small and beside each other, to put in order, to turn and to delete.
+  
+  Not when:
+  
+  - The rows are words, and each goes up or down: **[Move by hand](parts/move-by-hand.md)**
+  - Records are ticked, and compared by their values: **[Pick rows](parts/pick-rows.md)**
+  - One page is to be read: **[Stage](parts/stage.md)**
+  - Pictures that one only looks at: **[Gallery](parts/gallery.md)**
+  - The files are still to come: **[Upload](parts/upload.md)**
 - **[Person](parts/person.md)**: A person or a firm as a small picture, or as the letters of the name when there is no picture.
   
   Not when:
@@ -954,6 +1102,15 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person picks some of a list of words, for a form: **[Multiselect](parts/multiselect.md)**
   - There are five things to say yes or no to: **[Checkbox](parts/checkbox.md)**
   - A tap on a row does its work at once: **[Tick row](parts/tick-row.md)**
+- **[Plan](parts/plan.md)**: Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.
+  
+  Not when:
+  
+  - Only the order counts, and no day is known: **[Move by hand](parts/move-by-hand.md)**
+  - One date is picked, or a first and a last one: **[Date range](parts/date-range.md)**
+  - Numbers went up and down over the time: **[Chart](parts/chart.md)**
+  - It is work of hours in one day: **Nothing here**
+  - There are hundreds of pieces of work, to sort and to search: **[Work table](parts/work-table.md)**
 - **[Record facts](parts/record-facts.md)**: All that is known of one thing, as names with their values: one customer, one order.
   
   Not when:
@@ -1005,6 +1162,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - There is one fact for each thing: **[Row](parts/row.md)**
   - Each thing needs a sentence or a picture: **[Card](parts/card.md)**
   - A person changes the values in it: **[Cells to edit](parts/cells-to-edit.md)**
+  - How the numbers went over a time is the point: **[Chart](parts/chart.md)**
   - It is only there to put things beside each other: **Nothing here**
   - It is a drawing and has no rows and columns: **[Wide](parts/wide.md)**
 - **[Table bar](parts/table-bar.md)**: What stands over a table: the search, the tools, how many rows there are, and which filters are on.
@@ -1015,6 +1173,15 @@ Start from what the person does, not from the name of a control. Read the line o
   - The tools are for a drawing or a text: **[Toolbar](parts/toolbar.md)**
   - A person picks the filters: **[Facets](parts/facets.md)**
   - The tools are for the whole app: **[Top bar](parts/top-bar.md)**
+  - The filter needs an "or", or a person saves it: **[Filter rules](parts/filter-rules.md)**
+- **[Table in levels](parts/table-in-levels.md)**: Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
+  
+  Not when:
+  
+  - There are no columns, only names in names: **[Tree](parts/tree.md)**
+  - What opens is a text or a list, and has not the same columns: **[Open rows](parts/open-rows.md)**
+  - No row is in another one: **[Work table](parts/work-table.md)**
+  - A person compares rows of two branches with each other: **[Work table](parts/work-table.md)**
 - **[Tag](parts/tag.md)**: A short word about a thing, or a set of them; some can be taken away.
   
   Not when:
@@ -1060,6 +1227,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - What opens is a text, a form or a picture: **[Disclosure](parts/disclosure.md)**
   - A person looks for one of hundreds and knows its name: **[Combobox](parts/combobox.md)**
   - Each thing has some columns, as a date and a sum: **Nothing here**
+  - Each thing has numbers or facts in columns: **[Table in levels](parts/table-in-levels.md)**
 - **[Work table](parts/work-table.md)**: Many records in rows and columns to work with: they load, they sort, and each row has its actions.
   
   Not when:
@@ -1162,6 +1330,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - It could not be loaded: **[Alert](parts/alert.md)**
   - The whole page does not open: not found, or no right to see it: **[Error page](parts/error-page.md)**
   - One field finds no answer: **[Combobox](parts/combobox.md)**
+- **[Old notes](parts/old-notes.md)**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
+  
+  Not when:
+  
+  - It is about one record: who changed it, and when: **[History](parts/history.md)**
+  - It was done just now, and can be taken back: **[Several notes](parts/several-notes.md)**
+  - A person must do something before the work goes on: **[Alert](parts/alert.md)**
+  - People write to each other: **Nothing here**
 - **[Progress](parts/progress.md)**: How far a longer job is, and what became of it.
   
   Not when:
@@ -1181,6 +1357,8 @@ Start from what the person does, not from the name of a control. Read the line o
   - It went wrong and the person must do something: **[Alert](parts/alert.md)**
   - Nothing goes on before the person answers: **[Dialog](parts/dialog.md)**
   - One wants to read next week what was done: **[History](parts/history.md)**
+  - A person makes something in many steps, and goes back over some of them in their order: **[Undo](parts/undo.md)**
+  - A person looked away, and wants to read it again: **[Old notes](parts/old-notes.md)**
 - **[State](parts/state.md)**: How a thing stands, in one or two words with a sign: open, late, done.
   
   Not when:
@@ -1236,6 +1414,15 @@ Start from what the person does, not from the name of a control. Read the line o
   - The mark leads to another site: **The native `<a>`**
   - A person goes on from the source to others, page after page: **[Trail reader](parts/trail-reader.md)**
   - It is a note of the writer, and no source: **[Disclosure](parts/disclosure.md)**
+- **[Compare](parts/compare.md)**: Two states of one thing lie on each other, and a person slides the line between them.
+  
+  Not when:
+  
+  - The two show different things, or one thing from two sides: **Nothing here**
+  - There are three states or more: **[Gallery](parts/gallery.md)**
+  - One picture is to be seen large: **[Large picture](parts/large-picture.md)**
+  - A person sets an amount: **[Slider](parts/slider.md)**
+  - The states are numbers or words: **[Table](parts/table.md)**
 - **[Film](parts/film.md)**: A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
   
   Not when:
@@ -1248,10 +1435,12 @@ Start from what the person does, not from the name of a control. Read the line o
   
   Not when:
   
+  - They are files, and one looks for the right one by its name too: **[File preview](parts/file-preview.md)**
   - The pictures come in an order, as the pages of a story: **[Pager](parts/pager.md)**
   - All pictures are of the same weight and there is room for them: **Nothing here**
+  - They are different things, as what goes with a product: **[Picture row](parts/picture-row.md)**
   - The choice sets a colour or a size of the thing: **[Choice](parts/choice.md)**
-  - A person must see a small detail: **Nothing here**
+  - A person must see a small detail: **[Large picture](parts/large-picture.md)**
 - **[Glossary](parts/glossary.md)**: Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
   
   Not when:
@@ -1260,6 +1449,29 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are ten words or less: **The native `<ul>`**
   - One word in a text needs a line of help, there and now: **[Disclosure](parts/disclosure.md)**
   - Each thing has more than a line, and opens: **[Row](parts/row.md)**
+- **[Handles](parts/handles.md)**: A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
+  
+  Not when:
+  
+  - Nothing on the work is moved, one only looks at it: **[Stage](parts/stage.md)**
+  - The thing has a few good places, as the four corners: **[Choice](parts/choice.md)**
+  - Rows go into another order: **[Move by hand](parts/move-by-hand.md)**
+  - A period of time gets longer or goes to other days: **[Plan](parts/plan.md)**
+- **[Large picture](parts/large-picture.md)**: A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
+  
+  Not when:
+  
+  - One compares pictures of a thing that is for sale, beside its text: **[Gallery](parts/gallery.md)**
+  - The picture is only there to look nice: **Nothing here**
+  - It is a film: **[Film](parts/film.md)**
+- **[Machine mark](parts/machine-mark.md)**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
+  
+  Not when:
+  
+  - Each fact of an answer has a source that one can open: **[Cited answer](parts/cited-answer.md)**
+  - A person watches a machine at its work, step by step: **[Work steps](parts/work-steps.md)**
+  - A word needs an explanation, and no machine is in it: **[Help button](parts/help-button.md)**
+  - A plain sum or a sort: **Nothing here**
 - **[Picture dictionary](parts/picture-dictionary.md)**: Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
   
   Not when:
@@ -1269,6 +1481,21 @@ Start from what the person does, not from the name of a control. Read the line o
   - One picks one of the pictures, and it stays chosen: **[Choice](parts/choice.md)**
   - It is one set of three to seven pictures in their order: **[Pager](parts/pager.md)**
   - The sign is a movement that three pictures do not show: **[Film](parts/film.md)**
+- **[Picture row](parts/picture-row.md)**: Pictures or cards in one row, some in view, and a person goes on to the rest.
+  
+  Not when:
+  
+  - The pictures show one thing, and one of them is large: **[Gallery](parts/gallery.md)**
+  - A person looks for one of many things: **Nothing here**
+  - News go by at the top of a page: **Nothing here**
+  - The words are the main thing, and one compares them: **[Table](parts/table.md)**
+- **[Qr code](parts/qr-code.md)**: A link or a short text as a code, so that a phone gets it with its camera.
+  
+  Not when:
+  
+  - The person reads on the phone already: **The native `<a>`**
+  - The person needs the text on the same computer: **[Copy](parts/copy.md)**
+  - The text is long: **Nothing here**
 - **[Questions](parts/questions.md)**: Questions that a person answers in their head, and then opens the answer.
   
   Not when:
@@ -1292,6 +1519,16 @@ Start from what the person does, not from the name of a control. Read the line o
   - It is the drawing of an instrument under its fields: **[Handpan](parts/handpan.md)**
   - It is a level that moves with the sound: **[Meter](parts/meter.md)**
   - One number of a breath is all that is shown: **[Breath ring](parts/breath-ring.md)**
+- **[Stage](parts/stage.md)**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
+  
+  Not when:
+  
+  - A small picture in a text, that one opens to see it large: **[Large picture](parts/large-picture.md)**
+  - Two states of one thing are to be held against each other: **[Compare](parts/compare.md)**
+  - It is text that a person reads: **Nothing here**
+  - Many files, to find one: **[File preview](parts/file-preview.md)**
+  - Pictures that one looks through: **[Gallery](parts/gallery.md)**
+  - Something on the work is to be placed, sized or turned: **[Handles](parts/handles.md)**
 
 ### Music
 
@@ -1310,7 +1547,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person draws or drags the lines: **[Touch pad](parts/touch-pad.md)**
   - Things are on or off at a time, with nothing between: **[Step grid](parts/step-grid.md)**
   - Only the values of this moment count: **[Strip](parts/strip.md)**
-  - The lines are numbers of the past that a person reads: **Nothing here**
+  - The lines are numbers of the past that a person reads: **[Chart](parts/chart.md)**
 - **[Handpan](parts/handpan.md)**: A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
   
   Not when:

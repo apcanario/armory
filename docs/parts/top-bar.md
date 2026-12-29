@@ -137,6 +137,7 @@ index.html:
 **Other components send you here when**
 
 - There are seven pages or less (Rather than [Drawer](drawer.md): a row of links in the top bar is seen; a menu is not)
+- It is a window with a mouse (Rather than [Foot bar](foot-bar.md): the foot is near to a thumb, and far from a mouse)
 - Each view is a page with its own address (Rather than [Many tabs](many-tabs.md): those are links; its pages fold too when there is no room)
 - The links lead to the pages of this app (Rather than [Product menu](product-menu.md): pages are seen all the time; what is behind a button is found by few)
 - There are seven main pages or less, and no groups (Rather than [Side nav](side-nav.md): a row takes no width from the page)
@@ -168,7 +169,7 @@ top-bar.html:
 <a data-el="link" href="#invoices" aria-current="page">Invoices</a>
 <a data-el="link" href="#people">People</a>
 </nav>
-<button type="button" data-el="open" popovertarget="find" aria-label="Search" data-away></button>
+<button type="button" data-el="open" data-sign="lens" popovertarget="find" aria-label="Search" data-away></button>
 <form data-el="fold" id="find" role="search" aria-label="All of Tern"><input data-el="input" type="search" name="words" aria-label="Search"></form>
 <div data-el="end">
 <button type="button" data-el="tool" aria-label="Help">?</button>
@@ -187,7 +188,7 @@ top-bar.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One level of pages: no page opens a list of more pages
 - The name and the tools at the end never fold: with a long name and five tools a phone has no room
 - The last thing that can fold goes first; the app says by the order what stays longer
@@ -228,7 +229,7 @@ mount(document);
 
 ### Beside it
 
-[Product menu](../parts/product-menu.md), [Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md)
+[Product menu](../parts/product-menu.md), [Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md), [Foot bar](../parts/foot-bar.md)
 
 ## Keys and access
 
@@ -333,6 +334,7 @@ the app writes all of these, and so it decides what is folded. The library bring
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -341,7 +343,8 @@ The line "Bar at the top of the app" of docs/plans/ar-17/README.md, and the land
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

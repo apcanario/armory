@@ -1,32 +1,26 @@
-<div data-cell="edit-in-place">
-  <div class="tile d-seek">
-    <div class="d-asks">
-      <div data-part="edit-in-place" data-el="edit-in-place" class="d-put">
-        <div data-part="field" data-el="field" class="d-field">
-          <label data-el="label" for="company" class="k">Company</label>
-          <button type="button" data-el="show" class="d-gist"><span data-el="words">North Mill</span><span data-el="none" hidden class="d-blank">No company yet</span><span data-el="sign" role="img" aria-label="Change" class="d-pen"></span></button>
-          <div data-el="edit" hidden class="d-with">
-            <input data-el="input" id="company" type="text" value="North Mill" required maxlength="60" autocomplete="off" class="q p-in d-in">
-            <button type="button" data-el="save" aria-label="Save" class="d-yes"></button>
-            <button type="button" data-el="cancel" aria-label="Cancel" class="d-nay"></button>
-          </div>
-          <p data-el="hint" class="k d-hint">As it stands on the bill</p>
-          <p data-el="error" hidden class="k wrong d-foot">Write the name of the company</p>
-          <p data-el="said" role="status" class="d-became"><span data-el="start" hidden>Saving</span><span data-el="done" hidden class="d-kept">Saved</span><span data-el="failed" hidden class="d-bad">Not saved. Your words are still here</span></p>
-        </div>
-      </div>
-      <div data-part="edit-in-place" data-el="edit-in-place" class="d-put">
-        <div data-part="field" data-el="field" class="d-field">
-          <label data-el="label" for="contact" class="k">Contact</label>
-          <button type="button" data-el="show" hidden class="d-gist"><span data-el="words">Front desk</span><span data-el="sign" role="img" aria-label="Change" class="d-pen"></span></button>
-          <div data-el="edit" class="d-with">
-            <input data-el="input" id="contact" type="text" value="Front desk" autocomplete="off" class="q p-in d-in">
-            <button type="button" data-el="save" aria-label="Save" class="d-yes"></button>
-            <button type="button" data-el="cancel" aria-label="Cancel" class="d-nay"></button>
-          </div>
-          <p data-el="error" hidden class="k wrong d-foot">Write a name</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<div data-part="edit-in-place" data-el="edit-in-place">
+<div data-part="field" data-el="field">
+<label data-el="label" for="company">Company</label>
+<button type="button" data-el="show"><span data-el="words">North Mill</span><span data-el="none" hidden>No company yet</span><span data-el="sign" role="img" aria-label="Change"></span></button>
+<div data-el="edit" hidden>
+<input data-el="input" id="company" type="text" value="North Mill" required maxlength="60" autocomplete="off">
+<button type="button" data-el="save" aria-label="Save"></button>
+<button type="button" data-el="cancel" aria-label="Cancel"></button>
+</div>
+<p data-el="hint">As it stands on the bill</p>
+<p data-el="error" hidden>Write the name of the company</p>
+<p data-el="said" role="status"><span data-el="start" hidden>Saving</span><span data-el="done" hidden>Saved</span><span data-el="failed" hidden>Not saved. Your words are still here</span></p>
+</div>
+</div>
+<div data-part="edit-in-place" data-el="edit-in-place">
+<div data-part="field" data-el="field">
+<label data-el="label" for="contact">Contact</label>
+<button type="button" data-el="show" hidden><span data-el="words">Front desk</span><span data-el="sign" role="img" aria-label="Change"></span></button>
+<div data-el="edit">
+<input data-el="input" id="contact" type="text" value="Front desk" autocomplete="off">
+<button type="button" data-el="save" aria-label="Save"></button>
+<button type="button" data-el="cancel" aria-label="Cancel"></button>
+</div>
+<p data-el="error" hidden>Write a name</p>
+</div>
 </div>

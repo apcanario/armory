@@ -140,8 +140,9 @@ index.html:
 
 **Other components send you here when**
 
+- The answer is one name and no text (Rather than [At name](at-name.md): nobody has to know a sign, and what is none of the names is held back)
 - A person picks one of many from a list that gets shorter under the input (Rather than [Field](field.md): it has the list, its keys, and the value that goes out. A field alone can make a list on the page shorter)
-- The sign opens a list or a calendar (Rather than [Field extras](field-extras.md): a list has its own keys and is heard as a list. A date is a native input)
+- The sign opens a list or a calendar (Rather than [Field extras](field-extras.md): a list has its own keys and is heard as a list. For a day there is the component date)
 - One of the found things becomes the value of a form (Rather than [Find all](find-all.md): a tap opens a row here and does not choose it)
 - One answer is right (Rather than [Multiselect](multiselect.md): its words stand in the field, and the list closes when it is picked)
 - A person knows the name and can type it (Rather than [Pick in levels](pick-in-levels.md): three letters are quicker than three levels)
@@ -309,7 +310,7 @@ mount(document);
 
 ### Beside it
 
-[Pick in levels](../parts/pick-in-levels.md), [Multiselect](../parts/multiselect.md), [Select](../parts/select.md), [Field](../parts/field.md), [Search](../parts/search.md), [Form](../parts/form.md), [Commands](../parts/commands.md)
+[Pick in levels](../parts/pick-in-levels.md), [Multiselect](../parts/multiselect.md), [Select](../parts/select.md), [Field](../parts/field.md), [Search](../parts/search.md), [Form](../parts/form.md), [Commands](../parts/commands.md), [At name](../parts/at-name.md)
 
 ## Keys and access
 
@@ -456,6 +457,7 @@ the app writes the roles, the options and their hidden, `aria-selected`, `aria-b
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -464,7 +466,8 @@ The line "Combobox: type and pick one" of docs/plans/ar-17/README.md, and the pa
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

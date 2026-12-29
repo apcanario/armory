@@ -222,7 +222,8 @@
    "switch",
    "tabs",
    "slider",
-   "step-grid"
+   "step-grid",
+   "any-colour"
   ],
   "status": {
    "state": "done",

@@ -88,6 +88,9 @@ index.html:
 
 ### Not when
 
+- It is a file, with a name and a size and no words of its own
+  
+  **Then: [File preview](../parts/file-preview.md)**. It shows the picture or the first page, and says when there is none.
 - There are many, and a person looks for one by its name or its number
   
   **Then: [Row](../parts/row.md)**. In lines the names stand under each other, and the eye goes down; cards make it jump.
@@ -115,6 +118,7 @@ index.html:
 - A tap opens the thing or starts it (Rather than [Choice](choice.md): nothing stays chosen then: it is a link or a button on a card)
 - Nobody chose it: it is one of many cards in a grid (Rather than [Picked card](picked-card.md): this one takes the focus and has a way back)
 - A tap leads to a page of its own, or starts something (Rather than [Tiles](tiles.md): nothing opens here then, and a card can be a link)
+- The thing is no file: an offer, a course, a place (Rather than [File preview](file-preview.md): a card has a title and words of its own. This one has the name of a file and nothing to add)
 - There are a few things, and each needs a sentence (Rather than [Row](row.md): a row has place for a name and one fact)
 - Each thing needs a sentence or a picture (Rather than [Table](table.md): a sentence makes a column that nobody can read)
 - A tap goes to a page of its own (Rather than [Task cards](task-cards.md): a task card opens in the list and stays there)
@@ -187,7 +191,7 @@ mount(document);
 
 ### Beside it
 
-[Row](../parts/row.md), [Choice](../parts/choice.md), [Disclosure](../parts/disclosure.md)
+[Row](../parts/row.md), [Choice](../parts/choice.md), [Disclosure](../parts/disclosure.md), [File preview](../parts/file-preview.md)
 
 ## Keys and access
 
@@ -236,4 +240,4 @@ None.
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

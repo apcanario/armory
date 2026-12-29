@@ -121,7 +121,7 @@ index.html:
   **Then: [Number field](../parts/number-field.md)**. It has a minus and a plus, and stays between the least and the most.
 - It is a date
   
-  **Then: The native `<input type=date>`**. The browser has the calendar and the order of day and month of the person.
+  **Then: [Date](../parts/date.md)**. One types the day, or picks it from a month beside the field.
 - It is a first and a last day
   
   **Then: [Date range](../parts/date-range.md)**. One calendar picks both, and the last day is not before the first.
@@ -154,7 +154,10 @@ index.html:
 - It is written with digits and is no number: a phone, a card, a post code, a year of birth (Rather than [Number field](number-field.md): one more is no answer there, and a number loses the zero at its start)
 - The words are the answer, and they are kept (Rather than [Search](search.md): a sign that empties it stands too near to what a person wrote)
 - A person knows the value and writes it faster than they find it (Rather than [Select](select.md): a year of birth is four keys, and a list of a hundred lines)
+- Only the name is needed, as text (Rather than [Signature](signature.md): a picture of a name cannot be searched or read aloud)
 - A person knows the number (Rather than [Slider](slider.md): to hit 1987 on a line of 300 px takes luck)
+- One must know what went wrong (Rather than [Stars](stars.md): two stars say that it was bad, and not why. Ask for a word beside them)
+- A few sentences are enough (Rather than [Text editor](text-editor.md): a text area asks nothing of the server, and nobody thinks about the form of a short note)
 - Each minute is as likely as the next one: when a train left, when a pain began (Rather than [Time field](time-field.md): the native time input alone is enough, and a list of 1,440 times helps nobody)
 - Each person needs the words to fill in the field: a format, a limit (Rather than [Help button](help-button.md): its hint is always there, and nobody has to look for it)
 - It says what is wrong with a value (Rather than [Tooltip](tooltip.md): an error stays until it is repaired)
@@ -263,7 +266,7 @@ mount(document);
 
 ### Beside it
 
-[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md), [Time field](../parts/time-field.md)
+[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md), [Time field](../parts/time-field.md), [Any colour](../parts/any-colour.md), [At name](../parts/at-name.md), [Text editor](../parts/text-editor.md)
 
 ## Keys and access
 
@@ -344,8 +347,9 @@ the app writes all of these
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

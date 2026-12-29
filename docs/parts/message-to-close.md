@@ -117,6 +117,7 @@ index.html:
 **Other components send you here when**
 
 - It is news, or something to buy (Rather than [Tour](tour.md): it stops nobody, and stays until it is closed)
+- The app itself says something (Rather than [Comments](comments.md): it goes away when it was read)
 - A person may close it, or can try again right there (Rather than [Alert](alert.md): it has a cross and a button, and gives the focus on when it goes)
 - It is about one record or one part of the page (Rather than [App message](app-message.md): over the whole app nobody knows which thing is meant)
 - One thing in the page did not work, and the rest is there (Rather than [Error page](error-page.md): a person keeps the page, and reads the words beside the thing)
@@ -155,7 +156,7 @@ message-to-close.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One that is in the page from the start is read in its place, and not said
 - More than three in one place, and nobody reads them: join them, or show the worst
 - A person who closed it cannot get it back, unless the app has a place for that
@@ -279,6 +280,7 @@ the app writes hidden and `aria-busy`. The library sends `partchange`, and moves
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
 
@@ -288,7 +290,8 @@ The line "Message in the page" of docs/plans/ar-17/README.md, the pattern alert 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

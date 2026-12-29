@@ -155,6 +155,10 @@ index.html:
   
   **Then: [Row](../parts/row.md)**. With no scale the marks and the key say nothing.
 
+**Other components send you here when**
+
+- It is how hard a task is, or how sure a value (Rather than [Stars](stars.md): stars are heard as praise)
+
 ## How to use it
 
 ### Your app gives
@@ -340,4 +344,4 @@ wado-ryu `site/index.html`, SKRoleRow, SK_RI and RIScaleLegend at 5b5b03a: a rol
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

@@ -138,13 +138,17 @@ index.html:
   **Then: [Number field](../parts/number-field.md)**. 45 minutes is a number and not a time of the day.
 - A day must be chosen, and not a time
   
-  **Then: The native `<input type=date>`**. A time has no day.
+  **Then: [Date](../parts/date.md)**. A time has no day.
 - There are two or three times to choose from
   
   **Then: [Choice](../parts/choice.md)**. All of them are seen, and one press is enough.
 - A first and a last day belong together
   
   **Then: [Date range](../parts/date-range.md)**. It holds the last one behind the first one.
+
+**Other components send you here when**
+
+- A time is asked for, and no day (Rather than [Date](date.md): a day has no hours)
 
 ## How to use it
 
@@ -345,6 +349,7 @@ with `data-controlled` on the component the app writes the value, the words, the
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 
 **Where it comes from**
@@ -353,7 +358,8 @@ The line "Time" of docs/plans/ar-17/README.md, and the pattern listbox of WAI-AR
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

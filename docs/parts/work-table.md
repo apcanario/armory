@@ -168,6 +168,7 @@ index.html:
 
 - Nobody changes anything in it (Rather than [Cells to edit](cells-to-edit.md): a screen reader reads a table in its own way, and there are fewer keys to know)
 - Many cells of a table are long (Rather than [Cut words](cut-words.md): it has one button that shows all of them, and not one in each cell)
+- Many files, and one looks for a name or a date (Rather than [File preview](file-preview.md): rows can be sorted, and a hundred names are read faster than a hundred tiles)
 - A person sorts the events, or looks for one kind of them (Rather than [History](history.md): a column can be sorted and searched, a line of time cannot)
 - There are up to 500 rows (Rather than [Huge table](huge-table.md): it draws all of them, so the browser finds words in it, and a row can be as high as its words)
 - A person compares some facts of each (Rather than [List to select](list-to-select.md): in columns the same fact stands under the same)
@@ -178,6 +179,9 @@ index.html:
 - All people do the same work in it (Rather than [Own columns](own-columns.md): choose the right columns yourself, and nobody has to)
 - Only the words of one column are cut (Rather than [Own columns](own-columns.md): it has one button that shows all long words whole)
 - Each action is for one row (Rather than [Pick rows](pick-rows.md): the menu of a row has it, with no tick first)
+- There are hundreds of pieces of work, to sort and to search (Rather than [Plan](plan.md): a plan has no search, and each piece of work takes a row)
+- No row is in another one (Rather than [Table in levels](table-in-levels.md): it sorts, and it has ticks and a menu for each row)
+- A person compares rows of two branches with each other (Rather than [Table in levels](table-in-levels.md): one flat list with a column for the branch can be sorted)
 - It is a table for work (Rather than [Grey forms](grey-forms.md): it has its own words for a wait, and its head can be read meanwhile)
 
 ## How to use it
@@ -244,7 +248,7 @@ work-table.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - 500 rows of 20 columns: it draws each row that it gets, and more rows are slower
 - No filter: those stand over it, in `table-bar`. Rows that one ticks are `pick-rows`, a frame round this one
 - The pattern of the W3C has a stop for each button in a table. Here a person must know that the arrows go from row to row
@@ -438,6 +442,7 @@ the app writes hidden, tabindex and `data-whole`. The library opens the menu, mo
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -446,7 +451,8 @@ The line "Data table for work" of docs/plans/ar-17/README.md, and the patterns t
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

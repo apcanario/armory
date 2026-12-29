@@ -33,10 +33,10 @@ Not sure which one? [Choose a component](which.md) starts from what the person d
 
 ## What is new
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
-- Version 0.3.0 (2026-12-26)
 
-Version 0.5.0: [the changelog](changes.md).
+Version 0.6.0: [the changelog](changes.md).
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

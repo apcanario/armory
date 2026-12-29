@@ -117,8 +117,10 @@ index.html:
 
 - A person picks a value that goes out with a form (Rather than [Menu](menu.md): a menu does something; a select has a value, a label and an error)
 - A person sets a value, and it stays (Rather than [Split button](split-button.md): an item here does its work at once)
+- The colour stands for a thing, such as a kind of work (Rather than [Any colour](any-colour.md): one looks for the name of the thing, and the app has the colour)
 - There are more than about seven, or the list grows (Rather than [Choice](choice.md): the component shows all of them and has no way to fold or scroll)
 - There are up to about thirty, and a person knows their order (Rather than [Combobox](combobox.md): the browser has the list, and on a phone its own wheel)
+- Only the month or the year counts (Rather than [Date](date.md): a day that nobody knows would have to be made up)
 - It is one of a few named values (Rather than [Edit in place](edit-in-place.md): one press shows the values and the next one picks: words in between would only cost a press)
 - All good answers are known, there are many, and one list with all of them is enough (Rather than [Field](field.md): the browser shows the list, and goes to the letters that one types)
 - A person picks the unit (Rather than [Field extras](field-extras.md): a unit here is fixed: write a select beside the field, with a label of its own)
@@ -126,6 +128,7 @@ index.html:
 - There are more than about seven, or the list grows (Rather than [Radio](radio.md): a long column of circles pushes the rest of the form away)
 - A person picks one of many known answers (Rather than [Search](search.md): a search can find nothing, and a list cannot)
 - It sets one of many values (Rather than [Many tabs](many-tabs.md): it shows no panel, so a list that opens is enough)
+- There is one thing to filter by (Rather than [Filter rules](filter-rules.md): a list with "all" on top needs no rule)
 
 ## How to use it
 
@@ -134,7 +137,7 @@ index.html:
 - A native select with its options, and a label that is always in sight
 - A first option with an empty value and a word that asks, when there is no good answer to begin with; then required does its work
 - The words of the hint and of the error, with hidden on the error
-- For a date the native date input, and not three lists
+- For a date the component date, and not three lists
 
 **The markup alone, with no script**
 
@@ -280,10 +283,11 @@ the app writes all of these
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

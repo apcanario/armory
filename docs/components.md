@@ -7,7 +7,7 @@
 - (In progress) It works, but not each theme draws it yet.
 - (Not done yet) It is planned. There is no page yet.
 
-[Actions (9)](#actions) [Inputs and selection (29)](#inputs-and-selection) [Navigation (14)](#navigation) [Layout and overlays (17)](#layout-and-overlays) [Lists and data (28)](#lists-and-data) [Feedback and status (17)](#feedback-and-status) [Reading and media (8)](#reading-and-media) [Music (7)](#music)
+[Actions (11)](#actions) [Inputs and selection (37)](#inputs-and-selection) [Navigation (16)](#navigation) [Layout and overlays (17)](#layout-and-overlays) [Lists and data (35)](#lists-and-data) [Feedback and status (18)](#feedback-and-status) [Reading and media (15)](#reading-and-media) [Music (7)](#music)
 
 ## Actions
 
@@ -23,6 +23,9 @@
 - [Danger](parts/danger.md) (Done)
   
   The button for what cannot be taken back, with what goes away and the way back beside it.
+- [Floating button](parts/floating-button.md) (In progress)
+  
+  The one thing that most people come to a page for, always in reach at the foot of the window.
 - [Long press](parts/long-press.md) (Done)
   
   Hold a thing for half a second to get what else can be done with it; a key does the same.
@@ -38,9 +41,18 @@
 - [Toolbar](parts/toolbar.md) (In progress)
   
   The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
+- [Undo](parts/undo.md) (In progress)
+  
+  The steps of a whole tool go back and come again, one by one, by two buttons and by the keys.
 
 ## Inputs and selection
 
+- [Any colour](parts/any-colour.md) (In progress)
+  
+  A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
+- [At name](parts/at-name.md) (In progress)
+  
+  A field where a person names somebody or something while they write: a sign opens a list, and the name stands in the text.
 - [Checkbox](parts/checkbox.md) (Done)
   
   A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
@@ -50,6 +62,9 @@
 - [Combobox](parts/combobox.md) (In progress)
   
   One of many known answers, found by typing some letters of it.
+- [Date](parts/date.md) (In progress)
+  
+  One day: typed as in any field, or picked from a month that opens beside it.
 - [Date range](parts/date-range.md) (In progress)
   
   A first and a last day: two fields to type in, and one calendar where two presses pick both.
@@ -83,6 +98,9 @@
 - [Language](parts/language.md) (Done)
   
   Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
+- [Month](parts/month.md) (In progress)
+  
+  The days of one month in the page, to pick one from.
 - [Multiselect](parts/multiselect.md) (In progress)
   
   Some of many known answers in one field, each with a tick, found by typing some letters.
@@ -107,9 +125,15 @@
 - [Select](parts/select.md) (Done)
   
   One of many known answers, from a list that the browser opens.
+- [Signature](parts/signature.md) (In progress)
+  
+  A person writes their name by hand, or types it, and the app gets a picture of it.
 - [Slider](parts/slider.md) (Done)
   
   One amount between a least and a most, which a person sets on a line, in a list of settings.
+- [Stars](parts/stars.md) (In progress)
+  
+  One to five stars: a person gives them, or reads what others gave.
 - [Switch](parts/switch.md) (Done)
   
   One setting with a name that is on or off, and that acts at once.
@@ -119,21 +143,21 @@
 - [Tag field](parts/tag-field.md) (In progress)
   
   Some of many known answers in one field, each as a tag with a cross in the field itself.
+- [Text editor](parts/text-editor.md) (In progress)
+  
+  A field for a longer text with headings, lists, bold words and links, with its tools in a bar over it.
 - [Theme](parts/theme.md) (Done)
   
   A button that turns a page from dark to light and back, and begins at what the system asks for.
 - [Time field](parts/time-field.md) (In progress)
   
   A time of the day: typed as in any field, or taken with one press from the times that are free.
+- [Two lists](parts/two-lists.md) (In progress)
+  
+  What is there on one side, what a person chose from it on the other, and the way between them.
 - [Upload](parts/upload.md) (In progress)
   
   A place for files, to pick or to drop, and a row for each one that says how far it is and what became of it.
-- **Date** (Not done yet)
-  
-  A day, drawn as the rest of the library.
-- **Month** (Not done yet)
-  
-  A month to pick a day from.
 
 ## Navigation
 
@@ -149,9 +173,15 @@
 - [Continue](parts/continue.md) (Done)
   
   A link back to the last page that a person read, or a way to begin when there is none.
+- [Doors](parts/doors.md) (In progress)
+  
+  A few panels side by side: one is open, and the others stay in view as strips with their names.
 - [Drawer](parts/drawer.md) (Needs an update)
   
   The menu of a site with many pages: a panel at the side on a phone, a list that is always there on a wide screen.
+- [Foot bar](parts/foot-bar.md) (In progress)
+  
+  The three to five main places of an app, in a bar at the foot of a phone.
 - [Link](parts/link.md) (Done)
   
   Words that take a person to another place: a page, a part of a page, another site.
@@ -242,12 +272,24 @@
 - [Cells to edit](parts/cells-to-edit.md) (In progress)
   
   A table in which one types as in a sheet: go to a cell, write, and go on to the next one.
+- [Chart](parts/chart.md) (In progress)
+  
+  Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.
+- [Comments](parts/comments.md) (In progress)
+  
+  What people said about one thing, with the answers under it, and a field to say something.
 - [Cut words](parts/cut-words.md) (In progress)
   
   A text that is cut after some lines, with a button that shows all of it.
 - [Edit list](parts/edit-list.md) (Needs an update)
   
   A short list that a person keeps: each row is renamed in its place, moved, removed, and a new one is added at the end.
+- [File preview](parts/file-preview.md) (In progress)
+  
+  One file as a tile: its picture or its first page, its name and its size, and a plain word when there is no picture.
+- [Filter rules](parts/filter-rules.md) (In progress)
+  
+  A filter that a person builds from rules with "and" and "or", and reads as one sentence.
 - [Grouped list](parts/grouped-list.md) (Done)
   
   Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
@@ -275,12 +317,18 @@
 - [Own columns](parts/own-columns.md) (In progress)
   
   The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
+- [Page strip](parts/page-strip.md) (In progress)
+  
+  The pages of a document, small and beside each other, to put in order, to turn and to delete.
 - [Person](parts/person.md) (In progress)
   
   A person or a firm as a small picture, or as the letters of the name when there is no picture.
 - [Pick rows](parts/pick-rows.md) (In progress)
   
   Rows that a person ticks, one, some or all of them, to do one thing with all of the ticked ones.
+- [Plan](parts/plan.md) (In progress)
+  
+  Pieces of work as bars on a line of time: a person sees what comes when, and moves a bar to other days.
 - [Record facts](parts/record-facts.md) (In progress)
   
   All that is known of one thing, as names with their values: one customer, one order.
@@ -302,6 +350,9 @@
 - [Table bar](parts/table-bar.md) (In progress)
   
   What stands over a table: the search, the tools, how many rows there are, and which filters are on.
+- [Table in levels](parts/table-in-levels.md) (In progress)
+  
+  Rows that hold other rows, with the same columns for all: a person opens one and still compares across.
 - [Tag](parts/tag.md) (In progress)
   
   A short word about a thing, or a set of them; some can be taken away.
@@ -320,9 +371,9 @@
 - [Work table](parts/work-table.md) (In progress)
   
   Many records in rows and columns to work with: they load, they sort, and each row has its actions.
-- **Charts** (Not done yet)
+- **Bars and points** (Not done yet)
   
-  Lines, bars and points.
+  Two more kinds of chart.
 
 ## Feedback and status
 
@@ -356,6 +407,9 @@
 - [Nothing here](parts/nothing-here.md) (In progress)
   
   Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
+- [Old notes](parts/old-notes.md) (In progress)
+  
+  What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
 - [Progress](parts/progress.md) (In progress)
   
   How far a longer job is, and what became of it.
@@ -383,6 +437,9 @@
 - [Cited answer](parts/cited-answer.md) (Done)
   
   A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
+- [Compare](parts/compare.md) (In progress)
+  
+  Two states of one thing lie on each other, and a person slides the line between them.
 - [Film](parts/film.md) (Done)
   
   A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
@@ -392,9 +449,24 @@
 - [Glossary](parts/glossary.md) (Needs an update)
   
   Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
+- [Handles](parts/handles.md) (In progress)
+  
+  A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
+- [Large picture](parts/large-picture.md) (In progress)
+  
+  A small picture that opens over the whole page, where one comes nearer, turns it and goes to the next.
+- [Machine mark](parts/machine-mark.md) (In progress)
+  
+  A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - [Picture dictionary](parts/picture-dictionary.md) (Needs an update)
   
   Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
+- [Picture row](parts/picture-row.md) (In progress)
+  
+  Pictures or cards in one row, some in view, and a person goes on to the rest.
+- [Qr code](parts/qr-code.md) (In progress)
+  
+  A link or a short text as a code, so that a phone gets it with its camera.
 - [Questions](parts/questions.md) (Needs an update)
   
   Questions that a person answers in their head, and then opens the answer.
@@ -404,6 +476,9 @@
 - [Scenes](parts/scenes.md) (Done)
   
   One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
+- [Stage](parts/stage.md) (In progress)
+  
+  One piece of work lies in a place of the page, and a person moves it and comes nearer.
 
 ## Music
 
@@ -429,4 +504,4 @@
   
   A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

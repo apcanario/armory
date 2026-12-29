@@ -150,6 +150,7 @@ index.html:
 
 **Other components send you here when**
 
+- It is about the columns of the table on this page (Rather than [Two lists](two-lists.md): there the table changes at once, and one sees what one did)
 - It is the order of the columns of a table (Rather than [Move by hand](move-by-hand.md): it moves the cells with their head, and does the widths too)
 
 ## How to use it
@@ -207,7 +208,7 @@ own-columns.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One row of heads, and no cell over two columns
 - A column is moved in the box, and not by a drag of its head
 - It does not say that a filter or a sort belongs to a column that is away
@@ -268,7 +269,7 @@ mount(document);
 
 ### Beside it
 
-[Huge table](../parts/huge-table.md), [Work table](../parts/work-table.md), [Cells to edit](../parts/cells-to-edit.md), [Table bar](../parts/table-bar.md), [Popover](../parts/popover.md), [Move by hand](../parts/move-by-hand.md)
+[Huge table](../parts/huge-table.md), [Work table](../parts/work-table.md), [Cells to edit](../parts/cells-to-edit.md), [Table bar](../parts/table-bar.md), [Popover](../parts/popover.md), [Move by hand](../parts/move-by-hand.md), [Two lists](../parts/two-lists.md)
 
 ## Keys and access
 
@@ -390,6 +391,7 @@ the app draws the columns and the lines. The library sends `partchange`, and mov
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -398,7 +400,8 @@ The line "Columns: width, order, away" of docs/plans/ar-17/README.md, the patter
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

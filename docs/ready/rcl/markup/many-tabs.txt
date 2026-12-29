@@ -1,29 +1,25 @@
-<div data-cell="many-tabs">
-  <div class="tile d-tile">
-    <div data-part="many-tabs" data-el="many-tabs" class="d-many">
-      <div data-part="menu" data-el="menu" id="more-tabs" popover class="d-box d-menu">
-        <button type="button" data-el="item" value="facts" class="d-item">Facts</button>
-        <button type="button" data-el="item" value="people" class="d-item">People</button>
-        <button type="button" data-el="item" value="invoices" class="d-item">Invoices</button>
-        <button type="button" data-el="item" value="orders" class="d-item">Orders</button>
-        <button type="button" data-el="item" value="prices" class="d-item">Prices</button>
-        <button type="button" data-el="item" value="letters" class="d-item">Letters</button>
-      </div>
-      <div data-part="tabs" data-el="tabs" aria-label="Mill Bakery" class="d-leaves">
-        <button type="button" data-el="tab" value="facts" aria-controls="of-facts" aria-selected="true" class="d-leaf">Facts</button>
-        <button type="button" data-el="tab" value="people" aria-controls="of-people" class="d-leaf">People</button>
-        <button type="button" data-el="tab" value="invoices" aria-controls="of-invoices" class="d-leaf">Invoices</button>
-        <button type="button" data-el="tab" value="orders" aria-controls="of-orders" class="d-leaf">Orders</button>
-        <button type="button" data-el="tab" value="prices" aria-controls="of-prices" class="d-leaf">Prices</button>
-        <button type="button" data-el="tab" value="letters" aria-controls="of-letters" class="d-leaf">Letters</button>
-      </div>
-      <button type="button" data-el="more" popovertarget="more-tabs" data-away class="d-tool d-more">More</button>
-    </div>
-    <div data-el="panel" id="of-facts" class="d-view">A customer since 2019.</div>
-    <div data-el="panel" id="of-people" hidden class="d-view">Two people to write to.</div>
-    <div data-el="panel" id="of-invoices" hidden class="d-view">41 invoices, 2 not paid.</div>
-    <div data-el="panel" id="of-orders" hidden class="d-view">One order each Monday.</div>
-    <div data-el="panel" id="of-prices" hidden class="d-view">Prices of the year 2026.</div>
-    <div data-el="panel" id="of-letters" hidden class="d-view">The last letter is of May.</div>
-  </div>
+<div data-part="many-tabs" data-el="many-tabs">
+<div data-part="tabs" data-el="tabs" aria-label="Mill Bakery">
+<button type="button" data-el="tab" value="facts" aria-controls="of-facts" aria-selected="true">Facts</button>
+<button type="button" data-el="tab" value="people" aria-controls="of-people">People</button>
+<button type="button" data-el="tab" value="invoices" aria-controls="of-invoices">Invoices</button>
+<button type="button" data-el="tab" value="orders" aria-controls="of-orders">Orders</button>
+<button type="button" data-el="tab" value="prices" aria-controls="of-prices">Prices</button>
+<button type="button" data-el="tab" value="letters" aria-controls="of-letters">Letters</button>
 </div>
+<button type="button" data-el="more" popovertarget="more-tabs" data-away>More</button>
+<div data-part="menu" data-el="menu" id="more-tabs" popover>
+<button type="button" data-el="item" value="facts">Facts</button>
+<button type="button" data-el="item" value="people">People</button>
+<button type="button" data-el="item" value="invoices">Invoices</button>
+<button type="button" data-el="item" value="orders">Orders</button>
+<button type="button" data-el="item" value="prices">Prices</button>
+<button type="button" data-el="item" value="letters">Letters</button>
+</div>
+</div>
+<div data-el="panel" id="of-facts">A customer since 2019.</div>
+<div data-el="panel" id="of-people" hidden>Two people to write to.</div>
+<div data-el="panel" id="of-invoices" hidden>41 invoices, 2 not paid.</div>
+<div data-el="panel" id="of-orders" hidden>One order each Monday.</div>
+<div data-el="panel" id="of-prices" hidden>Prices of the year 2026.</div>
+<div data-el="panel" id="of-letters" hidden>The last letter is of May.</div>

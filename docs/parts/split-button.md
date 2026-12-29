@@ -132,8 +132,8 @@ split-button.html:
 
 ```html
 <div data-part="split-button" data-el="split-button">
-<button type="button" data-part="button" data-el="main">Send</button>
-<button type="button" data-part="button" data-el="more" popovertarget="ways" aria-label="Other ways to send"></button>
+<button type="button" data-part="button" data-kind="main" data-el="main">Send</button>
+<button type="button" data-part="button" data-kind="main" data-el="more" popovertarget="ways" aria-label="Other ways to send"></button>
 <div data-part="menu" data-el="menu" id="ways" popover>
 <button type="button" data-el="item" value="later">Send tomorrow</button>
 <button type="button" data-el="item" value="copy">Send with a copy to me</button>
@@ -282,6 +282,7 @@ the app writes `aria-disabled` on the arrow. The menu has a `data-controlled` of
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -290,7 +291,8 @@ The line "Split button" of docs/plans/ar-17/README.md, and the pattern menu-butt
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

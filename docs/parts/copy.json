@@ -31,7 +31,8 @@
    "refused": "button[data-state=\"refused\"]: the text is selected, and the button says so for 8 s",
    "hover": ":hover",
    "focus": ":focus-visible",
-   "pressed": ":active"
+   "pressed": ":active",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {
    "partchange": "{text}, before it is copied"
@@ -88,6 +89,11 @@
     "say": "a person changes the text first",
     "instead": "field",
     "why": "then it is a field; the copy component can stand round it"
+   },
+   {
+    "say": "a person wants it on the phone, and not on this computer",
+    "instead": "qr-code",
+    "why": "the clipboard does not reach the phone; a camera does"
    }
   ],
   "app_gives": [
@@ -125,7 +131,8 @@
   "related": [
    "button",
    "field",
-   "toast"
+   "toast",
+   "qr-code"
   ],
   "status": {
    "state": "done",

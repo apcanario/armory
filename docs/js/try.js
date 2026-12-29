@@ -8,6 +8,7 @@ if (parent !== self) {
     const { scrollHeight } = document.documentElement, now = Math.ceil(Math.max(document.body.getBoundingClientRect().bottom + scrollY + 16, scrollHeight > innerHeight ? scrollHeight : 0, ...over));
     if (now > high) tell({ high: high = now });
   };
+  try { parent.document.addEventListener('DOMContentLoaded', () => tell({ high })); } catch { /* a page of another origin */ }
   addEventListener('DOMContentLoaded', () => {
     new ResizeObserver(() => setTimeout(size)).observe(document.body);
     new MutationObserver(size).observe(document.body, { subtree: true, childList: true, attributeFilter: ['open'] });

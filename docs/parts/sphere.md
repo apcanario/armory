@@ -206,7 +206,7 @@ index.html:
   **Then: [Row](../parts/row.md)**. All of them can be read in a list.
 - Amounts must be compared
   
-  **Then: Nothing here**. What is far is drawn small: a size on a ball is no measure. A chart does it, and the library has none yet.
+  **Then: Nothing here**. What is far is drawn small: a size on a ball is no measure. A chart with bars does it, and the library has none yet.
 
 **Other components send you here when**
 
@@ -464,4 +464,4 @@ An app of the same person that is not public: the ball that runs on after the fi
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

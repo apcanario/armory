@@ -109,7 +109,7 @@
    {
     "say": "the sign opens a list or a calendar",
     "instead": "combobox",
-    "why": "a list has its own keys and is heard as a list. A date is a native input"
+    "why": "a list has its own keys and is heard as a list. For a day there is the component date"
    },
    {
     "say": "the words beside it explain something",

@@ -123,6 +123,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 - [`lib.css`](../try/lib/lib.css)
 - [`act-on-many.css`](../try/lib/act-on-many.css)
 - [`hang.css`](../try/lib/hang.css)
+- [`pick-rows.css`](../try/lib/pick-rows.css)
 - [`table.css`](../try/lib/table.css)
 - [`toolbar.css`](../try/lib/toolbar.css)
 - [`waiting.css`](../try/lib/waiting.css)
@@ -170,8 +171,10 @@ index.html:
 
 **Other components send you here when**
 
+- One must compare facts of each before one picks (Rather than [Two lists](two-lists.md): it is a table with ticks: a list has one name for each)
 - The ticks are in a table (Rather than [Act on many](act-on-many.md): it has this line in it, and keeps the ticks)
 - A person picks some of them, to do one thing with all (Rather than [List to select](list-to-select.md): it has ticks, and a line for what can be done)
+- Records are ticked, and compared by their values (Rather than [Page strip](page-strip.md): a table has their columns, and it can sort)
 - A person does the same thing with many rows at once (Rather than [Work table](work-table.md): it is this component with ticks, and one line for all of the ticked rows)
 
 ## How to use it
@@ -226,10 +229,10 @@ pick-rows.html:
 <button type="button" data-el="clear" aria-label="Take all ticks away"></button>
 <button type="button" data-el="every" hidden>All 214</button>
 <div data-part="toolbar" data-el="toolbar" aria-label="For the ticked invoices">
-<button type="button" data-el="tool" value="remind">Remind</button>
-<button type="button" data-el="tool" value="paid">Mark as paid</button>
-<button type="button" data-el="tool" value="void">Make void</button>
-<button type="button" data-el="more" popovertarget="pick-rest" data-away>More</button>
+<button type="button" data-part="button" data-el="tool" value="remind">Remind</button>
+<button type="button" data-part="button" data-el="tool" value="paid">Mark as paid</button>
+<button type="button" data-part="button" data-el="tool" value="void">Make void</button>
+<button type="button" data-part="button" data-el="more" popovertarget="pick-rest" data-away>More</button>
 <div data-part="menu" data-el="menu" id="pick-rest" popover>
 <button type="button" data-el="item" value="remind">Remind</button>
 <button type="button" data-el="item" value="paid">Mark as paid</button>
@@ -250,7 +253,7 @@ pick-rows.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One key takes all ticks away, and there is no way back: an app that wants one keeps the last list
 - A value whose row the app took away stays in the list until the app says `pick(el)`
 - A person must know the keys that go from tick to tick and take some: nothing on the page says them
@@ -441,6 +444,7 @@ the app writes checked, value and tabindex. The library says what a person press
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -449,7 +453,8 @@ The line "Rows that one selects" of docs/plans/ar-17/README.md, and the patterns
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

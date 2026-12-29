@@ -1,47 +1,12 @@
-<div data-cell="tree">
-  <div class="tile d-shelf">
-    <ul data-part="tree" data-el="tree" aria-label="Papers" class="d-tree">
-      <li data-el="node">
-        <div data-el="line" data-value="contracts" aria-expanded="true" class="d-entry">
-          <span data-el="turn" class="d-bend"></span>
-          <span data-el="name" class="d-its-name">Contracts</span>
-        </div>
-        <ul data-el="group" class="d-in-it">
-          <li data-el="node">
-            <div data-el="line" data-value="mill" aria-selected="true" class="d-entry">
-              <span data-el="turn" class="d-bend"></span>
-              <span data-el="name" class="d-its-name">Mill Bakery</span>
-            </div>
-          </li>
-          <li data-el="node">
-            <div data-el="line" data-value="harbour" class="d-entry">
-              <span data-el="turn" class="d-bend"></span>
-              <span data-el="name" class="d-its-name">Harbour café</span>
-            </div>
-          </li>
-        </ul>
-      </li>
-      <li data-el="node">
-        <div data-el="line" data-value="invoices" aria-expanded="false" class="d-entry">
-          <span data-el="turn" class="d-bend"></span>
-          <span data-el="name" class="d-its-name">Invoices</span>
-          <span data-el="waits" hidden class="d-later">On its way</span>
-        </div>
-        <ul data-el="group" class="d-in-it">
-          <li data-el="node">
-            <div data-el="line" data-value="december" class="d-entry">
-              <span data-el="turn" class="d-bend"></span>
-              <span data-el="name" class="d-its-name">December</span>
-            </div>
-          </li>
-        </ul>
-      </li>
-      <li data-el="node">
-        <div data-el="line" data-value="notes" class="d-entry">
-          <span data-el="turn" class="d-bend"></span>
-          <span data-el="name" class="d-its-name">Notes</span>
-        </div>
-      </li>
-    </ul>
-  </div>
-</div>
+<ul data-part="tree" data-el="tree" aria-label="Papers">
+<li data-el="node"><div data-el="line" data-value="contracts" aria-expanded="true"><span data-el="turn"></span><span data-el="name">Contracts</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="mill" aria-selected="true"><span data-el="turn"></span><span data-el="name">Mill Bakery</span></div></li>
+<li data-el="node"><div data-el="line" data-value="harbour"><span data-el="turn"></span><span data-el="name">Harbour café</span></div></li>
+</ul></li>
+<li data-el="node"><div data-el="line" data-value="invoices" aria-expanded="false"><span data-el="turn"></span><span data-el="name">Invoices</span> <span data-el="waits" hidden>On its way</span></div>
+<ul data-el="group">
+<li data-el="node"><div data-el="line" data-value="december"><span data-el="turn"></span><span data-el="name">December</span></div></li>
+</ul></li>
+<li data-el="node"><div data-el="line" data-value="notes"><span data-el="turn"></span><span data-el="name">Notes</span></div></li>
+</ul>

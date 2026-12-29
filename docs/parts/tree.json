@@ -126,6 +126,11 @@
     "say": "each thing has some columns, as a date and a sum",
     "instead": "none",
     "why": "rows in levels are a table of their own kind, and the library has none yet: put the tree beside a table, and show there what is in the chosen folder"
+   },
+   {
+    "say": "each thing has numbers or facts in columns",
+    "instead": "table-in-levels",
+    "why": "the columns stay under each other in each level"
    }
   ],
   "app_gives": [
@@ -162,7 +167,7 @@
    "a branch that waits says so in its name"
   ],
   "limits": [
-   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
    "one thing at a time: no ticks for many, and no parent that is partly ticked",
    "nothing is moved by a drag",
    "no button, link or field in a line: what one does with the chosen thing stands beside the tree",
@@ -177,7 +182,8 @@
    "side-nav",
    "grouped-list",
    "disclosure",
-   "breadcrumbs"
+   "breadcrumbs",
+   "table-in-levels"
   ],
   "status": {
    "state": "progress",

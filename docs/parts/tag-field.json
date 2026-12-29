@@ -183,7 +183,8 @@
    "tag",
    "combobox",
    "choice",
-   "form"
+   "form",
+   "at-name"
   ],
   "status": {
    "state": "progress",

@@ -139,6 +139,7 @@ index.html:
 **Other components send you here when**
 
 - There are more than about twelve, or a person looks for a command by typing (Rather than [Menu](menu.md): a few letters find it among all of them, with no mouse)
+- One looks for a thing to go there (Rather than [At name](at-name.md): the list opens with a key from everywhere, and nothing is written)
 - A person looks for a command, as in a menu (Rather than [Find all](find-all.md): a row says where a thing is, and a command does something)
 
 ## How to use it
@@ -182,7 +183,7 @@ commands.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - In a shadow root its key is heard while the focus is in that root. For an app that is one, listen in the page and call `show()`
 - The browser has a use for some keys: a page can take Ctrl+K, and not Ctrl+N or Ctrl+T
 - All commands are in the page: up to some hundreds. For thousands of records let the app find them
@@ -374,6 +375,7 @@ the app opens and closes it, and writes hidden, the mark and the lines. The libr
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 
 **Where it comes from**
@@ -382,7 +384,8 @@ The line "Command list on a key" of docs/plans/ar-17/README.md, and the patterns
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

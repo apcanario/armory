@@ -163,7 +163,7 @@
    "what has the focus on the page does not stand under the bar"
   ],
   "limits": [
-   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
    "one level of pages: no page opens a list of more pages",
    "the name and the tools at the end never fold: with a long name and five tools a phone has no room",
    "the last thing that can fold goes first; the app says by the order what stays longer",
@@ -179,7 +179,8 @@
    "drawer",
    "menu",
    "tooltip",
-   "search"
+   "search",
+   "foot-bar"
   ],
   "status": {
    "state": "progress",
@@ -201,5 +202,5 @@
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/hang.css\">\n<link rel=\"stylesheet\" href=\"./lib/top-bar.css\">\n\n<header data-part=\"top-bar\" data-el=\"top-bar\">\n<a data-el=\"skip\" href=\"#\">Skip</a>\n<a data-el=\"name\" href=\"#today\">Tern</a>\n<nav data-el=\"fold\" id=\"pages\">\n<a data-el=\"link\" href=\"#today\">Today</a>\n<a data-el=\"link\" href=\"#invoices\" style=\"color: red\">Invoices</a>\n<a data-el=\"link\" href=\"#people\">People</a>\n<a data-el=\"link\" href=\"#reports\">Reports</a>\n</nav>\n</header>\n<main><h1>Invoices</h1></main>\n\n<script type=\"module\">\nimport './lib/top-bar.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
   }
  ],
- "markup": "<header data-part=\"top-bar\" data-el=\"top-bar\">\n<a data-el=\"skip\" href=\"#content\">To the content</a>\n<a data-el=\"name\" href=\"#home\">Tern</a>\n<button type=\"button\" data-el=\"open\" popovertarget=\"pages\" data-away>Pages: <span data-el=\"now\">Invoices</span></button>\n<nav data-el=\"fold\" id=\"pages\" aria-label=\"Pages\">\n<a data-el=\"link\" href=\"#today\">Today</a>\n<a data-el=\"link\" href=\"#invoices\" aria-current=\"page\">Invoices</a>\n<a data-el=\"link\" href=\"#people\">People</a>\n</nav>\n<button type=\"button\" data-el=\"open\" popovertarget=\"find\" aria-label=\"Search\" data-away></button>\n<form data-el=\"fold\" id=\"find\" role=\"search\" aria-label=\"All of Tern\"><input data-el=\"input\" type=\"search\" name=\"words\" aria-label=\"Search\"></form>\n<div data-el=\"end\">\n<button type=\"button\" data-el=\"tool\" aria-label=\"Help\">?</button>\n</div>\n</header>"
+ "markup": "<header data-part=\"top-bar\" data-el=\"top-bar\">\n<a data-el=\"skip\" href=\"#content\">To the content</a>\n<a data-el=\"name\" href=\"#home\">Tern</a>\n<button type=\"button\" data-el=\"open\" popovertarget=\"pages\" data-away>Pages: <span data-el=\"now\">Invoices</span></button>\n<nav data-el=\"fold\" id=\"pages\" aria-label=\"Pages\">\n<a data-el=\"link\" href=\"#today\">Today</a>\n<a data-el=\"link\" href=\"#invoices\" aria-current=\"page\">Invoices</a>\n<a data-el=\"link\" href=\"#people\">People</a>\n</nav>\n<button type=\"button\" data-el=\"open\" data-sign=\"lens\" popovertarget=\"find\" aria-label=\"Search\" data-away></button>\n<form data-el=\"fold\" id=\"find\" role=\"search\" aria-label=\"All of Tern\"><input data-el=\"input\" type=\"search\" name=\"words\" aria-label=\"Search\"></form>\n<div data-el=\"end\">\n<button type=\"button\" data-el=\"tool\" aria-label=\"Help\">?</button>\n</div>\n</header>"
 }

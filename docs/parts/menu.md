@@ -215,7 +215,7 @@ document.getElementById('pages').addEventListener('partchange', ({ detail }) => 
 
 ### Beside it
 
-[Product menu](../parts/product-menu.md), [Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md), [Commands](../parts/commands.md)
+[Product menu](../parts/product-menu.md), [Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md), [Floating button](../parts/floating-button.md), [Commands](../parts/commands.md)
 
 ## Keys and access
 
@@ -325,6 +325,7 @@ the browser has open and closed. The app writes the roles, the tabindex, the nam
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -333,7 +334,8 @@ The line "Menu of actions" of docs/plans/ar-17/README.md, and the patterns menu-
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

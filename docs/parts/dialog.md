@@ -162,13 +162,13 @@ dialog.html:
 <p data-el="text">The number of the customer comes by itself.</p>
 <div data-part="field" data-el="field"><label data-el="label" for="customer-name">Name</label><input data-el="input" id="customer-name" type="text" autocomplete="off"></div>
 </div>
-<div data-el="foot"><button type="button" data-part="button" data-el="close">Cancel</button><button type="button" data-part="button" data-el="act">Save</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="close">Cancel</button><button type="button" data-part="button" data-kind="main" data-el="act">Save</button></div>
 </dialog>
 <button type="button" data-part="button" data-el="opener" data-opens="delete-customer">Delete</button>
 <dialog data-part="dialog" data-el="dialog" id="delete-customer" role="alertdialog" data-wide="small">
 <div data-el="head"><h2 data-el="heading">Delete Mill Bakery?</h2></div>
 <div data-el="body"><p data-el="text">Its 41 invoices go away too, and nobody can bring them back.</p></div>
-<div data-el="foot"><button type="button" data-part="button" data-el="close">Keep it</button><button type="button" data-part="button" data-el="act">Delete it</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="close">Keep it</button><button type="button" data-part="button" data-kind="danger" data-el="act">Delete it</button></div>
 </dialog>
 ```
 
@@ -325,6 +325,7 @@ the app opens and closes the dialog. The library sends `partchange` and keeps th
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -333,7 +334,8 @@ The line "Dialog in the middle" of docs/plans/ar-17/README.md, and the patterns 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

@@ -201,7 +201,7 @@ mount(document);
 
 ### Beside it
 
-[Tabs](../parts/tabs.md), [Slider](../parts/slider.md), [Pagination](../parts/pagination.md)
+[Tabs](../parts/tabs.md), [Slider](../parts/slider.md), [Pagination](../parts/pagination.md), [Picture row](../parts/picture-row.md)
 
 ## Keys and access
 
@@ -278,4 +278,4 @@ the app writes `data-at`, `aria-disabled` and the words
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

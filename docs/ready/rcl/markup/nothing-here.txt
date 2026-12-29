@@ -1,9 +1,5 @@
-<div data-cell="nothing-here">
-  <div class="tile d-seek">
-    <section data-part="nothing-here" data-el="nothing-here" class="d-void">
-
-
-
-<h3 data-el="title" class="d-lead">No invoices yet</h3><p data-el="text" class="d-why">Each invoice that you write stands here.</p><button type="button" data-part="button" data-el="offer" class="btn">Write the first one</button></section>
-  </div>
-</div>
+<section data-part="nothing-here" data-el="nothing-here">
+<h3 data-el="title">No invoices yet</h3>
+<p data-el="text">Each invoice that you write stands here.</p>
+<button type="button" data-part="button" data-el="offer">Write the first one</button>
+</section>

@@ -1,7 +1,5 @@
-<div data-cell="table">
-  <div class="p-ground tube">
-    <div data-part="table" data-el="table" class="p-table">
-      <table data-el="grid" class="p-grid">
+<div data-part="table" data-el="table">
+<table data-el="grid">
 <caption>This week</caption>
 <thead><tr><th scope="col" aria-sort="ascending"><button type="button">Thing</button></th><th scope="col"><button type="button">Day</button></th><th scope="col" data-number><button type="button">Minutes</button></th><th scope="col" data-number><button type="button">Times</button></th></tr></thead>
 <tbody>
@@ -12,6 +10,4 @@
 <tr><th scope="row">Write</th><td data-value="2">Tuesday</td><td data-number>120</td><td data-number>4</td></tr>
 </tbody>
 </table>
-    </div>
-  </div>
 </div>

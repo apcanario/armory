@@ -21,7 +21,8 @@
   "states": {
    "fits": "",
    "smaller": "font-size in the style of the element",
-   "cut": "at the smallest size, with text-overflow of the front end"
+   "cut": "at the smallest size, with text-overflow of the front end",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {},
   "calls": {

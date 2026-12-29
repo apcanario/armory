@@ -137,6 +137,16 @@
     "say": "one wants to read next week what was done",
     "instead": "history",
     "why": "a note that is closed is gone"
+   },
+   {
+    "say": "a person makes something in many steps, and goes back over some of them in their order",
+    "instead": "undo",
+    "why": "one order for the whole tool, and it goes forward again too. A note brings back its own thing alone"
+   },
+   {
+    "say": "a person looked away, and wants to read it again",
+    "instead": "old-notes",
+    "why": "it keeps what the notes said, in a box at a button"
    }
   ],
   "app_gives": [
@@ -186,7 +196,9 @@
    "toast",
    "act-on-many",
    "history",
-   "alert"
+   "old-notes",
+   "alert",
+   "undo"
   ],
   "status": {
    "state": "progress",

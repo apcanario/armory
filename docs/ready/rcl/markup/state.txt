@@ -1,12 +1,8 @@
-<div data-cell="state">
-  <div class="tile d-seek">
-    <ul data-el="group" aria-label="What an invoice can be" class="d-stands">
-      <li data-part="state" data-el="state" class="d-state">Draft</li>
-      <li data-part="state" data-el="state" data-kind="info" class="d-state">New</li>
-      <li data-part="state" data-el="state" data-kind="work" class="d-state">On its way</li>
-      <li data-part="state" data-el="state" data-kind="success" class="d-state">Paid</li>
-      <li data-part="state" data-el="state" data-kind="warning" class="d-state">Due soon</li>
-      <li data-part="state" data-el="state" data-kind="fault" class="d-state">Late</li>
-    </ul>
-  </div>
-</div>
+<ul data-el="group" aria-label="What an invoice can be">
+<li data-part="state" data-el="state">Draft</li>
+<li data-part="state" data-el="state" data-kind="info">New</li>
+<li data-part="state" data-el="state" data-kind="work">On its way</li>
+<li data-part="state" data-el="state" data-kind="success">Paid</li>
+<li data-part="state" data-el="state" data-kind="warning">Due soon</li>
+<li data-part="state" data-el="state" data-kind="fault">Late</li>
+</ul>

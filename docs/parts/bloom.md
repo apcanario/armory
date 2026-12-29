@@ -136,10 +136,11 @@ index.html:
   **Then: [Strip](../parts/strip.md)**. A strip has no time.
 - The lines are numbers of the past that a person reads
   
-  **Then: Nothing here**. A chart has axes with words, and the library does not have it yet.
+  **Then: [Chart](../parts/chart.md)**. A chart has axes with words, and the numbers in a table.
 
 **Other components send you here when**
 
+- The lines follow what happens now, many times a second (Rather than [Chart](chart.md): a chart reads its table again each time)
 - One must see where the values go next (Rather than [Strip](strip.md): a strip has no time)
 
 ## How to use it
@@ -208,7 +209,7 @@ mount(document);
 
 ### Beside it
 
-[Radar](../parts/radar.md), [Strip](../parts/strip.md), [Touch pad](../parts/touch-pad.md), [Step grid](../parts/step-grid.md)
+[Chart](../parts/chart.md), [Radar](../parts/radar.md), [Strip](../parts/strip.md), [Touch pad](../parts/touch-pad.md), [Step grid](../parts/step-grid.md)
 
 ## Keys and access
 
@@ -332,4 +333,4 @@ https://github.com/apcanario/rdr at db0bd61: `main.js`:156 (the tap), `screen.js
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

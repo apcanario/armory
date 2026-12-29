@@ -230,6 +230,7 @@
    "no person has tested it with a screen reader, and this component needs it as much as the one that picks one"
   ],
   "related": [
+   "two-lists",
    "tag-field",
    "combobox",
    "checkbox",

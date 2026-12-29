@@ -36,7 +36,7 @@ button { min-width: 44px; min-height: 44px; font: inherit; } [data-el="back"][ar
 <div data-el="step" data-about="new-order" hidden><h2 data-el="heading">An order begins here</h2><p data-el="text">It is saved as you write, so you can leave it half done.</p></div>
 <div data-el="step" data-about="show-round" hidden><h2 data-el="heading">See this again</h2><p data-el="text">The tour stays behind this button.</p></div>
 </div>
-<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward">Next</button><button type="button" data-part="button" data-el="done" hidden>Done</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward" data-kind="main">Next</button><button type="button" data-part="button" data-el="done" data-kind="main" hidden>Done</button></div>
 </dialog>
 
 <script type="module">
@@ -143,7 +143,7 @@ tour.html:
 
 ```html
 <button type="button" data-part="button" data-el="opener" data-opens="round" id="show-round">Tour</button>
-<button type="button" data-part="button" data-el="thing" id="new-order">New order</button>
+<button type="button" data-part="button" data-el="thing" data-kind="main" id="new-order">New order</button>
 <dialog data-part="tour" data-el="tour" id="round">
 <div data-el="head"><p data-el="count" data-text="{at} of {all}"></p><button type="button" data-el="close" aria-label="End the tour"></button></div>
 <div data-el="steps">
@@ -151,7 +151,7 @@ tour.html:
 <div data-el="step" data-about="new-order" hidden><h2 data-el="heading">An order begins here</h2><p data-el="text">It is saved as you write, so you can leave it half done.</p></div>
 <div data-el="step" data-about="show-round" hidden><h2 data-el="heading">See this again</h2><p data-el="text">The tour stays behind this button.</p></div>
 </div>
-<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward">Next</button><button type="button" data-part="button" data-el="done" hidden>Done</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward" data-kind="main">Next</button><button type="button" data-part="button" data-el="done" data-kind="main" hidden>Done</button></div>
 </dialog>
 ```
 
@@ -166,7 +166,7 @@ tour.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - A person cannot try the thing while the box is open: the page waits
 - It stays on one page: a step cannot lead to another one, and it opens no menu to show what is in it
 - A browser from before 2024 can show the page with no veil: the box is still beside its thing
@@ -202,7 +202,7 @@ button { min-width: 44px; min-height: 44px; font: inherit; } [data-el="back"][ar
 <div data-el="step" data-about="b5" hidden><h2 data-el="heading">The button Help</h2><p data-el="text">Press it to go to Help.</p></div>
 <div data-el="step" data-about="b6" hidden><h2 data-el="heading">The button Settings</h2><p data-el="text">Press it to go to Settings.</p></div>
 </div>
-<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward">Next</button><button type="button" data-part="button" data-el="done" hidden>Done</button></div>
+<div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward" data-kind="main">Next</button><button type="button" data-part="button" data-el="done" data-kind="main" hidden>Done</button></div>
 </dialog>
 
 <script type="module">
@@ -333,6 +333,7 @@ the app opens and closes it, and writes the state of the steps and of the button
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 
 **Where it comes from**
@@ -341,7 +342,8 @@ The line "Guided tour" of docs/plans/ar-17/README.md, and the pattern dialog-mod
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

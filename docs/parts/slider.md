@@ -118,6 +118,7 @@ index.html:
 
 **Other components send you here when**
 
+- A person sets how strong one thing is (Rather than [Any colour](any-colour.md): it is one number and no colour)
 - The values are steps of one amount, from less to more, and there are more than five (Rather than [Choice](choice.md): a person drags to a place and does not read ten words)
 - It stands in a list of settings, one to a line (Rather than [Dial](dial.md): a line shows both its ends, a tap goes there, and each person knows it)
 - More or less of something, with no exact number (Rather than [Field](field.md): nobody knows that a sound is at 43)
@@ -126,6 +127,7 @@ index.html:
 - A person sets how hard it is (Rather than [Role rows](role-rows.md): the rows are read: no step can be chosen)
 - A person sets the value (Rather than [Meter](meter.md): a meter takes no finger and no key)
 - A person sets the amount (Rather than [Used space](used-space.md): nobody can pull this bar)
+- A person sets an amount (Rather than [Compare](compare.md): the line here changes nothing but what one sees)
 
 ## How to use it
 
@@ -251,7 +253,7 @@ mount(document);
 
 ### Beside it
 
-[Range slider](../parts/range-slider.md), [Dial](../parts/dial.md), [Choice](../parts/choice.md), [Meter](../parts/meter.md), [Pager](../parts/pager.md)
+[Range slider](../parts/range-slider.md), [Dial](../parts/dial.md), [Choice](../parts/choice.md), [Meter](../parts/meter.md), [Pager](../parts/pager.md), [Any colour](../parts/any-colour.md), [Compare](../parts/compare.md)
 
 ## Keys and access
 
@@ -332,6 +334,7 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -340,4 +343,4 @@ ticks and held: https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

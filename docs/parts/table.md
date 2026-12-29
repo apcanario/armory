@@ -108,6 +108,9 @@ index.html:
 - A person changes the values in it
   
   **Then: [Cells to edit](../parts/cells-to-edit.md)**. One types in the cells there, and the arrows go from one to the next.
+- How the numbers went over a time is the point
+  
+  **Then: [Chart](../parts/chart.md)**. A line shows it at once, and the chart has this table below it.
 - It is only there to put things beside each other
   
   **Then: Nothing here**. That is a layout: a screen reader counts its rows and columns.
@@ -119,11 +122,15 @@ index.html:
 
 - The numbers of some things are compared (Rather than [Card](card.md): in cards no two numbers stand in one column)
 - It is a table (Rather than [Wide](wide.md): there the head and the names stay in view while the rows go under them; a frame moves all of it away)
+- A person looks for one number, or compares two of them exactly (Rather than [Chart](chart.md): on a line one sees about how much, and in a table how much)
+- Parts of a whole that change by a little, as shares of 24 and 26 in a hundred (Rather than [Chart](chart.md): in a pile only the one on the ground begins at 0, so a person cannot compare the others by eye)
 - There are many numbers, and a person compares them (Rather than [Large number](large-number.md): there the digits stand under each other, and seven large numbers are none)
 - There are three or four columns (Rather than [Own columns](own-columns.md): all of them fit, and the box would be larger than the table)
 - A person compares two records or more (Rather than [Record facts](record-facts.md): there the same fact stands in one column)
 - There are two facts or more for each, and a person compares them (Rather than [Row](row.md): a table says which number is what, and a screen reader reads the head of the column)
 - It is a small table that is only read, and it is there from the start (Rather than [Work table](work-table.md): no menu, no wait: less code for the same picture)
+- The states are numbers or words (Rather than [Compare](compare.md): two columns say the difference, and can be read aloud)
+- The words are the main thing, and one compares them (Rather than [Picture row](picture-row.md): in a table the numbers stand under each other)
 - A cell holds words or a number (Rather than [Step grid](step-grid.md): a step has place for one short sign)
 
 ## How to use it
@@ -303,6 +310,7 @@ the app writes `aria-sort` and the rows
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
@@ -310,4 +318,4 @@ the app writes `aria-sort` and the rows
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

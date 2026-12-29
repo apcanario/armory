@@ -93,6 +93,9 @@ index.html:
 
 ### Not when
 
+- The rows have days, and what counts is when each one is done
+  
+  **Then: [Plan](../parts/plan.md)**. It shows the days, and there a bar is moved to others.
 - A person renames the rows too, takes some away and adds new ones
   
   **Then: [Edit list](../parts/edit-list.md)**. It has a field in each row, and two buttons are enough for a list that seldom changes its order.
@@ -108,10 +111,17 @@ index.html:
 - Files come from outside the page
   
   **Then: [Upload](../parts/upload.md)**. It takes what is dropped from another window.
+- The rows are pages, and one knows them by how they look
+  
+  **Then: [Page strip](../parts/page-strip.md)**. Small pages stand beside each other there, and are turned and deleted too.
 
 **Other components send you here when**
 
+- All of them stay, and the order alone changes (Rather than [Two lists](two-lists.md): it has one list, and one can drag)
 - Only the order changes, and by more than a place or two (Rather than [Edit list](edit-list.md): a handle to drag, and one key to the top)
+- The rows are words, and each goes up or down (Rather than [Page strip](page-strip.md): a list says more of each, and it needs no picture)
+- Only the order counts, and no day is known (Rather than [Plan](plan.md): it moves a row up or down, and asks for no date)
+- Rows go into another order (Rather than [Handles](handles.md): a row has a number in the list, and no place in px)
 
 ## How to use it
 
@@ -148,7 +158,7 @@ move-by-hand.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One row at a time, and up and down alone
 - Within one list: a row does not go to another one
 - A row that is taken by key and left with the keyboard is put down where it is, and not back
@@ -181,7 +191,7 @@ move-by-hand.bad-names.html:
 
 ### Beside it
 
-[Edit list](../parts/edit-list.md), [Own columns](../parts/own-columns.md), [List to select](../parts/list-to-select.md), [Work table](../parts/work-table.md)
+[Edit list](../parts/edit-list.md), [Own columns](../parts/own-columns.md), [Two lists](../parts/two-lists.md), [List to select](../parts/list-to-select.md), [Work table](../parts/work-table.md), [Page strip](../parts/page-strip.md)
 
 ## Keys and access
 
@@ -290,6 +300,7 @@ while a row is in the hand the library moves the rows; when it is put down they 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -298,7 +309,8 @@ The line "Move and order by hand" of docs/plans/ar-17/README.md; of the W3C the 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

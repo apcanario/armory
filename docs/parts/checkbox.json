@@ -142,7 +142,8 @@
    "switch-field",
    "choice",
    "multiselect",
-   "pick-rows"
+   "pick-rows",
+   "signature"
   ],
   "status": {
    "state": "done",

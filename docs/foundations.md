@@ -66,4 +66,4 @@ Small modules with no theme, for the work behind a component. An app takes them 
 - [storage](https://github.com/apcanario/armory/tree/main/engines/storage): One database of the app in IndexedDB, with its versions, and work in whole transactions.
 - [wake-lock](https://github.com/apcanario/armory/tree/main/engines/wake-lock): Keeps the screen on.
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

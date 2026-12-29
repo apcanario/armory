@@ -1,17 +1,5 @@
-<div data-cell="tag">
-  <div class="tile d-tile">
-    <ul data-el="tags" aria-label="Filters that are on" class="d-tags">
-      <li data-part="tag" data-el="tag" class="d-tag">
-        <span data-el="words" class="d-word">12 invoices</span>
-      </li>
-      <li data-part="tag" data-el="tag" data-value="late" class="d-tag">
-        <span data-el="words" class="d-word">Late</span>
-        <button type="button" data-el="remove" aria-label="Remove" class="d-cut"></button>
-      </li>
-      <li data-part="tag" data-el="tag" data-value="porto" class="d-tag">
-        <span data-el="words" class="d-word">Porto</span>
-        <button type="button" data-el="remove" aria-label="Remove" class="d-cut"></button>
-      </li>
-    </ul>
-  </div>
-</div>
+<ul data-el="tags" aria-label="Filters that are on">
+<li data-part="tag" data-el="tag"><span data-el="words">12 invoices</span></li>
+<li data-part="tag" data-el="tag" data-value="late"><span data-el="words">Late</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+<li data-part="tag" data-el="tag" data-value="porto"><span data-el="words">Porto</span><button type="button" data-el="remove" aria-label="Remove"></button></li>
+</ul>

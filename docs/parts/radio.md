@@ -83,6 +83,7 @@ index.html:
 - Only one of them can be on (Rather than [Checkbox](checkbox.md): two boxes that turn each other off do what nobody expects of a box)
 - A form must have an answer, and none is chosen at the start (Rather than [Choice](choice.md): radios have required, and the browser stops the form; a choice has no error of its own)
 - Each answer needs some words before one can pick it (Rather than [Select](select.md): an option has one short line, and it is out of sight until one opens the list)
+- The answers are no steps from bad to good (Rather than [Stars](stars.md): a star says more or less of one thing, and nothing else)
 - The two values have names of their own (Rather than [Switch field](switch-field.md): "By post" and "by hand": nobody can say which of them is "on", and both go out with the form)
 - It is an answer in a form (Rather than [List to select](list-to-select.md): radios go out with the form and can be required; this value is for the page alone)
 
@@ -143,7 +144,7 @@ radio.bad-name.html:
 
 ### Beside it
 
-[Choice](../parts/choice.md), [Checkbox](../parts/checkbox.md), [Select](../parts/select.md)
+[Choice](../parts/choice.md), [Checkbox](../parts/checkbox.md), [Select](../parts/select.md), [Stars](../parts/stars.md)
 
 ## Keys and access
 
@@ -203,10 +204,11 @@ radio.bad-name.html:
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

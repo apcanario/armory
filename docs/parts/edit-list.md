@@ -192,7 +192,7 @@ mount(document);
 
 ### Beside it
 
-[Edit in place](../parts/edit-in-place.md), [Field](../parts/field.md), [Row](../parts/row.md), [Tick row](../parts/tick-row.md), [Move by hand](../parts/move-by-hand.md)
+[Edit in place](../parts/edit-in-place.md), [Field](../parts/field.md), [Row](../parts/row.md), [Tick row](../parts/tick-row.md), [Move by hand](../parts/move-by-hand.md), [Undo](../parts/undo.md)
 
 ## Keys and access
 
@@ -228,6 +228,7 @@ mount(document);
 - **focus**: `:focus-visible` on a field or a button
 - **pressed**: `:active`
 - **disabled**: `:disabled`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -283,6 +284,7 @@ the app draws the rows and `aria-disabled`; the library sends `partchange`, and 
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -293,4 +295,4 @@ https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:963 (labelList: ren
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

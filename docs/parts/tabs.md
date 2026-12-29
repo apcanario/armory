@@ -110,6 +110,9 @@ index.html:
 - The names are headings of one long page
   
   **Then: [Contents](../parts/contents.md)**. All of the text stays there, and the list goes along with the scroll.
+- The row of them says something, as rooms or floors, and one should see what stands before and after the open one
+  
+  **Then: [Doors](../parts/doors.md)**. Each panel opens beside its own name, and the others stay in view as strips.
 
 **Other components send you here when**
 
@@ -120,6 +123,8 @@ index.html:
 - One of the groups is seen at a time (Rather than [Filter rail](filter-rail.md): here several are on together)
 - Any order is right (Rather than [Form steps](form-steps.md): steps say that one comes after the other, and hold a person back until the answers are right)
 - One place is shown at a time (Rather than [Contents](contents.md): a scroll has nothing to follow then; for a text with an order take a reader)
+- All names have room in one line over the panel, and the place of each says nothing (Rather than [Doors](doors.md): names that lie are read faster than names that stand, and a tab takes no width from the panel)
+- It shows another part of the same page (Rather than [Foot bar](foot-bar.md): the bar goes to another page, and the way back of the browser comes back)
 - It goes between views of one thing in one place (Rather than [Link](link.md): the views have no address)
 - There are two to five views with short names, and all fit at 320 px (Rather than [Many tabs](many-tabs.md): a menu that never opens is code for nothing)
 - There are two to five views, each has a name, and any order is right (Rather than [Pager](pager.md): then all names are in sight, and a person goes to the one that they want with one tap)
@@ -277,4 +282,4 @@ the app writes the roles, `aria-selected`, tabindex, and which panel is hidden
 
 ## Themes
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

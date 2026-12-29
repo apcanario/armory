@@ -146,6 +146,7 @@ index.html:
 - A person picks some of them (Rather than [Combobox](combobox.md): one value goes out here; there the list stays open and each has its tick)
 - Many things are chosen (Rather than [Pick in levels](pick-in-levels.md): here the box closes with the first one)
 - A person picks ten or more, and how many is what counts (Rather than [Tag field](tag-field.md): the field stays one line there, with the number in it; here it would grow over half the page)
+- The order does not count, and a few are chosen (Rather than [Two lists](two-lists.md): a field with a list is a tenth as high, and says the same)
 - A person picks some of a list of words, for a form (Rather than [Pick rows](pick-rows.md): it is one field, and it needs no table)
 
 ## How to use it
@@ -320,7 +321,7 @@ document.querySelector('form').addEventListener('submit', e => {
 
 ### Beside it
 
-[Tag field](../parts/tag-field.md), [Combobox](../parts/combobox.md), [Checkbox](../parts/checkbox.md), [Tag](../parts/tag.md), [Form](../parts/form.md)
+[Two lists](../parts/two-lists.md), [Tag field](../parts/tag-field.md), [Combobox](../parts/combobox.md), [Checkbox](../parts/checkbox.md), [Tag](../parts/tag.md), [Form](../parts/form.md)
 
 ## Keys and access
 
@@ -482,6 +483,7 @@ the app writes the roles, the options and their hidden, `aria-selected`, `aria-b
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -490,7 +492,8 @@ The line "Pick many from a list" of docs/plans/ar-17/README.md, and the patterns
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

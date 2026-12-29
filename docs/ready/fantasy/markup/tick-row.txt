@@ -1,9 +1,3 @@
-<div data-cell="tick-row">
-  <div class="block sheet-of x-g">
-    <div class="x x-list">
-      <button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" class="x-tick"><i data-el="box" aria-hidden="true" class="x-box"></i><span data-el="label" class="x-what">Water the plants</span></button>
-      <button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="true" class="x-tick"><i data-el="box" aria-hidden="true" class="x-box"></i><span data-el="label" class="x-what">Send the letter</span></button>
-      <button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" disabled class="x-tick"><i data-el="box" aria-hidden="true" class="x-box"></i><span data-el="label" class="x-what">Buy bread</span></button>
-    </div>
-  </div>
-</div>
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false"><i data-el="box" aria-hidden="true"></i><span data-el="label">Water the plants</span></button>
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="true"><i data-el="box" aria-hidden="true"></i><span data-el="label">Send the letter</span></button>
+<button type="button" data-part="tick-row" data-el="tick-row" aria-pressed="false" disabled><i data-el="box" aria-hidden="true"></i><span data-el="label">Buy bread</span></button>

@@ -9,7 +9,8 @@
   "core.js",
   "progress.js",
   "said.js",
-  "lib.css"
+  "lib.css",
+  "progress.css"
  ],
  "import": "",
  "contract": {
@@ -43,13 +44,14 @@
   "events": {},
   "rule": "a screen reader hears the start and the end, and no step between. A person who goes to the bar reads how far it is. A line that is in the page from the start is not said",
   "sets": [
+   "--at on the part: how much is done, 0 to 1, as `slider` writes it. With no known end it is `initial`, so var(--at, 0) gives its second value",
    "role status on said",
    "hidden on start, done and failed",
    "for on the label, or aria-labelledby on the bar",
    "aria-valuetext on the bar: the words of value",
    "value on the bar when it is done: full, also when nobody knew how much there is"
   ],
-  "controlled": "the app shows the line of what is so now, fills the bar at the end, and writes the roles and the names",
+  "controlled": "the app shows the line of what is so now, fills the bar at the end, writes --at, and writes the roles and the names",
   "front_draws": [
    "the bar, from the side where one begins to read, and its track",
    "no known end told from each known value, also when it stands still",
@@ -115,7 +117,8 @@
    "how far it is, each time that something is done, in the bar and in words",
    "that it is done or failed: a full bar alone says nothing",
    "what a person can do after a bad end, as a button beside it",
-   "one bar for all steps of one job, so that it does not go back"
+   "one bar for all steps of one job, so that it does not go back",
+   "to get the most out of it: a drawing of your own from the share, a number from 0 to 1 that stands on the component. A ring, or a line at the edge of a card, needs no code"
   ],
   "words": [
    "the start says what happens and how much: \"Sending 12 files\"",
@@ -131,6 +134,12 @@
     "why": "the start and the end are said, and the count beside the bar is there for a person who asks"
    },
    {
+    "name": "a ring that is drawn from the share",
+    "good": true,
+    "markup": "progress.ring.html",
+    "why": "the bar is still there for a screen reader, and the drawing takes one number from the component"
+   },
+   {
     "name": "the count in the line that is said",
     "good": false,
     "markup": "progress.bad-steps.html",
@@ -144,7 +153,7 @@
    "with less motion a bar with no known end stands still, and looks like none of the others"
   ],
   "limits": [
-   "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
+   "no app has it yet, and only rcl, esc, portfolio and grv draw it (ui/lib/undrawn.json)",
    "some screen readers make a sound of their own for a bar that fills: that is the person's setting, and the component does not stop it",
    "it says a good and a bad end with the same calm: for one that stops the person take the component alert",
    "a framework that makes the element anew at each step says the start each time: it must keep it, and change the value in it",
@@ -171,6 +180,12 @@
    "good": true,
    "page": "try/progress.files.html",
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"progress\" data-el=\"progress\">\n<label data-el=\"label\" for=\"bar\">Files for July</label> <span data-el=\"value\">0 of 12</span>\n<progress data-el=\"bar\" id=\"bar\" max=\"12\" value=\"0\"></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Sending 12 files</span><span data-el=\"done\" hidden>12 files are sent</span><span data-el=\"failed\" hidden>Stopped. The other files are still here</span></p>\n</div>\n<button type=\"button\" id=\"send\">Send 12 files</button>\n\n<script type=\"module\">\nimport './lib/progress.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"progress\"]'), bar = document.getElementById('bar'), words = part.querySelector('[data-el=\"value\"]');\nconst at = n => { bar.value = n; words.textContent = `${n} of 12`; };\ndocument.getElementById('send').addEventListener('click', () => {\n  if (part.dataset.is === 'work') return;\n  at(0);\n  part.dataset.is = 'work';\n  // an app writes how far it is each time a file is sent, and \"failed\" when one is not\n  const time = setInterval(() => { at(bar.value + 1); if (bar.value === 12) { clearInterval(time); part.dataset.is = 'done'; } }, 400);\n});\n</script>"
+  },
+  {
+   "name": "a ring that is drawn from the share",
+   "good": true,
+   "page": "try/progress.ring.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* --at is 0 to 1. The component writes it each time that the bar has a new value */\n.ring { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, #fff 76%, transparent 78%), conic-gradient(#101014 calc(var(--at, 0) * 360deg), #ccc 0); color: #101014; }\n/* the bar is heard and not seen: the ring is drawn from it */\n[data-el=\"bar\"] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }\n</style>\n\n<div data-part=\"progress\" data-el=\"progress\">\n<label data-el=\"label\" for=\"bar\">Files for July</label>\n<div class=\"ring\"><span data-el=\"value\">0 of 12</span></div>\n<progress data-el=\"bar\" id=\"bar\" max=\"12\" value=\"0\"></progress>\n<p data-el=\"said\" role=\"status\"><span data-el=\"start\" hidden>Sending 12 files</span><span data-el=\"done\" hidden>12 files are sent</span><span data-el=\"failed\" hidden>Stopped. The other files are still here</span></p>\n</div>\n<button type=\"button\" id=\"send\">Send 12 files</button>\n\n<script type=\"module\">\nimport './lib/progress.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst part = document.querySelector('[data-part=\"progress\"]'), bar = document.getElementById('bar'), words = part.querySelector('[data-el=\"value\"]');\nconst at = n => { bar.value = n; words.textContent = `${n} of 12`; };\ndocument.getElementById('send').addEventListener('click', () => {\n  if (part.dataset.is === 'work') return;\n  at(0);\n  part.dataset.is = 'work';\n  const time = setInterval(() => { at(bar.value + 1); if (bar.value === 12) { clearInterval(time); part.dataset.is = 'done'; } }, 400);\n});\n</script>"
   },
   {
    "name": "the count in the line that is said",

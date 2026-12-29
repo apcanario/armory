@@ -146,12 +146,16 @@ index.html:
 - Each thing has some columns, as a date and a sum
   
   **Then: Nothing here**. Rows in levels are a table of their own kind, and the library has none yet: put the tree beside a table, and show there what is in the chosen folder.
+- Each thing has numbers or facts in columns
+  
+  **Then: [Table in levels](../parts/table-in-levels.md)**. The columns stay under each other in each level.
 
 **Other components send you here when**
 
 - The tree stays on the page, and one works with what is chosen (Rather than [Pick in levels](pick-in-levels.md): it is always open, and one sees more branches at a time)
 - It holds the folders and papers of a person, in more than two levels (Rather than [Side nav](side-nav.md): that one has as many levels as there are, and chooses a thing where this one goes to a page)
 - The things lie in folders (Rather than [List to select](list-to-select.md): that one has levels, and this one has none)
+- There are no columns, only names in names (Rather than [Table in levels](table-in-levels.md): it chooses one thing, and it needs less room)
 
 ## How to use it
 
@@ -192,7 +196,7 @@ tree.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - One thing at a time: no ticks for many, and no parent that is partly ticked
 - Nothing is moved by a drag
 - No button, link or field in a line: what one does with the chosen thing stands beside the tree
@@ -247,7 +251,7 @@ mount(document);
 
 ### Beside it
 
-[Pick in levels](../parts/pick-in-levels.md), [List to select](../parts/list-to-select.md), [Two panes](../parts/two-panes.md), [Side nav](../parts/side-nav.md), [Grouped list](../parts/grouped-list.md), [Disclosure](../parts/disclosure.md), [Breadcrumbs](../parts/breadcrumbs.md)
+[Pick in levels](../parts/pick-in-levels.md), [List to select](../parts/list-to-select.md), [Two panes](../parts/two-panes.md), [Side nav](../parts/side-nav.md), [Grouped list](../parts/grouped-list.md), [Disclosure](../parts/disclosure.md), [Breadcrumbs](../parts/breadcrumbs.md), [Table in levels](../parts/table-in-levels.md)
 
 ## Keys and access
 
@@ -351,6 +355,7 @@ the app writes all of these, tabindex too. The library sends `partchange` and mo
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -359,7 +364,8 @@ The line "Tree" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern treev
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).

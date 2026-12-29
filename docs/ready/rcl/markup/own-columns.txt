@@ -1,47 +1,8 @@
-<div data-cell="own-columns">
-  <div class="tile d-seek">
-    <div data-part="own-columns" data-el="own-columns" class="d-own">
-      <div data-part="popover" data-el="box" id="own-columns-box" data-from="end" popover class="d-box d-cols">
-        <h3 data-el="heading" class="d-name d-headed">Columns</h3>
-        <ul data-el="list" class="d-lines">
-          <li data-line="customer">
-            <label><input type="checkbox" checked autocomplete="off">Customer</label>
-            <button type="button" value="narrower" aria-label="Customer: narrower"></button>
-            <button type="button" value="wider" aria-label="Customer: wider"></button>
-            <button type="button" value="earlier" aria-label="Customer: earlier"></button>
-            <button type="button" value="later" aria-label="Customer: later"></button>
-          </li>
-          <li data-line="what">
-            <label><input type="checkbox" checked autocomplete="off">For what</label>
-            <button type="button" value="narrower" aria-label="For what: narrower"></button>
-            <button type="button" value="wider" aria-label="For what: wider"></button>
-            <button type="button" value="earlier" aria-label="For what: earlier"></button>
-            <button type="button" value="later" aria-label="For what: later"></button>
-          </li>
-          <li data-line="day">
-            <label><input type="checkbox" checked autocomplete="off">Day</label>
-            <button type="button" value="narrower" aria-label="Day: narrower"></button>
-            <button type="button" value="wider" aria-label="Day: wider"></button>
-            <button type="button" value="earlier" aria-label="Day: earlier"></button>
-            <button type="button" value="later" aria-label="Day: later"></button>
-          </li>
-          <li data-line="price">
-            <label><input type="checkbox" checked autocomplete="off">Price</label>
-            <button type="button" value="narrower" aria-label="Price: narrower"></button>
-            <button type="button" value="wider" aria-label="Price: wider"></button>
-            <button type="button" value="earlier" aria-label="Price: earlier"></button>
-            <button type="button" value="later" aria-label="Price: later"></button>
-          </li>
-        </ul>
-        <p data-el="said" role="status" data-moved="{name} is column {at} of {of}" data-sized="{name} is {wide} px wide" class="d-where"></p>
-        <button type="button" data-el="reset" class="d-tool d-as-was">As it was</button>
-      </div>
-      <div data-el="top" class="d-atop">
-        <button type="button" data-el="open" popovertarget="own-columns-box" class="d-tool d-more">Columns</button>
-      </div>
-      <div data-part="work-table" data-el="work-table" class="d-work">
-        <div data-part="table" data-el="table" class="d-scroll">
-          <table data-el="grid" class="d-cells">
+<div data-part="own-columns" data-el="own-columns">
+<div data-el="top"><button type="button" data-el="open" popovertarget="own-columns-box">Columns</button></div>
+<div data-part="work-table" data-el="work-table">
+<div data-part="table" data-el="table">
+<table data-el="grid">
 <caption>Invoices of this year</caption>
 <thead><tr><th scope="col" data-column="customer" data-stays><button type="button">Customer</button><span data-bar aria-hidden="true"></span></th><th scope="col" data-column="what">For what<span data-bar aria-hidden="true"></span></th><th scope="col" data-column="day" aria-sort="descending"><button type="button">Day</button><span data-bar aria-hidden="true"></span></th><th scope="col" data-column="price" data-number><button type="button">Price</button><span data-bar aria-hidden="true"></span></th></tr></thead>
 <tbody>
@@ -51,9 +12,18 @@
 <tr><th scope="row" data-column="customer">Old Mill Press</th><td data-column="what">Paper</td><td data-column="day" data-value="20260209">9 Feb</td><td data-column="price" data-number data-value="310.00">310.00</td></tr>
 </tbody>
 </table>
-        </div>
-        <div data-el="foot" class="d-under-it"></div>
-      </div>
-    </div>
-  </div>
+</div>
+<div data-el="foot"></div>
+</div>
+<div data-part="popover" data-el="box" id="own-columns-box" data-from="end" popover>
+<h3 data-el="heading">Columns</h3>
+<ul data-el="list">
+<li data-line="customer"><label><input type="checkbox" checked autocomplete="off">Customer</label><button type="button" value="narrower" aria-label="Customer: narrower"></button><button type="button" value="wider" aria-label="Customer: wider"></button><button type="button" value="earlier" aria-label="Customer: earlier"></button><button type="button" value="later" aria-label="Customer: later"></button></li>
+<li data-line="what"><label><input type="checkbox" checked autocomplete="off">For what</label><button type="button" value="narrower" aria-label="For what: narrower"></button><button type="button" value="wider" aria-label="For what: wider"></button><button type="button" value="earlier" aria-label="For what: earlier"></button><button type="button" value="later" aria-label="For what: later"></button></li>
+<li data-line="day"><label><input type="checkbox" checked autocomplete="off">Day</label><button type="button" value="narrower" aria-label="Day: narrower"></button><button type="button" value="wider" aria-label="Day: wider"></button><button type="button" value="earlier" aria-label="Day: earlier"></button><button type="button" value="later" aria-label="Day: later"></button></li>
+<li data-line="price"><label><input type="checkbox" checked autocomplete="off">Price</label><button type="button" value="narrower" aria-label="Price: narrower"></button><button type="button" value="wider" aria-label="Price: wider"></button><button type="button" value="earlier" aria-label="Price: earlier"></button><button type="button" value="later" aria-label="Price: later"></button></li>
+</ul>
+<p data-el="said" role="status" data-moved="{name} is column {at} of {of}" data-sized="{name} is {wide} px wide"></p>
+<button type="button" data-el="reset">As it was</button>
+</div>
 </div>

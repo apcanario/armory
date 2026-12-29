@@ -118,7 +118,8 @@
   "related": [
    "choice",
    "checkbox",
-   "select"
+   "select",
+   "stars"
   ],
   "status": {
    "state": "done",

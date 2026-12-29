@@ -5,8 +5,8 @@
 :where([data-part="reader"] [data-el="progress"]) { display: block; height: 100%; width: calc(100% * var(--at, 0)); }
 @media print { [data-part="reader"][data-count] [data-el="step"]:not([data-on], [data-part="reader"] [data-part] *), [data-part="reader"][data-count]:not([data-end]) [data-el="end"] { display: block; } [data-part="reader"] [data-el="bar"] { display: none; } }
 :where([data-part="drawer"]) { position: fixed; z-index: 3; inset-block: 0; inset-inline-start: 0; box-sizing: border-box; width: min(86%, 360px); overflow: auto; overscroll-behavior: contain; }
-[data-part="drawer"]:not([data-open])[aria-hidden="true"] { visibility: hidden; translate: -100% 0; }
-[dir="rtl"] [data-part="drawer"]:not([data-open])[aria-hidden="true"] { translate: 100% 0; }
+[data-part="drawer"]:not([data-open])[aria-hidden="true"] { visibility: hidden; translate: calc(-1 * var(--a-slide-far, 100%)) 0; }
+[dir="rtl"] [data-part="drawer"]:not([data-open])[aria-hidden="true"] { translate: var(--a-slide-far, 100%) 0; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] { position: static; width: auto; }
 [data-part="drawer"]:not([data-open])[aria-hidden="false"] [data-el="close"] { display: none; }
 [data-part="drawer"] :is([data-el="head"][aria-expanded="false"], :has(> [data-el="head"][aria-expanded="false"])) ~ [data-el="body"] { display: none; }

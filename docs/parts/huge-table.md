@@ -112,6 +112,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 - [`act-on-many.css`](../try/lib/act-on-many.css)
 - [`hang.css`](../try/lib/hang.css)
 - [`huge-table.css`](../try/lib/huge-table.css)
+- [`pick-rows.css`](../try/lib/pick-rows.css)
 - [`table.css`](../try/lib/table.css)
 - [`toolbar.css`](../try/lib/toolbar.css)
 - [`waiting.css`](../try/lib/waiting.css)
@@ -209,7 +210,7 @@ huge-table.html:
 
 ### Limits
 
-- No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
+- No app has it yet, and only rcl, esc, portfolio and grv draw it (`ui/lib/undrawn.json`)
 - The search of the browser, a print and a copy of all have only the rows that are drawn: give a search, and a file to take out
 - All rows are of one height, so long words are cut and no row opens under itself: not for `open-rows`
 - A screen reader that goes through the cells with its own keys comes to the end of the drawn rows, and new ones come only when the box scrolls with it. No person has tried that: for people who need all of it, offer pages
@@ -372,6 +373,7 @@ the app writes `aria-rowcount`, `aria-rowindex`, `aria-sort` and place. The libr
 
 **In the changelog**
 
+- Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
 **Where it comes from**
@@ -380,7 +382,8 @@ The line "Thousands of rows" of docs/plans/ar-17/README.md, and of WAI-ARIA the 
 
 ## Themes
 
-- **Drawn in**: rcl
-- **Not drawn yet in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, fantasy, scifi, eightbit, tube
+- **Drawn in**: esc, grv, portfolio, rcl
+- **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
+- **Not drawn yet in**: rstr
 
-Version 0.5.0. Commit [3c6c620](https://github.com/apcanario/toolkit/commit/3c6c6203eb1b8f294484b96d4009a5f4d1ba2206).
+Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
