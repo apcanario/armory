@@ -61,7 +61,7 @@ document.addEventListener('partchange', e => { if ('was' in e.detail) e.detail.u
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Edit in place from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Edit in place from armory to build: [what you want]
 ```
 
 ## Install
@@ -78,6 +78,7 @@ python3 ../armory/ui/take.py edit-in-place field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`edit-in-place.js`](../try/lib/edit-in-place.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
@@ -179,6 +180,61 @@ edit-in-place.html:
 <p data-el="error" hidden>Write a name</p>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py edit-in-place field --react`.
+
+edit-in-place.jsx:
+
+```jsx
+import { EditInPlace, EditInPlaceCancel, EditInPlaceDone, EditInPlaceEdit, EditInPlaceFailed, EditInPlaceNone, EditInPlaceSaid, EditInPlaceSave, EditInPlaceShow, EditInPlaceSign, EditInPlaceStart, EditInPlaceWords } from './lib/react/edit-in-place.js';
+import { Field, FieldError, FieldHint, FieldInput, FieldLabel } from './lib/react/field.js';
+
+export function Example() {
+  return (
+    <>
+      <EditInPlace>
+        <Field>
+          <FieldLabel htmlFor="company">Company</FieldLabel>
+          <EditInPlaceShow>
+            <EditInPlaceWords>North Mill</EditInPlaceWords>
+            <EditInPlaceNone hidden>No company yet</EditInPlaceNone>
+            <EditInPlaceSign role="img" aria-label="Change" />
+          </EditInPlaceShow>
+          <EditInPlaceEdit hidden>
+            <FieldInput id="company" type="text" defaultValue="North Mill" required maxLength={60} autoComplete="off" />
+            <EditInPlaceSave aria-label="Save" />
+            <EditInPlaceCancel aria-label="Cancel" />
+          </EditInPlaceEdit>
+          <FieldHint>As it stands on the bill</FieldHint>
+          <FieldError hidden>Write the name of the company</FieldError>
+          <EditInPlaceSaid role="status">
+            <EditInPlaceStart hidden>Saving</EditInPlaceStart>
+            <EditInPlaceDone hidden>Saved</EditInPlaceDone>
+            <EditInPlaceFailed hidden>Not saved. Your words are still here</EditInPlaceFailed>
+          </EditInPlaceSaid>
+        </Field>
+      </EditInPlace>
+      <EditInPlace>
+        <Field>
+          <FieldLabel htmlFor="contact">Contact</FieldLabel>
+          <EditInPlaceShow hidden>
+            <EditInPlaceWords>Front desk</EditInPlaceWords>
+            <EditInPlaceSign role="img" aria-label="Change" />
+          </EditInPlaceShow>
+          <EditInPlaceEdit>
+            <FieldInput id="contact" type="text" defaultValue="Front desk" autoComplete="off" />
+            <EditInPlaceSave aria-label="Save" />
+            <EditInPlaceCancel aria-label="Cancel" />
+          </EditInPlaceEdit>
+          <FieldError hidden>Write a name</FieldError>
+        </Field>
+      </EditInPlace>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -372,4 +428,4 @@ The line "Edit in place" of docs/plans/ar-17/short-list.md, and the line "Cells 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

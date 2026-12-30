@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "hidden-controls.js",
   "lib.css"
  ],
@@ -30,6 +31,17 @@
   },
   "events": {
    "partchange": "{ hidden, by } before the change, in the task of the touch or of the timer; preventDefault() keeps it as it is. by: touch, key, or time (data-after). After a no to `time` the app is asked again after the same seconds"
+  },
+  "types": {
+   "partchange": [
+    "{ hidden: boolean, by: 'touch' | 'key' | 'time' }"
+   ],
+   "calls": {
+    "stay": "(part: Element) => void"
+   },
+   "tags": {
+    "keep": null
+   }
   },
   "calls": {
    "stay(part)": "the seconds begin again now: when something of the app ends that held the controls"

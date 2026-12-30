@@ -1,15 +1,10 @@
-<div data-cell="choice">
-  <div class="tile pad h1">
-    <div data-part="choice" data-el="choice" aria-label="Level" class="notes">
-      <i class="pitch"><i class="lines"></i><svg class="trail" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88C20 84 30 71 50 71C95 71 105 45.5 150 45.5C195 45.5 205 20 250 20C270 20 280 13 300 8"></path></svg><i class="pip low"></i><i class="pip mid"></i><i class="pip high"></i><i class="finger"><i></i></i></i>
-      <button type="button" data-el="item" value="low" class="note-at low">Low</button>
-      <button type="button" data-el="item" value="mid" aria-checked="true" class="note-at mid">Mid</button>
-      <button type="button" data-el="item" value="high" class="note-at high">High</button>
-    </div>
-    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="row">
-      <button type="button" data-el="item" value="rain" aria-pressed="true" class="btn mini h4">Rain<i class="pip"></i></button>
-      <button type="button" data-el="item" value="wind" class="btn mini h4">Wind<i class="pip"></i></button>
-      <button type="button" data-el="item" value="sea" aria-pressed="true" class="btn mini h4">Sea<i class="pip"></i></button>
-    </div>
-  </div>
+<div data-part="choice" data-el="choice" aria-label="Level">
+<button type="button" data-el="item" value="low">Low</button>
+<button type="button" data-el="item" value="mid" aria-checked="true">Mid</button>
+<button type="button" data-el="item" value="high">High</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true">Rain</button>
+<button type="button" data-el="item" value="wind">Wind</button>
+<button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>

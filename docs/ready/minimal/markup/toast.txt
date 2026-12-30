@@ -1,12 +1,8 @@
-<div data-cell="toast">
-  <div data-part="toast" data-el="toast" id="saved">
-    <div data-el="note" popover="manual" class="strip">
-      <span data-el="text">Saved</span>
-      <button type="button" data-part="button" data-el="action" class="say">Undo</button>
-      <button type="button" data-part="button" data-el="close" aria-label="Close" class="say"><i class="shut"></i></button>
-    </div>
-  </div>
-  <div class="page">
-    <button type="button" data-part="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday" class="act full">Save</button>
-  </div>
+<button type="button" data-part="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday">Save</button>
+<div data-part="toast" data-el="toast" id="saved">
+<div data-el="note" popover="manual">
+<span data-el="text">Saved</span>
+<button type="button" data-part="button" data-el="action">Undo</button>
+<button type="button" data-part="button" data-el="close" data-kind="quiet" data-sign="cross" aria-label="Close"></button>
+</div>
 </div>

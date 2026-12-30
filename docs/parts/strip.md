@@ -64,7 +64,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Strip from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Strip from armory to build: [what you want]
 ```
 
 ## Install
@@ -81,6 +81,9 @@ python3 ../armory/ui/take.py strip --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
+- [`draw/strip-ink.js`](../try/lib/draw/strip-ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/strip.js`](../try/lib/instruments/strip.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -151,6 +154,47 @@ strip.html:
 <li data-el="entry" data-other>Bass <span data-el="note">A1</span></li>
 </ul>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py strip --react`.
+
+strip.jsx:
+
+```jsx
+import { Strip, StripEntry, StripNote, StripNotes } from './lib/react/strip.js';
+
+const DATA = part => ({ w: part.clientWidth, h: part.clientHeight, low: 45, high: 62, notes: [48, 52, 57, 62, 45], name: step => `${['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][step % 12]}${Math.floor(step / 12) - 1}` });
+
+export function Example() {
+  return (
+    <Strip aria-label="The notes that sound" feed={DATA}>
+      <StripNotes role="list">
+        <StripEntry>
+          {"Voice 1 "}
+          <StripNote>C3</StripNote>
+        </StripEntry>
+        <StripEntry>
+          {"Voice 2 "}
+          <StripNote>E3</StripNote>
+        </StripEntry>
+        <StripEntry>
+          {"Voice 3 "}
+          <StripNote>A3</StripNote>
+        </StripEntry>
+        <StripEntry>
+          {"Voice 4 "}
+          <StripNote>D4</StripNote>
+        </StripEntry>
+        <StripEntry data-other>
+          {"Bass "}
+          <StripNote>A1</StripNote>
+        </StripEntry>
+      </StripNotes>
+    </Strip>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -243,8 +287,8 @@ None.
 
 #### Calls
 
-- **feed(part, ask)**: `ask()` gives the data. It is asked at each `draw()`
-- **wear(part, look)**: the drawing of a theme: { frame(part, view, still, now) }; gives back `off()`
+- **feed(part, ask)**: `ask(part)` gives the data. It is asked at each `draw()`
+- **wear(part, look)**: a drawing of your own: { frame(part, view, still, now) }; gives back `off()`. With none the base draws it in the colours of the theme (`draw/strip-ink.js`), and draws it again when these change; null: that one again
 - **draw(part, now)**: draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself
 - **`isStill(part)`**: for a theme
 
@@ -284,6 +328,7 @@ import { isStill, wear, feed, draw } from './lib/instruments/strip.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
@@ -294,4 +339,4 @@ https://github.com/apcanario/rdr at db0bd61: `screen.js`:141-147 (the ruler, the
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

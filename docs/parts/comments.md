@@ -79,7 +79,7 @@ document.getElementById('talk').addEventListener('partchange', e => { if (e.deta
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Comments from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Comments from armory to build: [what you want]
 ```
 
 ## Install
@@ -96,6 +96,7 @@ python3 ../armory/ui/take.py comments person --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`comments.js`](../try/lib/comments.js)
 - [`person.js`](../try/lib/person.js)
 - [`said.js`](../try/lib/said.js)
@@ -142,7 +143,9 @@ index.html:
 
 **Other components send you here when**
 
+- A note on a thing, with answers under it (Rather than [Message field](message-field.md): it has its own field, and keeps the words till the write is done)
 - People talk about a thing, one after the other (Rather than [Text editor](text-editor.md): it has who said it, when, and the answers)
+- People leave notes on a thing, and answer one of them (Rather than [Message list](message-list.md): a comment has a heading, answers under it, and can be changed or taken away)
 
 ## How to use it
 
@@ -199,6 +202,174 @@ comments.html:
 <div data-el="foot"><button data-part="button" data-kind="main" data-el="send" data-answer="Answer" data-change="Save"></button><button type="button" data-part="button" data-el="cancel">Cancel</button></div>
 <p data-el="said" role="status"><span data-el="start" hidden>On its way</span><span data-el="failed" hidden>It did not go out. Your words are still here</span></p></form></template>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py comments person --react`.
+
+comments.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Comments, CommentsActs, CommentsAnswer, CommentsAnswers, CommentsBy, CommentsCancel, CommentsChange, CommentsComment, CommentsEdited, CommentsEntry, CommentsFailed, CommentsField, CommentsFoot, CommentsForm, CommentsHead, CommentsLabel, CommentsList, CommentsNew, CommentsNone, CommentsOnly, CommentsRemove, CommentsSaid, CommentsSend, CommentsStart, CommentsTitle, CommentsWhen, CommentsWords, CommentsWrite } from './lib/react/comments.js';
+import { Person, PersonFace, PersonLetters, PersonMore, PersonName, PersonText } from './lib/react/person.js';
+
+export function Example() {
+  const [value, setValue] = useState('');
+  return (
+    <Comments aria-label="Comments on order 1042" data-gone="These words were taken away">
+      <CommentsTitle>Comments</CommentsTitle>
+      <CommentsNone hidden>Nobody has said anything yet</CommentsNone>
+      <CommentsList role="list">
+        <CommentsEntry>
+          <CommentsComment data-value="c1">
+            <CommentsHead>
+              <CommentsBy>
+                <Person>
+                  <PersonFace aria-hidden="true">
+                    <PersonLetters>MB</PersonLetters>
+                  </PersonFace>
+                  <PersonText>
+                    <PersonName>Mill Bakery</PersonName>
+                    <PersonMore>Customer</PersonMore>
+                  </PersonText>
+                </Person>
+              </CommentsBy>
+              <CommentsWhen>
+                <time dateTime="2026-12-24T10:12">24 December, 10:12</time>
+                <CommentsEdited hidden>changed</CommentsEdited>
+              </CommentsWhen>
+            </CommentsHead>
+            <CommentsWords>Can the rye come before six? The oven is full from seven on.</CommentsWords>
+            <CommentsActs>
+              <CommentsAnswer data-part="button">Answer</CommentsAnswer>
+            </CommentsActs>
+          </CommentsComment>
+          <CommentsAnswers role="list" aria-label="Answers">
+            <CommentsEntry>
+              <CommentsComment data-value="c2">
+                <CommentsHead>
+                  <CommentsBy aria-level={4}>
+                    <Person>
+                      <PersonFace aria-hidden="true">
+                        <PersonLetters>P</PersonLetters>
+                      </PersonFace>
+                      <PersonText>
+                        <PersonName>Pedro</PersonName>
+                        <PersonMore>The shop</PersonMore>
+                      </PersonText>
+                    </Person>
+                  </CommentsBy>
+                  <CommentsWhen>
+                    <time dateTime="2026-12-24T10:40">24 December, 10:40</time>
+                    <CommentsEdited>changed</CommentsEdited>
+                  </CommentsWhen>
+                </CommentsHead>
+                <CommentsWords>Yes. It leaves here at five.</CommentsWords>
+                <CommentsActs>
+                  <CommentsAnswer data-part="button">Answer</CommentsAnswer>
+                  <CommentsChange data-part="button">Change</CommentsChange>
+                  <CommentsRemove data-part="button">Take away</CommentsRemove>
+                </CommentsActs>
+                <CommentsSaid role="status">
+                  <CommentsStart hidden>It goes away</CommentsStart>
+                  <CommentsFailed hidden>It is still here: that did not work</CommentsFailed>
+                </CommentsSaid>
+              </CommentsComment>
+            </CommentsEntry>
+          </CommentsAnswers>
+        </CommentsEntry>
+        <CommentsEntry>
+          <CommentsComment data-value="c3">
+            <CommentsHead>
+              <CommentsBy>
+                <Person>
+                  <PersonFace aria-hidden="true">
+                    <PersonLetters>NS</PersonLetters>
+                  </PersonFace>
+                  <PersonText>
+                    <PersonName>Night Shift</PersonName>
+                    <PersonMore>The shop</PersonMore>
+                  </PersonText>
+                </Person>
+              </CommentsBy>
+              <CommentsWhen>
+                <time dateTime="2026-12-24T21:05">24 December, 21:05</time>
+                <CommentsEdited hidden>changed</CommentsEdited>
+              </CommentsWhen>
+            </CommentsHead>
+            <CommentsOnly>Only the shop sees this</CommentsOnly>
+            <CommentsWords>The back door is the one that opens at that hour.</CommentsWords>
+            <CommentsActs>
+              <CommentsAnswer data-part="button">Answer</CommentsAnswer>
+            </CommentsActs>
+          </CommentsComment>
+          <CommentsAnswers role="list" aria-label="Answers" hidden />
+        </CommentsEntry>
+      </CommentsList>
+      <CommentsWrite>
+        <CommentsLabel>Say something</CommentsLabel>
+        <CommentsField rows={3} value={value} onInput={e => setValue(e.currentTarget.value)} />
+        <CommentsFoot>
+          <CommentsSend data-part="button" data-kind="main">Add comment</CommentsSend>
+        </CommentsFoot>
+        <CommentsSaid role="status">
+          <CommentsStart hidden>On its way</CommentsStart>
+          <CommentsFailed hidden>It did not go out. Your words are still here</CommentsFailed>
+        </CommentsSaid>
+      </CommentsWrite>
+      <CommentsNew>
+        <CommentsEntry>
+          <CommentsComment>
+            <CommentsHead>
+              <CommentsBy>
+                <Person>
+                  <PersonFace aria-hidden="true">
+                    <PersonLetters>P</PersonLetters>
+                  </PersonFace>
+                  <PersonText>
+                    <PersonName>Pedro</PersonName>
+                    <PersonMore>The shop</PersonMore>
+                  </PersonText>
+                </Person>
+              </CommentsBy>
+              <CommentsWhen>
+                <time>Just now</time>
+                <CommentsEdited hidden>changed</CommentsEdited>
+              </CommentsWhen>
+            </CommentsHead>
+            <CommentsWords />
+            <CommentsActs>
+              <CommentsAnswer data-part="button">Answer</CommentsAnswer>
+              <CommentsChange data-part="button">Change</CommentsChange>
+              <CommentsRemove data-part="button">Take away</CommentsRemove>
+            </CommentsActs>
+            <CommentsSaid role="status">
+              <CommentsStart hidden>It goes away</CommentsStart>
+              <CommentsFailed hidden>It is still here: that did not work</CommentsFailed>
+            </CommentsSaid>
+          </CommentsComment>
+          <CommentsAnswers role="list" aria-label="Answers" hidden />
+        </CommentsEntry>
+      </CommentsNew>
+      <CommentsForm>
+        <CommentsWrite>
+          <CommentsLabel data-answer={"Answer to {name}"} data-change="Your words" />
+          <CommentsField rows={3} />
+          <CommentsFoot>
+            <CommentsSend data-part="button" data-kind="main" data-answer="Answer" data-change="Save" />
+            <CommentsCancel data-part="button">Cancel</CommentsCancel>
+          </CommentsFoot>
+          <CommentsSaid role="status">
+            <CommentsStart hidden>On its way</CommentsStart>
+            <CommentsFailed hidden>It did not go out. Your words are still here</CommentsFailed>
+          </CommentsSaid>
+        </CommentsWrite>
+      </CommentsForm>
+    </Comments>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -412,4 +583,4 @@ docs/plans/ar-17/README.md, the line "Comment and answers". No app has it yet
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

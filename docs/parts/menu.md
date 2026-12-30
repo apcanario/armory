@@ -51,7 +51,7 @@ document.getElementById('record').addEventListener('partchange', ({ detail }) =>
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Menu from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Menu from armory to build: [what you want]
 ```
 
 ## Install
@@ -68,6 +68,7 @@ python3 ../armory/ui/take.py menu --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -119,6 +120,9 @@ index.html:
 - Each choice needs a line that explains it
   
   **Then: [Sheet](../parts/sheet.md)**. A menu has short words; the sheet has room for them, and waits.
+- A program has twenty or more commands of some kinds
+  
+  **Then: [Menu bar](../parts/menu-bar.md)**. A row with a name for each kind, and a menu behind each.
 - There are more than about twelve, or a person looks for a command by typing
   
   **Then: [Commands](../parts/commands.md)**. A few letters find it among all of them, with no mouse.
@@ -126,6 +130,7 @@ index.html:
 **Other components send you here when**
 
 - One button stands for five actions (Rather than [Button](button.md): each action has its word there, and the row stays short)
+- There are five actions for one thing (Rather than [Menu bar](menu-bar.md): one button is enough, and takes less room)
 - No button in the thing opens the same menu (Rather than [Right click](right-click.md): nobody sees that a right click does something. Write the button first; then this component comes round it)
 - No way is more usual than the others (Rather than [Split button](split-button.md): one button with one name opens all of them, and none looks like the right one)
 - There is room for one button and not for a row (Rather than [Toolbar](toolbar.md): a menu shows its words when one asks for them; a row shows them always)
@@ -167,6 +172,35 @@ menu.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py menu --react`.
+
+menu.jsx:
+
+```jsx
+import { Menu, MenuItem, MenuLine, MenuOpener } from './lib/react/menu.js';
+
+export function Example() {
+  return (
+    <>
+      <MenuOpener data-part="button" popoverTarget="actions">Actions</MenuOpener>
+      <Menu data-el="menu" id="actions">
+        <MenuItem value="rename">Rename</MenuItem>
+        <MenuItem value="move" aria-disabled="true">Move</MenuItem>
+        <MenuItem popoverTarget="send-to">Send to</MenuItem>
+        <Menu data-el="menu" id="send-to">
+          <MenuItem value="print">Printer</MenuItem>
+          <MenuItem value="mail">Email</MenuItem>
+        </Menu>
+        <MenuLine />
+        <MenuItem value="grid" aria-checked="true">Show the grid</MenuItem>
+      </Menu>
+    </>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -179,7 +213,7 @@ menu.html:
 ### Limits
 
 - No app has it yet, and only the theme rcl draws it (`ui/lib/undrawn.json`)
-- One level below, and no more: a menu in three levels is lost under a hand
+- One level below, and no more: a menu in three levels is lost under a hand. Only in a `menu-bar` there are more
 - No item that is one of some, as in a set of radios: take a choice in the box of a popover
 - No key of its own beside an item ("Ctrl D")
 - A menu from a button in a popover: write it into that popover. When it stands elsewhere, an older browser closes the popover; only a new Chromium was tried
@@ -215,7 +249,7 @@ document.getElementById('pages').addEventListener('partchange', ({ detail }) => 
 
 ### Beside it
 
-[Product menu](../parts/product-menu.md), [Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md), [Floating button](../parts/floating-button.md), [Commands](../parts/commands.md)
+[Menu bar](../parts/menu-bar.md), [Product menu](../parts/product-menu.md), [Popover](../parts/popover.md), [Button](../parts/button.md), [Toolbar](../parts/toolbar.md), [Right click](../parts/right-click.md), [Split button](../parts/split-button.md), [Floating button](../parts/floating-button.md), [Commands](../parts/commands.md)
 
 ## Keys and access
 
@@ -238,7 +272,7 @@ document.getElementById('pages').addEventListener('partchange', ({ detail }) => 
 
 ### Elements
 
-- **menu**: a native popover with an id: the attribute popover, with no value. It is the component. A second one in it is the level below
+- **menu**: a native popover with an id: the attribute popover, with no value. It is the component. A second one in it is the level below. In a `menu-bar` there can be more
 - **opener**: a button with `popovertarget="<id>"`
 - **item**: a native button in the menu, with a value. `aria-checked`: it has a tick, on or off. `aria-disabled="true"`: it is off. `popovertarget="<id>"`: it opens the level below
 - **line**: optional: a native hr between two groups
@@ -254,7 +288,7 @@ document.getElementById('pages').addEventListener('partchange', ({ detail }) => 
 
 #### The rule
 
-one level below and no more: a third one does not open. An item that is off takes the focus and does nothing, so a person can find it. The mouse gives its item the focus, and a level below opens after 200 ms
+one level below and no more: a third one does not open, but in a `menu-bar`, where each level opens. An item that is off takes the focus and does nothing, so a person can find it. The mouse gives its item the focus, and a level below opens after 200 ms
 
 ### States
 
@@ -325,6 +359,7 @@ the browser has open and closed. The app writes the roles, the tabindex, the nam
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -338,4 +373,4 @@ The line "Menu of actions" of docs/plans/ar-17/README.md, and the patterns menu-
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -46,7 +46,7 @@ keep();
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Continue from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Continue from armory to build: [what you want]
 ```
 
 ## Install
@@ -63,6 +63,7 @@ python3 ../armory/ui/take.py continue --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`continue.js`](../try/lib/continue.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -121,6 +122,31 @@ continue.html:
 
 ```html
 <div data-part="continue" data-el="continue"><a data-el="link" href="#walls"><span data-el="say">Continue </span><b data-el="words">7 The walls</b></a><a data-el="start" href="#land" hidden><span data-el="say">Begin </span><b data-el="first">1 The land</b></a></div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py continue --react`.
+
+continue.jsx:
+
+```jsx
+import { Continue, ContinueFirst, ContinueLink, ContinueSay, ContinueStart, ContinueWords } from './lib/react/continue.js';
+
+export function Example() {
+  return (
+    <Continue>
+      <ContinueLink href="#walls">
+        <ContinueSay>{"Continue "}</ContinueSay>
+        <ContinueWords>7 The walls</ContinueWords>
+      </ContinueLink>
+      <ContinueStart href="#land" hidden>
+        <ContinueSay>{"Begin "}</ContinueSay>
+        <ContinueFirst>1 The land</ContinueFirst>
+      </ContinueStart>
+    </Continue>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -243,4 +269,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:247 to :260 (up
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

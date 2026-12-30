@@ -74,7 +74,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Gallery from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Gallery from armory to build: [what you want]
 ```
 
 ## Install
@@ -91,6 +91,7 @@ python3 ../armory/ui/take.py gallery choice sheet --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`choice.js`](../try/lib/choice.js)
 - [`gallery.js`](../try/lib/gallery.js)
 - [`sheet.js`](../try/lib/sheet.js)
@@ -147,6 +148,7 @@ index.html:
 - The items are small pictures, and the chosen one shows large (Rather than [Choice](choice.md): it is this choice with the large place, its words and its link)
 - The pictures are there to be looked at (Rather than [Upload](upload.md): here one brings files. A picture is shown only to say which file it is)
 - The pages are pictures of one thing, and any order is right (Rather than [Pager](pager.md): small pictures show all of them, and one tap goes to any)
+- The content is pictures that open large (Rather than [Grid](grid.md): it has that, and the keys for it)
 - The pictures belong together and one looks through them (Rather than [File preview](file-preview.md): there the picture is all, and its file name says nothing to anybody)
 - Pictures that one only looks at (Rather than [Page strip](page-strip.md): nothing is moved or deleted there)
 - The picture is what one came for (Rather than [Person](person.md): here it is as small as a button)
@@ -194,6 +196,171 @@ gallery.html:
 </ul>
 </div>
 </dialog>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py choice gallery sheet --react`.
+
+gallery.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Gallery, GalleryAll, GalleryClose, GalleryFull, GalleryMore, GalleryPicture, GalleryShot, GalleryWhole } from './lib/react/gallery.js';
+import { Choice, ChoiceItem } from './lib/react/choice.js';
+import { Sheet, SheetBody, SheetHeading } from './lib/react/sheet.js';
+
+export function Example() {
+  const [value, setValue] = useState('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\' viewBox=\'0 0 8 6\'%3E%3Cpath fill=\'%23d3e4ea\' d=\'M0 0h8v6h-8z\'/%3E%3Cpath fill=\'%236d8052\' d=\'M0 4.5h8v1.5h-8z\'/%3E%3Ccircle cx=\'6.6\' cy=\'1.3\' r=\'0.5\' fill=\'%23f6edd2\'/%3E%3Cpath fill=\'%23c2641d\' d=\'M4 1.4L6.4 5H1.6z\'/%3E%3Cpath fill=\'%238f430f\' d=\'M4 1.4L6.4 5H4z\'/%3E%3C/svg%3E');
+  return (
+    <>
+      <Gallery onPartchange={e => setValue(e.detail.value)}>
+        <GalleryFull
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+        >
+          <GalleryPicture
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+            alt="The tent on a field, closed"
+            width="800"
+            height="600"
+          />
+        </GalleryFull>
+        <Choice aria-label="The tent, pictures">
+          <ChoiceItem
+            value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+            aria-checked={value === 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\' viewBox=\'0 0 8 6\'%3E%3Cpath fill=\'%23d3e4ea\' d=\'M0 0h8v6h-8z\'/%3E%3Cpath fill=\'%236d8052\' d=\'M0 4.5h8v1.5h-8z\'/%3E%3Ccircle cx=\'6.6\' cy=\'1.3\' r=\'0.5\' fill=\'%23f6edd2\'/%3E%3Cpath fill=\'%23c2641d\' d=\'M4 1.4L6.4 5H1.6z\'/%3E%3Cpath fill=\'%238f430f\' d=\'M4 1.4L6.4 5H4z\'/%3E%3C/svg%3E'}
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+              alt="The tent on a field, closed"
+              width="100"
+              height="100"
+            />
+          </ChoiceItem>
+          <ChoiceItem
+            value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E"
+            aria-checked={value === 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\' viewBox=\'0 0 8 6\'%3E%3Cpath fill=\'%23d3e4ea\' d=\'M0 0h8v6h-8z\'/%3E%3Cpath fill=\'%236d8052\' d=\'M0 4.5h8v1.5h-8z\'/%3E%3Cpath fill=\'%23c2641d\' d=\'M4 1.4L6.4 5H1.6z\'/%3E%3Cpath fill=\'%233d2c22\' d=\'M4 2.2L5 5H3z\'/%3E%3C/svg%3E'}
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E"
+              alt="The tent with its door open"
+              width="100"
+              height="100"
+            />
+          </ChoiceItem>
+          <ChoiceItem
+            value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E"
+            aria-checked={value === 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'800\' viewBox=\'0 0 6 8\'%3E%3Cpath fill=\'%23e2dccf\' d=\'M0 0h6v8h-6z\'/%3E%3Cpath fill=\'%23c2641d\' d=\'M1.6 2.4h2.8v4.4h-2.8z\'/%3E%3Cpath fill=\'%233d2c22\' d=\'M1.6 3.1h2.8v0.4h-2.8z\'/%3E%3Cpath fill=\'%233d2c22\' d=\'M1.6 5.6h2.8v0.4h-2.8z\'/%3E%3C/svg%3E'}
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E"
+              alt="The tent in its bag"
+              width="100"
+              height="100"
+            />
+          </ChoiceItem>
+          <ChoiceItem
+            value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%231f2a44' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%2318202f' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='1.4' cy='1.2' r='0.4' fill='%23f6edd2'/%3E%3Cpath fill='%23f3bd63' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%23dd9440' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+            aria-checked={value === 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\' viewBox=\'0 0 8 6\'%3E%3Cpath fill=\'%231f2a44\' d=\'M0 0h8v6h-8z\'/%3E%3Cpath fill=\'%2318202f\' d=\'M0 4.5h8v1.5h-8z\'/%3E%3Ccircle cx=\'1.4\' cy=\'1.2\' r=\'0.4\' fill=\'%23f6edd2\'/%3E%3Cpath fill=\'%23f3bd63\' d=\'M4 1.4L6.4 5H1.6z\'/%3E%3Cpath fill=\'%23dd9440\' d=\'M4 1.4L6.4 5H4z\'/%3E%3C/svg%3E'}
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%231f2a44' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%2318202f' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='1.4' cy='1.2' r='0.4' fill='%23f6edd2'/%3E%3Cpath fill='%23f3bd63' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%23dd9440' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+              alt="The tent at night, with a light in it"
+              width="100"
+              height="100"
+            />
+          </ChoiceItem>
+          <ChoiceItem
+            value="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%237c8f63' d='M0 0h6v6h-6z'/%3E%3Cpath fill='%23e2dccf' d='M2.7 1.2h.6v3l-.3.8-.3-.8z'/%3E%3Cpath fill='%233d2c22' d='M0 .6L3 1.7v.3L0 .9z'/%3E%3C/svg%3E"
+            hidden
+            aria-checked={value === 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'600\' viewBox=\'0 0 6 6\'%3E%3Cpath fill=\'%237c8f63\' d=\'M0 0h6v6h-6z\'/%3E%3Cpath fill=\'%23e2dccf\' d=\'M2.7 1.2h.6v3l-.3.8-.3-.8z\'/%3E%3Cpath fill=\'%233d2c22\' d=\'M0 .6L3 1.7v.3L0 .9z\'/%3E%3C/svg%3E'}
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%237c8f63' d='M0 0h6v6h-6z'/%3E%3Cpath fill='%23e2dccf' d='M2.7 1.2h.6v3l-.3.8-.3-.8z'/%3E%3Cpath fill='%233d2c22' d='M0 .6L3 1.7v.3L0 .9z'/%3E%3C/svg%3E"
+              alt="One peg and its line"
+              width="100"
+              height="100"
+            />
+          </ChoiceItem>
+        </Choice>
+        <GalleryMore data-opens="pictures">All 5 pictures</GalleryMore>
+      </Gallery>
+      <Sheet id="pictures">
+        <SheetHeading>The tent</SheetHeading>
+        <GalleryClose>Close</GalleryClose>
+        <SheetBody>
+          <GalleryAll>
+            <GalleryShot>
+              <GalleryWhole
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+                  alt="The tent on a field, closed"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </GalleryWhole>
+            </GalleryShot>
+            <GalleryShot>
+              <GalleryWhole
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%233d2c22' d='M4 2.2L5 5H3z'/%3E%3C/svg%3E"
+                  alt="The tent with its door open"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </GalleryWhole>
+            </GalleryShot>
+            <GalleryShot>
+              <GalleryWhole
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23e2dccf' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%23c2641d' d='M1.6 2.4h2.8v4.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 3.1h2.8v0.4h-2.8z'/%3E%3Cpath fill='%233d2c22' d='M1.6 5.6h2.8v0.4h-2.8z'/%3E%3C/svg%3E"
+                  alt="The tent in its bag"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </GalleryWhole>
+            </GalleryShot>
+            <GalleryShot>
+              <GalleryWhole
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%231f2a44' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%2318202f' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='1.4' cy='1.2' r='0.4' fill='%23f6edd2'/%3E%3Cpath fill='%23f3bd63' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%23dd9440' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%231f2a44' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%2318202f' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='1.4' cy='1.2' r='0.4' fill='%23f6edd2'/%3E%3Cpath fill='%23f3bd63' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%23dd9440' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+                  alt="The tent at night, with a light in it"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </GalleryWhole>
+            </GalleryShot>
+            <GalleryShot>
+              <GalleryWhole
+                href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%237c8f63' d='M0 0h6v6h-6z'/%3E%3Cpath fill='%23e2dccf' d='M2.7 1.2h.6v3l-.3.8-.3-.8z'/%3E%3Cpath fill='%233d2c22' d='M0 .6L3 1.7v.3L0 .9z'/%3E%3C/svg%3E"
+              >
+                <img
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%237c8f63' d='M0 0h6v6h-6z'/%3E%3Cpath fill='%23e2dccf' d='M2.7 1.2h.6v3l-.3.8-.3-.8z'/%3E%3Cpath fill='%233d2c22' d='M0 .6L3 1.7v.3L0 .9z'/%3E%3C/svg%3E"
+                  alt="One peg and its line"
+                  loading="lazy"
+                  width="400"
+                  height="400"
+                />
+              </GalleryWhole>
+            </GalleryShot>
+          </GalleryAll>
+        </SheetBody>
+      </Sheet>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -273,6 +440,10 @@ mount(document);
 - **shot**: optional: a li of it, one for each picture, also for those that are hidden in the choice
 - **whole**: optional: a link round the img of a shot, to the whole file
 
+#### Takes
+
+- **`--gallery-change`**: how the large picture goes and comes, as a transition of opacity: of the theme
+
 ### States
 
 - **rest**: as it is
@@ -333,6 +504,7 @@ the app writes src, alt and href; the library sends `partchange`
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -341,4 +513,4 @@ https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/g
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

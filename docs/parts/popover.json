@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "hang.js",
   "popover.js",
   "lib.css",
@@ -43,6 +44,15 @@
   "events": {
    "partchange": "{open}, before it opens and before it closes. preventDefault() stops the opening; a close cannot be stopped",
    "beforetoggle, toggle": "native"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ],
+   "calls": {
+    "show": "(el: HTMLElement, at?: Place) => boolean",
+    "hide": "(el: HTMLElement) => void"
+   }
   },
   "keys": {
    "Enter, Space": "native, on the button: opens and closes it",

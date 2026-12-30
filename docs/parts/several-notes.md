@@ -79,7 +79,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Several notes from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Several notes from armory to build: [what you want]
 ```
 
 ## Install
@@ -96,6 +96,7 @@ python3 ../armory/ui/take.py several-notes button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`plural.js`](../try/lib/plural.js)
 - [`said.js`](../try/lib/said.js)
@@ -187,6 +188,51 @@ several-notes.html:
 <button type="button" data-el="rest" aria-expanded="false" hidden><span data-el="more" data-text="{count} more"></span><span data-el="less" hidden>Show fewer</span></button>
 </div>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button several-notes --react`.
+
+several-notes.jsx:
+
+```jsx
+import { Button } from './lib/react/button.js';
+import { SeveralNotes, SeveralNotesAction, SeveralNotesBox, SeveralNotesClose, SeveralNotesLess, SeveralNotesList, SeveralNotesMore, SeveralNotesNote, SeveralNotesRest, SeveralNotesText, SeveralNotesTold } from './lib/react/several-notes.js';
+
+export function Example() {
+  return (
+    <>
+      <Button type="button" data-el="opener" data-notes="news" data-text="Milk is off the list" data-value="milk">Take milk off</Button>
+      <SeveralNotes id="news" aria-label="Notes">
+        <SeveralNotesTold role="status" />
+        <SeveralNotesBox>
+          <SeveralNotesList role="list">
+            <SeveralNotesNote hidden>
+              <SeveralNotesText />
+              <SeveralNotesAction>Undo</SeveralNotesAction>
+              <SeveralNotesClose aria-label="Close" />
+            </SeveralNotesNote>
+            <SeveralNotesNote hidden>
+              <SeveralNotesText />
+              <SeveralNotesAction>Undo</SeveralNotesAction>
+              <SeveralNotesClose aria-label="Close" />
+            </SeveralNotesNote>
+            <SeveralNotesNote hidden>
+              <SeveralNotesText />
+              <SeveralNotesAction>Undo</SeveralNotesAction>
+              <SeveralNotesClose aria-label="Close" />
+            </SeveralNotesNote>
+          </SeveralNotesList>
+          <SeveralNotesRest aria-expanded="false" hidden>
+            <SeveralNotesMore data-text={"{count} more"} />
+            <SeveralNotesLess hidden>Show fewer</SeveralNotesLess>
+          </SeveralNotesRest>
+        </SeveralNotesBox>
+      </SeveralNotes>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -380,4 +426,4 @@ The line "Notes, more than one" of docs/plans/ar-17/README.md: the newest on top
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

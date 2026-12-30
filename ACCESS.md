@@ -10,7 +10,7 @@
 - **wcag**: WCAG 2.2 A and AA, the rules that a machine can read (axe)
 - **person**: A person with a screen reader has tried it
 
-Not tested in any part: a real phone, right to left, Firefox, large text of the system, forced colours.
+Not tested in any part: a real phone, right to left, Firefox, large text on a real device, high contrast on a real Windows.
 
 | Part | contrast | focus | size | motion | keys | wcag | person |
 |---|---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | chart | partly | partly | partly | partly | yes | partly | **no** |
 | checkbox | yes | yes | yes | yes | **no** | yes | **no** |
 | choice | yes | yes | yes | yes | partly | yes | **no** |
+| code-block | partly | partly | partly | partly | yes | partly | **no** |
 | combobox | partly | partly | partly | partly | partly | partly | **no** |
 | commands | partly | partly | partly | partly | partly | partly | **no** |
 | comments | partly | partly | partly | partly | yes | partly | **no** |
@@ -57,6 +58,7 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | form | partly | partly | partly | partly | yes | partly | **no** |
 | gallery | yes | yes | yes | yes | yes | yes | **no** |
 | grey-forms | partly | not needed | not needed | partly | not needed | partly | **no** |
+| grid | partly | partly | partly | partly | **no** | partly | **no** |
 | grouped-list | yes | yes | yes | yes | partly | **no** | **no** |
 | handles | partly | partly | partly | partly | partly | partly | **no** |
 | help-button | partly | partly | partly | partly | yes | partly | **no** |
@@ -70,7 +72,10 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | long-press | yes | yes | yes | yes | yes | **no** | **no** |
 | machine-mark | partly | partly | partly | partly | partly | partly | **no** |
 | many-tabs | partly | partly | partly | partly | partly | partly | **no** |
+| menu-bar | partly | partly | partly | partly | yes | partly | **no** |
 | menu | partly | partly | partly | partly | yes | partly | **no** |
+| message-field | partly | partly | partly | partly | yes | partly | **no** |
+| message-list | partly | partly | partly | partly | yes | partly | **no** |
 | message-to-close | partly | partly | partly | partly | partly | partly | **no** |
 | month | partly | partly | partly | partly | yes | partly | **no** |
 | move-by-hand | partly | partly | partly | partly | yes | partly | **no** |
@@ -78,6 +83,7 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | nothing-here | partly | partly | partly | partly | not needed | partly | **no** |
 | number-field | partly | partly | partly | partly | yes | partly | **no** |
 | old-notes | partly | partly | partly | partly | yes | partly | **no** |
+| one-time-code | partly | partly | partly | partly | yes | partly | **no** |
 | open-rows | partly | partly | partly | partly | yes | partly | **no** |
 | own-columns | partly | partly | partly | partly | partly | partly | **no** |
 | page-head | partly | partly | partly | partly | yes | partly | **no** |
@@ -92,6 +98,7 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | popover | partly | partly | partly | partly | partly | partly | **no** |
 | product-menu | partly | partly | partly | partly | partly | partly | **no** |
 | progress | partly | not needed | not needed | partly | not needed | partly | **no** |
+| prose | partly | partly | partly | partly | **no** | partly | **no** |
 | qr-code | partly | partly | partly | partly | yes | partly | **no** |
 | questions | yes | yes | yes | yes | yes | yes | **no** |
 | radio | yes | yes | yes | yes | yes | yes | **no** |
@@ -107,9 +114,11 @@ Not tested in any part: a real phone, right to left, Firefox, large text of the 
 | side-nav | partly | partly | partly | partly | yes | partly | **no** |
 | side-panel | partly | partly | partly | partly | partly | partly | **no** |
 | signature | partly | partly | partly | partly | partly | partly | **no** |
+| skip-link | partly | partly | partly | partly | yes | partly | **no** |
 | slider | yes | yes | yes | yes | not needed | yes | **no** |
 | small-question | partly | partly | partly | partly | yes | partly | **no** |
 | split-button | partly | partly | partly | partly | yes | partly | **no** |
+| stack | partly | partly | partly | partly | **no** | partly | **no** |
 | stage | partly | partly | partly | partly | partly | partly | **no** |
 | stars | partly | partly | partly | partly | yes | partly | **no** |
 | state | partly | partly | partly | partly | not needed | partly | **no** |

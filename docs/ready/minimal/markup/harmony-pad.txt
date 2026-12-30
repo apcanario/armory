@@ -1,18 +1,16 @@
-<div data-cell="harmony-pad" data-played>
-  <div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none" class="page page-of">
-    <p data-el="chord" class="line-of"> <span data-el="now" class="now-large">D</span><span data-el="next" class="next-small">A</span></p>
-    <div data-el="surface" class="blocks">
-      <span data-el="lane" data-value="62" data-wide class="block-of"><span data-el="name" class="nm">D · root</span></span>
-      <span data-el="lane" data-value="64" class="block-of"><span data-el="name" class="nm">E</span></span>
-      <span data-el="lane" data-value="66" data-wide class="block-of"><span data-el="name" class="nm">F# · 3rd</span></span>
-      <span data-el="lane" data-value="67" class="block-of"><span data-el="name" class="nm">G</span></span>
-      <span data-el="lane" data-value="69" data-wide class="block-of"><span data-el="name" class="nm">A · 5th</span></span>
-      <span data-el="lane" data-value="71" class="block-of"><span data-el="name" class="nm">B</span></span>
-      <span data-el="lane" data-value="73" class="block-of"><span data-el="name" class="nm">C#</span></span>
-      <span data-el="lane" data-value="74" data-wide class="block-of"><span data-el="name" class="nm">D · root</span></span>
-      <i data-el="finger" class="hand-of"></i>
-      <input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
-      <input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
-    </div>
-  </div>
+<div data-part="touch-pad" data-el="touch-pad" aria-label="Harmony" data-release="none">
+<p data-el="chord"><span data-el="now">D</span> <span data-el="next">A</span></p>
+<div data-el="surface">
+<span data-el="lane" data-value="62" data-wide><span data-el="name">D · root</span></span>
+<span data-el="lane" data-value="64"><span data-el="name">E</span></span>
+<span data-el="lane" data-value="66" data-wide><span data-el="name">F# · 3rd</span></span>
+<span data-el="lane" data-value="67"><span data-el="name">G</span></span>
+<span data-el="lane" data-value="69" data-wide><span data-el="name">A · 5th</span></span>
+<span data-el="lane" data-value="71"><span data-el="name">B</span></span>
+<span data-el="lane" data-value="73"><span data-el="name">C#</span></span>
+<span data-el="lane" data-value="74" data-wide><span data-el="name">D · root</span></span>
+<i data-el="finger"></i>
+<input data-el="x" type="range" min="0" max="100" value="50" aria-label="Expression">
+<input data-el="y" type="range" min="0" max="1" step="any" value="0.2" aria-label="Note">
+</div>
 </div>

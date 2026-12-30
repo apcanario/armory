@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "lib.css"
  ],
@@ -15,7 +16,11 @@
   "part": "button",
   "group": "actions",
   "elements": {
-   "button": "one button or a; it is the part. A variant (main, quiet, icon) is the front end's own class: the library does not read it"
+   "button": "one button or a; it is the part. data-kind=\"main\" goes on, \"danger\" costs something, \"quiet\" is less than the rest; data-sign puts a sign before the words, or in the place of them. The drawing reads them, the library does not"
+  },
+  "takes": {
+   "--button-move": "how the colours change under a hand and a press, as a transition of background, color and border-color: of the look. With none the time and the curve that the look has for all",
+   "--button-work": "how the point goes while it works, as an animation: of the look. With none it goes along the foot and back, --a-busy long"
   },
   "states": {
    "rest": "",
@@ -33,6 +38,16 @@
   "events": {
    "click": "native",
    "partchange": "{on}, before the change; only with aria-pressed. preventDefault() leaves the state to the app"
+  },
+  "types": {
+   "partchange": [
+    "{ on: boolean }"
+   ],
+   "value": {
+    "in": "button",
+    "name": "aria-pressed",
+    "is": "on"
+   }
   },
   "sets": [
    "aria-pressed"
@@ -193,5 +208,5 @@
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<button type=\"button\" data-part=\"button\" data-el=\"button\">Opening hours</button>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport { mount } from './lib/core.js';\n\n// <a href=\"/hours/\">Opening hours</a> does this with no script\ndocument.querySelector('[data-part=\"button\"]').addEventListener('click', () => { location.href = '/hours/'; });\nmount(document);\n</script>"
   }
  ],
- "markup": "<button type=\"button\" data-part=\"button\" data-el=\"button\">Start</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"true\">Repeat</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" disabled>Later</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"false\" aria-label=\"Play\"></button>"
+ "markup": "<button type=\"button\" data-part=\"button\" data-el=\"button\" data-kind=\"main\">Start</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" aria-pressed=\"true\">Repeat</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" disabled>Later</button>\n<button type=\"button\" data-part=\"button\" data-el=\"button\" data-sign=\"play\" aria-pressed=\"false\" aria-label=\"Play\"></button>"
 }

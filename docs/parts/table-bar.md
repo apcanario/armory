@@ -88,7 +88,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Table bar from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Table bar from armory to build: [what you want]
 ```
 
 ## Install
@@ -105,6 +105,7 @@ python3 ../armory/ui/take.py table-bar button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
@@ -208,6 +209,58 @@ table-bar.html:
 <button type="button" data-el="all-off">Take all away</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button menu search table-bar tag toolbar --react`.
+
+table-bar.jsx:
+
+```jsx
+import { TableBar, TableBarAllOff, TableBarCount, TableBarLower, TableBarTags, TableBarUpper } from './lib/react/table-bar.js';
+import { Search, SearchClear, SearchInput } from './lib/react/search.js';
+import { Toolbar } from './lib/react/toolbar.js';
+import { Button } from './lib/react/button.js';
+import { Menu, MenuItem } from './lib/react/menu.js';
+import { Tag, TagRemove, TagWords } from './lib/react/tag.js';
+
+export function Example() {
+  return (
+    <TableBar aria-label="Search and filters of the invoices">
+      <TableBarUpper>
+        <Search role="search">
+          <SearchInput name="q" aria-label="Find an invoice" placeholder="Name or number" defaultValue="mill" enterKeyHint="search" />
+          <SearchClear aria-label="Clear the search" />
+        </Search>
+        <Toolbar aria-label="Tools for the invoices">
+          <Button type="button" data-el="tool" value="filter">Filters</Button>
+          <Button type="button" data-el="tool" value="columns">Columns</Button>
+          <Button type="button" data-el="tool" value="export">Export</Button>
+          <Button type="button" data-el="more" popoverTarget="bar-rest" data-away>More</Button>
+          <Menu data-el="menu" id="bar-rest">
+            <MenuItem value="columns">Columns</MenuItem>
+            <MenuItem value="export">Export</MenuItem>
+          </Menu>
+        </Toolbar>
+      </TableBarUpper>
+      <TableBarLower>
+        <TableBarCount>12 of 500 invoices</TableBarCount>
+        <TableBarTags aria-label="Filters that are on">
+          <Tag data-value="late">
+            <TagWords>Late</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+          <Tag data-value="porto">
+            <TagWords>Porto</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+        </TableBarTags>
+        <TableBarAllOff>Take all away</TableBarAllOff>
+      </TableBarLower>
+    </TableBar>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -366,4 +419,4 @@ The line "Bar over the table" of docs/plans/ar-17/README.md; the actions that ta
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

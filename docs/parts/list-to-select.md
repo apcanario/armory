@@ -47,7 +47,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use List to select from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use List to select from armory to build: [what you want]
 ```
 
 ## Install
@@ -64,6 +64,7 @@ python3 ../armory/ui/take.py list-to-select --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`letters.js`](../try/lib/letters.js)
 - [`list-to-select.js`](../try/lib/list-to-select.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -146,6 +147,53 @@ list-to-select.html:
 <li data-el="item" data-value="garage"><span data-el="name">North Garage</span> <span data-el="end">Sunday</span> <span data-el="about">Paint for the gate</span></li>
 <li data-el="item" data-value="clinic"><span data-el="name">West Clinic</span> <span data-el="end">Friday</span> <span data-el="about">Lamps for the hall</span></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py list-to-select --react`.
+
+list-to-select.jsx:
+
+```jsx
+import { useState } from 'react';
+import { ListToSelect, ListToSelectAbout, ListToSelectEnd, ListToSelectItem, ListToSelectName } from './lib/react/list-to-select.js';
+
+export function Example() {
+  const [value, setValue] = useState('mill');
+  return (
+    <ListToSelect aria-label="Messages" onPartchange={e => setValue(e.detail.value)}>
+      <ListToSelectItem data-value="mill" aria-selected={value === 'mill'}>
+        <ListToSelectName>Mill Bakery</ListToSelectName>
+        {" "}
+        <ListToSelectEnd>9:40</ListToSelectEnd>
+        {" "}
+        <ListToSelectAbout>The oven is here</ListToSelectAbout>
+      </ListToSelectItem>
+      <ListToSelectItem data-value="harbour" aria-selected={value === 'harbour'}>
+        <ListToSelectName>Harbour School</ListToSelectName>
+        {" "}
+        <ListToSelectEnd>8:15</ListToSelectEnd>
+        {" "}
+        <ListToSelectAbout>Twelve chairs, or fourteen?</ListToSelectAbout>
+      </ListToSelectItem>
+      <ListToSelectItem data-value="garage" aria-selected={value === 'garage'}>
+        <ListToSelectName>North Garage</ListToSelectName>
+        {" "}
+        <ListToSelectEnd>Sunday</ListToSelectEnd>
+        {" "}
+        <ListToSelectAbout>Paint for the gate</ListToSelectAbout>
+      </ListToSelectItem>
+      <ListToSelectItem data-value="clinic" aria-selected={value === 'clinic'}>
+        <ListToSelectName>West Clinic</ListToSelectName>
+        {" "}
+        <ListToSelectEnd>Friday</ListToSelectEnd>
+        {" "}
+        <ListToSelectAbout>Lamps for the hall</ListToSelectAbout>
+      </ListToSelectItem>
+    </ListToSelect>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -299,4 +347,4 @@ The line "List of rows to select" of docs/plans/ar-17/README.md, and of WAI-ARIA
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

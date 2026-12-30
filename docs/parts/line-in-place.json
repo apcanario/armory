@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/frames.js",
   "instruments/line-in-place.js",
   "instruments/make.js",
@@ -40,10 +41,32 @@
    "the found line": "aria-current=\"true\"",
    "the lines are on their way": "aria-busy=\"true\" on the part, aria-disabled=\"true\" on more",
    "all of it": "more is hidden",
-   "the line is gone, or did not load": "data-none on the sentence. When lines are there already they stay, and trouble says it"
+   "the line is gone, or did not load": "data-none on the sentence. When lines are there already they stay, and trouble says it",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before more lines are asked for; preventDefault() keeps them away. { phase: \"more\", id, before, after, by }: how many there will be on each side; hand or key"
+  },
+  "types": {
+   "names": {
+    "PlaceLine": "{ who?: string, when?: string, text: string }",
+    "PlaceLines": "{ before: PlaceLine[], line: PlaceLine, after: PlaceLine[], first?: boolean, last?: boolean }",
+    "PlaceWords": "{ each: string, sides: string, over: string, under: string, all: string, gone: string, failed: string }"
+   },
+   "partchange": [
+    "{ phase: 'more', id: Id, before: number, after: number, by: 'hand' | 'key' }"
+   ],
+   "calls": {
+    "WORDS": "PlaceWords",
+    "fill": "(part: Element, data: { id: Id, lines: (id: Id, before: number, after: number) => PlaceLines | null | PromiseLike<PlaceLines | null>, words?: Partial<PlaceWords> }) => void",
+    "more": "(part: Element) => void"
+   },
+   "given": {
+    "fill": "{ id: 1, lines: id => { const log = ['Wind from the west, four.', 'The horn is broken.', 'A boat came with the part.'].map(text => ({ who: 'Marta', text })), at = Number(id); return { before: log.slice(0, at), line: log[at] ?? { text: '' }, after: log.slice(at + 1), first: true, last: true }; } }"
+   },
+   "tags": {
+    "line": null
+   }
   },
   "calls": {
    "fill(part, data)": "the found line with three on each side; again with another id: that one",

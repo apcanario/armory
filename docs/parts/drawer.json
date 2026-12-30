@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "drawer.js",
   "lib.css",
   "drawer.css"
@@ -46,6 +47,16 @@
   },
   "events": {
    "partchange": "{open, group}, before the change; group is null for the drawer itself. For a group also closes: the groups that fold because this one opens. Not for unfold()"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean, group: null }",
+    "{ open: boolean, group: HTMLElement, closes: HTMLElement[] }"
+   ],
+   "calls": {
+    "shut": "(drawer: Element) => boolean",
+    "unfold": "(group: Element) => void"
+   }
   },
   "keys": {
    "Escape": "closes it, and gives the focus back to the opener. Not while a modal dialog is open: that one takes it",

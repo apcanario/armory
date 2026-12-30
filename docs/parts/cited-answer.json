@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/cited-answer.js",
   "instruments/frames.js",
   "instruments/make.js",
@@ -43,10 +44,31 @@
    "a mark": "a button with aria-haspopup=\"dialog\"",
    "its source is gone": "data-gone: a number, and no button",
    "open": "open on source",
-   "the source is on its way": "aria-busy=\"true\" on page"
+   "the source is on its way": "aria-busy=\"true\" on page",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the source opens; preventDefault() keeps it closed. { id, mark, by }: the id of the source, the number, and hand or key"
+  },
+  "types": {
+   "partchange": [
+    "{ id: string, mark: string, by: 'hand' | 'key' }"
+   ],
+   "names": {
+    "CitedSource": "{ n?: Id, id?: Id, name: string, gone?: boolean }",
+    "CitedWords": "{ mark: string, gone: string, here: string, failed: string }"
+   },
+   "calls": {
+    "WORDS": "CitedWords",
+    "fill": "(part: Element, data: { text?: string | Node | Node[], sources?: CitedSource[], show: (id: string, page: HTMLElement) => unknown, words?: Partial<CitedWords> }) => void",
+    "open": "(part: Element, id: Id) => void"
+   },
+   "given": {
+    "fill": "{ text: 'The blue room was painted in 1911 [2].', sources: [{ n: 2, id: 's2', name: 'letter of the painter' }], show: (id, page) => page.append(`This is the page of ${id}.`) }"
+   },
+   "tags": {
+    "mark": null
+   }
   },
   "calls": {
    "fill(part, data)": "writes the text and the marks. Again with no text: other sources for the text that is there",

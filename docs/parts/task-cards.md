@@ -180,7 +180,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Task cards from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Task cards from armory to build: [what you want]
 ```
 
 ## Install
@@ -197,6 +197,7 @@ python3 ../armory/ui/take.py task-cards --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/make.js`](../try/lib/instruments/make.js)
@@ -273,6 +274,26 @@ task-cards.html:
 <div data-part="task-cards" data-el="task-cards" aria-label="Tasks">
 <ul data-el="cards"></ul>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py task-cards --react`.
+
+task-cards.jsx:
+
+```jsx
+import { TaskCards, TaskCardsCards } from './lib/react/task-cards.js';
+
+const DATA = { tasks: [{ id: 'belt', name: 'Change the belt', length: '40 min', text: 'The old one has cracks.', steps: ['Take the cover off.', 'Put the new one on.'] }], open: [] };
+
+export function Example() {
+  return (
+    <TaskCards aria-label="Tasks" fill={DATA}>
+      <TaskCardsCards />
+    </TaskCards>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -384,6 +405,7 @@ tasks
 - **open**: `details[open]`
 - **opening**: `data-opening` on the details, until its motion ends
 - **away**: hidden on the card: `show()` took it out of the list
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -440,6 +462,7 @@ import { fill, open, close, opened, show } from './lib/instruments/task-cards.js
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -448,4 +471,4 @@ wado-ryu `site/index.html`, SKDrillCard and ExpandableCard at 5b5b03a: the close
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

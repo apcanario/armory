@@ -1,26 +1,11 @@
-<div data-cell="sheet">
-  <dialog id="sheet" data-part="sheet" data-el="sheet" class="panel">
-    <h2 data-el="heading" class="title">Settings</h2>
-    <div data-el="body" class="text">
-      <p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
-      <label data-el="label" for="words">The words</label>
-      <input data-el="field" id="words" type="text" value="Slow water" autocomplete="off" class="write">
-      <button type="button" data-part="button" data-el="next" class="face key">Next look</button>
-    </div>
-    <button type="button" data-part="button" data-el="close" class="face key done">Done</button>
-  </dialog>
-  <div class="tube store">
-    <button type="button" data-part="button" data-el="opener" data-opens="sheet" class="opener">Open sheet</button>
-    <svg class="shaft" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path class="halo" d="M17 4L83 4L83 96L17 96L17 4"></path>
-      <path class="near" d="M17 4L83 4L83 96L17 96L17 4"></path>
-      <path class="tip" d="M17 4h0M83 4h0M83 96h0M17 96h0"></path>
-      <path class="off" d="M17 4L39.4 32.6M83 4L60.6 32.6M83 96L60.6 62M17 96L39.4 62M26.9 16.6L73.1 16.6L73.1 81L26.9 81L26.9 16.6M33.5 25L66.5 25L66.5 71L33.5 71L33.5 25"></path>
-      <g class="leaf">
-        <path class="core" d="M39.4 32.6L60.6 32.6L60.6 62L39.4 62L39.4 32.6z"></path>
-        <path class="thin" d="M39.4 32.6L60.6 32.6L60.6 62L39.4 62L39.4 32.6"></path>
-        <path class="thin" d="M43.4 38.4L52.1 38.4M43.4 44.9L56.8 44.9M43.4 50.2L56.8 50.2M43.4 55.5L50 55.5"></path>
-      </g>
-    </svg>
-  </div>
+<button type="button" data-part="button" data-el="opener" data-opens="sheet">Open sheet</button>
+<dialog id="sheet" data-part="sheet" data-el="sheet">
+<h2 data-el="heading">Settings</h2>
+<button type="button" data-part="button" data-el="close">Done</button>
+<div data-el="body">
+<p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
+<label data-el="label" for="words">The words</label>
+<input data-el="field" id="words" type="text" value="Slow water" autocomplete="off">
+<button type="button" data-part="button" data-el="next" data-kind="main">Next look</button>
 </div>
+</dialog>

@@ -7,6 +7,9 @@
  ],
  "files": [
   "core.js",
+  "art.js",
+  "draw/handpan-ink.js",
+  "draw/ink.js",
   "instruments/frames.js",
   "instruments/handpan.js",
   "strokes.js",
@@ -29,6 +32,7 @@
   "states": {
    "rest": "",
    "hit": "data-hit=\"hand\" on the field, or \"app\" for a note that the app plays, with --strength, 0 to 1. It goes after data-ring seconds of the part (1.4)",
+   "hit, as a plate": "data-hit-as=\"plate\" on the part: the base lights all of the field, to its edge, and not a ring in it. What one touches is the round field in both",
    "down": "data-down on the field: a finger or a key is on it",
    "focus": "field:focus-visible",
    "off": "field:disabled, or aria-disabled=\"true\""
@@ -36,9 +40,24 @@
   "events": {
    "partchange": "{ value, strength, at: { x, y }, by, item } in the task of the input, before the hit is shown; preventDefault() keeps it from the screen. by: hand, slide, key or click (a screen reader). at: -1 to 1 from the centre of the field. strength: .8, a slide .75, a pen as hard as it presses"
   },
+  "types": {
+   "names": {
+    "HandpanNote": "{ strength: number, at?: { x: number, y: number }, by: string, time: number }",
+    "HandpanField": "{ el: HTMLElement, note: HandpanNote | undefined, level: number, down: boolean }",
+    "HandpanLook": "{ hit?(field: HTMLElement, note: HandpanNote, still: boolean): void, frame?(part: Element, fields: HandpanField[], still: boolean, now: number): unknown }"
+   },
+   "partchange": [
+    "{ value: string, strength: number, at: { x: number, y: number }, by: 'hand' | 'slide' | 'key' | 'click', item: HTMLElement }"
+   ],
+   "calls": {
+    "play": "(part: Element, value: string | Element, strength?: number) => void",
+    "wear": "(part: Element, look: HandpanLook | null) => () => void",
+    "isStill": "(part: Element) => boolean"
+   }
+  },
   "calls": {
    "play(part, value, strength)": "a note of the app itself: drawn, and no event",
-   "wear(part, look)": "the drawing of a look: { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame",
+   "wear(part, look)": "a drawing of your own, where the base draws none or another one is wanted (draw/handpan-ink.js): { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back off(). frame() that gives back false (no colours yet) is asked again in the next frame",
    "isStill(part)": "less motion: the system, or data-still on the part"
   },
   "keys": {
@@ -138,6 +157,12 @@
     "good": false,
     "markup": "handpan.bad-numbers.html",
     "why": "round buttons with digits are not a handpan: a form wants a field"
+   },
+   {
+    "name": "the plate itself is the hit",
+    "good": true,
+    "markup": "handpan.plate.html",
+    "why": "all of the field is lit to its edge and goes back, so a finger sees what it touched: data-hit-as=\"plate\" on the component"
    }
   ],
   "access": [
@@ -173,6 +198,12 @@
    "good": false,
    "page": "try/handpan.bad-numbers.html",
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/handpan.css\">\n\n<div style=\"height: 360px\">\n<div data-part=\"handpan\" data-el=\"handpan\" aria-label=\"Phone number\">\n<button data-el=\"field\" data-centre type=\"button\" value=\"0\"><span data-el=\"note\">0</span><span data-el=\"octave\">+</span></button>\n<button data-el=\"field\" type=\"button\" value=\"1\"><span data-el=\"note\">1</span><span data-el=\"octave\"></span></button>\n<button data-el=\"field\" type=\"button\" value=\"2\"><span data-el=\"note\">2</span><span data-el=\"octave\">ABC</span></button>\n<button data-el=\"field\" type=\"button\" value=\"3\"><span data-el=\"note\">3</span><span data-el=\"octave\">DEF</span></button>\n<button data-el=\"field\" type=\"button\" value=\"4\"><span data-el=\"note\">4</span><span data-el=\"octave\">GHI</span></button>\n<button data-el=\"field\" type=\"button\" value=\"5\"><span data-el=\"note\">5</span><span data-el=\"octave\">JKL</span></button>\n<button data-el=\"field\" type=\"button\" value=\"6\"><span data-el=\"note\">6</span><span data-el=\"octave\">MNO</span></button>\n<button data-el=\"field\" type=\"button\" value=\"7\"><span data-el=\"note\">7</span><span data-el=\"octave\">PQRS</span></button>\n<button data-el=\"field\" type=\"button\" value=\"8\"><span data-el=\"note\">8</span><span data-el=\"octave\">TUV</span></button>\n<button data-el=\"field\" type=\"button\" value=\"9\"><span data-el=\"note\">9</span><span data-el=\"octave\">WXYZ</span></button>\n</div>\n</div>\n<p>Number: <output></output></p>\n\n<script type=\"module\">\nimport './lib/instruments/handpan.js';\nimport { mount } from './lib/core.js';\n\n// a slide types too, nothing takes a digit back, and no form sends the number\ndocument.querySelector('[data-part=\"handpan\"]').addEventListener('partchange', e => { document.querySelector('output').value += e.detail.value; });\nmount(document);\n</script>"
+  },
+  {
+   "name": "the plate itself is the hit",
+   "good": true,
+   "page": "try/handpan.plate.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/instruments.css\">\n<link rel=\"stylesheet\" href=\"./lib/instruments/handpan.css\">\n\n<div style=\"height: 360px\">\n<div data-part=\"handpan\" data-el=\"handpan\" data-hit-as=\"plate\" aria-label=\"Handpan, D Kurd\">\n<p data-el=\"tuning\">D Kurd</p>\n<button data-el=\"field\" data-centre type=\"button\" value=\"50\" aria-keyshortcuts=\"1\"><span data-el=\"note\">D</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"57\" aria-keyshortcuts=\"2\"><span data-el=\"note\">A</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"58\" aria-keyshortcuts=\"3\"><span data-el=\"note\">B♭</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"60\" aria-keyshortcuts=\"4\"><span data-el=\"note\">C</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"62\" aria-keyshortcuts=\"5\"><span data-el=\"note\">D</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"64\" aria-keyshortcuts=\"6\"><span data-el=\"note\">E</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"65\" aria-keyshortcuts=\"7\"><span data-el=\"note\">F</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"67\" aria-keyshortcuts=\"8\"><span data-el=\"note\">G</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"69\" aria-keyshortcuts=\"9\"><span data-el=\"note\">A</span><span data-el=\"octave\">4</span></button>\n</div>\n</div>\n\n<script type=\"module\">\nimport './lib/instruments/handpan.js';\nimport { mount } from './lib/core.js';\n\nconst pan = document.querySelector('[data-part=\"handpan\"]'), sound = new AudioContext();\n// a phone lets a page sound when a finger goes up, not when it comes down\naddEventListener('pointerup', () => sound.resume());\npan.addEventListener('partchange', e => {\n  sound.resume();\n  const { value, strength } = e.detail, pitch = 440 * 2 ** ((value - 69) / 12), start = sound.currentTime;\n  // three tones over each other, each softer and shorter than the one before: steel that is struck\n  for (const [times, level, seconds] of [[1, 0.3, 3], [2, 0.12, 2], [3, 0.08, 1.2]]) {\n    const tone = new OscillatorNode(sound, { frequency: pitch * times }), fade = new GainNode(sound, { gain: 0 });\n    fade.gain.setValueAtTime(0, start);\n    fade.gain.linearRampToValueAtTime(level * strength, start + 0.005);\n    fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);\n    tone.connect(fade).connect(sound.destination);\n    tone.start(start);\n    tone.stop(start + seconds);\n  }\n});\nmount(document);\n</script>"
   }
  ],
  "markup": "<div data-part=\"handpan\" data-el=\"handpan\" aria-label=\"Handpan, D Kurd\">\n<p data-el=\"tuning\">D Kurd</p>\n<button data-el=\"field\" data-centre type=\"button\" value=\"50\" aria-keyshortcuts=\"1\"><span data-el=\"note\">D</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"57\" aria-keyshortcuts=\"2\"><span data-el=\"note\">A</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"58\" aria-keyshortcuts=\"3\"><span data-el=\"note\">B♭</span><span data-el=\"octave\">3</span></button>\n<button data-el=\"field\" type=\"button\" value=\"60\" aria-keyshortcuts=\"4\"><span data-el=\"note\">C</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"62\" aria-keyshortcuts=\"5\"><span data-el=\"note\">D</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"64\" aria-keyshortcuts=\"6\"><span data-el=\"note\">E</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"65\" aria-keyshortcuts=\"7\"><span data-el=\"note\">F</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"67\" aria-keyshortcuts=\"8\"><span data-el=\"note\">G</span><span data-el=\"octave\">4</span></button>\n<button data-el=\"field\" type=\"button\" value=\"69\" aria-keyshortcuts=\"9\"><span data-el=\"note\">A</span><span data-el=\"octave\">4</span></button>\n</div>"

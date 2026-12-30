@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "progress.js",
   "said.js",
   "lib.css",

@@ -21,7 +21,8 @@
    "information": "[data-kind=\"info\"]",
    "success": "[data-kind=\"success\"]",
    "warning": "[data-kind=\"warning\"]",
-   "fault": "[data-kind=\"fault\"]"
+   "fault": "[data-kind=\"fault\"]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {},
   "roles": "one that is in the page from the start has none. For one that comes later the app has an element with role=\"status\" (or role=\"alert\" for a fault that stops the person) in the page first, and puts the alert into it: then it is heard",

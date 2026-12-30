@@ -2,9 +2,10 @@
 """An app takes files of the behaviour library (ui/lib/) or engines (engines/) by copy, with a lock that says which commit they come from.
 
 With no clone: this one file, a tag, and Python 3.9 or newer.
-    python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its contract and its guide, lib.css, LICENSE, and lock.json
+    python3 take.py tabs slider --tag ui-v0.1.0 --into lib                    core.js, these parts, each with its types, its contract and its guide, lib.css, LICENSE, and lock.json
     python3 take.py tabs slider --look minimal --tag ui-v0.1.0 --into lib     and a look for these parts, in lib/look/: its CSS, its markup, its fonts with their licences
     python3 take.py sheet --into lib                                          one more, at the tag of the lock
+    python3 take.py tabs --react --tag ui-v0.2.0 --into src/lib               and each part as components for React, in lib/react/. It stays so for the parts that come later; --no-react takes them away
     python3 take.py --tag ui-v0.2.0 --into lib                                an update: what the lock names, at another tag
     python3 take.py --check lib                                               exit 1, and the name of each file that is not the one of the lock
 
@@ -13,6 +14,7 @@ With the folder of a version, unpacked: the same words with no --tag, and no net
 
 With a clone of armory: the same words with no --tag. The files are those of a commit (HEAD of the clone, or --at), not of the folder.
     python3 <armory>/ui/take.py choice sheet slider --into <app>/lib
+    python3 <armory>/ui/take.py tabs --look ./my-look --into <app>/lib       a look of your own, in a folder anywhere. An unpacked version can do this too
     python3 <armory>/ui/take.py handpan --into <app>/lib                     an instrument too: it comes in lib/instruments/, with its layout, instruments.css and the parts that it is made of
     python3 <armory>/ui/take.py --engines random --into <app>/engines        an engine, in a folder of its own with its own lock.json. The engines that are there already come too
 
@@ -29,6 +31,7 @@ import html
 import html.parser
 import http.client
 import json
+import os
 import re
 import subprocess
 import sys
@@ -94,7 +97,7 @@ class Clone:
         return git(self.folder, "show", f"{self.commit}:{name}")
 
 
-FORMS = (1, 2)       # of a list. 2: a version with the base, for which a take.py that knows 1 alone would take markup away and bring none
+FORMS = (1, 2, 3)    # of a list. 2: a version with the base, for which a take.py that knows 1 alone would take markup away and bring none. 3: the instruments ask for draw/, and one that knows 2 would not bring it
 
 
 class Folder:
@@ -115,6 +118,29 @@ class Folder:
         if not file.is_file() or sha(body := file.read_bytes()) != self.files[name]:
             stop(f"{file} is {'not the file of' if file.is_file() else 'missing in'} {self.tag}. Nothing was written. Unpack the version again")
         return body
+
+
+class Beside:
+    """The library of one source, and a look in a folder of the person: its files have the names that a look of the library has."""
+    def __init__(self, source, folder: Path):
+        self.source, self.commit, self.tag, self.name = source, source.commit, source.tag, source.name
+        self.own = {f"ui/concepts/{folder.name}/{f.relative_to(folder).as_posix()}": f for f in sorted(folder.rglob("*")) if f.is_file()}
+        self.there = {n for n in source.there if not re.match(rf"ui/(concepts|fronts)/{re.escape(folder.name)}/", n)} | {*self.own}
+
+    def read(self, name: str) -> bytes:
+        return self.own[name].read_bytes() if name in self.own else self.source.read(name)
+
+
+def beside(look: str, source, home: Path | None = None):
+    """(the name of the look, the source with it in it), where the look is a folder: ./my-look. home: the folder that the words of a lock begin at."""
+    folder = ((home or Path()) / look).resolve()
+    if not re.search(r"[/\\]", look):
+        return look, source
+    if not SAFE.fullmatch(folder.name) or not (folder / "app.toml").is_file():
+        stop(f"{look} is not a look: it has no app.toml.{f' {home}/lock.json names it: is it another folder now? Say --look again' if home else ' A look of the library has a name with no /'}")
+    if not (folder / "design/tokens.css").is_file():
+        stop(f"{look} has no design/tokens.css. It is made of tokens.json: node <armory>/tokens/build.mjs {look}/design/tokens.json {look}/design/tokens.css")
+    return folder.name, Beside(source, folder)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -190,18 +216,21 @@ def files_of(parts: list[str], source) -> dict[str, str]:
     """The files of the parts: name in the app -> name in the toolkit. An instrument is in instruments/, for its import is ../core.js."""
     there, out = source.there, {}
     has = lambda folder, end: {p[len(folder) + 1:-len(end)] for p in there if p.startswith(folder + "/") and p.endswith(end) and "/" not in p[len(folder) + 1:]}
-    plain = has(PATH, ".js") - {"core"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
+    plain = has(PATH, ".js") - {"core", "art"} | {n for n in has(f"{PATH}/parts", ".json") if "." not in n}
     played = has(f"{PATH}/instruments", ".js") - {"frames"}
     if lost := [p for p in parts if p not in plain | played]:
         stop(f"no part {', '.join(lost)} ({lost[0]}.js) at {source.name}. There: {', '.join(sorted(plain))}; instruments: {', '.join(sorted(played - {'place'})) or 'none'}. A file that is not committed does not come")
     more = (".json", ".guide.json")                                   # the contract and the guide: all there is of a part that the browser does alone, as a radio
-    want = ["core.js", *(p + ".js" for p in parts if p in plain), "lib.css", *(p + ".css" for p in parts if p in plain)]
+    want = ["core.js", "core.d.ts", "art.js", "art.d.ts", *(p + end for p in parts if p in plain for end in (".js", ".d.ts")), "lib.css", *(p + ".css" for p in parts if p in plain)]
     out = {n: f"{PATH}/{n}" for n in want}
     for p in parts:
-        ends = more if p in plain else (".js", ".css", *more)
+        ends = more if p in plain else (".js", ".d.ts", ".css", *more)
         out.update({(f"{p}{end}" if p in plain else f"instruments/{p}{end}"): f"{PATH}/{'parts' if p in plain else 'instruments'}/{p}{end}" for end in ends})
     if not plain.issuperset(parts):
         out.update({f"instruments/{n}": f"{PATH}/instruments/{n}" for n in ("frames.js", "instruments.css")})
+    # what the base draws on a canvas, for the instruments that ask for it
+    if any("/draw/ink.js'" in source.read(f"{PATH}/instruments/{p}.js").decode("utf-8") for p in parts if f"{PATH}/instruments/{p}.js" in there):
+        out.update({f"draw/{n}.js": f"{DRAW}/{n}.js" for n in ("ink", *(f"{p}-ink" for p in parts))})
     out["LICENSE"] = "LICENSE"
     return {n: p for n, p in out.items() if p in there}
 
@@ -229,7 +258,8 @@ CELL = """/* The box of a part. Your own CSS says another height, and data-mode=
 
 DRAW = f"{PATH}/draw"
 # a part of an old page stands in a [data-cell], and no rule of the base reaches into one. The board marks the cell of a part that the base draws with [data-place]
-APART = ":where(:not([data-cell] *), [data-place] *, [data-place])"
+# the one <p data-place> that a script of the library writes ("1 of 4" in the large view of a picture dictionary) is no such mark, or a rule of the base would reach into old markup
+APART = ":where(:not([data-cell] *), [data-place] *, [data-place]:not([data-el='about'] > p))"
 # in a shadow root: the cell of a part of the base. Not its place alone, for a box that opens stands beside the place
 CELLED = "[data-cell]:has(> [data-place])"
 BARE = ":where(:not([class]))"      # for a page whose old markup stands in no cell (template/): it has a class on each element, and the one markup has none. So there an element of a new part gets no class of the app: that goes on a box round it
@@ -242,7 +272,10 @@ INNER = ["button", "field", "menu", "message-to-close", "nothing-here", "popover
 ASKS = {"select", "search", "combobox", "multiselect"}
 # the base draws these in some looks, and the other looks draw them by hand. A row of AR-22 that moves some of them adds them here
 SHARED = {"field", "select", "search", "checkbox", "radio",
-          "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo"}
+          "contents", "continue", "copy", "drawer", "edit-list", "fit", "grouped-list", "hidden-controls", "link", "long-press", "questions", "reader", "slider-ticks", "table", "theme", "tick-row", "wide", "bands", "breath-ring", "halo",
+          "alert", "button", "choice", "danger", "disclosure", "gallery", "row", "sheet", "switch", "tabs", "tiles", "toast",
+          "cited-answer", "dial", "facets", "fader", "film", "filter-rail", "find-all", "glossary", "ladder", "language", "line-in-place", "number-drag", "picked-card", "picture-dictionary", "queued-switch", "role-rows", "step-grid", "task-cards", "thread", "trail-reader", "work-steps",
+          "bloom", "card", "handpan", "harmony-pad", "pager", "radar", "scenes", "slider", "sphere", "sphere-swap", "strip", "touch-pad"}
 
 
 def based(there) -> list[str]:
@@ -259,8 +292,8 @@ def stamp(part: str, bare: str) -> str:
     """The markup of a part that the base draws, as a look has one: a place, and in it each element that stands at the top of the markup. dress() puts the live ones there, with all that is in them.
     A part of SHARED has a place for each element in it, for a look that draws it by hand has boxes of its own round them: else such a box would go with what is in it."""
     deep = part in SHARED or set(re.findall(r'data-part="([\w-]+)"', bare)) <= SHARED
-    # a drawer and what lies behind it stand after the place, or the place would cut them
-    over_page = lambda n: n[1].get("data-part") == "drawer" or "data-scrim" in n[1]
+    # a drawer and what lies behind it stand after the place, or the place would cut them. A sheet and a note stand there too: when the look changes, what is open is not moved, or it would close
+    over_page = lambda n: n[1].get("data-part") in ("drawer", "sheet", "toast") or "data-scrim" in n[1]
     place = lambda n: f'<i data-el="{n[1]["data-el"]}">' + ("".join(place(c) for c in n[2] if not isinstance(c, str) and "data-el" in c[1]) if deep else "") + "</i>"
     top = [n for n in Tree(bare).top[2] if not isinstance(n, str)]
     return f'<div data-place="{part}">' + "".join(place(n) for n in top if not over_page(n)) + "</div>" + "".join(place(n) for n in top if over_page(n))
@@ -314,7 +347,7 @@ def over(home: str, there) -> str | None:
 
 def base_of(home: str, parts: list[str], read, page: bool = True, apart: str = APART, sheet: str = "theme.css") -> str:
     """The base for these parts in one look, as CSS. read(name): the text of a file of armory. The tokens of the look are not in it."""
-    return "".join(weighed(read(f"{DRAW}/{p}.css"), page=page, apart=apart) for p in ["names", *drawings(parts)]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
+    return "".join(weighed(read(p), page=page, apart=apart) for p in [f"{DRAW}/names.css", f"{PATH}/art.css", *(f"{DRAW}/{p}.css" for p in drawings(parts))]) + weighed(read(f"{home}/{sheet}"), theme=True, page=page, apart=apart)
 
 
 def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[str, bytes]:
@@ -364,6 +397,8 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
             sheets += [(form, text(f"{home}/instruments/{p}.css")) for p in held] + ([(form, text(sheet))] if sheet else [])
             if (script := f"{home}/instruments/{form}.js") in source.there:
                 out[f"look/{form}.js"] = source.read(script)
+                if (types := f"{PATH}/instruments/{own[0]}.look.d.ts") in source.there:
+                    out[f"look/{form}.d.ts"] = source.read(types)
                 words += text(script)
     if not out:
         stop(f"{look} draws none of {', '.join(parts)}")
@@ -377,14 +412,14 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
         # the tokens of the look stand on the page now, and a page has a --bg of its own: theirs are --theme-bg. What a page changes is a name of the base: :root, [data-mode], [data-size] { --a-accent: ... }, for each such box begins again
         own = "|".join(sorted(set(re.findall(r"--([\w-]+):", tokens)), key=len, reverse=True))
         its = re.compile(rf"--({own})(?![\w-])")
-        mine = lambda name: its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)
+        mine = lambda name: "" if name not in source.there else its.sub(r"--theme-\1", text(name)) if name == f"{home}/{theme}" else text(name)      # an older version has no art.css
         css += its.sub(r"--theme-\1", re.sub(r":host\((\[[^\]]*\])\)", r":where(\1)", tokens).replace(":host", ":where(:root, [data-mode])")) + base_of(home, sorted({*new}), mine, sheet=theme)
     if not words:                                                       # no part in a cell: the faces are all that comes from the drawing by hand
-        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css")))).encode()
+        out["look/look.css"] = (css + "".join(re.findall(r"@font-face\s*\{[^}]*\}\s*", text(f"{home}/components.css"))) + forced(source)).encode()
         return out | fonts_of(home, source)
     css += CELL + re.sub(r"(\[data-(?:cell|mode=\"\w+\")\])", r":where(\1)", in_page(tokens))      # no weight: the page can give a colour another value
     known = set(re.findall(r"[\w-]+", words))
-    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app. They come only with one of their parts
+    for sheet in ("components.css", "extra.css", "plain.css", "reader.css", "desk.css", "forced.css"):          # extra.css: the parts beside the switchboard; plain.css: the plain set of a form; reader.css: the reading parts; desk.css: those of a desktop app; forced.css: the signs of this theme with forced colours, and the board does not take it. They come only with one of their parts
         if f"{home}/{sheet}" not in source.there or sheet != "components.css" and not known & set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", re.sub(r"/\*.*?\*/|url\([^)]*\)", "", text(f"{home}/{sheet}"), flags=re.S))):
             continue
         pages, rest = apart(in_page(text(f"{home}/{sheet}")))
@@ -392,13 +427,26 @@ def look_of(look: str, parts: list[str], source, by_hand: bool = False) -> dict[
     for form, sheet in sheets:
         pages, rest = apart(in_page(sheet))
         css += pages + begun(rest, f'div:where([data-cell="{form}"])').strip() + "\n"
-    out["look/look.css"] = css.encode()
+    out["look/look.css"] = (css + forced(source)).encode()
     return out | fonts_of(home, source)
+
+
+def drawing(art: bytes, draw: str) -> bytes:
+    """art.js of the library, with the draw.js of a look in it: one line of it says where that is."""
+    out = art.replace(b"const load = async () => ({});", f"const load = () => import('{draw}');".encode())
+    if out == art:
+        stop("art.js has no line that says where the drawings are: ui/take.py and ui/lib/ are of two versions")
+    return out
+
+
+def forced(source) -> str:
+    """The states with forced colours, one file for all components and themes: last in the sheet of a look. A tag from before it has none."""
+    return source.read(f"{PATH}/forced.css").decode("utf-8").replace("\r\n", "\n") if f"{PATH}/forced.css" in source.there else ""
 
 
 def fonts_of(home: str, source) -> dict[str, bytes]:
     # front.js draws what CSS cannot (the posters of rstr), and imports the other two. The markup has one drawing already, so a page works without it
-    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters")}}
+    return {f"look/{n[len(home) + 1:]}": source.read(n) for n in sorted(source.there) if n.startswith((f"{home}/fonts/", f"{home}/LICENSE")) or n in {f"{home}/{f}.js" for f in ("front", "random", "letters", "draw")} | {f"{home}/front.d.ts"}}
 
 
 def in_page(css: str) -> str:
@@ -571,7 +619,22 @@ def unpacked(folder: Path) -> bool:
     return (folder / LIST).is_file() and (folder / "ui" / "front-check.mjs").is_file() and not (folder / ".git").exists()
 
 
-def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST) -> dict:
+NONE = b"// The base draws this one now, in the colours of the look: lib/draw/. This file is here so that an app that imports it goes on. Copy the markup new, then take out the import and wear().\n"
+
+
+def quiet(old: dict, drawn: dict, there) -> dict[str, bytes]:
+    """The script that a look had for an instrument, when the app has it and the base draws it now: a drawing that is none. A file that is not there would stop the whole script of the app."""
+    out = {}
+    for name in old:
+        form = re.fullmatch(r"look/([\w-]+)\.js", name)
+        if form and name not in drawn and f"look/markup/{form[1]}.html" in drawn and f"{DRAW}/{form[1]}.css" in there:
+            scene = form[1] == "scenes"
+            out[name] = NONE + (b"export const colours = ['--a-ink'];\nexport const scene = () => {};\n" if scene else b"export const look = null;\n")
+            out[name[:-3] + ".d.ts"] = NONE + (b"export declare const colours: string[];\nexport declare const scene: () => void;\n" if scene else b"export declare const look: null;\n")
+    return out
+
+
+def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", engines: bool = False, look: str | None = None, drop: list[str] = (), tag: str | None = None, base: str = HOST, react: bool | None = None) -> dict:
     lock = locked(into)
     old = lock["files"]
     if not parts and not old:
@@ -583,6 +646,8 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         stop(f"{into} has files of {path}: this file did not write that lock")
     if path == ENGINES and look:
         stop("an engine has no look")
+    if path == ENGINES and react:
+        stop("an engine has no component for React")
     source = Tag(tag, base) if tag else Folder(clone) if unpacked(clone) else Clone(clone, at)
     tag = source.tag
     # one more comes beside those of the lock, all at one commit; with no name: those of the lock. A file that they need since then comes too (instruments/frames.js)
@@ -590,18 +655,35 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         held = {Path(n).stem for n in old if n.endswith(".js") and not n.endswith("-native.js")}
         places, drawn = engines_of(sorted({*held, *parts} - {*drop}), source), {}
     else:
-        look = None if look == "none" else look or lock.get("look")
-        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith("look/")}
-        parts = sorted({*held, *parts} - {"core", "frames", *drop})
+        asked = look
+        look = said = None if look == "none" else look or lock.get("look")
+        held = {Path(n).name.split(".")[0] for n in old if n.endswith((".js", ".json")) and not n.startswith(("look/", "draw/", "react/"))}
+        parts = sorted({*held, *parts} - {"core", "frames", "art", *drop})
         if named := [p for p in parts if f"{ENGINES}/{p}/{p}.js" in source.there and f"{PATH}/parts/{p}.json" not in source.there]:  # `stage` is both: here it is the part
             stop(f"{', '.join(named)}: an engine, not a part. Say --engines, and a folder of its own")
         parts = made_of(parts, source)
-        places, drawn = files_of(parts, source), look_of(look, parts, source) if look else {}
+        places, drawn = files_of(parts, source), {}
+        react = any(n.startswith("react/") for n in old) if react is None else react
+        if react:
+            if f"{PATH}/react/part.js" not in source.there:
+                stop(f"{source.name} has no components for React")
+            places |= {n: there for name in ("part", *parts) for end in (".js", ".d.ts") if (there := f"{PATH}/{(n := f'react/{name}{end}')}") in source.there}
+        if look:
+            own = source
+            if re.search(r"[/\\]", look):
+                look, own = beside(look, source, None if asked else into)
+                # from the library to the look, so the lock is right in each folder that one stands in, and names no folder of a machine
+                said = Path(os.path.relpath((Path(said) if asked else into / said).resolve(), into.resolve())).as_posix()
+                said = said if "/" in said else f"./{said}"
+            drawn = look_of(look, parts, own)
+            if "look/draw.js" in drawn and places.pop("art.js", None):         # an older version has no art.js
+                drawn["art.js"] = drawing(source.read(f"{PATH}/art.js"), "./look/draw.js")
+            drawn |= quiet(old, drawn, source.there)
     with ThreadPoolExecutor(8) as pool:
         bodies = dict(zip(places, pool.map(source.read, places.values()))) | drawn
     new = {n: sha(body) for n, body in bodies.items()}
     # all is read and looked at before one file is written
-    if tag and tag == lock.get("tag") and (lock["commit"] != source.commit or any(old[n] != new[n] for n in places if n in old)):
+    if tag and tag == lock.get("tag") and (lock["commit"] != source.commit or any(old[n] != new[n] for n in places if n in old and n != "art.js")):
         stop(f"{tag} is not what it was when you took it: a tag must not move. Nothing was written. Ask at https://github.com/{REPO}/issues")
     root = into.resolve()
     if out := [n for n in {**old, **new} if not SAFE.fullmatch(n) or root not in (into / n).resolve().parents]:
@@ -614,7 +696,7 @@ def take(parts: list[str], into: Path, clone: Path = CLONE, at: str = "HEAD", en
         (into / name).write_bytes(body)
     for name in gone:
         (into / name).unlink()
-    lock = {"repo": REPO, "path": path, **({"tag": tag} if tag else {}), "commit": source.commit, **({"look": look} if drawn else {}), "files": new}
+    lock = {"repo": REPO, "path": path, **({"tag": tag} if tag else {}), "commit": source.commit, **({"look": said} if drawn else {}), "files": new}
     (into / "lock.json").write_bytes((json.dumps(lock, indent=2) + "\n").encode())
     return lock
 
@@ -625,7 +707,8 @@ def main(argv: list[str] | None = None) -> int:
     where = ap.add_mutually_exclusive_group(required=True)
     where.add_argument("--into", type=Path, metavar="FOLDER")
     where.add_argument("--check", type=Path, metavar="FOLDER")
-    ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. It stays until you say another one, or none")
+    ap.add_argument("--look", metavar="NAME", help="a look for the parts, in FOLDER/look/. A folder of your own: with a / in it, as ./my-look. It stays until you say another one, or none")
+    ap.add_argument("--react", action=argparse.BooleanOptionalAction, help="with components for React, in FOLDER/react/. It stays until you say --no-react")
     ap.add_argument("--drop", nargs="+", default=[], metavar="PART", help="these go away again")
     ap.add_argument("--tag", help="from this tag, with no clone: ui-v0.1.0")
     ap.add_argument("--from", dest="base", default=HOST, metavar="URL", help=f"a mirror that has the files of a tag at URL/<tag>/ (default: {HOST})")
@@ -642,13 +725,17 @@ def main(argv: list[str] | None = None) -> int:
         if not tag and not clone and not unpacked(CLONE):
             stop("say the version: --tag ui-v0.1.0")
         before = locked(args.into)["files"]
-        lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base)
+        lock = take(args.parts, args.into, at=args.at or "HEAD", engines=args.engines, look=args.look, drop=args.drop, tag=tag, base=args.base, react=args.react)
         print(f"{args.into} is {lock.get('tag') or lock['commit'][:7]}: {', '.join(lock['files'])}")
         drawn = {Path(n).stem for n in lock["files"] if n.startswith("look/markup/")}
+        if any(n.startswith("react/") for n in lock["files"]) and (none := sorted(p for p in {Path(n).stem for n in lock["files"] if n.endswith(".json") and ".guide" not in n} if f"react/{p}.js" not in lock["files"])):
+            print(f"no component for React yet: {', '.join(none)}")
         if drawn and (lacks := sorted(n[:-5] for n in lock["files"] if re.fullmatch(r"[\w-]+\.json", n) and n[:-5] not in drawn)):
             print(f"{lock['look']} does not draw {', '.join(lacks)}: {'it comes' if len(lacks) == 1 else 'they come'} with no look")
         if other := [n for n, h in lock["files"].items() if n.startswith("look/markup/") and before.get(n, h) != h]:
             print(f"another markup now, so your page needs what is new in it: {', '.join(other)}")
+        if other := [n for n in lock["files"] if re.fullmatch(r"look/[\w-]+\.js", n) and (args.into / n).read_bytes().startswith(NONE)]:
+            print(f"draws nothing any more, for the library draws it: {', '.join(other)}. Copy the markup new, then take out the import and wear()")
     bad = check(args.into or args.check)
     print("\n".join(bad) or "each file is the one of the lock")
     return 1 if bad else 0

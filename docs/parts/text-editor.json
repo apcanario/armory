@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "entry.js",
   "field.js",
@@ -71,6 +72,23 @@
    "change": "at the input, when the person leaves the part and the text is another one",
    "partchange": "{html, lost, files}, before a paste or a drop goes in: html is what goes in, and clean, lost says that there was a picture, files are those of the paste. preventDefault() leaves the text as it is. {valid} comes from the field, {open} from the box",
    "sync(part)": "the app calls it after it writes the value of the input in code"
+  },
+  "types": {
+   "partchange": [
+    "{ html: string, lost: boolean, files: File[] }",
+    "{ open: boolean }"
+   ],
+   "of": [
+    "field"
+   ],
+   "calls": {
+    "htmlOf": "(part: Element) => string"
+   },
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "html"
+   }
   },
   "calls": {
    "htmlOf(part)": "the text as clean HTML, or \"\"",

@@ -55,7 +55,7 @@ paint.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/.test(paint.value)) 
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Any colour from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Any colour from armory to build: [what you want]
 ```
 
 ## Install
@@ -73,6 +73,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 
 - [`core.js`](../try/lib/core.js)
 - [`any-colour.js`](../try/lib/any-colour.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
 - [`hang.js`](../try/lib/hang.js)
@@ -146,6 +147,58 @@ any-colour.html:
 <p data-el="hint">A code as #2f6f8f, or a name as teal</p>
 <p data-el="error" hidden>This is no colour. Write a code as #2f6f8f</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py any-colour field --react`.
+
+any-colour.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
+import { AnyColour, AnyColourArea, AnyColourBox, AnyColourHue, AnyColourInput, AnyColourOpener, AnyColourOption, AnyColourReady } from './lib/react/any-colour.js';
+
+export function Example() {
+  const [value, setValue] = useState('#2f6f8f');
+  return (
+    <Field>
+      <FieldLabel htmlFor="paint">Colour of the shop</FieldLabel>
+      <AnyColour>
+        <AnyColourOpener popoverTarget="paint-box" aria-label="Pick a colour" />
+        <AnyColourBox id="paint-box" aria-label="Pick a colour">
+          <AnyColourArea
+            role="slider"
+            tabIndex={0}
+            aria-label="How strong and how light"
+            aria-valuenow={67}
+            data-text={"{strength} percent strong, {light} percent light"}
+          />
+          <AnyColourHue min="0" max="359" defaultValue="200" aria-label="Hue" />
+          <AnyColourReady role="radiogroup" aria-label="Colours of the shop">
+            <AnyColourOption value="#2f6f8f">River</AnyColourOption>
+            <AnyColourOption value="#c8452d">Brick</AnyColourOption>
+            <AnyColourOption value="#e0a526">Crust</AnyColourOption>
+            <AnyColourOption value="#4f7a4a">Sage</AnyColourOption>
+            <AnyColourOption value="#6b4a7d">Plum</AnyColourOption>
+            <AnyColourOption value="#efe8da">Flour</AnyColourOption>
+          </AnyColourReady>
+        </AnyColourBox>
+        <AnyColourInput
+          id="paint"
+          name="paint"
+          dir="ltr"
+          autoCapitalize="off"
+          spellCheck="false"
+          value={value} onInput={e => setValue(e.currentTarget.value)}
+        />
+      </AnyColour>
+      <FieldHint>A code as #2f6f8f, or a name as teal</FieldHint>
+      <FieldError hidden>This is no colour. Write a code as #2f6f8f</FieldError>
+    </Field>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -338,4 +391,4 @@ The line "Pick any colour" of docs/plans/ar-17/README.md, and the patterns slide
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -1,11 +1,5 @@
-<div data-cell="number-drag" data-played>
-  <div data-part="dial" data-el="dial" data-form="number" class="tube v">
-    <span data-el="label" class="v-name">Tempo</span>
-    <span data-el="unit" class="v-name v-unit">bpm</span>
-    <div data-el="surface" class="v-number">
-      <i class="v-plate"></i>
-      <i class="v-scale" data-scale><i class="v-ruler"></i><i class="v-run"></i><i class="v-mark" data-mark></i></i>
-      <input data-el="input" type="number" inputmode="decimal" min="60" max="180" value="96" class="v-digits">
-    </div>
-  </div>
+<div data-part="dial" data-el="dial" data-form="number">
+<span data-el="label">Tempo</span>
+<span data-el="unit">bpm</span>
+<div data-el="surface"><input data-el="input" type="number" inputmode="decimal" min="60" max="180" value="96"></div>
 </div>

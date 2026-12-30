@@ -7,6 +7,9 @@
  ],
  "files": [
   "core.js",
+  "art.js",
+  "draw/bloom-ink.js",
+  "draw/ink.js",
   "instruments/bloom.js",
   "instruments/frames.js",
   "strokes.js",
@@ -53,9 +56,38 @@
   "events": {
    "partchange": "{ stage, line, by, item } in the task of the input, before the change; preventDefault() keeps it as it was. From 0; -1 is none. by: hand (when the finger comes down; with data-swipe=\"page\" when it goes up), key, click (a screen reader). It comes for each tap, also when the same is picked again"
   },
+  "types": {
+   "names": {
+    "BloomPick": "{ stage: number, line: number }",
+    "BloomData": "{ w: number, h: number, turn: number, length: number, stages: number, lines: number, low: number, high: number, at(turn: number): number[], chosen?: BloomPick | null }",
+    "BloomView": "{ w: number, h: number, head: number, y(value: number): number, heights: number[], lines: number, stages: { n: number, stage: number, from: number, to: number }[], past: [x: number, values: number[]][], next: [x: number, values: number[]][], chosen: BloomPick | null }",
+    "BloomLook": "{ frame?(part: Element, view: BloomView, still: boolean, now: number): void }"
+   },
+   "partchange": [
+    "{ stage: number, line: number, by: 'hand' | 'key' | 'click', item: HTMLElement }"
+   ],
+   "calls": {
+    "feed": "(part: Element, ask: (part: Element) => BloomData | null | undefined) => void",
+    "wear": "(part: Element, look: BloomLook | null) => () => void",
+    "draw": "(part: Element, now?: number) => void",
+    "choose": "(part: Element, stage?: number, line?: number) => void",
+    "hit": "(part: Element, x: number, y: number) => BloomPick",
+    "chosenOf": "(part: Element) => BloomPick",
+    "isStill": "(part: Element) => boolean"
+   },
+   "given": {
+    "feed": "part => ({ w: part.clientWidth, h: part.clientHeight, turn: 2.5, length: 1, stages: 6, lines: 4, low: 45, high: 70, at: turn => [48, 55, 60, 64].map((note, i) => note + 2 * Math.sin(turn + i)) })"
+   },
+   "value": {
+    "in": "stage, line",
+    "name": "value",
+    "is": "stage, line",
+    "plus": 1
+   }
+  },
   "calls": {
-   "feed(part, ask)": "ask() gives the data. It is asked at each draw() and at each touch, so a touch takes the line where it is at that moment",
-   "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()",
+   "feed(part, ask)": "ask(part) gives the data. It is asked at each draw() and at each touch, so a touch takes the line where it is at that moment",
+   "wear(part, look)": "a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/bloom-ink.js), and draws it again when these change; null: that one again",
    "draw(part, now)": "draws now, one time. The app calls it in its own frame. Nothing runs by itself",
    "choose(part, stage, line)": "the app picks, or nothing with -1; no event. The app calls it too when the number of stages is another one",
    "hit(part, x, y)": "what a tap at this place of the drawing would pick",

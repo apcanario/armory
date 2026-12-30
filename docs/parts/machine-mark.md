@@ -57,7 +57,7 @@ document.getElementById('sales').addEventListener('input', () => { document.getE
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Machine mark from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Machine mark from armory to build: [what you want]
 ```
 
 ## Install
@@ -74,6 +74,7 @@ python3 ../armory/ui/take.py machine-mark --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`machine-mark.js`](../try/lib/machine-mark.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -159,6 +160,57 @@ machine-mark.html:
 </div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py machine-mark --react`.
+
+machine-mark.jsx:
+
+```jsx
+import { MachineMark, MachineMarkBox, MachineMarkFact, MachineMarkFacts, MachineMarkLine, MachineMarkLink, MachineMarkMade, MachineMarkName, MachineMarkOpener, MachineMarkText, MachineMarkTitle, MachineMarkValue, MachineMarkWords } from './lib/react/machine-mark.js';
+
+export function Example() {
+  return (
+    <>
+      <MachineMarkMade aria-labelledby="week-title">
+        <MachineMarkTitle id="week-title">The week in two lines</MachineMarkTitle>
+        <MachineMarkWords>Flour costs 12 percent more than last year. Rye bread sold best on Friday.</MachineMarkWords>
+        <MachineMark>
+          <MachineMarkOpener popoverTarget="week-mark">Written by a machine</MachineMarkOpener>
+          <MachineMarkBox id="week-mark">
+            <MachineMarkText>A machine read the numbers of the week and wrote these lines. It can be wrong: look at the numbers before you use them.</MachineMarkText>
+            <MachineMarkFacts>
+              <MachineMarkFact>
+                <MachineMarkName>Made from</MachineMarkName>
+                <MachineMarkValue>14 invoices, 6 days of sales</MachineMarkValue>
+              </MachineMarkFact>
+              <MachineMarkFact>
+                <MachineMarkName>Made on</MachineMarkName>
+                <MachineMarkValue>28 December, 06:00</MachineMarkValue>
+              </MachineMarkFact>
+              <MachineMarkFact>
+                <MachineMarkName>Checked by</MachineMarkName>
+                <MachineMarkValue>Nobody yet</MachineMarkValue>
+              </MachineMarkFact>
+            </MachineMarkFacts>
+            <MachineMarkLink href="#week-title">See the 14 invoices</MachineMarkLink>
+          </MachineMarkBox>
+        </MachineMark>
+      </MachineMarkMade>
+      <MachineMarkLine>
+        <MachineMarkWords as="span">Sales in January: 48,200</MachineMarkWords>
+        <MachineMark data-small>
+          <MachineMarkOpener popoverTarget="sales-mark" aria-label="Machine: how it came to 48,200" />
+          <MachineMarkBox id="sales-mark">
+            <MachineMarkText>Worked out by a machine from the last three Januaries. Most years it is wrong by up to 4,000.</MachineMarkText>
+          </MachineMarkBox>
+        </MachineMark>
+      </MachineMarkLine>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -322,4 +374,4 @@ The line "Mark on what a machine wrote" of docs/plans/ar-17/README.md, and the p
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

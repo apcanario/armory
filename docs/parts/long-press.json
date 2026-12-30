@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "long-press.js",
   "lib.css"
  ],
@@ -27,6 +28,11 @@
   },
   "events": {
    "partchange": "{ hold }: \"press\" when it was held, \"key\" when a key asked. It changes nothing: the app opens its menu or sheet. preventDefault() on a press: it was no hold, and the click at its end is a tap again"
+  },
+  "types": {
+   "partchange": [
+    "{ hold: 'press' | 'key' }"
+   ]
   },
   "keys": {
    "ContextMenu, Shift+F10": "the same as a hold: the keys that open the menu of a thing"

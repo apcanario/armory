@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "compare.js",
   "entry.js",
   "strokes.js",
@@ -64,6 +65,19 @@
    "input": "native, on the line, for each step of a key, of a finger or of the mouse",
    "change": "native, on the line, when the finger leaves or a second one comes, and after a press",
    "partchange": "{on}, at a name with data-part=\"button\": the component button says that it was pressed. It stops nothing: to hold the line, disable the range"
+  },
+  "types": {
+   "of": [
+    "button"
+   ],
+   "calls": {
+    "place": "(el: Element, value: number) => void"
+   },
+   "value": {
+    "in": "line",
+    "name": "value",
+    "is": "input"
+   }
   },
   "calls": {
    "place(el, value)": "puts the line there in code, and sends nothing",

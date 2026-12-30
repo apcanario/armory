@@ -73,7 +73,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Many tabs from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Many tabs from armory to build: [what you want]
 ```
 
 ## Install
@@ -90,6 +90,7 @@ python3 ../armory/ui/take.py many-tabs --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`many-tabs.js`](../try/lib/many-tabs.js)
 - [`menu.js`](../try/lib/menu.js)
@@ -186,6 +187,52 @@ many-tabs.html:
 <div data-el="panel" id="of-orders" hidden>One order each Monday.</div>
 <div data-el="panel" id="of-prices" hidden>Prices of the year 2026.</div>
 <div data-el="panel" id="of-letters" hidden>The last letter is of May.</div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py many-tabs menu tabs --react`.
+
+many-tabs.jsx:
+
+```jsx
+import { useState } from 'react';
+import { ManyTabs, ManyTabsMore, ManyTabsPanel } from './lib/react/many-tabs.js';
+import { Tabs, TabsTab } from './lib/react/tabs.js';
+import { Menu, MenuItem } from './lib/react/menu.js';
+
+export function Example() {
+  const [value, setValue] = useState('facts');
+  return (
+    <>
+      <ManyTabs onPartchange={e => { if (e.detail.value !== undefined) setValue(e.detail.value); }}>
+        <Tabs aria-label="Mill Bakery">
+          <TabsTab value="facts" aria-controls="of-facts" aria-selected={value === 'facts'}>Facts</TabsTab>
+          <TabsTab value="people" aria-controls="of-people" aria-selected={value === 'people'}>People</TabsTab>
+          <TabsTab value="invoices" aria-controls="of-invoices" aria-selected={value === 'invoices'}>Invoices</TabsTab>
+          <TabsTab value="orders" aria-controls="of-orders" aria-selected={value === 'orders'}>Orders</TabsTab>
+          <TabsTab value="prices" aria-controls="of-prices" aria-selected={value === 'prices'}>Prices</TabsTab>
+          <TabsTab value="letters" aria-controls="of-letters" aria-selected={value === 'letters'}>Letters</TabsTab>
+        </Tabs>
+        <ManyTabsMore popoverTarget="more-tabs" data-away>More</ManyTabsMore>
+        <Menu data-el="menu" id="more-tabs">
+          <MenuItem value="facts">Facts</MenuItem>
+          <MenuItem value="people">People</MenuItem>
+          <MenuItem value="invoices">Invoices</MenuItem>
+          <MenuItem value="orders">Orders</MenuItem>
+          <MenuItem value="prices">Prices</MenuItem>
+          <MenuItem value="letters">Letters</MenuItem>
+        </Menu>
+      </ManyTabs>
+      <ManyTabsPanel id="of-facts">A customer since 2019.</ManyTabsPanel>
+      <ManyTabsPanel id="of-people" hidden>Two people to write to.</ManyTabsPanel>
+      <ManyTabsPanel id="of-invoices" hidden>41 invoices, 2 not paid.</ManyTabsPanel>
+      <ManyTabsPanel id="of-orders" hidden>One order each Monday.</ManyTabsPanel>
+      <ManyTabsPanel id="of-prices" hidden>Prices of the year 2026.</ManyTabsPanel>
+      <ManyTabsPanel id="of-letters" hidden>The last letter is of May.</ManyTabsPanel>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -357,6 +404,7 @@ the app writes `data-away` and hidden, and so it decides what is in the menu. Fo
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -370,4 +418,4 @@ The line "Tabs that do not fit" of docs/plans/ar-17/README.md, and the pattern t
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

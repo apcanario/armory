@@ -41,7 +41,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Checkbox from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Checkbox from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ python3 ../armory/ui/take.py checkbox --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`checkbox.js`](../try/lib/checkbox.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -141,6 +142,42 @@ checkbox.html:
 <label data-el="item"><input data-el="box" type="checkbox" name="remind" value="write"><span data-el="words">Write</span></label>
 <label data-el="item"><input data-el="box" type="checkbox" name="remind" value="run" checked><span data-el="words">Long run</span></label>
 </fieldset>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py checkbox --react`.
+
+checkbox.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Checkbox, CheckboxBox, CheckboxItem, CheckboxLabel, CheckboxWords } from './lib/react/checkbox.js';
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return (
+    <Checkbox>
+      <CheckboxLabel>Remind me of</CheckboxLabel>
+      <CheckboxItem>
+        <CheckboxBox data-all />
+        <CheckboxWords>All three</CheckboxWords>
+      </CheckboxItem>
+      <CheckboxItem>
+        <CheckboxBox name="remind" value="stretch" checked={on} onChange={e => setOn(e.currentTarget.checked)} />
+        <CheckboxWords>Stretch</CheckboxWords>
+      </CheckboxItem>
+      <CheckboxItem>
+        <CheckboxBox name="remind" value="write" />
+        <CheckboxWords>Write</CheckboxWords>
+      </CheckboxItem>
+      <CheckboxItem>
+        <CheckboxBox name="remind" value="run" defaultChecked />
+        <CheckboxWords>Long run</CheckboxWords>
+      </CheckboxItem>
+    </Checkbox>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -262,4 +299,4 @@ the app writes checked and indeterminate
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

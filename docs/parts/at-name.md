@@ -57,7 +57,7 @@ part.addEventListener('input', show); show();
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use At name from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use At name from armory to build: [what you want]
 ```
 
 ## Install
@@ -74,6 +74,7 @@ python3 ../armory/ui/take.py at-name field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`at-name.js`](../try/lib/at-name.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
@@ -154,6 +155,74 @@ at-name.html:
 <p data-el="hint">Write @ for a person, # for an order</p>
 <p data-el="error" hidden>Write a few words</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py at-name field --react`.
+
+at-name.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
+import { AtName, AtNameBox, AtNameInput, AtNameList, AtNameMore, AtNameName, AtNameNone, AtNameOption, AtNameSaid, AtNameTold, AtNameValue, AtNameWait } from './lib/react/at-name.js';
+
+export function Example() {
+  const [value, setValue] = useState('The oven is ready at six. @Night Shift ');
+  return (
+    <Field>
+      <FieldLabel htmlFor="note">Note for the team</FieldLabel>
+      <AtName>
+        <AtNameInput id="note" name="note" rows={3} value={value} onInput={e => setValue(e.currentTarget.value)} />
+        <AtNameValue name="named" hidden />
+        <AtNameBox id="named">
+          <AtNameList data-sign="@" aria-label="People">
+            <AtNameOption data-value="front">
+              <AtNameName>Front Desk</AtNameName>
+              {" "}
+              <AtNameMore>Team</AtNameMore>
+            </AtNameOption>
+            <AtNameOption data-value="mill">
+              <AtNameName>Mill Bakery</AtNameName>
+              {" "}
+              <AtNameMore>Customer</AtNameMore>
+            </AtNameOption>
+            <AtNameOption data-value="night">
+              <AtNameName>Night Shift</AtNameName>
+              {" "}
+              <AtNameMore>Team</AtNameMore>
+            </AtNameOption>
+            <AtNameOption data-value="pedro">
+              <AtNameName>Pedro</AtNameName>
+              {" "}
+              <AtNameMore>Owner</AtNameMore>
+            </AtNameOption>
+          </AtNameList>
+          <AtNameList data-sign="#" aria-label="Orders" hidden>
+            <AtNameOption data-value="order-1042">
+              <AtNameName>1042</AtNameName>
+              {" "}
+              <AtNameMore>Rye bread, 40</AtNameMore>
+            </AtNameOption>
+            <AtNameOption data-value="order-1043">
+              <AtNameName>1043</AtNameName>
+              {" "}
+              <AtNameMore>Spelt rolls, 120</AtNameMore>
+            </AtNameOption>
+          </AtNameList>
+          <AtNameSaid>
+            <AtNameWait hidden>Looking for names…</AtNameWait>
+            <AtNameNone hidden>Nobody has these letters</AtNameNone>
+          </AtNameSaid>
+        </AtNameBox>
+        <AtNameTold data-one="1 name. Enter takes it" data-text={"{count} names. Arrows go through them, Enter takes one"} />
+      </AtName>
+      <FieldHint>Write @ for a person, # for an order</FieldHint>
+      <FieldError hidden>Write a few words</FieldError>
+    </Field>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -352,4 +421,4 @@ The line "@ and a name in a text" of docs/plans/ar-17/README.md, and the pattern
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -56,7 +56,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Error page from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Error page from armory to build: [what you want]
 ```
 
 ## Install
@@ -73,6 +73,7 @@ python3 ../armory/ui/take.py error-page button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`error-page.js`](../try/lib/error-page.js)
 - [`message.js`](../try/lib/message.js)
@@ -152,6 +153,37 @@ error-page.html:
 <div data-el="ways"><button type="button" data-part="button" data-kind="main" data-el="action">Try again</button><a data-part="button" data-el="offer" href="#start">Go to the start</a></div>
 <p data-el="trace">When you write to us, send this number: <span data-el="number">7F3-19</span></p>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py error-page --react`.
+
+error-page.jsx:
+
+```jsx
+import { ErrorPage, ErrorPageAction, ErrorPageAgain, ErrorPageNumber, ErrorPageOffer, ErrorPageSaid, ErrorPageSign, ErrorPageText, ErrorPageTitle, ErrorPageTrace, ErrorPageWays } from './lib/react/error-page.js';
+
+export function Example() {
+  return (
+    <ErrorPage data-kind="fault">
+      <ErrorPageSign aria-hidden="true" />
+      <ErrorPageTitle tabIndex={-1}>The orders do not open</ErrorPageTitle>
+      <ErrorPageSaid role="status">
+        <ErrorPageText>The fault is ours. What you wrote is saved.</ErrorPageText>
+        <ErrorPageAgain hidden>It still does not open. We know about it. Try again in some minutes.</ErrorPageAgain>
+      </ErrorPageSaid>
+      <ErrorPageWays>
+        <ErrorPageAction data-kind="main">Try again</ErrorPageAction>
+        <ErrorPageOffer href="#start">Go to the start</ErrorPageOffer>
+      </ErrorPageWays>
+      <ErrorPageTrace>
+        {"When you write to us, send this number: "}
+        <ErrorPageNumber>7F3-19</ErrorPageNumber>
+      </ErrorPageTrace>
+    </ErrorPage>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -258,7 +290,7 @@ it does not take the focus. An app that changes its pages itself writes the titl
 
 ### Events
 
-- **`partchange`**: {action: true} when the button is pressed, before anything changes. `preventDefault()` leaves it to the app. With `e.detail.until`, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page
+- **`partchange`**: {action: true, message: the component itself} when the button is pressed, before anything changes. `preventDefault()` leaves it to the app. With `e.detail.until`, a promise, the button is busy; when it fails or gives false, the words of again stand there. When it is good the app shows the page
 
 ### Rules
 
@@ -310,4 +342,4 @@ The line "Not found, no right to see" of docs/plans/ar-17/README.md: the pages "
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

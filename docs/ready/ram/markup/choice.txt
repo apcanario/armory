@@ -1,15 +1,10 @@
-<div data-cell="choice">
-  <div class="tile flush">
-    <i class="board level"><i></i><i></i><i></i></i>
-    <div data-part="choice" data-el="choice" aria-label="Level" class="hues">
-      <button type="button" data-el="item" value="low" class="pick">Low</button>
-      <button type="button" data-el="item" value="mid" aria-checked="true" class="pick">Mid</button>
-      <button type="button" data-el="item" value="high" class="pick">High</button>
-    </div>
-    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="chips">
-      <button type="button" data-el="item" value="rain" aria-pressed="true" class="chip">Rain</button>
-      <button type="button" data-el="item" value="wind" class="chip">Wind</button>
-      <button type="button" data-el="item" value="sea" aria-pressed="true" class="chip">Sea</button>
-    </div>
-  </div>
+<div data-part="choice" data-el="choice" aria-label="Level">
+<button type="button" data-el="item" value="low">Low</button>
+<button type="button" data-el="item" value="mid" aria-checked="true">Mid</button>
+<button type="button" data-el="item" value="high">High</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true">Rain</button>
+<button type="button" data-el="item" value="wind">Wind</button>
+<button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>

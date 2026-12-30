@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "lib.css"
  ],
@@ -135,5 +136,5 @@
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<div data-part=\"danger\" data-el=\"danger\">\n<p data-el=\"text\">Are you sure?</p>\n<button type=\"button\" data-part=\"button\" data-el=\"act\">Yes</button>\n<button type=\"button\" data-part=\"button\" data-el=\"keep\">No</button>\n</div>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
   }
  ],
- "markup": "<div data-part=\"danger\" data-el=\"danger\">\n<p data-el=\"text\">3 recordings go away, and nobody can bring them back.</p>\n<button type=\"button\" data-part=\"button\" data-el=\"keep\">Keep them</button>\n<button type=\"button\" data-part=\"button\" data-el=\"act\">Delete 3 recordings</button>\n</div>"
+ "markup": "<div data-part=\"danger\" data-el=\"danger\">\n<p data-el=\"text\">3 recordings go away, and nobody can bring them back.</p>\n<button type=\"button\" data-part=\"button\" data-el=\"keep\">Keep them</button>\n<button type=\"button\" data-part=\"button\" data-el=\"act\" data-kind=\"danger\">Delete 3 recordings</button>\n</div>"
 }

@@ -81,7 +81,7 @@ card.addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Picked card from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Picked card from armory to build: [what you want]
 ```
 
 ## Install
@@ -98,6 +98,7 @@ python3 ../armory/ui/take.py picked-card --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/picked-card.js`](../try/lib/instruments/picked-card.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -183,6 +184,44 @@ picked-card.html:
 </div>
 <p data-el="said" role="status">&nbsp;</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py picked-card --react`.
+
+picked-card.jsx:
+
+```jsx
+import { PickedCard, PickedCardAction, PickedCardActions, PickedCardBack, PickedCardCard, PickedCardEmpty, PickedCardKind, PickedCardLine, PickedCardName, PickedCardNear, PickedCardSaid, PickedCardTag } from './lib/react/picked-card.js';
+
+export function Example() {
+  return (
+    <PickedCard>
+      <PickedCardEmpty>Tap a plant</PickedCardEmpty>
+      <PickedCardCard hidden>
+        <PickedCardKind>Kind</PickedCardKind>
+        <PickedCardName>Name</PickedCardName>
+        <PickedCardLine>Line</PickedCardLine>
+        <PickedCardNear role="group" aria-label="Near">
+          <PickedCardTag hidden>1</PickedCardTag>
+          <PickedCardTag hidden>2</PickedCardTag>
+          <PickedCardTag hidden>3</PickedCardTag>
+          <PickedCardTag hidden>4</PickedCardTag>
+          <PickedCardTag hidden>5</PickedCardTag>
+          <PickedCardTag hidden>6</PickedCardTag>
+        </PickedCardNear>
+        <PickedCardActions>
+          <PickedCardAction hidden>1</PickedCardAction>
+          <PickedCardAction hidden>2</PickedCardAction>
+          <PickedCardAction hidden>3</PickedCardAction>
+        </PickedCardActions>
+        <PickedCardBack aria-label="Close">×</PickedCardBack>
+      </PickedCardCard>
+      <PickedCardSaid role="status">{" "}</PickedCardSaid>
+    </PickedCard>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -298,6 +337,7 @@ show(document.querySelector('[data-part="picked-card"]'), { id: 'delete', kind: 
 - **nothing chosen**: hidden on card
 - **chosen**: `data-chosen="<id>"` on the component; `data-role` on card, when the thing has one
 - **focus**: `:focus-visible` on card: it can take the focus, and is no tab stop
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -349,6 +389,7 @@ import { show, close, shown } from './lib/instruments/picked-card.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -357,4 +398,4 @@ An app of the same person that is not public: the kind, the name, one line, the 
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

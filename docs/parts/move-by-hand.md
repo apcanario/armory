@@ -44,7 +44,7 @@ move-by-hand.day.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Move by hand from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Move by hand from armory to build: [what you want]
 ```
 
 ## Install
@@ -61,6 +61,7 @@ python3 ../armory/ui/take.py move-by-hand --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`move-by-hand.js`](../try/lib/move-by-hand.js)
 - [`strokes.js`](../try/lib/strokes.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -146,6 +147,59 @@ move-by-hand.html:
 </ol>
 <p data-el="told" data-taken="{name} is in your hand, place {at} of {total}" data-text="Place {at} of {total}" data-put="{name} is at place {at} of {total} now, it was at {from}" data-back="{name} is back at place {at}"></p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py move-by-hand --react`.
+
+move-by-hand.jsx:
+
+```jsx
+import { MoveByHand, MoveByHandDown, MoveByHandEnd, MoveByHandHandle, MoveByHandList, MoveByHandName, MoveByHandRow, MoveByHandTold, MoveByHandUp } from './lib/react/move-by-hand.js';
+
+export function Example() {
+  return (
+    <MoveByHand>
+      <MoveByHandList role="list" aria-label="Work of today">
+        <MoveByHandRow data-value="glaze">
+          <MoveByHandHandle aria-label="Move Glaze the bowls" />
+          <MoveByHandName>Glaze the bowls</MoveByHandName>
+          <MoveByHandEnd>2 h</MoveByHandEnd>
+          <MoveByHandUp aria-label="Glaze the bowls: up" />
+          <MoveByHandDown aria-label="Glaze the bowls: down" />
+        </MoveByHandRow>
+        <MoveByHandRow data-value="oven">
+          <MoveByHandHandle aria-label="Move Heat the oven" />
+          <MoveByHandName>Heat the oven</MoveByHandName>
+          <MoveByHandEnd>40 min</MoveByHandEnd>
+          <MoveByHandUp aria-label="Heat the oven: up" />
+          <MoveByHandDown aria-label="Heat the oven: down" />
+        </MoveByHandRow>
+        <MoveByHandRow data-value="boxes">
+          <MoveByHandHandle aria-label="Move Fold the boxes" />
+          <MoveByHandName>Fold the boxes</MoveByHandName>
+          <MoveByHandEnd>1 h</MoveByHandEnd>
+          <MoveByHandUp aria-label="Fold the boxes: up" />
+          <MoveByHandDown aria-label="Fold the boxes: down" />
+        </MoveByHandRow>
+        <MoveByHandRow data-value="van">
+          <MoveByHandHandle aria-label="Move Load the van" />
+          <MoveByHandName>Load the van</MoveByHandName>
+          <MoveByHandEnd>20 min</MoveByHandEnd>
+          <MoveByHandUp aria-label="Load the van: up" />
+          <MoveByHandDown aria-label="Load the van: down" />
+        </MoveByHandRow>
+      </MoveByHandList>
+      <MoveByHandTold
+        data-taken={"{name} is in your hand, place {at} of {total}"}
+        data-text={"Place {at} of {total}"}
+        data-put={"{name} is at place {at} of {total} now, it was at {from}"}
+        data-back={"{name} is back at place {at}"}
+      />
+    </MoveByHand>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -313,4 +367,4 @@ The line "Move and order by hand" of docs/plans/ar-17/README.md; of the W3C the 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

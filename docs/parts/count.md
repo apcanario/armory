@@ -36,7 +36,7 @@ count.messages.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Count from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Count from armory to build: [what you want]
 ```
 
 ## Install
@@ -53,6 +53,7 @@ python3 ../armory/ui/take.py count --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`count.js`](../try/lib/count.js)
 - [`plural.js`](../try/lib/plural.js)
 - [`said.js`](../try/lib/said.js)
@@ -123,6 +124,79 @@ count.html:
 <li data-el="entry"><button type="button" data-el="thing"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3"/></svg><span data-el="name">Notices</span> <span data-part="count" data-el="count" data-count="7" data-one="1 new" data-text="{count} new"><span data-el="number" aria-hidden="true">7</span><span data-el="words">7 new</span></span></span></button></li>
 <li data-el="entry"><button type="button" data-el="thing"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3"/></svg><span data-el="name">Changes</span> <span data-part="count" data-el="count" data-count="1" data-one="something new" data-text="something new"><span data-el="words">something new</span></span></span></button></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py count --react`.
+
+count.jsx:
+
+```jsx
+import { Count, CountEntry, CountGroup, CountMark, CountName, CountNumber, CountThing, CountWords } from './lib/react/count.js';
+
+export function Example() {
+  return (
+    <CountGroup role="list" aria-label="Office">
+      <CountEntry>
+        <CountThing>
+          {"Messages "}
+          <Count data-count="3" data-one="1 new" data-text={"{count} new"}>
+            <CountNumber aria-hidden="true">3</CountNumber>
+            <CountWords>3 new</CountWords>
+          </Count>
+        </CountThing>
+      </CountEntry>
+      <CountEntry>
+        <CountThing>
+          {"Orders "}
+          <Count data-count="128" data-one="1 new" data-text={"{count} new"}>
+            <CountNumber aria-hidden="true">99+</CountNumber>
+            <CountWords>128 new</CountWords>
+          </Count>
+        </CountThing>
+      </CountEntry>
+      <CountEntry>
+        <CountThing>
+          {"Customers "}
+          <Count data-count="12" data-one="1 in all" data-text={"{count} in all"} data-quiet>
+            <CountNumber aria-hidden="true">12</CountNumber>
+            <CountWords>12 in all</CountWords>
+          </Count>
+        </CountThing>
+      </CountEntry>
+      <CountEntry>
+        <CountThing>
+          <CountMark>
+            <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3" />
+            </svg>
+            <CountName>Notices</CountName>
+            {" "}
+            <Count data-count="7" data-one="1 new" data-text={"{count} new"}>
+              <CountNumber aria-hidden="true">7</CountNumber>
+              <CountWords>7 new</CountWords>
+            </Count>
+          </CountMark>
+        </CountThing>
+      </CountEntry>
+      <CountEntry>
+        <CountThing>
+          <CountMark>
+            <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 14.500h12M5.500 14.500V9a4.500 4.500 0 0 1 9 0v5.500M8.500 17h3" />
+            </svg>
+            <CountName>Changes</CountName>
+            {" "}
+            <Count data-count="1" data-one="something new" data-text="something new">
+              <CountWords>something new</CountWords>
+            </Count>
+          </CountMark>
+        </CountThing>
+      </CountEntry>
+    </CountGroup>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -237,6 +311,7 @@ the app writes the number, the words and hidden
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -250,4 +325,4 @@ The line "Count on a thing" of docs/plans/ar-17/README.md: the cut at 99 is of A
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

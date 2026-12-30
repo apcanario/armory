@@ -91,7 +91,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Date range from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Date range from armory to build: [what you want]
 ```
 
 ## Install
@@ -108,6 +108,7 @@ python3 ../armory/ui/take.py date-range field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`calendar.js`](../try/lib/calendar.js)
 - [`date-range.js`](../try/lib/date-range.js)
 - [`entry.js`](../try/lib/entry.js)
@@ -218,6 +219,218 @@ date-range.html:
 <div data-el="said" role="status"><p data-el="pick-from">Pick the first day</p><p data-el="pick-to" hidden>Pick the last day</p></div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py date-range field --react`.
+
+date-range.jsx:
+
+```jsx
+import { useState } from 'react';
+import { DateRange, DateRangeAfter, DateRangeBefore, DateRangeBox, DateRangeDay, DateRangeDays, DateRangeFrom, DateRangeMonth, DateRangeName, DateRangeOpener, DateRangePickFrom, DateRangePickTo, DateRangeSaid, DateRangeTo, DateRangeWeekday } from './lib/react/date-range.js';
+import { FieldError, FieldInput, FieldLabel } from './lib/react/field.js';
+
+export function Example() {
+  const [value, setValue] = useState('2026-12-07');
+  return (
+    <DateRange>
+      <DateRangeName>Report</DateRangeName>
+      <DateRangeFrom>
+        <FieldLabel htmlFor="report-from">From</FieldLabel>
+        <FieldInput
+          id="report-from"
+          name="from"
+          type="date"
+          min="2026-01-01"
+          max="2027-12-31"
+          value={value} onInput={e => setValue(e.currentTarget.value)}
+        />
+        <FieldError hidden>Write a day in 2026 or 2027</FieldError>
+      </DateRangeFrom>
+      <DateRangeTo>
+        <FieldLabel htmlFor="report-to">To</FieldLabel>
+        <FieldInput id="report-to" name="to" type="date" min="2026-01-01" max="2027-12-31" defaultValue="2026-12-18" />
+        <FieldError hidden>Write the first day or a later one</FieldError>
+      </DateRangeTo>
+      <DateRangeOpener aria-label="Show the calendar" />
+      <DateRangeBox aria-label="Days of the report" data-from="end">
+        <div data-el="top">
+          <DateRangeBefore aria-label="Month before" />
+          <DateRangeMonth aria-live="polite">December 2026</DateRangeMonth>
+          <DateRangeAfter aria-label="Next month" />
+        </div>
+        <DateRangeDays
+          aria-label="Days"
+          data-months="January, February, March, April, May, June, July, August, September, October, November, December"
+          data-title={"{month} {year}"}
+          data-name={"{weekday}, {day} {month} {year}"}
+          data-from={"{date}, first day"}
+          data-to={"{date}, last day"}
+          data-both={"{date}, first and last day"}
+          data-today={"{date}, today"}
+        >
+          <thead>
+            <tr>
+              <DateRangeWeekday scope="col" data-day="1" abbr="Monday">Mo</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="2" abbr="Tuesday">Tu</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="3" abbr="Wednesday">We</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="4" abbr="Thursday">Th</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="5" abbr="Friday">Fr</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="6" abbr="Saturday">Sa</DateRangeWeekday>
+              <DateRangeWeekday scope="col" data-day="7" abbr="Sunday">Su</DateRangeWeekday>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+              <td>
+                <DateRangeDay />
+              </td>
+            </tr>
+          </tbody>
+        </DateRangeDays>
+        <DateRangeSaid role="status">
+          <DateRangePickFrom>Pick the first day</DateRangePickFrom>
+          <DateRangePickTo hidden>Pick the last day</DateRangePickTo>
+        </DateRangeSaid>
+      </DateRangeBox>
+    </DateRange>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -452,6 +665,7 @@ with `data-controlled` on the component the app writes the values, the roles, th
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
 - Version 0.4.0 (2026-12-28)
@@ -466,4 +680,4 @@ The line "From date to date" of docs/plans/ar-17/README.md, and the date picker 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

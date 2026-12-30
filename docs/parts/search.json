@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "search.js",
   "lib.css"
  ],
@@ -38,6 +39,16 @@
    "input": "native, also when the button empties it",
    "submit": "native",
    "partchange": "{value: ''}, before it is emptied. preventDefault() leaves the words"
+  },
+  "types": {
+   "partchange": [
+    "{ value: '' }"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Escape": "empties it when there are words. With no words the key is not taken",

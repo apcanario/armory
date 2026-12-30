@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/finder.js",
   "instruments/frames.js",
   "instruments/picture-dictionary.js",
@@ -57,10 +58,40 @@
    "a picture that did not come": "data-gone on the img; its plate stays",
    "an end": "aria-disabled=\"true\" on before or after; it keeps the focus",
    "a finger goes to the side": "--drag on stage",
-   "nothing found": "data-none on the part"
+   "nothing found": "data-none on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps all as it is. { phase: \"find\", text, left, ids }, { phase: \"go\", to }, { phase: \"open\", id, at, of, by } for the first sign and for each next one, by: hand, key; { phase: \"close\", id } comes after it"
+  },
+  "types": {
+   "names": {
+    "PictureSign": "{ id?: Id, name: string, group?: Id, pictures: string | string[], looks?: string, meaning?: string, also?: string[] }",
+    "PictureWords": "{ search: string, left: Plural, found: Plural, none: string, hint: string, all: Plural, empty: string, strip: string, to: string, steps: Plural, step: string, place: string, close: string, before: string, after: string }"
+   },
+   "partchange": [
+    "{ phase: 'find', text: string, left: number, ids: string[] }",
+    "{ phase: 'go', to: string }",
+    "{ phase: 'open', id: string, at: number, of: number, by: 'hand' | 'key' }",
+    "{ phase: 'close', id: string }"
+   ],
+   "calls": {
+    "WORDS": "PictureWords",
+    "fill": "(part: Element, data: { signs: PictureSign[], groups?: { id: Id, name: string, lang?: string }[], lang?: string, text?: string, level?: number, words?: Partial<PictureWords> }) => void",
+    "show": "(part: Element, id: Id) => boolean",
+    "choose": "(part: Element, text: string) => void"
+   },
+   "value": {
+    "in": "picture-dictionary",
+    "name": "choose",
+    "is": "text"
+   },
+   "given": {
+    "fill": "{ groups: [{ id: 'water', name: 'Water' }], signs: [{ id: 'ford', name: 'Cross here', meaning: 'Not deeper than a knee.', pictures: 'data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"%3E%3Cpath d=\"M44 14h8v68h-8z\"/%3E%3C/svg%3E', group: 'water' }] }"
+   },
+   "tags": {
+    "data": "script"
+   }
   },
   "calls": {
    "fill(part, data)": "the signs; the same call again, also in another language, keeps the search, the place, the focus and the sign that is open",

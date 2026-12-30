@@ -35,7 +35,7 @@ A link in this file is relative to the address that you have it from. In the cod
 
 Each of these themes draws all components, but for these:
 
-- Drawn in `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `scifi`, `tube`, `wado` alone: `button-group`, `floating-button`, `menu`, `right-click`, `split-button`, `toolbar`, `undo`, `any-colour`, `at-name`, `combobox`, `date`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `month`, `multiselect`, `number-field`, `pick-in-levels`, `range-slider`, `signature`, `stars`, `switch-field`, `tag-field`, `text-editor`, `time-field`, `two-lists`, `upload`, `breadcrumbs`, `commands`, `doors`, `foot-bar`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `file-preview`, `filter-rules`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `table-bar`, `table-in-levels`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `used-space`, `waiting`, `compare`, `handles`, `large-picture`, `machine-mark`, `picture-row`, `qr-code`, `stage`.
+- Drawn in `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `scifi`, `tube`, `wado` alone: `button-group`, `floating-button`, `menu`, `menu-bar`, `right-click`, `split-button`, `toolbar`, `undo`, `any-colour`, `at-name`, `combobox`, `date`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `message-field`, `month`, `multiselect`, `number-field`, `one-time-code`, `pick-in-levels`, `range-slider`, `signature`, `stars`, `switch-field`, `tag-field`, `text-editor`, `time-field`, `two-lists`, `upload`, `breadcrumbs`, `commands`, `doors`, `foot-bar`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `skip-link`, `top-bar`, `dialog`, `grid`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `stack`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `file-preview`, `filter-rules`, `history`, `huge-table`, `large-number`, `list-to-select`, `message-list`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `table-bar`, `table-in-levels`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `used-space`, `waiting`, `code-block`, `compare`, `handles`, `large-picture`, `machine-mark`, `picture-row`, `prose`, `qr-code`, `stage`.
 
 **3. Take the files into `lib/`, beside your page.** With Python 3.9 or newer and Git, and the names of your components in one call. It writes a lock, which later says how to update them:
 
@@ -61,7 +61,7 @@ for f in look.css fonts/inter-tight-latin-500-normal.woff2 fonts/OFL-InterTight.
 curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
 ```
 
-**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
+**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Each component has one markup for all themes but `rstr`, and there it begins with `<div data-cell`. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
 
 ```html
 <!doctype html>
@@ -76,7 +76,6 @@ curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
   .box, .box [data-cell] { margin-block: 16px; }
   h1, .words { padding-inline: 12px; } /* a theme draws about 12 px inside its box: so your words stand in line with it */
   [hidden] { display: none !important; }
-  [data-cell="tabs"] { height: 88px; } /* the row of tabs alone, see below */
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 </head>
@@ -97,18 +96,17 @@ document.querySelector('[data-part="tabs"]').addEventListener('partchange', e =>
 </html>
 ```
 
-Some instruments have a script of the theme too: it draws the hit, or the whole picture. It is a `.js` file in `lib/look/` with the name of the markup that you copied, and nothing says so when you forget it. Give it to the component with `wear`, as here for `handpan`:
+An instrument draws itself: `lib/draw/` comes with it, and it takes its colours from the theme each time that it draws. You give it nothing, as here for `handpan`:
 
 ```js
-import { wear } from './lib/instruments/handpan.js';
-import { look } from './lib/look/handpan.js';
+import './lib/instruments/handpan.js';
 import { mount } from './lib/core.js';
 
 mount(document);
-const pan = document.querySelector('[data-part="handpan"]');
-wear(pan, look);
-pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.strength)); // your app makes the sound
+document.querySelector('[data-part="handpan"]').addEventListener('partchange', e => console.log(e.detail.value, e.detail.strength)); // your app makes the sound
 ```
+
+Only when its markup begins with `<div data-cell` does the theme draw it with a script of its own: a `.js` file in `lib/look/` with the name of the markup, and nothing says so when you forget it. Give that one to the component: `import { wear } from './lib/instruments/handpan.js'; import { look } from './lib/look/handpan.js'; wear(pan, look);`. With any other markup leave that file alone.
 
 `scenes` is another case: its page says how it is drawn.
 
@@ -119,18 +117,17 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 **A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
-- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
+- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. Leave it as it is when you do not have to.
 - **A slider has two forms.** `slider` is large, for one value that counts. `slider-ticks` is low, for one of many settings; its theme draws ten steps, so leave `data-ticks="10"` as it is.
-- **No box stands in a box.** Tabs over other components: delete each whole element with `data-el="panel"` in the box of the tabs (in some themes they stand before the row of tabs), and write your own after the box, in the page. Then they are as high as what is in them:
+- **No box stands in a box.** Tabs have no box, so a component in a box can stand in one of their panels:
 
 ```html
-<div data-cell="tabs"> … the three buttons, with aria-controls="view-day" and so on, and no panel … </div>
-<section data-el="panel" id="view-day" class="box"> <div data-cell="button"> … </div> </section>
-<section data-el="panel" id="view-week" class="box" hidden> … </section>
-<section data-el="panel" id="view-year" class="box" hidden> … </section>
+<div data-part="tabs" data-el="tabs" aria-label="Views"> … the buttons, with aria-controls="view-day" and so on … </div>
+<section data-el="panel" id="view-day"> <div data-cell="slider"> … </div> </section>
+<section data-el="panel" id="view-week" hidden> … </section>
 ```
 
-- **A theme is drawn for the number of things in its markup:** three tabs, three switches. Fewer switches is fine: delete the button with all that is in it. More switches: a second box. Take two tabs or three, not four.
+- **A drawing in a box is made for the number of things in its markup,** as a pager of five.
 - **A box is 160 to 600 px wide.** Your own words stand outside of it.
 - **Your own CSS** stands on classes of your own, before `look.css`: a rule for each `button` or `p` reaches into the box.
 
@@ -190,6 +187,7 @@ Start from what the person does, not from the name of a control. Read the line o
   
   Not when:
   
+  - It is code, of more than one line or with colours: **[Code block](parts/code-block.md)**
   - A person shares the page: **Nothing here**
   - The text is one word in a sentence: **Nothing here**
   - A person changes the text first: **[Field](parts/field.md)**
@@ -227,7 +225,17 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person picks a value that goes out with a form: **[Select](parts/select.md)**
   - The entries are the pages of the site: **[Drawer](parts/drawer.md)**
   - Each choice needs a line that explains it: **[Sheet](parts/sheet.md)**
+  - A program has twenty or more commands of some kinds: **[Menu bar](parts/menu-bar.md)**
   - There are more than about twelve, or a person looks for a command by typing: **[Commands](parts/commands.md)**
+- **[Menu bar](parts/menu-bar.md)**: A row of names with a menu behind each: all that a program can do, in one place.
+  
+  Not when:
+  
+  - The entries are the pages of a site or an app: **[Top bar](parts/top-bar.md)**
+  - On a phone, beside the button with the three lines: **[Drawer](parts/drawer.md)**
+  - There are five actions for one thing: **[Menu](parts/menu.md)**
+  - The same few tools are used again and again: **[Toolbar](parts/toolbar.md)**
+  - A person knows what the command is called: **[Commands](parts/commands.md)**
 - **[Right click](parts/right-click.md)**: The menu of a thing opens where the mouse is, with a right click, a key or a hold.
   
   Not when:
@@ -374,6 +382,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are many of them that go out together, and a wrong one can be out of view: **[Form](parts/form.md)**
   - It is about the whole form and about no single value: **[Alert](parts/alert.md)**
   - The words look for something and are not kept: **[Search](parts/search.md)**
+  - It is a short code that came in a message or stands in an app for codes: **[One time code](parts/one-time-code.md)**
   - A unit or a button that shows the password stands beside the input: **[Field extras](parts/field-extras.md)**
   - The value is read most of the time, and changed now and then: **[Edit in place](parts/edit-in-place.md)**
   - It is a file, and more than one can come: **[Upload](parts/upload.md)**
@@ -436,6 +445,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - There are more than five languages: **The native `<select>`**
   - Each language is a page of its own with its own address: **The native `<a>`**
   - It is about units, a currency or a country: **[Choice](parts/choice.md)**
+- **[Message field](parts/message-field.md)**: A field to write a message, that grows with its words and sends them in one step.
+  
+  Not when:
+  
+  - One long text in a form, sent with the other fields: **[Field](parts/field.md)**
+  - A note on a thing, with answers under it: **[Comments](parts/comments.md)**
+  - A text with headings, lists or links: **[Text editor](parts/text-editor.md)**
+  - One line to find something: **[Search](parts/search.md)**
 - **[Month](parts/month.md)**: The days of one month in the page, to pick one from.
   
   Not when:
@@ -464,6 +481,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - A least and a most, and about right is enough: **[Range slider](parts/range-slider.md)**
   - A number in an instrument, that one drags: **[Dial: number](parts/dial.md#forms)**
   - There are five answers or less: **[Choice](parts/choice.md)**
+- **[One time code](parts/one-time-code.md)**: A field for the short code that comes in a message or from an app.
+  
+  Not when:
+  
+  - A person chooses the word and keeps it, as a password: **[Field](parts/field.md)**
+  - A number that one reads off a card, a bill or a parcel: **[Field](parts/field.md)**
+  - How many of a thing: **[Number field](parts/number-field.md)**
+  - A phone shows the code to another device: **[Qr code](parts/qr-code.md)**
 - **[Pick in levels](parts/pick-in-levels.md)**: One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
   
   Not when:
@@ -734,6 +759,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - The entries do something and lead nowhere: **[Menu](parts/menu.md)**
   - The links lead to the headings of one page: **[Contents](parts/contents.md)**
   - It holds the folders and papers of a person, in more than two levels: **[Tree](parts/tree.md)**
+- **[Skip link](parts/skip-link.md)**: The first link of a page: by keyboard it leads past the navigation to the content.
+  
+  Not when:
+  
+  - The page has a `top-bar`: **[Top bar](parts/top-bar.md)**
+  - A list of the headings of a long text: **[Contents](parts/contents.md)**
+  - The content is the first thing in the page: **Nothing here**
+  - A way back to the start of a long page: **The native `<a>`**
 - **[Tabs](parts/tabs.md)**: Two or more views of the same thing, one at a time, in one place of the page.
   
   Not when:
@@ -813,6 +846,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - It is a sentence: **Nothing here**
   - The box has a known width and the words are the app's own: **Nothing here**
   - The names of a group must have one size: **Nothing here**
+- **[Grid](parts/grid.md)**: Equal columns, as many as have room.
+  
+  Not when:
+  
+  - The cells have columns with names, as a price list has: **[Table](parts/table.md)**
+  - The facts of one thing, as names and values: **[Record facts](parts/record-facts.md)**
+  - A few buttons side by side: **[Stack](parts/stack.md)**
+  - The content is pictures that open large: **[Gallery](parts/gallery.md)**
 - **[Help button](parts/help-button.md)**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
   
   Not when:
@@ -889,6 +930,13 @@ Start from what the person does, not from the name of a control. Read the line o
   - There is one such button on the page, at its end: **[Danger](parts/danger.md)**
   - There is something to type or to choose: **[Popover](parts/popover.md)**
   - Many ticked things go at once: **[Dialog](parts/dialog.md)**
+- **[Stack](parts/stack.md)**: Things under each other, or side by side, with the same space between two.
+  
+  Not when:
+  
+  - Things of the same kind stand in equal columns: **[Grid](parts/grid.md)**
+  - The things are the fields and keys of a form: **[Form](parts/form.md)**
+  - It is running text with headings: **[Prose](parts/prose.md)**
 - **[Tiles](parts/tiles.md)**: A few things side by side; one tap opens the whole of one in the same page, under all of them.
   
   Not when:
@@ -1049,6 +1097,14 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person compares some facts of each: **[Work table](parts/work-table.md)**
   - A person picks some of them, to do one thing with all: **[Pick rows](parts/pick-rows.md)**
   - Each row has buttons of its own: **[Work table](parts/work-table.md)**
+- **[Message list](parts/message-list.md)**: The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.
+  
+  Not when:
+  
+  - People leave notes on a thing, and answer one of them: **[Comments](parts/comments.md)**
+  - What happened to a thing, and nobody writes back: **[History](parts/history.md)**
+  - Short words that say that an act worked: **[Toast](parts/toast.md)**
+  - What the program told, to read again: **[Old notes](parts/old-notes.md)**
 - **[Move by hand](parts/move-by-hand.md)**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
   
   Not when:
@@ -1137,6 +1193,7 @@ Start from what the person does, not from the name of a control. Read the line o
   - A line opens and shows more under it: **[Disclosure](parts/disclosure.md)**
   - A person drags the lines into another order: **[Edit list](parts/edit-list.md)**
   - One of the lines is chosen, as a setting: **[Choice](parts/choice.md)**
+  - A setting is only on or off: **[Switch field](parts/switch-field.md)**
   - A tap on the line says that it is done: **[Tick row](parts/tick-row.md)**
   - The list is long, and only the newest lines of each group matter: **[Grouped list](parts/grouped-list.md)**
   - A person changes the names, the order or the number of the lines: **[Edit list](parts/edit-list.md)**
@@ -1264,7 +1321,7 @@ Start from what the person does, not from the name of a control. Read the line o
   Not when:
   
   - It shows how much of a task is done: **Nothing here**
-  - It shows a level of sound: **[Meter](parts/meter.md)**
+  - It shows a level of sound that jumps: **[Meter](parts/meter.md)**
   - A person sets a value by turning: **[Dial](parts/dial.md)**
   - The drawing of the breath is a picture on a canvas: **[Scenes](parts/scenes.md)**
 - **[Count](parts/count.md)**: A small number on a button, a link or a tab: how many are new there, or a point when the number does not matter.
@@ -1414,6 +1471,13 @@ Start from what the person does, not from the name of a control. Read the line o
   - The mark leads to another site: **The native `<a>`**
   - A person goes on from the source to others, page after page: **[Trail reader](parts/trail-reader.md)**
   - It is a note of the writer, and no source: **[Disclosure](parts/disclosure.md)**
+- **[Code block](parts/code-block.md)**: A piece of code with colours, which a person reads and copies.
+  
+  Not when:
+  
+  - The text to copy is words and no code, as a prompt or a coupon: **[Copy](parts/copy.md)**
+  - The code is one word in a sentence: **Nothing here**
+  - A person changes the code: **The native `<textarea>`**
 - **[Compare](parts/compare.md)**: Two states of one thing lie on each other, and a person slides the line between them.
   
   Not when:
@@ -1489,6 +1553,13 @@ Start from what the person does, not from the name of a control. Read the line o
   - A person looks for one of many things: **Nothing here**
   - News go by at the top of a page: **Nothing here**
   - The words are the main thing, and one compares them: **[Table](parts/table.md)**
+- **[Prose](parts/prose.md)**: The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
+  
+  Not when:
+  
+  - A piece of code of many lines that a person copies: **Nothing here**
+  - A person writes the text: **[Text editor](parts/text-editor.md)**
+  - The facts of one thing, as names and values: **[Record facts](parts/record-facts.md)**
 - **[Qr code](parts/qr-code.md)**: A link or a short text as a code, so that a phone gets it with its camera.
   
   Not when:

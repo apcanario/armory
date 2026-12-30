@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "sheet.js",
   "side-panel.js",
@@ -50,6 +51,22 @@
   "events": {
    "partchange": "{open: true, item: the opener} before it opens, and when another opener takes it over: write there what is in it. {open: false} before it closes. preventDefault() stops it",
    "close": "native, a moment after it closed. A change of its place sends none"
+  },
+  "types": {
+   "element": "HTMLDialogElement",
+   "partchange": [
+    "{ open: true, item: HTMLElement }",
+    "{ open: false }"
+   ],
+   "calls": {
+    "show": "(el: HTMLDialogElement, opener?: Element | null) => void",
+    "hide": "(el: HTMLDialogElement, value?: string) => void"
+   },
+   "value": {
+    "in": "side-panel",
+    "name": "shown",
+    "is": "open"
+   }
   },
   "keys": {
    "Tab": "native: the panel comes after the page. Over the page it goes round in the panel",

@@ -142,7 +142,7 @@ wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Sphere from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Sphere from armory to build: [what you want]
 ```
 
 ## Install
@@ -159,6 +159,9 @@ python3 ../armory/ui/take.py sphere --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
+- [`draw/sphere-ink.js`](../try/lib/draw/sphere-ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/sphere.js`](../try/lib/instruments/sphere.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -242,6 +245,37 @@ sphere.html:
 </div>
 <div data-el="groups"></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py sphere --react`.
+
+sphere.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Sphere, SphereBall, SphereGrip, SphereGroups, SphereList, SphereMark, SphereNames, SphereNote, SphereStage, SphereTitle } from './lib/react/sphere.js';
+
+const DATA = { groups: [{ id: 'leaf', name: 'Leaves' }, { id: 'root', name: 'Roots' }], points: [{ id: 'basil', name: 'Basil', group: 'leaf', named: true }, { id: 'sage', name: 'Sage', group: 'leaf', named: true }, { id: 'leek', name: 'Leek', group: 'root', named: true }], links: [['basil', 'sage'], ['sage', 'leek']] };
+
+export function Example() {
+  const [id, setId] = useState(null);
+  return (
+    <Sphere aria-label="Garden" fill={DATA} select={id} onPartchange={e => { if (e.detail.id !== undefined) setId(e.detail.id); }}>
+      <SphereTitle>Garden</SphereTitle>
+      <SphereNote>Tap a plant</SphereNote>
+      <SphereStage>
+        <SphereBall aria-hidden="true" />
+        <SphereGrip />
+        <SphereNames aria-hidden="true" />
+        <SphereMark />
+        <SphereList />
+      </SphereStage>
+      <SphereGroups />
+    </Sphere>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -403,7 +437,7 @@ wear(document.querySelector('[data-part="sphere"]'), { frame(part, ball) {
 - **focus(part, id)**: a point comes to the front and is not chosen
 - **groups(part, ids)**: only these groups are seen; null: all
 - **`chosen(part)`**: the id, or null
-- **wear(part, look)**: the drawing of a theme: { frame(part, ball, still, now), whole }. ball has the points from the back to the front, and what draws many of them at once: skin, map, make, write, dust, dots, line, bow, quiet, form, sign, ink. whole: the theme stands on whole dots, so a small ball is not a large one made small
+- **wear(part, look)**: a drawing of your own; with none the base draws the ball (`draw/sphere-ink.js`): { frame(part, ball, still, now), whole }. ball has the points from the back to the front, and what draws many of them at once: skin, map, make, write, dust, dots, line, bow, quiet, form, sign, ink. whole: the theme stands on whole dots, so a small ball is not a large one made small
 - **fill(part, { points, links, groups, words, scale })**: the data; the same call again brings other data, and what is chosen stays when it is still there
 - **place(part, spot)**: the ball is in a corner of its stage, or on the way there: { q, x, y, r, near, keep, moving }; null: it has the stage. sphere-swap does it
 
@@ -455,6 +489,7 @@ import { fill, select, focus, groups, chosen, wear, place } from './lib/instrume
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.3.0 (2026-12-26)
 - Version 0.1.0 (2026-12-25)
 
@@ -464,4 +499,4 @@ An app of the same person that is not public: the ball that runs on after the fi
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

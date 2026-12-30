@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "disclosure.js",
   "instruments/frames.js",
   "instruments/make.js",
@@ -42,11 +43,32 @@
    "closed": "details:not([open])",
    "open": "details[open]",
    "opening": "data-opening on the details, until its motion ends",
-   "away": "hidden on the card: show() took it out of the list"
+   "away": "hidden on the card: show() took it out of the list",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps the card as it is. { phase: \"open\", id, on, by }. by: hand, key",
    "toggle": "native, after each change"
+  },
+  "types": {
+   "names": {
+    "TaskCard": "{ id: Id, name: string, length?: string, level?: number, tags?: string[], group?: Id, text?: string | string[], warnings?: string[], steps?: (string | { text: string, who?: string, length?: string })[], roles?: { name: string, does?: string, at: number }[], links?: { name: string, href: string }[] }",
+    "TaskWords": "{ step: string, key: string, steps: string, roles: string, warning: string, links: string }"
+   },
+   "partchange": [
+    "{ phase: 'open', id: string, on: boolean, by: 'hand' | 'key' }"
+   ],
+   "calls": {
+    "WORDS": "TaskWords",
+    "fill": "(part: Element, data: { tasks: TaskCard[], groups?: { id: Id, name: string, role?: Role }[], levels?: string[], scale?: { name: string, about?: string }[], open?: Id[], words?: Partial<TaskWords> }) => void",
+    "open": "(part: Element, id: Id, how?: { near?: boolean }) => void",
+    "close": "(part: Element, id: Id) => void",
+    "opened": "(part: Element) => string[]",
+    "show": "(part: Element, ids: Iterable<Id> | null) => void"
+   },
+   "given": {
+    "fill": "{ tasks: [{ id: 'belt', name: 'Change the belt', length: '40 min', text: 'The old one has cracks.', steps: ['Take the cover off.', 'Put the new one on.'] }], open: [] }"
+   }
   },
   "calls": {
    "fill(part, data)": "the data; the same call again brings other data, and what is open stays",

@@ -4,14 +4,14 @@ Free components for your website or app.
 
 armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: a handpan, a step grid, a sphere of linked things. Many of them come in 15 themes, in light and dark, and you can make your own theme. It's free, and it will keep growing.
 
-See them live, on a phone too: https://apcanario.github.io/portfolio/systems/library/
+See them live, on a phone too: https://armory-kit.com/
 
 ## Build with AI
 
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use armory to build: [what you want]
 ```
 
 ## The themes
@@ -20,7 +20,7 @@ Five are drawn for armory: `minimal`, `eightbit`, `fantasy`, `scifi` and `tube`.
 
 Plain JavaScript and CSS. No package, no build step, no account, no request to a server. MIT licence.
 
-> **Version 0.6.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a component yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
+> **Version 0.7.0, a version 0.** Names can change from one version to the next, and the [changelog](CHANGELOG.md) says each time what you must do. No person with a screen reader has tested a component yet, and Firefox and real phones are not tested. [What you can rely on](VERSIONS.md).
 
 ## Put three components in a page
 
@@ -48,9 +48,8 @@ The components and the theme are now in `my-page/lib/`, with a file `lock.json` 
 <meta name="viewport" content="width=device-width">
 <title>My page</title>
 <style>
-  body { max-width: 480px; margin: 0 auto; padding: 16px; background: #fff }
-  [data-mode="dark"] body { background: #000 }
-  [data-cell] { margin-bottom: 16px }
+  body { max-width: 480px; margin: 0 auto; padding: 16px; background: var(--a-page); color: var(--a-ink) }
+  body > [data-part], [data-cell] { margin-top: 16px }
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 
@@ -85,7 +84,7 @@ follow();
 
 The words in them are a demo. Change them: they are yours now. The fourth file, `slider-ticks.html`, is another form of the slider, for a few fixed values. Leave it out here.
 
-The components paint their own ground, and the page round them is yours: that is why the page above has two colours for `body`.
+The names that begin with `--a-` come from the theme, for light and for dark: so the page above has the ground of its components.
 
 **4. Look at it.** A browser loads no module from a file that is opened by itself, so start a server in `my-page`:
 
@@ -111,8 +110,8 @@ python3 ../armory/ui/take.py --look tube --into lib
 
 The script and the head of your page stay as they are. What about the markup?
 
-- **Most components of an app stay as they are too:** `work-table`, `form` with the fields in it, `menu`, `dialog`, `top-bar`. They have one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how they look, and nothing in your page. In `ui/example/` there is an app of 20 of them: one command, and it has another theme.
-- **The others have a markup for each theme,** because each theme draws them in its own way: `tabs`, `switch` and `slider` too. Copy the three files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
+- **It stays as it is too.** Each component has one markup for all themes but `rstr`, and it does not begin with `<div data-cell`. A theme changes how it looks, and nothing in your page. In `ui/example/` there is an app of 20 components: one command, and it has another theme.
+- **`rstr` has a markup of its own,** because it draws each component in its own way. When you go to it or come from it, copy the files from `lib/look/markup/` into the page again, in the place of the old markup. Until then the page looks broken.
 
 `rstr` prints its posters by chance. The markup has one print of each. To print a new one when a value changes, add this to the script of your page:
 

@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "instruments/frames.js",
   "instruments/queued-switch.js",
@@ -35,10 +36,19 @@
    "waiting for on": "data-waiting=\"on\" on the channel; aria-checked is still false",
    "waiting for off": "data-waiting=\"off\" on the channel; aria-checked is still true",
    "focus": ":focus-visible",
-   "disabled": "button:disabled, or aria-disabled=\"true\" on the part"
+   "disabled": "button:disabled, or aria-disabled=\"true\" on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "{ phase, on, value, item (the channel) } before each change; preventDefault() keeps it as it is. phase: wait (a tap chose), back (a second tap took it back), turn (the bar is here). on: what it will be, or what it stays. Only turn changes what is on"
+  },
+  "types": {
+   "partchange": [
+    "{ phase: 'wait' | 'back' | 'turn', on: boolean, value: string, item: HTMLElement }"
+   ],
+   "calls": {
+    "bar": "(within: Element | Document) => void"
+   }
   },
   "calls": {
    "sync(part)": "of core.js: after the app wrote data-waiting",

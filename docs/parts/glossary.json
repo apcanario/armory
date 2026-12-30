@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/finder.js",
   "instruments/frames.js",
   "instruments/glossary.js",
@@ -51,10 +52,35 @@
    "the order that is on": "aria-checked=\"true\"",
    "a word that fits": "mark",
    "something is typed": "data-typed on the part",
-   "nothing found": "data-none on the part"
+   "nothing found": "data-none on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps all as it is. { phase: \"find\", text, left, ids }, { phase: \"go\", to }, { phase: \"by\", by }"
+  },
+  "types": {
+   "names": {
+    "GlossaryTerm": "{ id?: Id, term: string, reading?: string, meaning: string, group?: Id, also?: string[], lang?: string }",
+    "GlossaryWords": "{ search: string, left: Plural, found: Plural, none: string, hint: string, all: Plural, empty: string, order: string, group: string, letter: string, strip: string, to: string }"
+   },
+   "partchange": [
+    "{ phase: 'find', text: string, left: number, ids: string[] }",
+    "{ phase: 'go', to: string }",
+    "{ phase: 'by', by: 'group' | 'letter' }"
+   ],
+   "calls": {
+    "WORDS": "GlossaryWords",
+    "fill": "(part: Element, data: { terms: GlossaryTerm[], groups?: { id: Id, name: string, lang?: string }[], lang?: string, termLang?: string, readingLang?: string, by?: 'group' | 'letter', text?: string, level?: number, words?: Partial<GlossaryWords> }) => void",
+    "show": "(part: Element, id: Id) => boolean",
+    "choose": "(part: Element, to: { text?: string, by?: 'group' | 'letter' }) => void"
+   },
+   "given": {
+    "choose": "{ by: 'letter' }",
+    "fill": "{ groups: [{ id: 'dough', name: 'Dough' }], terms: [{ id: 'crumb', term: 'Crumb', meaning: 'The soft inside of a bread.', group: 'dough' }, { id: 'leaven', term: 'Leaven', meaning: 'Flour and water that rise by themselves.', group: 'dough' }] }"
+   },
+   "tags": {
+    "data": "script"
+   }
   },
   "calls": {
    "fill(part, data)": "the terms; the same call again, also in another language, keeps the search, the order, the place and the focus",

@@ -51,7 +51,7 @@ fill(document.querySelector('[data-part="cited-answer"]'), {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Cited answer from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Cited answer from armory to build: [what you want]
 ```
 
 ## Install
@@ -68,6 +68,7 @@ python3 ../armory/ui/take.py cited-answer --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/cited-answer.js`](../try/lib/instruments/cited-answer.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/make.js`](../try/lib/instruments/make.js)
@@ -142,6 +143,35 @@ cited-answer.html:
 <div data-el="page" tabindex="0"></div>
 </dialog>
 </article>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py cited-answer sheet --react`.
+
+cited-answer.jsx:
+
+```jsx
+import { CitedAnswer, CitedAnswerPage, CitedAnswerSource, CitedAnswerText, CitedAnswerTold, CitedAnswerTop } from './lib/react/cited-answer.js';
+import { SheetClose, SheetHeading } from './lib/react/sheet.js';
+
+const DATA = { text: 'The blue room was painted in 1911 [2].', sources: [{ n: 2, id: 's2', name: 'letter of the painter' }], show: (id, page) => page.append(`This is the page of ${id}.`) };
+
+export function Example() {
+  return (
+    <CitedAnswer aria-label="Answer" fill={DATA}>
+      <CitedAnswerText tabIndex={0} />
+      <CitedAnswerSource>
+        <CitedAnswerTop>
+          <SheetHeading>Source</SheetHeading>
+          <SheetClose aria-label="Close" />
+        </CitedAnswerTop>
+        <CitedAnswerTold role="status" />
+        <CitedAnswerPage tabIndex={0} />
+      </CitedAnswerSource>
+    </CitedAnswer>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -249,6 +279,7 @@ reading
 - **its source is gone**: `data-gone`: a number, and no button
 - **open**: open on source
 - **the source is on its way**: `aria-busy="true"` on page
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -298,6 +329,7 @@ no. `preventDefault()` keeps the source closed, and the app shows it itself
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -306,4 +338,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

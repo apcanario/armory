@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "calendar.js",
   "date.js",
   "entry.js",
@@ -63,6 +64,20 @@
    "partchange": "from the month in it: {value}, the day as \"2026-12-28\", before it is written, and preventDefault() leaves the field as it is; {month}, as in `month`. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
    "input, change": "native, and the same two after a day was picked in the box",
    "sync(part)": "the app calls it after it writes value, min, max, readOnly or data-off in code"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ],
+   "of": [
+    "month",
+    "field"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "native: through the day, the month and the year of the input, and to the button. In the box the two buttons of the month and one stop in the days; when the focus leaves the box, it closes",

@@ -32,7 +32,7 @@ summary { padding: 12px 0; }
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Questions from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Questions from armory to build: [what you want]
 ```
 
 ## Install
@@ -94,6 +94,38 @@ questions.html:
 <li data-el="question">Which month brings the flood?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The third.</div></details></li>
 <li data-el="question">What is older, the walls or the name?<details data-part="disclosure" data-el="answer"><summary data-el="summary">Answer</summary><div data-el="body">The walls.</div></details></li>
 </ol>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py disclosure questions --react`.
+
+questions.jsx:
+
+```jsx
+import { Questions, QuestionsAnswer, QuestionsQuestion } from './lib/react/questions.js';
+import { DisclosureBody, DisclosureSummary } from './lib/react/disclosure.js';
+
+export function Example() {
+  return (
+    <Questions>
+      <QuestionsQuestion>
+        Which month brings the flood?
+        <QuestionsAnswer data-part="disclosure">
+          <DisclosureSummary>Answer</DisclosureSummary>
+          <DisclosureBody>The third.</DisclosureBody>
+        </QuestionsAnswer>
+      </QuestionsQuestion>
+      <QuestionsQuestion>
+        What is older, the walls or the name?
+        <QuestionsAnswer data-part="disclosure">
+          <DisclosureSummary>Answer</DisclosureSummary>
+          <DisclosureBody>The walls.</DisclosureBody>
+        </QuestionsAnswer>
+      </QuestionsQuestion>
+    </Questions>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -186,6 +218,7 @@ questions.bad-open.html:
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -195,4 +228,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/mdcourse.py`, ol.quiz wit
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

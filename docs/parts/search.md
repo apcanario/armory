@@ -53,7 +53,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Search from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Search from armory to build: [what you want]
 ```
 
 ## Install
@@ -70,6 +70,7 @@ python3 ../armory/ui/take.py search --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`search.js`](../try/lib/search.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -115,6 +116,7 @@ index.html:
 - Letters make a list on the page shorter (Rather than [Combobox](combobox.md): the list stays there, and nothing is picked)
 - The words look for something and are not kept (Rather than [Field](field.md): it has a button that empties it, and says how much was found)
 - The button empties what one looks for (Rather than [Field extras](field-extras.md): it has that button, and says how much was found)
+- One line to find something (Rather than [Message field](message-field.md): it is no message)
 - A person looks for one thing whose name they know (Rather than [Pagination](pagination.md): nobody knows on which page it is)
 - A person looks for one record by its name (Rather than [Filter rules](filter-rules.md): a word is quicker than a rule)
 - There is a search and nothing else (Rather than [Table bar](table-bar.md): it says by itself how many there are)
@@ -139,6 +141,29 @@ search.html:
 <button type="button" data-el="clear" aria-label="Clear the search"></button>
 <p data-el="found">2 of 14 recordings</p>
 </form>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py search --react`.
+
+search.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Search, SearchClear, SearchFound, SearchInput, SearchLabel } from './lib/react/search.js';
+
+export function Example() {
+  const [value, setValue] = useState('rain');
+  return (
+    <Search role="search">
+      <SearchLabel htmlFor="find">Find a recording</SearchLabel>
+      <SearchInput id="find" name="q" enterKeyHint="search" value={value} onInput={e => setValue(e.currentTarget.value)} />
+      <SearchClear aria-label="Clear the search" />
+      <SearchFound>2 of 14 recordings</SearchFound>
+    </Search>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -266,4 +291,4 @@ the app writes hidden on the button, and empties the input
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

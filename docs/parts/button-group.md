@@ -59,7 +59,7 @@ document.querySelector('[data-part="button-group"]').addEventListener('click', a
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Button group from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Button group from armory to build: [what you want]
 ```
 
 ## Install
@@ -76,6 +76,7 @@ python3 ../armory/ui/take.py button-group button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button-group.js`](../try/lib/button-group.js)
 - [`button.js`](../try/lib/button.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -148,6 +149,27 @@ button-group.html:
 
 ```html
 <div data-part="button-group" data-el="button-group" id="answer" aria-label="Your answer"><button type="button" data-part="button" data-kind="main" data-el="button" value="yes">Approve</button><button type="button" data-part="button" data-el="button" value="back">Send back</button><button type="button" data-part="button" data-el="button" value="no">Decline</button></div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button button-group --react`.
+
+button-group.jsx:
+
+```jsx
+import { ButtonGroup } from './lib/react/button-group.js';
+import { Button } from './lib/react/button.js';
+
+export function Example() {
+  return (
+    <ButtonGroup id="answer" aria-label="Your answer">
+      <Button type="button" data-kind="main" data-el="button" value="yes">Approve</Button>
+      <Button type="button" data-el="button" value="back">Send back</Button>
+      <Button type="button" data-el="button" value="no">Decline</Button>
+    </ButtonGroup>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -288,4 +310,4 @@ The line "Group of buttons" of docs/plans/ar-17/README.md, and the button groups
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

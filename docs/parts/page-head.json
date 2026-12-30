@@ -9,10 +9,13 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "breadcrumbs.js",
   "button.js",
   "hang.js",
+  "markup.js",
   "page-head.js",
+  "plural.js",
   "room.js",
   "lib.css",
   "breadcrumbs.css",
@@ -53,6 +56,11 @@
   "events": {
    "click": "native, at each action, in the line and in the box: it is the same button",
    "partchange": "{open}, at the fold, before its box opens and before it closes. preventDefault() stops the opening"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ]
   },
   "keys": {
    "Tab": "native: the way up, the main action, the others or their button, and into the open box",

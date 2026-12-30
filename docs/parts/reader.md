@@ -56,7 +56,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Reader from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Reader from armory to build: [what you want]
 ```
 
 ## Install
@@ -73,6 +73,7 @@ python3 ../armory/ui/take.py reader --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`contents.js`](../try/lib/contents.js)
 - [`reader.js`](../try/lib/reader.js)
@@ -154,6 +155,60 @@ reader.html:
 <section data-el="step"><h3 data-el="head" id="r-city" tabindex="-1">The city</h3><p data-el="text">Its walls are older than its name.</p><a data-el="link" href="#r-river">Back: the river</a></section>
 <footer data-el="end">Sources: none. This land is not real.</footer>
 </article>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py contents reader --react`.
+
+reader.jsx:
+
+```jsx
+import { Reader, ReaderBar, ReaderCount, ReaderEnd, ReaderHead, ReaderLink, ReaderMenu, ReaderNumber, ReaderProgress, ReaderStep, ReaderSummary, ReaderText, ReaderTitle, ReaderTrack, ReaderUnit, ReaderWhole } from './lib/react/reader.js';
+import { Contents, ContentsLink } from './lib/react/contents.js';
+
+export function Example() {
+  return (
+    <Reader data-at="1">
+      <ReaderBar>
+        <ReaderMenu>
+          <ReaderSummary>
+            <ReaderUnit>{"Step "}</ReaderUnit>
+            <ReaderNumber>1</ReaderNumber>
+            <ReaderCount>{" of 3 "}</ReaderCount>
+            <ReaderTitle>The land</ReaderTitle>
+          </ReaderSummary>
+          <Contents data-current="step" aria-label="Steps">
+            <ContentsLink href="#r-land">The land</ContentsLink>
+            <ContentsLink href="#r-river">The river</ContentsLink>
+            <ContentsLink href="#r-city">The city</ContentsLink>
+          </Contents>
+          <ReaderWhole aria-pressed="false">Whole text</ReaderWhole>
+        </ReaderMenu>
+        <ReaderTrack aria-hidden="true">
+          <ReaderProgress />
+        </ReaderTrack>
+      </ReaderBar>
+      <ReaderStep>
+        <ReaderHead id="r-land" tabIndex={-1}>The land</ReaderHead>
+        <ReaderText>Two hills and a plain between them.</ReaderText>
+        <ReaderLink href="#r-river">Next: the river</ReaderLink>
+      </ReaderStep>
+      <ReaderStep>
+        <ReaderHead id="r-river" tabIndex={-1}>The river</ReaderHead>
+        <ReaderText>It floods in the third month of each year.</ReaderText>
+        <ReaderLink href="#r-land">Back: the land</ReaderLink>
+        <ReaderLink href="#r-city">Next: the city</ReaderLink>
+      </ReaderStep>
+      <ReaderStep>
+        <ReaderHead id="r-city" tabIndex={-1}>The city</ReaderHead>
+        <ReaderText>Its walls are older than its name.</ReaderText>
+        <ReaderLink href="#r-river">Back: the river</ReaderLink>
+      </ReaderStep>
+      <ReaderEnd>Sources: none. This land is not real.</ReaderEnd>
+    </Reader>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -323,4 +378,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:107 to :169 (in
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

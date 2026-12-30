@@ -117,7 +117,7 @@ document.querySelector('[data-part="filter-rail"]').addEventListener('partchange
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Filter rail from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Filter rail from armory to build: [what you want]
 ```
 
 ## Install
@@ -134,6 +134,7 @@ python3 ../armory/ui/take.py filter-rail --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/filter-rail.js`](../try/lib/instruments/filter-rail.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -203,6 +204,30 @@ filter-rail.html:
 <button data-el="rail" type="button" aria-label="Filter"><span data-el="marks"></span><span data-el="count">All</span></button>
 <div data-el="list" popover="auto" aria-label="Filter"></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py filter-rail --react`.
+
+filter-rail.jsx:
+
+```jsx
+import { FilterRail, FilterRailCount, FilterRailList, FilterRailMarks, FilterRailRail } from './lib/react/filter-rail.js';
+
+const DATA = { sections: [{ id: 'kind', name: 'Kind', items: [{ id: 'trees', name: 'Trees', count: 4 }, { id: 'herbs', name: 'Herbs', count: 9 }] }], set: { kind: ['herbs'] } };
+
+export function Example() {
+  return (
+    <FilterRail fill={DATA}>
+      <FilterRailRail aria-label="Filter">
+        <FilterRailMarks />
+        <FilterRailCount>All</FilterRailCount>
+      </FilterRailRail>
+      <FilterRailList aria-label="Filter" />
+    </FilterRail>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -308,6 +333,7 @@ mount(document);
 - **open**: `data-open` on the component; `:popover-open` on list
 - **on**: `data-on` on a mark; `aria-pressed="true"` on a row
 - **the way of an order**: `data-way="0"` or "1" on its row
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -360,6 +386,7 @@ import { fill, set, chosen, close } from './lib/instruments/filter-rail.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -368,4 +395,4 @@ An app of the same person that is not public: the marks, the list with its count
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

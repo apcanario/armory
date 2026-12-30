@@ -1,39 +1,10 @@
-<div data-cell="choice">
-  <div class="air picks">
-    <div data-part="choice" data-el="choice" aria-label="Level" class="one">
-      <svg class="fan" viewBox="-100 -100 200 104" aria-hidden="true">
-        <path d="M-86.9 -26.9L-90.8 -28.1M-84.1 -34.7L-87.8 -36.2M-80.6 -42.2L-84.2 -44M-76.5 -49.3L-79.9 -51.5M-66.3 -62.3L-69.3 -65M-60.4 -68L-63.1 -71M-54 -73.2L-56.4 -76.5M-47.1 -77.8L-49.2 -81.3M-32.3 -85.1L-33.7 -88.8M-24.5 -87.6L-25.5 -91.5M-16.4 -89.5L-17.1 -93.4M-8.2 -90.6L-8.6 -94.6M8.2 -90.6L8.6 -94.6M16.4 -89.5L17.1 -93.4M24.5 -87.6L25.5 -91.5M32.3 -85.1L33.7 -88.8M47.1 -77.8L49.2 -81.3M54 -73.2L56.4 -76.5M60.4 -68L63.1 -71M66.3 -62.3L69.3 -65M76.5 -49.3L79.9 -51.5M80.6 -42.2L84.2 -44M84.1 -34.7L87.8 -36.2M86.9 -26.9L90.8 -28.1"></path>
-        <path class="mark" d="M-89 -18.9L-96.8 -20.6M-71.7 -56L-78 -61M-39.9 -81.8L-43.4 -89M0 -91L0 -99M39.9 -81.8L43.4 -89M71.7 -56L78 -61M89 -18.9L96.8 -20.6"></path>
-        <path d="M-84.1 -17.9A86 86 0 0 1 -40.4 -75.9M-71.4 -15.2A73 73 0 0 1 -34.3 -64.5"></path>
-        <path d="M-36.3 -77.9A86 86 0 0 1 36.3 -77.9M-30.9 -66.2A73 73 0 0 1 30.9 -66.2"></path>
-        <path d="M40.4 -75.9A86 86 0 0 1 84.1 -17.9M34.3 -64.5A73 73 0 0 1 71.4 -15.2"></path>
-        <g class="s1">
-          <path class="heavy" stroke-width="9" pathLength="139" stroke-dasharray="7 3" d="M-77.8 -16.5A79.5 79.5 0 0 1 -37.3 -70.2"></path>
-        </g>
-        <g class="s2">
-          <path class="heavy" stroke-width="9" pathLength="139" stroke-dasharray="7 3" d="M-33.6 -72.1A79.5 79.5 0 0 1 33.6 -72.1"></path>
-        </g>
-        <g class="s3">
-          <path class="heavy" stroke-width="9" pathLength="139" stroke-dasharray="7 3" d="M37.3 -70.2A79.5 79.5 0 0 1 77.8 -16.5"></path>
-        </g>
-        <g class="hand">
-          <path class="glow g1" d="M-31.1 -73.2A79.5 79.5 0 0 1 31.1 -73.2"></path>
-          <path class="glow g2" d="M-31.1 -73.2A79.5 79.5 0 0 1 31.1 -73.2"></path>
-          <path class="glow g3" d="M-31.1 -73.2A79.5 79.5 0 0 1 31.1 -73.2"></path>
-          <path class="tri" d="M0 -69L6 -59H-6Z"></path>
-          <path class="mark" d="M0 -32V-17"></path>
-        </g>
-        <circle r="12"></circle>
-        <circle class="dot" r="4"></circle>
-      </svg>
-      <button type="button" data-el="item" value="low" class="way w1">Low</button>
-      <button type="button" data-el="item" value="mid" aria-checked="true" class="way w2">Mid</button>
-      <button type="button" data-el="item" value="high" class="way w3">High</button>
-    </div>
-    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="set">
-      <button type="button" data-el="item" value="rain" aria-pressed="true" class="hold">Rain</button>
-      <button type="button" data-el="item" value="wind" class="hold">Wind</button>
-      <button type="button" data-el="item" value="sea" aria-pressed="true" class="hold">Sea</button>
-    </div>
-  </div>
+<div data-part="choice" data-el="choice" aria-label="Level">
+<button type="button" data-el="item" value="low">Low</button>
+<button type="button" data-el="item" value="mid" aria-checked="true">Mid</button>
+<button type="button" data-el="item" value="high">High</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true">Rain</button>
+<button type="button" data-el="item" value="wind">Wind</button>
+<button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>

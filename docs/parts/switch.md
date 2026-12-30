@@ -46,7 +46,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Switch from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Switch from armory to build: [what you want]
 ```
 
 ## Install
@@ -63,6 +63,7 @@ python3 ../armory/ui/take.py switch --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`switch.js`](../try/lib/switch.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -152,6 +153,28 @@ switch.html:
 <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled>Timer</button>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py switch --react`.
+
+switch.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Switch } from './lib/react/switch.js';
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return (
+    <>
+      <Switch aria-checked={on} onPartchange={e => setOn(e.detail.on)}>Haptics</Switch>
+      <Switch aria-checked="false">Motion</Switch>
+      <Switch aria-checked="false" disabled>Timer</Switch>
+    </>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -215,6 +238,10 @@ mount(document);
 
 - **switch**: a button; it is the component, named by its words or `aria-label`
 
+#### Takes
+
+- **`--switch-slide`**: how the knob goes and the way gets its colour, as a transition of translate and background-color: of the theme
+
 ### States
 
 - **off**: `[aria-checked="false"]`
@@ -262,9 +289,10 @@ the app writes the role and `aria-checked`
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

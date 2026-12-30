@@ -8,6 +8,9 @@
  ],
  "files": [
   "core.js",
+  "art.js",
+  "draw/ink.js",
+  "draw/sphere-ink.js",
   "instruments/frames.js",
   "instruments/sphere-swap.js",
   "instruments/sphere.js",
@@ -38,6 +41,24 @@
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"swap\", to, by }: to is the data-value of the one that gets large. by: hand, key. The events of the two spheres go through the part: look at phase"
+  },
+  "types": {
+   "partchange": [
+    "{ phase: 'swap', to: string, by: 'hand' | 'key' }"
+   ],
+   "of": [
+    "sphere"
+   ],
+   "value": {
+    "in": "sphere-swap",
+    "name": "to",
+    "is": "to",
+    "begins": "'garden'"
+   },
+   "calls": {
+    "to": "(part: Element, value: string | number) => void",
+    "large": "(part: Element) => string | number"
+   }
   },
   "calls": {
    "to(part, value)": "this one gets large, with no event. In the middle of a way the two turn round where they are",

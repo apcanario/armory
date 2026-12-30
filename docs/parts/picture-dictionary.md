@@ -76,7 +76,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Picture dictionary from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Picture dictionary from armory to build: [what you want]
 ```
 
 ## Install
@@ -93,6 +93,7 @@ python3 ../armory/ui/take.py picture-dictionary --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/finder.js`](../try/lib/instruments/finder.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/picture-dictionary.js`](../try/lib/instruments/picture-dictionary.js)
@@ -182,6 +183,64 @@ picture-dictionary.html:
 <div data-el="foot"><button data-el="before" type="button"><i data-way></i></button><button data-el="after" type="button"><i data-way></i></button></div>
 </dialog>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py picture-dictionary --react`.
+
+picture-dictionary.jsx:
+
+```jsx
+import { useState } from 'react';
+import { PictureDictionary, PictureDictionaryAbout, PictureDictionaryAfter, PictureDictionaryBefore, PictureDictionaryBox, PictureDictionaryClose, PictureDictionaryEmpty, PictureDictionaryFind, PictureDictionaryFoot, PictureDictionaryHead, PictureDictionaryLarge, PictureDictionaryLeft, PictureDictionaryList, PictureDictionarySearch, PictureDictionaryStage, PictureDictionaryStrip, PictureDictionaryTop } from './lib/react/picture-dictionary.js';
+
+const DATA = { groups: [{ id: 'water', name: 'Water' }], signs: [{ id: 'ford', name: 'Cross here', meaning: 'Not deeper than a knee.', pictures: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"%3E%3Cpath d="M44 14h8v68h-8z"/%3E%3C/svg%3E', group: 'water' }] };
+
+export function Example() {
+  const [text, setText] = useState('');
+  return (
+    <PictureDictionary
+      data-finder
+      aria-label="Signs"
+      fill={DATA}
+      choose={text}
+      onPartchange={e => { if (e.detail.text !== undefined) setText(e.detail.text); }}
+    >
+      <PictureDictionaryBox>
+        <PictureDictionaryHead>
+          <PictureDictionaryFind>
+            <i data-lens="" />
+            <PictureDictionarySearch />
+            <PictureDictionaryEmpty hidden>
+              <i data-cross="" />
+            </PictureDictionaryEmpty>
+          </PictureDictionaryFind>
+          <PictureDictionaryLeft role="status" />
+          <PictureDictionaryStrip />
+        </PictureDictionaryHead>
+        <PictureDictionaryList />
+      </PictureDictionaryBox>
+      <PictureDictionaryLarge>
+        <PictureDictionaryTop>
+          <PictureDictionaryClose>
+            <i data-cross="" />
+          </PictureDictionaryClose>
+        </PictureDictionaryTop>
+        <PictureDictionaryStage />
+        <PictureDictionaryAbout role="status" />
+        <PictureDictionaryFoot>
+          <PictureDictionaryBefore>
+            <i data-way="" />
+          </PictureDictionaryBefore>
+          <PictureDictionaryAfter>
+            <i data-way="" />
+          </PictureDictionaryAfter>
+        </PictureDictionaryFoot>
+      </PictureDictionaryLarge>
+    </PictureDictionary>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -321,6 +380,7 @@ book
 - **an end**: `aria-disabled="true"` on before or after; it keeps the focus
 - **a finger goes to the side**: `--drag` on stage
 - **nothing found**: `data-none` on the component
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -375,6 +435,7 @@ no: the library draws the state
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -383,4 +444,4 @@ wado-ryu `site/index.html`, WkfGesturesView at 5b5b03a: small pictures in groups
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

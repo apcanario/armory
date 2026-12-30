@@ -1,8 +1,4 @@
-<div data-cell="button">
-  <div class="tube keys">
-    <button type="button" data-part="button" data-el="button" class="at start">Start</button>
-    <button type="button" data-part="button" data-el="button" aria-pressed="true" class="at face repeat">Repeat</button>
-    <button type="button" data-part="button" data-el="button" disabled class="at face later">Later</button>
-    <button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play" class="play"><svg class="sign" viewBox="0 0 80 64" aria-hidden="true"><g class="go"><path class="halo" d="M24 10L62 32L24 54L24 10"></path><path class="fill" d="M24 10L62 32L24 54L24 10"></path><path class="near" d="M24 10L62 32L24 54L24 10"></path></g><g class="rest"><path class="halo" d="M22 12L35 12L35 52L22 52L22 12M47 12L60 12L60 52L47 52L47 12"></path><path class="fill" d="M22 12L35 12L35 52L22 52L22 12M47 12L60 12L60 52L47 52L47 12"></path><path class="near" d="M22 12L35 12L35 52L22 52L22 12M47 12L60 12L60 52L47 52L47 12"></path></g></svg></button>
-  </div>
-</div>
+<button type="button" data-part="button" data-el="button" data-kind="main">Start</button>
+<button type="button" data-part="button" data-el="button" aria-pressed="true">Repeat</button>
+<button type="button" data-part="button" data-el="button" disabled>Later</button>
+<button type="button" data-part="button" data-el="button" data-sign="play" aria-pressed="false" aria-label="Play"></button>

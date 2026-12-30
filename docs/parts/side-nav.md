@@ -72,7 +72,7 @@ menu.addEventListener('click', ({ target }) => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Side nav from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Side nav from armory to build: [what you want]
 ```
 
 ## Install
@@ -89,6 +89,7 @@ python3 ../armory/ui/take.py side-nav --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`side-nav.js`](../try/lib/side-nav.js)
 - [`tooltip.js`](../try/lib/tooltip.js)
@@ -180,6 +181,75 @@ side-nav.html:
 </nav>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py side-nav --react`.
+
+side-nav.jsx:
+
+```jsx
+import { SideNav, SideNavBody, SideNavClose, SideNavEntry, SideNavGroup, SideNavHead, SideNavLink, SideNavList, SideNavRail, SideNavSign, SideNavTitle, SideNavWords } from './lib/react/side-nav.js';
+
+export function Example() {
+  return (
+    <SideNav id="menu" aria-label="Main">
+      <SideNavRail aria-expanded="true">
+        <SideNavSign aria-hidden="true">
+          <svg data-own="" viewBox="0 0 20 20">
+            <path d="M3 3.5h14v13H3zM8 3.5v13" />
+          </svg>
+        </SideNavSign>
+        <SideNavWords>Menu</SideNavWords>
+      </SideNavRail>
+      <SideNavClose>Close</SideNavClose>
+      <SideNavList>
+        <SideNavEntry>
+          <SideNavLink href="#today">
+            <SideNavSign aria-hidden="true">
+              <svg data-own="" viewBox="0 0 20 20">
+                <path d="M3 5h14v12H3zM3 9h14M7 2.5V5M13 2.5V5" />
+              </svg>
+            </SideNavSign>
+            <SideNavWords>Today</SideNavWords>
+          </SideNavLink>
+        </SideNavEntry>
+        <SideNavEntry>
+          <SideNavLink href="#invoices" aria-current="page">
+            <SideNavSign aria-hidden="true">
+              <svg data-own="" viewBox="0 0 20 20">
+                <path d="M5 2.5h10v15H5zM8 7h4M8 10h4" />
+              </svg>
+            </SideNavSign>
+            <SideNavWords>Invoices</SideNavWords>
+          </SideNavLink>
+        </SideNavEntry>
+        <SideNavGroup>
+          <SideNavHead aria-expanded="false">
+            <SideNavSign aria-hidden="true">
+              <svg data-own="" viewBox="0 0 20 20">
+                <path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6" />
+              </svg>
+            </SideNavSign>
+            <SideNavWords>Reports</SideNavWords>
+          </SideNavHead>
+          <SideNavBody id="reports">
+            <SideNavTitle>Reports</SideNavTitle>
+            <SideNavList>
+              <SideNavEntry>
+                <SideNavLink href="#month">By month</SideNavLink>
+              </SideNavEntry>
+              <SideNavEntry>
+                <SideNavLink href="#customer">By customer</SideNavLink>
+              </SideNavEntry>
+            </SideNavList>
+          </SideNavBody>
+        </SideNavGroup>
+      </SideNavList>
+    </SideNav>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -230,7 +300,7 @@ mount(document);
 
 ### Beside it
 
-[Tree](../parts/tree.md), [Top bar](../parts/top-bar.md), [Drawer](../parts/drawer.md), [Breadcrumbs](../parts/breadcrumbs.md), [Tooltip](../parts/tooltip.md), [Foot bar](../parts/foot-bar.md)
+[Tree](../parts/tree.md), [Top bar](../parts/top-bar.md), [Drawer](../parts/drawer.md), [Breadcrumbs](../parts/breadcrumbs.md), [Tooltip](../parts/tooltip.md), [Foot bar](../parts/foot-bar.md), [Skip link](../parts/skip-link.md)
 
 ## Keys and access
 
@@ -251,10 +321,10 @@ mount(document);
 ### Elements
 
 - **side-nav**: a native nav with an id and a name of its own (`aria-label`). It is the component
-- **opener**: optional: a native button with `popovertarget="<id>"` and `data-away` in the markup, anywhere in the page, as in a top-bar before the name. It is there when the window is narrow. 1 or more
+- **opener**: optional: a native button with `popovertarget="<id>"` and `data-away` in the markup, anywhere in the page, as in a top-bar before the name (there it is a tool with `data-sign="menu"`). It is there when the window is narrow. 1 or more
 - **rail**: optional: a native button that folds the menu to its pictures and back, with `aria-expanded="true"` for in full. Its words stay the same
 - **close**: optional: a native button. It is there when the menu lies over the page
-- **group**: optional: a block that folds, best an li: its head and its body. No group in a group
+- **group**: optional: a block that folds, for places of one kind; `data-over` on it, or on an entry: it is there over the page alone, for beside the page a top-bar has these places in a fold with `data-menu`. Best an li: its head and its body. No group in a group
 - **head**: a native button in the group, `aria-expanded="true"` when the group begins open. It may stand in a heading
 - **body**: what the group shows: a div with an id and a list of links. A sibling of the head, or of its heading
 - **title**: optional: a p in the body, first, with the name of the group. It is seen in the box of the rail alone
@@ -340,6 +410,7 @@ the app writes all of these, but for the place of an open box. The library sends
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -353,4 +424,4 @@ The line "Main menu at the side" of docs/plans/ar-17/README.md, and the W3C exam
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -47,7 +47,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Record facts from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Record facts from armory to build: [what you want]
 ```
 
 ## Install
@@ -64,6 +64,7 @@ python3 ../armory/ui/take.py record-facts --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`record-facts.css`](../try/lib/record-facts.css)
 
@@ -109,7 +110,9 @@ index.html:
 
 **Other components send you here when**
 
+- The facts of one thing, as names and values (Rather than [Grid](grid.md): it ties each value to its name)
 - The number is one of the facts of a record (Rather than [Large number](large-number.md): a price is read beside the day and the customer, and none of them is louder)
+- The facts of one thing, as names and values (Rather than [Prose](prose.md): it ties each value to its name)
 
 ## How to use it
 
@@ -138,6 +141,49 @@ record-facts.html:
 <div data-el="fact" data-wide><dt data-el="name">For what</dt><dd data-el="value">Oven mitts, four trays and the long shelf for the shop window</dd></div>
 </dl>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py record-facts --react`.
+
+record-facts.jsx:
+
+```jsx
+import { RecordFacts, RecordFactsAct, RecordFactsFact, RecordFactsFacts, RecordFactsHead, RecordFactsName, RecordFactsTitle, RecordFactsValue } from './lib/react/record-facts.js';
+
+export function Example() {
+  return (
+    <RecordFacts aria-labelledby="record-title">
+      <RecordFactsHead>
+        <RecordFactsTitle id="record-title">Invoice 1042</RecordFactsTitle>
+        <RecordFactsAct type="button" data-part="button">Change</RecordFactsAct>
+      </RecordFactsHead>
+      <RecordFactsFacts>
+        <RecordFactsFact>
+          <RecordFactsName>Customer</RecordFactsName>
+          <RecordFactsValue>Mill Bakery</RecordFactsValue>
+        </RecordFactsFact>
+        <RecordFactsFact>
+          <RecordFactsName>Day</RecordFactsName>
+          <RecordFactsValue>4 March 2026</RecordFactsValue>
+        </RecordFactsFact>
+        <RecordFactsFact>
+          <RecordFactsName>Price</RecordFactsName>
+          <RecordFactsValue>240.00</RecordFactsValue>
+        </RecordFactsFact>
+        <RecordFactsFact>
+          <RecordFactsName>Paid on</RecordFactsName>
+          <RecordFactsValue data-none>Not paid yet</RecordFactsValue>
+        </RecordFactsFact>
+        <RecordFactsFact data-wide>
+          <RecordFactsName>For what</RecordFactsName>
+          <RecordFactsValue>Oven mitts, four trays and the long shelf for the shop window</RecordFactsValue>
+        </RecordFactsFact>
+      </RecordFactsFacts>
+    </RecordFacts>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -269,4 +315,4 @@ The line "The facts of one record" of docs/plans/ar-17/README.md. No app has it 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

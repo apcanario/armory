@@ -40,7 +40,7 @@ app-message.network.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use App message from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use App message from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 
 - [`core.js`](../try/lib/core.js)
 - [`app-message.js`](../try/lib/app-message.js)
+- [`art.js`](../try/lib/art.js)
 - [`message.js`](../try/lib/message.js)
 - [`said.js`](../try/lib/said.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -130,6 +131,58 @@ app-message.html:
 <div data-el="message" data-kind="info" hidden><div data-el="body"><div data-el="words"><p data-el="title">Closed on Friday from 20:00 to 21:00</p><p data-el="text">We move to a new server.</p></div></div><button type="button" data-el="shut" aria-label="Close"></button></div>
 <div data-el="message" data-kind="success" data-when="back" hidden><div data-el="body"><div data-el="words"><p data-el="title">The network is back</p></div></div></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py app-message --react`.
+
+app-message.jsx:
+
+```jsx
+import { AppMessage, AppMessageAction, AppMessageAgain, AppMessageBody, AppMessageMessage, AppMessageShut, AppMessageText, AppMessageTitle, AppMessageWords } from './lib/react/app-message.js';
+
+export function Example() {
+  return (
+    <AppMessage id="for-all">
+      <AppMessageMessage data-kind="fault" data-when="offline" data-is="on">
+        <AppMessageBody>
+          <AppMessageWords>
+            <AppMessageTitle>No network</AppMessageTitle>
+            <AppMessageText>What you write is kept on this computer.</AppMessageText>
+            <AppMessageAgain hidden>Still no network. What you write is kept.</AppMessageAgain>
+          </AppMessageWords>
+          <AppMessageAction type="button">Try again</AppMessageAction>
+        </AppMessageBody>
+      </AppMessageMessage>
+      <AppMessageMessage data-kind="warning" hidden>
+        <AppMessageBody>
+          <AppMessageWords>
+            <AppMessageTitle>Card payments do not work now</AppMessageTitle>
+            <AppMessageText>Take cash until it is repaired.</AppMessageText>
+          </AppMessageWords>
+          <AppMessageAction as="a" href="#cash">What to do</AppMessageAction>
+        </AppMessageBody>
+      </AppMessageMessage>
+      <AppMessageMessage data-kind="info" hidden>
+        <AppMessageBody>
+          <AppMessageWords>
+            <AppMessageTitle>Closed on Friday from 20:00 to 21:00</AppMessageTitle>
+            <AppMessageText>We move to a new server.</AppMessageText>
+          </AppMessageWords>
+        </AppMessageBody>
+        <AppMessageShut aria-label="Close" />
+      </AppMessageMessage>
+      <AppMessageMessage data-kind="success" data-when="back" hidden>
+        <AppMessageBody>
+          <AppMessageWords>
+            <AppMessageTitle>The network is back</AppMessageTitle>
+          </AppMessageWords>
+        </AppMessageBody>
+      </AppMessageMessage>
+    </AppMessage>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -287,4 +340,4 @@ The line "Message over the whole app" of docs/plans/ar-17/README.md, the pattern
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

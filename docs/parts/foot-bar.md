@@ -63,7 +63,7 @@ bar.addEventListener('click', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Foot bar from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Foot bar from armory to build: [what you want]
 ```
 
 ## Install
@@ -80,6 +80,7 @@ python3 ../armory/ui/take.py foot-bar count --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`count.js`](../try/lib/count.js)
 - [`foot-bar.js`](../try/lib/foot-bar.js)
 - [`plural.js`](../try/lib/plural.js)
@@ -150,6 +151,70 @@ foot-bar.html:
 <li data-el="entry"><a data-el="link" href="#shop"><span data-el="mark"><svg data-own viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.500 4.500 3h11L17 8.500zM4.500 8.500V17h11V8.500M8.500 17v-5h3v5"/></svg></span><span data-el="words">Shop</span></a></li>
 </ul>
 </nav>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py count foot-bar --react`.
+
+foot-bar.jsx:
+
+```jsx
+import { FootBar, FootBarEntry, FootBarLink, FootBarList, FootBarMark, FootBarWords } from './lib/react/foot-bar.js';
+import { Count, CountNumber, CountWords } from './lib/react/count.js';
+
+export function Example() {
+  return (
+    <FootBar aria-label="Main">
+      <FootBarList role="list">
+        <FootBarEntry>
+          <FootBarLink href="#today" aria-current="page">
+            <FootBarMark>
+              <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 5h14v12H3zM3 9h14M7 2.500V5M13 2.500V5" />
+              </svg>
+            </FootBarMark>
+            <FootBarWords>Today</FootBarWords>
+          </FootBarLink>
+        </FootBarEntry>
+        <FootBarEntry>
+          <FootBarLink href="#orders">
+            <FootBarMark>
+              <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 2.500h10v15H5zM8 7h4M8 10h4" />
+              </svg>
+              <Count data-count="3" data-one="1 new" data-text={"{count} new"}>
+                <CountNumber aria-hidden="true">3</CountNumber>
+                <CountWords>3 new</CountWords>
+              </Count>
+            </FootBarMark>
+            <FootBarWords>Orders</FootBarWords>
+          </FootBarLink>
+        </FootBarEntry>
+        <FootBarEntry>
+          <FootBarLink href="#stock">
+            <FootBarMark>
+              <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 6.500 10 3l7 3.500v7L10 17l-7-3.500zM3 6.500l7 3.500 7-3.500M10 10v7" />
+              </svg>
+            </FootBarMark>
+            <FootBarWords>Stock</FootBarWords>
+          </FootBarLink>
+        </FootBarEntry>
+        <FootBarEntry>
+          <FootBarLink href="#shop">
+            <FootBarMark>
+              <svg data-own="" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 8.500 4.500 3h11L17 8.500zM4.500 8.500V17h11V8.500M8.500 17v-5h3v5" />
+              </svg>
+            </FootBarMark>
+            <FootBarWords>Shop</FootBarWords>
+          </FootBarLink>
+        </FootBarEntry>
+      </FootBarList>
+    </FootBar>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -302,4 +367,4 @@ The line "Bar at the foot of a phone" of docs/plans/ar-17/README.md. No app has 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

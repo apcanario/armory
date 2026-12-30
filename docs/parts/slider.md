@@ -41,7 +41,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Slider from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Slider from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ python3 ../armory/ui/take.py slider --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`slider.js`](../try/lib/slider.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -182,6 +183,28 @@ slider.html:
 <output data-el="output" for="level">70 %</output>
 <input data-el="input" id="level" type="range" min="0" max="100" value="70">
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py slider --react`.
+
+slider.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Slider, SliderInput, SliderLabel, SliderOutput } from './lib/react/slider.js';
+
+export function Example() {
+  const [value, setValue] = useState('70');
+  return (
+    <Slider data-text={"{value} %"}>
+      <SliderLabel htmlFor="level">Background</SliderLabel>
+      <SliderOutput htmlFor="level">70 %</SliderOutput>
+      <SliderInput id="level" min="0" max="100" value={value} onInput={e => setValue(e.currentTarget.value)} />
+    </Slider>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -334,6 +357,7 @@ the app writes `--at`, the words and `aria-valuetext`. The library still writes 
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -343,4 +367,4 @@ ticks and held: https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -3,7 +3,7 @@
     <div data-el="note" popover="manual" class="note">
       <span data-el="text" class="said">Saved</span>
       <button type="button" data-part="button" data-el="action" class="key">Undo</button>
-      <button type="button" data-part="button" data-el="close" aria-label="Close" class="key shut"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <button type="button" data-part="button" data-el="close" data-kind="quiet" data-sign="cross" aria-label="Close" class="key shut"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
     </div>
   </div>
   <div class="tile">

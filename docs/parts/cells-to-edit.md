@@ -69,7 +69,7 @@ addEventListener('beforeunload', e => { if (isUnsaved(prices)) e.preventDefault(
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Cells to edit from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Cells to edit from armory to build: [what you want]
 ```
 
 ## Install
@@ -86,6 +86,7 @@ python3 ../armory/ui/take.py cells-to-edit --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`cells-to-edit.js`](../try/lib/cells-to-edit.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
@@ -183,6 +184,89 @@ cells-to-edit.html:
 <div data-field="price"><input type="text" inputmode="decimal" required pattern="[0-9]+[.][0-9][0-9]" autocomplete="off" data-wrong="Write the price as 5.40"></div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py cells-to-edit table work-table --react`.
+
+cells-to-edit.jsx:
+
+```jsx
+import { CellsToEdit, CellsToEditDone, CellsToEditError, CellsToEditFailed, CellsToEditFields, CellsToEditOutcome, CellsToEditSaid, CellsToEditStart } from './lib/react/cells-to-edit.js';
+import { WorkTable, WorkTableFoot } from './lib/react/work-table.js';
+import { Table, TableGrid } from './lib/react/table.js';
+
+export function Example() {
+  return (
+    <CellsToEdit>
+      <WorkTable>
+        <Table>
+          <TableGrid>
+            <caption>Prices of the bakery</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-column="bread">
+                  <button type="button">Bread</button>
+                </th>
+                <th scope="col" data-column="shelf">Shelf</th>
+                <th scope="col" data-column="price" data-number="">Price</th>
+                <th scope="col" data-column="sold" data-number="">Sold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="rye">
+                <th scope="row">Rye</th>
+                <td data-value="window">Window</td>
+                <td data-number="" data-value="5.40">5.40</td>
+                <td data-number="">41</td>
+              </tr>
+              <tr data-row="spelt">
+                <th scope="row">Spelt</th>
+                <td data-value="window">Window</td>
+                <td data-number="" data-value="6.20">6.20</td>
+                <td data-number="">18</td>
+              </tr>
+              <tr data-row="oat">
+                <th scope="row">Oat</th>
+                <td data-value="back">Back</td>
+                <td data-number="" data-value="4.90">4.90</td>
+                <td data-number="">23</td>
+              </tr>
+              <tr data-row="plait">
+                <th scope="row">Plait</th>
+                <td data-value="counter">Counter</td>
+                <td data-number="" data-value="3.10">3.10</td>
+                <td data-number="">60</td>
+              </tr>
+            </tbody>
+          </TableGrid>
+        </Table>
+        <WorkTableFoot />
+      </WorkTable>
+      <CellsToEditOutcome>
+        <CellsToEditSaid role="status">
+          <CellsToEditStart hidden>Saving</CellsToEditStart>
+          <CellsToEditDone hidden>Saved</CellsToEditDone>
+          <CellsToEditFailed hidden>Not saved. What you typed is still in its cell</CellsToEditFailed>
+        </CellsToEditSaid>
+      </CellsToEditOutcome>
+      <CellsToEditError role="alert" />
+      <CellsToEditFields hidden>
+        <div data-field="shelf">
+          <select autoComplete="off">
+            <option value="window">Window</option>
+            <option value="counter">Counter</option>
+            <option value="back">Back</option>
+          </select>
+        </div>
+        <div data-field="price">
+          <input type="text" inputMode="decimal" required pattern="[0-9]+[.][0-9][0-9]" autoComplete="off" data-wrong="Write the price as 5.40" />
+        </div>
+      </CellsToEditFields>
+    </CellsToEdit>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -386,4 +470,4 @@ The line "Cells that one edits" of docs/plans/ar-17/README.md, and the pattern g
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

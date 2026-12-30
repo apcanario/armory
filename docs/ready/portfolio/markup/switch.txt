@@ -1,7 +1,3 @@
-<div data-cell="switch">
-  <div class="tile">
-    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="gate">Haptics<i class="slot"><i class="half"></i></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="gate">Motion<i class="slot"><i class="half"></i></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="gate">Timer<i class="slot"><i class="half"></i></i></button>
-  </div>
-</div>
+<button type="button" data-part="switch" data-el="switch" aria-checked="true">Haptics</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false">Motion</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled>Timer</button>

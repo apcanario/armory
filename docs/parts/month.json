@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "calendar.js",
   "entry.js",
   "month.js",
@@ -56,6 +57,17 @@
    "partchange": "{value}, the day as \"2026-12-28\", before it is written. preventDefault() leaves the value as it is. {month}, as \"2027-01\", before another month comes into view: the app can write data-off for it. preventDefault() keeps the month that is there",
    "input, change": "the same two on the input, after a day was picked",
    "sync(part)": "the app calls it after it writes the value, min, max, readOnly or data-off in code. A new value brings its month into view"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string }",
+    "{ month: string }"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "native: the two buttons of the month, and one stop in the days: the picked day, or today",

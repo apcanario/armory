@@ -89,7 +89,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Radar from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Radar from armory to build: [what you want]
 ```
 
 ## Install
@@ -106,6 +106,9 @@ python3 ../armory/ui/take.py radar --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
+- [`draw/radar-ink.js`](../try/lib/draw/radar-ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/radar.js`](../try/lib/instruments/radar.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -183,6 +186,40 @@ radar.html:
 <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 7"></button>
 <button data-el="mark" type="button" aria-pressed="false" aria-label="Mark 8"></button>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py radar --react`.
+
+radar.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Radar, RadarMark, RadarSurface } from './lib/react/radar.js';
+
+const DATA = part => ({ w: part.clientWidth, h: part.clientHeight, rings: [[0], [0.1, 0.6], [0.3], [0.2, 0.7], [0.5, 0.9]] });
+
+export function Example() {
+  const [on, setOn] = useState([true, false, false, false, false, false, false, false]);
+  return (
+    <Radar
+      aria-label="Radar: five rings and eight marks"
+      feed={DATA}
+      onPartchange={e => setOn(all => all.map((was, i) => i === e.detail.index ? e.detail.on : was))}
+    >
+      <RadarSurface />
+      <RadarMark aria-label="Mark 1" aria-pressed={on[0]} />
+      <RadarMark aria-label="Mark 2" aria-pressed={on[1]} />
+      <RadarMark aria-label="Mark 3" aria-pressed={on[2]} />
+      <RadarMark aria-label="Mark 4" aria-pressed={on[3]} />
+      <RadarMark aria-label="Mark 5" aria-pressed={on[4]} />
+      <RadarMark aria-label="Mark 6" aria-pressed={on[5]} />
+      <RadarMark aria-label="Mark 7" aria-pressed={on[6]} />
+      <RadarMark aria-label="Mark 8" aria-pressed={on[7]} />
+    </Radar>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -294,8 +331,8 @@ mount(document);
 
 #### Calls
 
-- **feed(part, ask)**: `ask()` gives the data. It is asked at each `draw()`
-- **wear(part, look)**: the drawing of a theme: { frame(part, view, still, now) }; gives back `off()`
+- **feed(part, ask)**: `ask(part)` gives the data. It is asked at each `draw()`
+- **wear(part, look)**: a drawing of your own: { frame(part, view, still, now) }; gives back `off()`. With none the base draws it in the colours of the theme (`draw/radar-ink.js`), and draws it again when these change; null: that one again
 - **draw(part, now)**: draws now, one time. The app calls it in its own frame, so more components can be drawn in one. Nothing runs by itself
 - **`marksOf(part)`, `isStill(part)`**: for a theme and for the app
 
@@ -339,6 +376,7 @@ import { isStill, marksOf, wear, feed, draw } from './lib/instruments/radar.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -347,4 +385,4 @@ https://github.com/apcanario/rdr at db0bd61: `main.js`:153 (a tap takes the near
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

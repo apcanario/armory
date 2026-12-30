@@ -6,4 +6,4 @@ On this page a person starts from one of the themes, changes its colours, corner
 - Draw a theme: see [Make a theme](make-a-look.md).
 - Send a person to a kit: the address of the page holds it, as in `make-your-kit.html#look=ram&main=1f6feb&corner=12&shadow=hard`.
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

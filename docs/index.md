@@ -9,7 +9,7 @@ armory has the usual ones, such as buttons, tabs and tables, and uncommon ones: 
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use armory to build: [what you want]
 ```
 
 ## Components
@@ -33,10 +33,10 @@ Not sure which one? [Choose a component](which.md) starts from what the person d
 
 ## What is new
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.5.0 (2026-12-28)
-- Version 0.4.0 (2026-12-28)
 
-Version 0.6.0: [the changelog](changes.md).
+Version 0.7.0: [the changelog](changes.md).
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

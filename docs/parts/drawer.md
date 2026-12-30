@@ -54,7 +54,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Drawer from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Drawer from armory to build: [what you want]
 ```
 
 ## Install
@@ -71,6 +71,7 @@ python3 ../armory/ui/take.py drawer --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`drawer.js`](../try/lib/drawer.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`drawer.css`](../try/lib/drawer.css)
@@ -121,6 +122,7 @@ index.html:
 **Other components send you here when**
 
 - The entries are the pages of the site (Rather than [Menu](menu.md): a page is a link: one opens it in a new window, and it says which one is open)
+- On a phone, beside the button with the three lines (Rather than [Menu bar](menu-bar.md): two places to look for the way: a person opens both and finds half in each. Put what is needed into the drawer, and leave this row away under about 600 px)
 - The entries are pages (Rather than [Toolbar](toolbar.md): a page is a link, and a tool is no way through a site)
 - The links go to other pages (Rather than [Contents](contents.md): this component measures places of the page that is shown)
 - It is a site or a course to read, with hundreds of pages (Rather than [Side nav](side-nav.md): nobody knows a picture for each of them, so a rail says nothing; a list of words does)
@@ -156,6 +158,43 @@ drawer.html:
 <div data-el="body"><a data-el="link" href="#walls">Walls</a><a data-el="link" href="#roads">Roads</a></div>
 </div>
 </aside>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py drawer --react`.
+
+drawer.jsx:
+
+```jsx
+import { Drawer, DrawerBody, DrawerClose, DrawerGroup, DrawerHead, DrawerHeading, DrawerLink, DrawerOpener, DrawerScrim } from './lib/react/drawer.js';
+
+export function Example() {
+  return (
+    <>
+      <DrawerOpener data-part="button" data-drawer="drawer" aria-expanded="false" aria-controls="drawer">Contents</DrawerOpener>
+      <DrawerScrim data-scrim="drawer" />
+      <Drawer id="drawer" data-accordion aria-labelledby="drawer-name" aria-hidden="true">
+        <DrawerHeading id="drawer-name">Contents</DrawerHeading>
+        <DrawerClose>Close</DrawerClose>
+        <DrawerGroup>
+          <DrawerHead aria-expanded="true">The land</DrawerHead>
+          <DrawerBody>
+            <DrawerLink href="#rivers" aria-current="page">Rivers</DrawerLink>
+            <DrawerLink href="#hills">Hills</DrawerLink>
+          </DrawerBody>
+        </DrawerGroup>
+        <DrawerGroup>
+          <DrawerHead aria-expanded="false">The city</DrawerHead>
+          <DrawerBody>
+            <DrawerLink href="#walls">Walls</DrawerLink>
+            <DrawerLink href="#roads">Roads</DrawerLink>
+          </DrawerBody>
+        </DrawerGroup>
+      </Drawer>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -320,4 +359,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:42 to :73 (open
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -54,7 +54,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Breadcrumbs from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Breadcrumbs from armory to build: [what you want]
 ```
 
 ## Install
@@ -71,8 +71,11 @@ python3 ../armory/ui/take.py breadcrumbs --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`breadcrumbs.js`](../try/lib/breadcrumbs.js)
 - [`hang.js`](../try/lib/hang.js)
+- [`markup.js`](../try/lib/markup.js)
+- [`plural.js`](../try/lib/plural.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`breadcrumbs.css`](../try/lib/breadcrumbs.css)
 - [`hang.css`](../try/lib/hang.css)
@@ -142,6 +145,45 @@ breadcrumbs.html:
 <li data-el="step"><span data-el="here" aria-current="page">1042</span></li>
 </ol>
 </nav>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py breadcrumbs --react`.
+
+breadcrumbs.jsx:
+
+```jsx
+import { Breadcrumbs, BreadcrumbsFold, BreadcrumbsHere, BreadcrumbsLink, BreadcrumbsOpen, BreadcrumbsPath, BreadcrumbsStep } from './lib/react/breadcrumbs.js';
+
+export function Example() {
+  return (
+    <Breadcrumbs aria-label="Breadcrumb">
+      <BreadcrumbsPath>
+        <BreadcrumbsStep>
+          <BreadcrumbsLink href="#tern">Tern</BreadcrumbsLink>
+        </BreadcrumbsStep>
+        <BreadcrumbsStep>
+          <BreadcrumbsOpen popoverTarget="between" aria-label="2 steps between" aria-expanded="false" data-away />
+          <BreadcrumbsFold id="between">
+            <BreadcrumbsStep>
+              <BreadcrumbsLink href="#customers">Customers</BreadcrumbsLink>
+            </BreadcrumbsStep>
+            <BreadcrumbsStep>
+              <BreadcrumbsLink href="#mill">Mill Bakery</BreadcrumbsLink>
+            </BreadcrumbsStep>
+          </BreadcrumbsFold>
+        </BreadcrumbsStep>
+        <BreadcrumbsStep>
+          <BreadcrumbsLink href="#invoices">Invoices</BreadcrumbsLink>
+        </BreadcrumbsStep>
+        <BreadcrumbsStep>
+          <BreadcrumbsHere aria-current="page">1042</BreadcrumbsHere>
+        </BreadcrumbsStep>
+      </BreadcrumbsPath>
+    </Breadcrumbs>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -244,11 +286,19 @@ the middle folds in one go, so the first step and the last two stay. The fold is
 - **`partchange`**: {open}, at the fold, before its box opens and before it closes. `preventDefault()` stops the opening
 - **click**: native, at each link
 
+#### Calls
+
+- **`make(words)`**: the line from its pages, with this markup, for you to put into the page: name, that of the line, and steps, the pages over this one, the top one first, each {words, href}. Optional: here, the name of this page; between, the name of the button for the steps in the middle, as "{count} steps between", or a form for each plural of the language of the page, as {one, other}. With no between nothing folds. Each word goes in as text, never as HTML, and an href with another scheme than http, https, mailto, tel or that of your page, as javascript:, is left out
+
+```js
+import { make } from './lib/breadcrumbs.js';
+```
+
 ### Rules
 
 #### The library never
 
-- makes a node, or moves one
+- makes a node by itself, or moves one: `make()` makes it, when your app calls it
 - reads the address of the page
 - folds what has no button
 
@@ -283,6 +333,7 @@ the app writes all of these, and so it decides what is folded. The library finds
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -296,4 +347,4 @@ The line "Breadcrumbs" of docs/plans/ar-17/README.md, and the pattern breadcrumb
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

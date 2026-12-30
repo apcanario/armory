@@ -35,14 +35,29 @@ row.day.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Row from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Row from armory to build: [what you want]
 ```
 
 ## Install
 
-This component has no script: it is markup, and a theme draws it. It needs one file, [lib.css](../try/lib/lib.css).
+In the folder of your app, with Git and Python 3.9 or newer. The files come into `lib/` with a lock that names their commit. Sheet and Choice come too: the examples have them. Name all components of your app in one call. With `--look minimal`, or another theme to take, its drawing comes too, into `lib/look/`.
 
-Then put an example into an empty page beside `lib/`. “Copy a whole page”, over the live component, has this page round the example already.
+Install:
+
+```sh
+git clone https://github.com/apcanario/armory ../armory
+python3 ../armory/ui/take.py sheet choice --into lib
+```
+
+Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
+
+- [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`choice.js`](../try/lib/choice.js)
+- [`sheet.js`](../try/lib/sheet.js)
+- [`lib.css`](../try/lib/lib.css)
+
+Then put an example into an empty page beside `lib/`, and serve the folder: `python3 -m http.server`. A browser loads no module from a file that is opened by itself. “Copy a whole page”, over the live component, has this page round the example already.
 
 index.html:
 
@@ -67,6 +82,7 @@ index.html:
 - A list of things of one kind, each with a time, an age or a count (Seen in [ram www/js/app.js](https://github.com/apcanario/ram/blob/95a79eb/www/js/app.js): `lookInParked()`, a list of tasks with the age of each and a button "+ add")
 - The parts of a long thing, with a mark at the one where a person is (Seen in [learning kit/mdcourse.py](https://github.com/apcanario/learning/blob/9daef92f/kit/mdcourse.py): seclist, the sections of a unit; `kit/shell.js` writes `aria-current="step"` there)
 - A word and what it means, in a long list (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): `GlossaryView()`, a term over its meaning)
+- A setting says what it is now, and a tap changes it or opens the place for it (Seen in [README.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/tk-66/README.md), the table "What there was": a row of the settings)
 
 ### Not when
 
@@ -88,6 +104,9 @@ index.html:
 - One of the lines is chosen, as a setting
   
   **Then: [Choice](../parts/choice.md)**. `aria-current` says where a person is, and not what they picked.
+- A setting is only on or off
+  
+  **Then: [Switch field](../parts/switch-field.md)**. Its state is heard and seen with no word for it.
 - A tap on the line says that it is done
   
   **Then: [Tick row](../parts/tick-row.md)**. A row is read; that component is a button that changes at once, and goes back when the app cannot write it.
@@ -119,6 +138,55 @@ index.html:
 - One link or one button in a line that does something: the line itself hears no tap
 - `aria-current="true"` on the one line that is now
 - A line of words in the place of the list, when it is empty
+- For a setting: a button round the name and the value, the new value when it changes, and `aria-haspopup` when a tap opens something
+
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
+### Settings with the value of each
+
+**Good.** One reads all values with no tap; the first opens a sheet and says so, the second goes to its next value.
+
+row.settings.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the line. With no theme this one does */
+[data-part="row"] > button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; }
+</style>
+
+<ul data-el="list" role="list">
+<li data-part="row" data-el="row"><button type="button" id="length" aria-haspopup="dialog" aria-expanded="false" aria-controls="length-sheet"><span data-el="name">Length</span> <span data-el="value">10 min</span></button></li>
+<li data-part="row" data-el="row"><button type="button" id="pace"><span data-el="name">Pace</span> <span data-el="value">Slow</span></button></li>
+<li data-part="row" data-el="row"><button type="button" disabled><span data-el="name">Voice</span> <span data-el="value">None</span></button></li>
+</ul>
+<dialog data-part="sheet" data-el="sheet" id="length-sheet" aria-labelledby="length-title">
+<h2 data-el="title" id="length-title">Length</h2>
+<div data-part="choice" data-el="choice" aria-label="Length">
+<button type="button" data-el="item" value="5 min">5</button>
+<button type="button" data-el="item" value="10 min" aria-checked="true">10</button>
+<button type="button" data-el="item" value="20 min">20</button>
+</div>
+<button type="button" data-part="button" data-el="close">Done</button>
+</dialog>
+
+<script type="module">
+import './lib/sheet.js';
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+const [length, pace] = document.querySelectorAll('[data-part="row"] > button'), sheet = document.querySelector('dialog');
+const write = (row, value) => { row.querySelector('[data-el="value"]').textContent = value; };
+// this one opens a place to choose, and has a sign after its value
+length.addEventListener('click', () => { sheet.showModal(); length.setAttribute('aria-expanded', 'true'); });
+sheet.addEventListener('close', () => length.setAttribute('aria-expanded', 'false'));
+sheet.addEventListener('partchange', e => { if (e.target.dataset.part === 'choice') write(length, e.detail.value); });
+// this one has three values, and each tap brings the next
+const paces = ['Slow', 'Even', 'Fast'];
+pace.addEventListener('click', () => write(pace, paces[(paces.indexOf(pace.querySelector('[data-el="value"]').textContent) + 1) % 3]));
+mount(document);
+</script>
+```
 
 **The markup alone, with no script**
 
@@ -130,6 +198,35 @@ row.html:
 <li data-part="row" data-el="row" aria-current="true"><span data-el="name">Write</span><span data-el="meta">09:00</span></li>
 <li data-part="row" data-el="row"><span data-el="name">Long run</span><span data-el="meta">18:30</span></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py row --react`.
+
+row.jsx:
+
+```jsx
+import { Row, RowList, RowMeta, RowName } from './lib/react/row.js';
+
+export function Example() {
+  return (
+    <RowList>
+      <Row>
+        <RowName>Stretch</RowName>
+        <RowMeta>07:30</RowMeta>
+      </Row>
+      <Row aria-current="true">
+        <RowName>Write</RowName>
+        <RowMeta>09:00</RowMeta>
+      </Row>
+      <Row>
+        <RowName>Long run</RowName>
+        <RowMeta>18:30</RowMeta>
+      </Row>
+    </RowList>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -170,6 +267,7 @@ row.bad-table.html:
 
 ## Keys and access
 
+- The name and the value of a setting are one name of its button: "Length 10 min". A value that a tap changes in the row is not said again by each screen reader
 - It is a native list: a screen reader says how many lines it has
 - The line that is now is heard as current
 - Safari does not say that a ul is a list when a theme takes its bullets away: write `role="list"` on it if the number of lines counts
@@ -183,11 +281,19 @@ row.bad-table.html:
 - **name**: the words
 - **meta**: optional: a time or a count
 
+#### Takes
+
+- **`data-el="value"`**: optional, in the place of meta: what a setting is now. It stands in the button of the row, after the name, so both are its name. The app writes the new one
+- **`--row-move`**: how the colours of a row that acts change, as a transition of background-color and color: of the theme
+
 ### States
 
 - **rest**: as it is
 - **current**: `[aria-current="true"]`
 - **when it holds an a or a button**: hover, focus, pressed and disabled as button
+- **opens**: a button with a value and `aria-haspopup="dialog"` (or listbox, menu): a sign after the value. With no `aria-haspopup` a tap changes the value in the row, and there is no sign
+- **open**: `aria-expanded="true"` on that button
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -203,7 +309,7 @@ None.
 
 - the line between rows, or the space
 - current in more than its colour
-- name and meta that do not meet at 320 px
+- name and meta, or name and value, that do not meet at 320 px
 - a hit area of 44 by 44 px or more for a row that acts
 - text at 4.5:1
 
@@ -215,8 +321,9 @@ None.
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

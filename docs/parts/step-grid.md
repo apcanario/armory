@@ -82,7 +82,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Step grid from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Step grid from armory to build: [what you want]
 ```
 
 ## Install
@@ -99,6 +99,7 @@ python3 ../armory/ui/take.py step-grid button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/step-grid.js`](../try/lib/instruments/step-grid.js)
@@ -185,6 +186,56 @@ step-grid.html:
 <div data-el="row"><span data-el="name">Snare</span><button data-el="step" type="button" aria-pressed="false">1</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">2</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" data-now type="button" aria-pressed="false">3</button><button data-el="step" type="button" aria-pressed="false"></button><button data-el="step" type="button" aria-pressed="true">4</button><button data-el="step" type="button" aria-pressed="false"></button></div>
 <div data-el="row"><span data-el="name">Hats</span><button data-el="step" type="button" aria-pressed="true">1</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">2</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" data-now type="button" aria-pressed="true">3</button><button data-el="step" type="button" aria-pressed="true"></button><button data-el="step" type="button" aria-pressed="false">4</button><button data-el="step" type="button" aria-pressed="true"></button></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py step-grid --react`.
+
+step-grid.jsx:
+
+```jsx
+import { StepGrid, StepGridName, StepGridRow, StepGridStep } from './lib/react/step-grid.js';
+
+export function Example() {
+  return (
+    <StepGrid data-beat="2" data-text={"{row}, step {step}"} aria-label="Beat" now={2}>
+      <StepGridRow>
+        <StepGridName>Kick</StepGridName>
+        <StepGridStep aria-pressed="true">1</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep aria-pressed="false">2</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep data-now aria-pressed="true">3</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep aria-pressed="false">4</StepGridStep>
+        <StepGridStep aria-pressed="true" />
+      </StepGridRow>
+      <StepGridRow>
+        <StepGridName>Snare</StepGridName>
+        <StepGridStep aria-pressed="false">1</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep aria-pressed="true">2</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep data-now aria-pressed="false">3</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+        <StepGridStep aria-pressed="true">4</StepGridStep>
+        <StepGridStep aria-pressed="false" />
+      </StepGridRow>
+      <StepGridRow>
+        <StepGridName>Hats</StepGridName>
+        <StepGridStep aria-pressed="true">1</StepGridStep>
+        <StepGridStep aria-pressed="true" />
+        <StepGridStep aria-pressed="false">2</StepGridStep>
+        <StepGridStep aria-pressed="true" />
+        <StepGridStep data-now aria-pressed="true">3</StepGridStep>
+        <StepGridStep aria-pressed="true" />
+        <StepGridStep aria-pressed="false">4</StepGridStep>
+        <StepGridStep aria-pressed="true" />
+      </StepGridRow>
+    </StepGrid>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -277,6 +328,7 @@ mount(document);
 - **down**: `data-down`: a finger is on it
 - **focus**: `:focus-visible`
 - **disabled**: `button:disabled`, or `aria-disabled="true"` on the component
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -330,6 +382,7 @@ import { now } from './lib/instruments/step-grid.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -338,4 +391,4 @@ https://github.com/apcanario/groovebox at 762b969: src/ui/tabs/InstrumentTab.tsx
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

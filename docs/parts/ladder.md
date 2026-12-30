@@ -103,7 +103,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Ladder from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Ladder from armory to build: [what you want]
 ```
 
 ## Install
@@ -120,6 +120,7 @@ python3 ../armory/ui/take.py ladder --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/ladder.js`](../try/lib/instruments/ladder.js)
@@ -200,6 +201,29 @@ ladder.html:
 <ol data-el="stages"></ol>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py ladder --react`.
+
+ladder.jsx:
+
+```jsx
+import { Ladder, LadderHere, LadderScroll, LadderStages } from './lib/react/ladder.js';
+
+const DATA = { at: 'coil', stages: [{ id: 'pinch', name: 'Pinch pot', about: 'One lump, two thumbs.', asks: ['A bowl that stands'] }, { id: 'coil', name: 'Coil pot', about: 'Long rolls, one on the other.', asks: ['A vase as high as a hand'] }] };
+
+export function Example() {
+  return (
+    <Ladder aria-label="Pottery course" fill={DATA}>
+      <LadderScroll>
+        <LadderHere />
+        <LadderStages />
+      </LadderScroll>
+    </Ladder>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -325,6 +349,7 @@ tasks
 - **now**: `aria-current="step"` too
 - **open**: `details[open]`, one at a time
 - **asked, and done**: `data-ask="done"` or "open"
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -378,6 +403,7 @@ import { fill, stand, opened, open, close } from './lib/instruments/ladder.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -386,4 +412,4 @@ wado-ryu `site/index.html`, ExamListView and ExamDetailView at 5b5b03a: the grad
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

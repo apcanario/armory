@@ -1,7 +1,3 @@
-<div data-cell="switch">
-  <div class="air arms">
-    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="arm">Haptics<svg class="lamp" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="far" r="92"></circle><path class="apart" d="M24 -59.3A64 64 0 0 1 54.3 33.9M-24 59.3A64 64 0 0 1 -54.3 -33.9"></path><path class="shut" d="M5.6 -63.8A64 64 0 0 1 5.6 63.8M-5.6 63.8A64 64 0 0 1 -5.6 -63.8"></path><circle class="eye" r="33"></circle><circle class="core" r="22"></circle></svg><i class="lead"></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="arm">Motion<svg class="lamp" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="far" r="92"></circle><path class="apart" d="M24 -59.3A64 64 0 0 1 54.3 33.9M-24 59.3A64 64 0 0 1 -54.3 -33.9"></path><path class="shut" d="M5.6 -63.8A64 64 0 0 1 5.6 63.8M-5.6 63.8A64 64 0 0 1 -5.6 -63.8"></path><circle class="eye" r="33"></circle><circle class="core" r="22"></circle></svg><i class="lead"></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="arm">Timer<svg class="lamp" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="far" r="92"></circle><path class="apart" d="M24 -59.3A64 64 0 0 1 54.3 33.9M-24 59.3A64 64 0 0 1 -54.3 -33.9"></path><path class="shut" d="M5.6 -63.8A64 64 0 0 1 5.6 63.8M-5.6 63.8A64 64 0 0 1 -5.6 -63.8"></path><circle class="eye" r="33"></circle><circle class="core" r="22"></circle></svg><i class="lead"></i></button>
-  </div>
-</div>
+<button type="button" data-part="switch" data-el="switch" aria-checked="true">Haptics</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false">Motion</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled>Timer</button>

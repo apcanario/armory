@@ -30,7 +30,7 @@ A link in this file is relative to the address that you have it from. In the cod
 
 Each of these themes draws all components, but for these:
 
-- Drawn in `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `scifi`, `tube`, `wado` alone: `button-group`, `floating-button`, `menu`, `right-click`, `split-button`, `toolbar`, `undo`, `any-colour`, `at-name`, `combobox`, `date`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `month`, `multiselect`, `number-field`, `pick-in-levels`, `range-slider`, `signature`, `stars`, `switch-field`, `tag-field`, `text-editor`, `time-field`, `two-lists`, `upload`, `breadcrumbs`, `commands`, `doors`, `foot-bar`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `top-bar`, `dialog`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `file-preview`, `filter-rules`, `history`, `huge-table`, `large-number`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `table-bar`, `table-in-levels`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `used-space`, `waiting`, `compare`, `handles`, `large-picture`, `machine-mark`, `picture-row`, `qr-code`, `stage`.
+- Drawn in `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `scifi`, `tube`, `wado` alone: `button-group`, `floating-button`, `menu`, `menu-bar`, `right-click`, `split-button`, `toolbar`, `undo`, `any-colour`, `at-name`, `combobox`, `date`, `date-range`, `edit-in-place`, `field-extras`, `form`, `form-steps`, `message-field`, `month`, `multiselect`, `number-field`, `one-time-code`, `pick-in-levels`, `range-slider`, `signature`, `stars`, `switch-field`, `tag-field`, `text-editor`, `time-field`, `two-lists`, `upload`, `breadcrumbs`, `commands`, `doors`, `foot-bar`, `many-tabs`, `pagination`, `product-menu`, `side-nav`, `skip-link`, `top-bar`, `dialog`, `grid`, `help-button`, `page-head`, `popover`, `side-panel`, `small-question`, `stack`, `tooltip`, `tour`, `two-panes`, `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `file-preview`, `filter-rules`, `history`, `huge-table`, `large-number`, `list-to-select`, `message-list`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `table-bar`, `table-in-levels`, `tag`, `tree`, `work-table`, `app-message`, `count`, `error-page`, `grey-forms`, `message-to-close`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `used-space`, `waiting`, `code-block`, `compare`, `handles`, `large-picture`, `machine-mark`, `picture-row`, `prose`, `qr-code`, `stage`.
 
 **3. Take the files into `lib/`, beside your page.** With Python 3.9 or newer and Git, and the names of your components in one call. It writes a lock, which later says how to update them:
 
@@ -56,7 +56,7 @@ for f in look.css fonts/inter-tight-latin-500-normal.woff2 fonts/OFL-InterTight.
 curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
 ```
 
-**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Most components of an app, such as `work-table`, `form`, `menu` and `dialog`, have one markup for all themes but `rstr`. The others have another one in each theme, and it begins with `<div data-cell`; `field`, `select`, `checkbox`, `radio` and `search` taken alone have it in some themes and not in others. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
+**4. Write `index.html`.** The markup of each component in the theme is in `lib/look/markup/`: read it there. Each component has one markup for all themes but `rstr`, and there it begins with `<div data-cell`. Copy it into the page and change its words. The page below is for `minimal`, dark: for another theme or for light, change `background`, `color` and `font` of `body` to those of the table.
 
 ```html
 <!doctype html>
@@ -71,7 +71,6 @@ curl -fsS "$from/ready/LICENSE" -o lib/LICENSE
   .box, .box [data-cell] { margin-block: 16px; }
   h1, .words { padding-inline: 12px; } /* a theme draws about 12 px inside its box: so your words stand in line with it */
   [hidden] { display: none !important; }
-  [data-cell="tabs"] { height: 88px; } /* the row of tabs alone, see below */
 </style>
 <link rel="stylesheet" href="lib/look/look.css">
 </head>
@@ -92,18 +91,17 @@ document.querySelector('[data-part="tabs"]').addEventListener('partchange', e =>
 </html>
 ```
 
-Some instruments have a script of the theme too: it draws the hit, or the whole picture. It is a `.js` file in `lib/look/` with the name of the markup that you copied, and nothing says so when you forget it. Give it to the component with `wear`, as here for `handpan`:
+An instrument draws itself: `lib/draw/` comes with it, and it takes its colours from the theme each time that it draws. You give it nothing, as here for `handpan`:
 
 ```js
-import { wear } from './lib/instruments/handpan.js';
-import { look } from './lib/look/handpan.js';
+import './lib/instruments/handpan.js';
 import { mount } from './lib/core.js';
 
 mount(document);
-const pan = document.querySelector('[data-part="handpan"]');
-wear(pan, look);
-pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.strength)); // your app makes the sound
+document.querySelector('[data-part="handpan"]').addEventListener('partchange', e => console.log(e.detail.value, e.detail.strength)); // your app makes the sound
 ```
+
+Only when its markup begins with `<div data-cell` does the theme draw it with a script of its own: a `.js` file in `lib/look/` with the name of the markup, and nothing says so when you forget it. Give that one to the component: `import { wear } from './lib/instruments/handpan.js'; import { look } from './lib/look/handpan.js'; wear(pan, look);`. With any other markup leave that file alone.
 
 `scenes` is another case: its page says how it is drawn.
 
@@ -114,18 +112,17 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 **A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
-- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
+- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. Leave it as it is when you do not have to.
 - **A slider has two forms.** `slider` is large, for one value that counts. `slider-ticks` is low, for one of many settings; its theme draws ten steps, so leave `data-ticks="10"` as it is.
-- **No box stands in a box.** Tabs over other components: delete each whole element with `data-el="panel"` in the box of the tabs (in some themes they stand before the row of tabs), and write your own after the box, in the page. Then they are as high as what is in them:
+- **No box stands in a box.** Tabs have no box, so a component in a box can stand in one of their panels:
 
 ```html
-<div data-cell="tabs"> … the three buttons, with aria-controls="view-day" and so on, and no panel … </div>
-<section data-el="panel" id="view-day" class="box"> <div data-cell="button"> … </div> </section>
-<section data-el="panel" id="view-week" class="box" hidden> … </section>
-<section data-el="panel" id="view-year" class="box" hidden> … </section>
+<div data-part="tabs" data-el="tabs" aria-label="Views"> … the buttons, with aria-controls="view-day" and so on … </div>
+<section data-el="panel" id="view-day"> <div data-cell="slider"> … </div> </section>
+<section data-el="panel" id="view-week" hidden> … </section>
 ```
 
-- **A theme is drawn for the number of things in its markup:** three tabs, three switches. Fewer switches is fine: delete the button with all that is in it. More switches: a second box. Take two tabs or three, not four.
+- **A drawing in a box is made for the number of things in its markup,** as a pager of five.
 - **A box is 160 to 600 px wide.** Your own words stand outside of it.
 - **Your own CSS** stands on classes of your own, before `look.css`: a rule for each `button` or `p` reaches into the box.
 
@@ -137,15 +134,15 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 
 - [Choose a component](which.md): from what a person does to the component, with the cases where a component is wrong
 - [Install](install.md): take a component, what you have now, which components there are, more components, an update, a check, by hand, with no python, with a clone, what take.py does on the network, browsers, access, what the licence asks, who maintains it, what version 0 means
-- [Your first component](first-component.md): add a button, make it yours, what a component tells you, an instrument
-- [Use in a framework](frameworks.md): vite and typescript, react and preact
+- [Your first component](first-component.md): add a button, with no markup at all, make it yours, what a component tells you, an instrument
+- [Use in a framework](frameworks.md): vite and typescript, react, react and preact, vue, svelte, vue and svelte alike
 - [Themes](themes.md): change the theme, change a colour, a corner or a typeface, all themes
-- [Make a theme](make-a-look.md): level 1: a tint, level 2: a theme
+- [Make a theme](make-a-look.md): level 1: a tint, level 2: a theme, a wild theme, with no markup, done when
 - [Foundations](foundations.md): three things, and each knows its own, the use is the same always, the drawing adapts, tokens and the four roles, two sizes: for a finger, and dense, motion, focus, access, what the library does not have, engines
 - [Build with AI](build-with-ai.md): what it finds there
 - [Make your kit](make-your-kit.md): a page for a person; what an agent does in its place
 - [SKILL.md](SKILL.md): how to choose, take, draw and check, in one file
-- [parts.json](parts.json): all contracts, guides and examples as data, 2287 kB. One component alone is `parts/<part>.json`
+- [parts.json](parts.json): all contracts, guides and examples as data, 2461 kB. One component alone is `parts/<part>.json`
 
 ## Actions
 
@@ -156,6 +153,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Floating button](parts/floating-button.md) (In progress): The one thing that most people come to a page for, always in reach at the foot of the window.
 - [Long press](parts/long-press.md) (Done): Hold a thing for half a second to get what else can be done with it; a key does the same.
 - [Menu](parts/menu.md) (In progress): A few actions for one thing, behind one button.
+- [Menu bar](parts/menu-bar.md) (In progress): A row of names with a menu behind each: all that a program can do, in one place.
 - [Right click](parts/right-click.md) (In progress): The menu of a thing opens where the mouse is, with a right click, a key or a hold.
 - [Split button](parts/split-button.md) (In progress): One main action, and an arrow beside it with the other ways to do the same thing.
 - [Toolbar](parts/toolbar.md) (In progress): The tools that a person needs often for one thing, in one row; what does not fit is in a menu at its end.
@@ -180,9 +178,11 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Form](parts/form.md) (In progress): Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - [Form steps](parts/form-steps.md) (In progress): A long form in three steps or more, one after the other, with a line that says which are done.
 - [Language](parts/language.md) (Done): Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
+- [Message field](parts/message-field.md) (In progress): A field to write a message, that grows with its words and sends them in one step.
 - [Month](parts/month.md) (In progress): The days of one month in the page, to pick one from.
 - [Multiselect](parts/multiselect.md) (In progress): Some of many known answers in one field, each with a tick, found by typing some letters.
 - [Number field](parts/number-field.md) (In progress): A field for a number that a person types, or changes a little with minus and plus.
+- [One time code](parts/one-time-code.md) (In progress): A field for the short code that comes in a message or from an app.
 - [Pick in levels](parts/pick-in-levels.md) (In progress): One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
 - [Queued switch](parts/queued-switch.md) (Done): On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
 - [Radio](parts/radio.md) (Done): One of a few answers, with all of them in sight and words beside each.
@@ -216,6 +216,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Pagination](parts/pagination.md) (In progress): The pages of a long list: one on, one back, the numbers, a page that is far, and how many rows a page has.
 - [Product menu](parts/product-menu.md) (In progress): A button in the head of an app that leads to the other products of the same firm.
 - [Side nav](parts/side-nav.md) (In progress): The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
+- [Skip link](parts/skip-link.md) (In progress): The first link of a page: by keyboard it leads past the navigation to the content.
 - [Tabs](parts/tabs.md) (Done): Two or more views of the same thing, one at a time, in one place of the page.
 - [Top bar](parts/top-bar.md) (In progress): The head of an app: its name, its main pages, a search and some tools, in one row that stays.
 - [Trail reader](parts/trail-reader.md) (Needs an update): One place to read a page, go on by its links and come back, beside a list or a map that stays.
@@ -226,6 +227,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Dialog](parts/dialog.md) (In progress): A box in the middle that stops the page until a person answers or closes it.
 - [Disclosure](parts/disclosure.md) (Done): A heading that opens more under it, in the place where it is, while the rest of the page stays in use.
 - [Fit](parts/fit.md) (Done): A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- [Grid](parts/grid.md) (In progress): Equal columns, as many as have room.
 - [Help button](parts/help-button.md) (In progress): A small sign beside a name that opens a few words about it on a click, and keeps them there.
 - [Hidden controls](parts/hidden-controls.md) (Done): A surface whose controls go away so that a person sees what is under them, and come back at a touch.
 - [Page head](parts/page-head.md) (In progress): The top of one page: its name, how the thing on it stands, and what one can do with it.
@@ -234,6 +236,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Sheet](parts/sheet.md) (Done): One task or one question over the page, which waits under it until a person is done.
 - [Side panel](parts/side-panel.md) (In progress): More about one thing at the side, while the page beside it stays in use.
 - [Small question](parts/small-question.md) (In progress): A small box beside the button that was pressed: it asks one time if a person means it.
+- [Stack](parts/stack.md) (In progress): Things under each other, or side by side, with the same space between two.
 - [Tiles](parts/tiles.md) (Done): A few things side by side; one tap opens the whole of one in the same page, under all of them.
 - [Tooltip](parts/tooltip.md) (In progress): A few words about a control, while the mouse or the focus of the keyboard is on it.
 - [Tour](parts/tour.md) (In progress): Small boxes that show a new person round: each stands beside one thing of the page and says what it is for.
@@ -256,6 +259,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Large number](parts/large-number.md) (In progress): One number that matters, large, with its name and how it changed.
 - [Line in place](parts/line-in-place.md) (Done): One found line of a long record with its lines round it, and a button that brings more while it stays in view.
 - [List to select](parts/list-to-select.md) (In progress): A list in which one row is chosen, and the page shows what that row is about.
+- [Message list](parts/message-list.md) (In progress): The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.
 - [Move by hand](parts/move-by-hand.md) (In progress): A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
 - [Open rows](parts/open-rows.md) (In progress): Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - [Own columns](parts/own-columns.md) (In progress): The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
@@ -302,6 +306,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 ## Reading and media
 
 - [Cited answer](parts/cited-answer.md) (Done): A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
+- [Code block](parts/code-block.md) (In progress): A piece of code with colours, which a person reads and copies.
 - [Compare](parts/compare.md) (In progress): Two states of one thing lie on each other, and a person slides the line between them.
 - [Film](parts/film.md) (Done): A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
 - [Gallery](parts/gallery.md) (Done): Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
@@ -311,6 +316,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 - [Machine mark](parts/machine-mark.md) (In progress): A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - [Picture dictionary](parts/picture-dictionary.md) (Needs an update): Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
 - [Picture row](parts/picture-row.md) (In progress): Pictures or cards in one row, some in view, and a person goes on to the rest.
+- [Prose](parts/prose.md) (In progress): The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
 - [Qr code](parts/qr-code.md) (In progress): A link or a short text as a code, so that a phone gets it with its camera.
 - [Questions](parts/questions.md) (Needs an update): Questions that a person answers in their head, and then opens the answer.
 - [Reader](parts/reader.md) (Done): A long text that a person reads one step at a time, or whole, with a bar that says where they are.

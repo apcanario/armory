@@ -43,7 +43,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Wide from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Wide from armory to build: [what you want]
 ```
 
 ## Install
@@ -60,6 +60,7 @@ python3 ../armory/ui/take.py wide --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`wide.js`](../try/lib/wide.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`wide.css`](../try/lib/wide.css)
@@ -125,6 +126,52 @@ wide.html:
 <ol data-el="drawing"><li><b>Spring</b> 0 km</li><li><b>Gorge</b> 14 km</li><li><b>Mill</b> 31 km</li><li><b>Town</b> 52 km</li><li><b>Marsh</b> 70 km</li><li><b>Sea</b> 88 km</li></ol>
 </div>
 <p data-el="cue" hidden>Scroll sideways for the whole river</p>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py wide --react`.
+
+wide.jsx:
+
+```jsx
+import { Wide, WideCue, WideDrawing } from './lib/react/wide.js';
+
+export function Example() {
+  return (
+    <>
+      <Wide aria-label="The way of the river">
+        <WideDrawing>
+          <li>
+            <b>Spring</b>
+            {" 0 km"}
+          </li>
+          <li>
+            <b>Gorge</b>
+            {" 14 km"}
+          </li>
+          <li>
+            <b>Mill</b>
+            {" 31 km"}
+          </li>
+          <li>
+            <b>Town</b>
+            {" 52 km"}
+          </li>
+          <li>
+            <b>Marsh</b>
+            {" 70 km"}
+          </li>
+          <li>
+            <b>Sea</b>
+            {" 88 km"}
+          </li>
+        </WideDrawing>
+      </Wide>
+      <WideCue hidden>Scroll sideways for the whole river</WideCue>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -240,6 +287,7 @@ the app writes `data-more` and hidden
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -249,4 +297,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:75 to :106 (viz
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

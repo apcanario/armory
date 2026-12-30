@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "disclosure.js",
   "instruments/frames.js",
   "instruments/make.js",
@@ -43,10 +44,37 @@
    "done": "data-is=\"done\"",
    "a step failed": "data-is=\"failed\", data-failed on the step",
    "stopped by a person": "data-is=\"stopped\"",
-   "open": "details[open]"
+   "open": "details[open]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "{ phase: \"stop\", by }: before a tap on stop does it; preventDefault() lets the work go on. The fold sends the event of the disclosure, { open }: look at e.target"
+  },
+  "types": {
+   "names": {
+    "WorkWords": "{ lang: string, steps: Plural, failed: Plural, begins: string, stopped: Plural, bad: string }"
+   },
+   "partchange": [
+    "{ phase: 'stop', by: 'hand' | 'key' }"
+   ],
+   "of": [
+    "disclosure"
+   ],
+   "calls": {
+    "WORDS": "WorkWords",
+    "step": "(part: Element, words: string) => void",
+    "failed": "(part: Element, why?: string) => void",
+    "done": "(part: Element) => void",
+    "stopped": "(part: Element) => void",
+    "start": "(part: Element) => void",
+    "fill": "(part: Element, data?: { steps?: (string | { text: string, failed?: true | string })[], stopped?: boolean, words?: Partial<WorkWords> }) => void"
+   },
+   "given": {
+    "fill": "{ steps: ['reads: map 14', { text: 'reads: map 9', failed: 'it is being repaired' }] }"
+   },
+   "tags": {
+    "data": "script"
+   }
   },
   "calls": {
    "step(part, words)": "the step of now; the first one begins the work, and one after done() begins new work: so none may come late",

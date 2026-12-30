@@ -51,7 +51,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Used space from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Used space from armory to build: [what you want]
 ```
 
 ## Install
@@ -68,6 +68,7 @@ python3 ../armory/ui/take.py used-space --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`said.js`](../try/lib/said.js)
 - [`used-space.js`](../try/lib/used-space.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -159,6 +160,69 @@ used-space.html:
 <meter data-el="bar" id="till-space" min="0" max="2" high="1.8" value="1.9"></meter>
 <p data-el="said"><span data-el="near">Nearly full</span><span data-el="full" hidden>Full</span><span data-el="over" hidden>Over the limit</span></p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py used-space --react`.
+
+used-space.jsx:
+
+```jsx
+import { UsedSpace, UsedSpaceBar, UsedSpaceFull, UsedSpaceLabel, UsedSpaceNear, UsedSpaceOffer, UsedSpaceOver, UsedSpaceSaid, UsedSpaceValue } from './lib/react/used-space.js';
+
+export function Example() {
+  return (
+    <>
+      <UsedSpace>
+        <UsedSpaceLabel htmlFor="files-space">Files</UsedSpaceLabel>
+        <UsedSpaceValue>6.2 of 10 GB</UsedSpaceValue>
+        <UsedSpaceBar id="files-space" min={0} max={10} high={9} value="6.2" />
+        <UsedSpaceSaid role="status">
+          <UsedSpaceNear hidden>Nearly full</UsedSpaceNear>
+          <UsedSpaceFull hidden>Full. New files do not come in</UsedSpaceFull>
+          <UsedSpaceOver hidden>Over the limit. New files do not come in</UsedSpaceOver>
+        </UsedSpaceSaid>
+      </UsedSpace>
+      <UsedSpace>
+        <UsedSpaceLabel htmlFor="mail-space">Mail</UsedSpaceLabel>
+        <UsedSpaceValue>9.4 of 10 GB</UsedSpaceValue>
+        <UsedSpaceBar id="mail-space" min={0} max={10} high={9} value="9.4" />
+        <UsedSpaceSaid role="status">
+          <UsedSpaceNear>Nearly full. Soon no mail comes in</UsedSpaceNear>
+          <UsedSpaceFull hidden>Full. No mail comes in</UsedSpaceFull>
+          <UsedSpaceOver hidden>Over the limit. No mail comes in</UsedSpaceOver>
+        </UsedSpaceSaid>
+        <UsedSpaceOffer href="#large-mails">Show the largest mails</UsedSpaceOffer>
+      </UsedSpace>
+      <UsedSpace>
+        <UsedSpaceLabel htmlFor="photo-space">Photos</UsedSpaceLabel>
+        <UsedSpaceValue>5 of 5 GB</UsedSpaceValue>
+        <UsedSpaceBar id="photo-space" min={0} max={5} high={4.5} value="5" />
+        <UsedSpaceSaid role="status">
+          <UsedSpaceNear hidden>Nearly full</UsedSpaceNear>
+          <UsedSpaceFull>Full. New photos do not come in</UsedSpaceFull>
+          <UsedSpaceOver hidden>Over the limit. New photos do not come in</UsedSpaceOver>
+        </UsedSpaceSaid>
+      </UsedSpace>
+      <UsedSpace>
+        <UsedSpaceLabel htmlFor="old-space">Old orders</UsedSpaceLabel>
+        <UsedSpaceValue>Not counted yet</UsedSpaceValue>
+        <UsedSpaceBar id="old-space" min={0} max={10} />
+      </UsedSpace>
+      <UsedSpace data-small>
+        <UsedSpaceLabel htmlFor="till-space">Till</UsedSpaceLabel>
+        <UsedSpaceValue>1.9 of 2 GB</UsedSpaceValue>
+        <UsedSpaceBar id="till-space" min={0} max={2} high={1.8} value="1.9" />
+        <UsedSpaceSaid>
+          <UsedSpaceNear>Nearly full</UsedSpaceNear>
+          <UsedSpaceFull hidden>Full</UsedSpaceFull>
+          <UsedSpaceOver hidden>Over the limit</UsedSpaceOver>
+        </UsedSpaceSaid>
+      </UsedSpace>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -314,4 +378,4 @@ The line "How much is used" of docs/plans/ar-17/README.md, the pattern meter of 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -61,7 +61,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Film from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Film from armory to build: [what you want]
 ```
 
 ## Install
@@ -78,6 +78,7 @@ python3 ../armory/ui/take.py film --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/film.js`](../try/lib/instruments/film.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -157,6 +158,34 @@ film.html:
 </div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py film --react`.
+
+film.jsx:
+
+```jsx
+import { Film, FilmBeside, FilmBox, FilmFrame, FilmName, FilmSaid, FilmText, FilmWays } from './lib/react/film.js';
+
+const DATA = { name: 'The paper boat', src: 'https://films.example/paper-boat', host: 'films.example', length: '0:09', text: 'One sheet, five folds.', steps: ['Fold the sheet in half.', 'Fold both upper corners to the middle.'] };
+
+export function Example() {
+  return (
+    <Film fill={DATA}>
+      <FilmBox>
+        <FilmFrame />
+        <FilmBeside>
+          <FilmName />
+          <FilmSaid role="status" />
+          <FilmWays />
+          <FilmText />
+        </FilmBeside>
+      </FilmBox>
+    </Film>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -274,6 +303,7 @@ book
 - **waits, plays**: the film is in the place, and Stop is there
 - **offline, late**: the still, and words that say why
 - **a still that did not come**: the img is hidden; the button is there
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -325,6 +355,7 @@ no: the library draws the state. An app that refuses the event can play the film
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -333,4 +364,4 @@ wado-ryu `site/index.html`, KataDetailView and KumiteFormDetailView at 5b5b03a: 
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

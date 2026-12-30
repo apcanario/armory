@@ -74,7 +74,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Glossary from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Glossary from armory to build: [what you want]
 ```
 
 ## Install
@@ -91,6 +91,7 @@ python3 ../armory/ui/take.py glossary --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/finder.js`](../try/lib/instruments/finder.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/glossary.js`](../try/lib/instruments/glossary.js)
@@ -173,6 +174,40 @@ glossary.html:
 <div data-el="list"></div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py glossary --react`.
+
+glossary.jsx:
+
+```jsx
+import { Glossary, GlossaryBox, GlossaryEmpty, GlossaryFind, GlossaryHead, GlossaryLeft, GlossaryList, GlossaryOrder, GlossarySearch, GlossaryStrip } from './lib/react/glossary.js';
+
+const DATA = { groups: [{ id: 'dough', name: 'Dough' }], terms: [{ id: 'crumb', term: 'Crumb', meaning: 'The soft inside of a bread.', group: 'dough' }, { id: 'leaven', term: 'Leaven', meaning: 'Flour and water that rise by themselves.', group: 'dough' }] };
+
+export function Example() {
+  return (
+    <Glossary data-finder aria-label="Glossary" choose={{ by: 'letter' }} fill={DATA}>
+      <GlossaryBox>
+        <GlossaryHead>
+          <GlossaryFind>
+            <i data-lens="" />
+            <GlossarySearch />
+            <GlossaryEmpty hidden>
+              <i data-cross="" />
+            </GlossaryEmpty>
+          </GlossaryFind>
+          <GlossaryLeft role="status" />
+          <GlossaryOrder />
+          <GlossaryStrip />
+        </GlossaryHead>
+        <GlossaryList />
+      </GlossaryBox>
+    </Glossary>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -300,6 +335,7 @@ book
 - **a word that fits**: mark
 - **something is typed**: `data-typed` on the component
 - **nothing found**: `data-none` on the component
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -354,6 +390,7 @@ no: the library draws the state
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -362,4 +399,4 @@ wado-ryu `site/index.html`, GlossaryView at 5b5b03a: the groups, the search in a
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

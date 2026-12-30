@@ -1,0 +1,182 @@
+{
+ "part": "message-field",
+ "group": "inputs",
+ "page": "parts/message-field.md",
+ "take": [
+  "message-field"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "message-field.js",
+  "lib.css",
+  "message-field.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "message-field",
+  "group": "inputs",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui and @ant-design/x have chat components",
+  "elements": {
+   "message-field": "a form; it is the part",
+   "label": "in it: the label of the field",
+   "box": "in it: the field and the button",
+   "field": "in the box: a textarea with a name and rows=\"1\"",
+   "send": "in the box: the button that sends, a button of the form",
+   "hint": "optional: what the keys do"
+  },
+  "layout": "message-field.css: the button at the end of the field, on the line of the last words; with no room it goes under the field. The most height: --message-field-high",
+  "states": {
+   "rest": "",
+   "hover": "field:hover, send:hover",
+   "focus": "field:focus-visible",
+   "disabled": "field:disabled",
+   "read only": "field:read-only",
+   "off": "send[aria-disabled=\"true\"]: the app is busy, and the words stay",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "order": {
+   "field, send": "as one reads: the field is before the button"
+  },
+  "events": {
+   "partchange": "{text}: send it. The text has no spaces or lines at its ends. The field is empty right after it; preventDefault() keeps the words. After you set value, call sync()",
+   "input": "native, with each character"
+  },
+  "types": {
+   "partchange": [
+    "{ text: string }"
+   ],
+   "value": {
+    "in": "field",
+    "name": "value",
+    "is": "input"
+   }
+  },
+  "keys": {
+   "Enter": "sends",
+   "Shift+Enter": "a new line (native)",
+   "Tab": "to the field, then to the button (native)"
+  },
+  "rule": "the field grows with its words up to --message-field-high, then it scrolls. Enter sends, and not while a person composes letters (IME), with a key that is held, or with Ctrl, Alt or Meta. Nothing is sent when there are spaces alone, when the field is disabled or read only, or the button is off. The form never loads a page",
+  "sets": [
+   "the height of the field, in its style",
+   "value of the field: empty after it was taken",
+   "dir=\"auto\" on the field, when it is missing",
+   "the focus: on the field after a send"
+  ],
+  "controlled": "the app writes value and calls sync(); the component sets the height and the focus",
+  "front_draws": [
+   "the edge and the ground of a field",
+   "the main button beside it",
+   "the focus with 3:1 against the ground",
+   "44 px or more high, 24 or more when dense",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "sends a message to a server",
+   "saves a draft",
+   "makes a list of the messages"
+  ]
+ },
+ "guide": {
+  "part": "message-field",
+  "is": "A field to write a message, that grows with its words and sends them in one step.",
+  "use_when": [
+   {
+    "say": "a person writes short messages one after the other, and each goes out with no press of a button",
+    "seen": "docs/plans/ar-33/README.md, The cases: a shop and its customer write about an order"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "one long text in a form, sent with the other fields",
+    "instead": "field",
+    "why": "there a person writes lines, and nothing may go out too early"
+   },
+   {
+    "say": "a note on a thing, with answers under it",
+    "instead": "comments",
+    "why": "it has its own field, and keeps the words till the write is done"
+   },
+   {
+    "say": "a text with headings, lists or links",
+    "instead": "text-editor",
+    "why": "a message is words alone"
+   },
+   {
+    "say": "one line to find something",
+    "instead": "search",
+    "why": "it is no message"
+   }
+  ],
+  "app_gives": [
+   "a label that says to whom",
+   "a listener for partchange that sends detail.text",
+   "a call of sync() after you set value: you empty the field, or put a text back",
+   "no form round it: the part is a form, and no form stands inside another one",
+   "aria-disabled on the button while you cannot take a message",
+   "to get the most out of it: a hint that says how a message goes out and how a new line is made"
+  ],
+  "words": [
+   "the label: \"Message to Mill Bakery\", \"Your question\"",
+   "the button: \"Send\", or \"Ask\" for a question to a program"
+  ],
+  "examples": [
+   {
+    "name": "a question to a program",
+    "good": true,
+    "markup": "message-field.question.html",
+    "why": "while the answer comes the button is off and the words stay"
+   },
+   {
+    "name": "an address",
+    "good": false,
+    "markup": "message-field.bad-address.html",
+    "why": "an address has lines, and it would go out after the first one: take field"
+   }
+  ],
+  "access": [
+   "it is a text field with its label",
+   "a key sends, and a key makes a new line, and the hint says which",
+   "a person who composes letters, as in Japanese, sends nothing by that",
+   "the focus stays in the field after a send"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "on a phone the key for a new line sends: a new line needs a keyboard with a shift key",
+   "no file and no picture: take upload beside it",
+   "a draft is gone when the page is closed",
+   "after a send Ctrl+Z does not bring the words back",
+   "only tried in Chromium",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "message-list",
+   "field",
+   "comments",
+   "text-editor",
+   "search",
+   "at-name"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "23e5493a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a question to a program",
+   "good": true,
+   "page": "try/message-field.question.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/message-field.css\">\n\n<form data-part=\"message-field\" data-el=\"message-field\">\n<label data-el=\"label\" for=\"question\">Your question</label>\n<div data-el=\"box\"><textarea data-el=\"field\" id=\"question\" name=\"question\" rows=\"1\" autocomplete=\"off\"></textarea>\n<button data-el=\"send\">Ask</button></div>\n<p data-el=\"hint\">Enter asks. Shift and Enter make a new line</p>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/message-field.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst form = document.querySelector('form'), ask = form.querySelector('[data-el=\"send\"]'), told = document.querySelector('[role=\"status\"]');\nform.addEventListener('partchange', e => {\n  // the words stay in the field while the answer comes\n  ask.setAttribute('aria-disabled', 'true');\n  told.textContent = `You asked: ${e.detail.text}`;\n  setTimeout(() => ask.removeAttribute('aria-disabled'), 1500);\n});\n</script>"
+  },
+  {
+   "name": "an address",
+   "good": false,
+   "page": "try/message-field.bad-address.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/message-field.css\">\n\n<form data-part=\"message-field\" data-el=\"message-field\">\n<label data-el=\"label\" for=\"address\">Your address</label>\n<div data-el=\"box\"><textarea data-el=\"field\" id=\"address\" name=\"address\" rows=\"1\"></textarea>\n<button data-el=\"send\">Save</button></div>\n</form>\n\n<script type=\"module\">\nimport './lib/message-field.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<form data-part=\"message-field\" data-el=\"message-field\">\n<label data-el=\"label\" for=\"message\">Message to Mill Bakery</label>\n<div data-el=\"box\"><textarea data-el=\"field\" id=\"message\" name=\"message\" rows=\"1\" dir=\"auto\" autocomplete=\"off\"></textarea>\n<button data-part=\"button\" data-kind=\"main\" data-el=\"send\">Send</button></div>\n<p data-el=\"hint\">Enter sends. Shift and Enter make a new line</p>\n</form>"
+}

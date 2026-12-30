@@ -50,7 +50,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Breath ring from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Breath ring from armory to build: [what you want]
 ```
 
 ## Install
@@ -67,6 +67,7 @@ python3 ../armory/ui/take.py breath-ring --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/breath-ring.js`](../try/lib/instruments/breath-ring.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -98,13 +99,14 @@ index.html:
 - A person follows a pace with the eyes: in, hold, out (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()`)
 - The pace has an end, and the time left is said under the ring (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `guide()` and `endSession()`)
 - The breath is a quiet sign beside the main thing, and nobody must follow it (Seen in [esc engine/main.js](https://github.com/apcanario/esc/blob/070c8f4/engine/main.js): `breathe()`)
+- One amount stands in the ring while the breath goes on, as the time that is over (Seen in [README.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/tk-66/README.md), the table "What there was": a level in the ring)
 
 ### Not when
 
 - It shows how much of a task is done
   
-  **Then: Nothing here**. A ring that goes back and forth says a rhythm, not an amount; the native progress element says an amount.
-- It shows a level of sound
+  **Then: Nothing here**. A ring that goes back and forth says a rhythm. Its level is for an amount beside a breath; the native progress element says an amount alone.
+- It shows a level of sound that jumps
   
   **Then: [Meter](../parts/meter.md)**. A meter holds a peak and is never said aloud.
 - A person sets a value by turning
@@ -132,6 +134,7 @@ index.html:
 - The line under the ring
 - What a tap on the ring does, and its name
 - A vibration at a new phase, if it wants one
+- For a level: an element before the ring with a name, and the amount from 0 to 1 with the clock
 
 Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
 
@@ -162,6 +165,44 @@ mount(document);
 </script>
 ```
 
+### The time that is over, as a level
+
+**Good.** It stands still while the ring moves, and no line of it goes through the words.
+
+breath-ring.level.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/breath-ring.css">
+
+<style>[data-part="breath-ring"] [data-el="ring"] { border: 2px solid; background: none; } [data-part="breath-ring"] { font: 1.5rem/1.2 system-ui; }
+/* a theme draws the level. With no theme this line does */
+[data-el="level"] { background: linear-gradient(to top, #8883 calc(100% * var(--level, 0)), transparent 0); }</style>
+<div style="height: 360px; container-type: size">
+<div data-part="breath-ring" data-el="breath-ring">
+<span data-el="level" role="meter" aria-label="Time that is over" aria-valuenow="0"></span>
+<button type="button" data-el="ring" aria-label="Stop"></button>
+<b data-el="word" aria-live="polite">in</b>
+<span data-el="text">Unwind · 4:32 left</span>
+</div>
+</div>
+
+<script type="module">
+import { follow } from './lib/instruments/breath-ring.js';
+import { mount } from './lib/core.js';
+
+// the clock of the app: four seconds in, six out, for five minutes. The level is how much of the five is over
+const part = document.querySelector('[data-part="breath-ring"]'), began = performance.now();
+follow(part, () => {
+  const t = (performance.now() - began) / 1000, at = t % 10, left = Math.max(0, 300 - t);
+  if (!left) return { text: 'Unwind', level: 1 };
+  return { level: t / 300, at: at < 4 ? at / 4 : 1 - (at - 4) / 6, key: `${Math.floor(t / 10)}:${at < 4 ? 0 : 1}`, word: at < 4 ? 'in' : 'out', text: `Unwind · ${Math.floor(left / 60)}:${String(Math.ceil(left % 60) % 60).padStart(2, '0')} left`, run: 1 };
+});
+part.addEventListener('partchange', () => navigator.vibrate?.(15));
+mount(document);
+</script>
+```
+
 **The markup alone, with no script**
 
 breath-ring.html:
@@ -172,6 +213,28 @@ breath-ring.html:
 <b data-el="word" aria-live="polite">in</b>
 <span data-el="text">Unwind · 4:32 left</span>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py breath-ring --react`.
+
+breath-ring.jsx:
+
+```jsx
+import { BreathRing, BreathRingRing, BreathRingText, BreathRingWord } from './lib/react/breath-ring.js';
+
+const DATA = () => ({ at: 0.6, key: 'in', word: 'in', text: 'Unwind · 4:32 left' });
+
+export function Example() {
+  return (
+    <BreathRing follow={DATA}>
+      <BreathRingRing aria-label="Stop" />
+      <BreathRingWord aria-live="polite">in</BreathRingWord>
+      <BreathRingText>Unwind · 4:32 left</BreathRingText>
+    </BreathRing>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -228,6 +291,7 @@ mount(document);
 - The word is a live region: a screen reader says each new phase, and waits for what it says now
 - The ring moves also for a person who wants less motion: the move is the message, it is slow, and it is one thing in one place
 - The halo says nothing to a screen reader
+- The level is heard as a meter with its name when a person comes to it, and no change of it is said
 
 ## What it is made of
 
@@ -237,6 +301,7 @@ mount(document);
 - **ring**: optional, for the small form has none: there the component itself is the ring. Else each breath ring has it. A button with a name, when a tap on it does something: the click is native and the app's
 - **word**: optional: the word of the phase. It is a live region
 - **text**: optional: a line of the app, as its name and the time left
+- **level**: optional, before the ring: any element with an `aria-label`. An amount that stands in the ring while the breath goes on, as how loud it is or how much of the time is over. `aria-valuenow`, 0 to 100, is the level at the start; not in the small form
 
 #### It is also
 
@@ -251,6 +316,7 @@ halo: the same component with `data-form="halo"`. `halo.html` is its bare markup
 - **rest**: `--at`: 0 on the ring, no word
 - **runs**: `--at` on the ring, 0 to 1, in steps of 0.0002; the word of the phase
 - **halo: phase**: `data-phase="in"`, "out" or "hold" on the component; none at rest
+- **level**: `aria-valuenow` on level, 0 to 100, and `--level`, 0 to 1, in steps of 0.01; at rest and while it runs
 - **focus**: `ring:focus-visible`
 - **pressed**: of the theme, as a button
 
@@ -261,7 +327,7 @@ halo: the same component with `data-form="halo"`. `halo.html` is its bare markup
 
 #### Calls
 
-- **follow(part, read)**: the clock of the app, and a look at it now. `read()` gives { at, key, word, text, run } while the breath runs: at 0 to 1, key a name of the phase that differs from the last one, run a value that changes when a new run begins. At rest it gives { text }. The app calls `follow()` again at each change of its own state: a ring at rest reads then, a ring that runs goes on
+- **follow(part, read)**: the clock of the app, and a look at it now. `read()` gives { at, key, word, text, run } while the breath runs: at 0 to 1, key a name of the phase that differs from the last one, run a value that changes when a new run begins. At rest it gives { text }. level, 0 to 1, in either: the level in the ring; without it the level stays. The app calls `follow()` again at each change of its own state: a ring at rest reads then, a ring that runs goes on
 - **phase(part, kind)**: the halo: the phase that begins now; null: rest
 
 ```js
@@ -284,6 +350,7 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 - the text of word and of text, only when it is new; a word of a new phase is written also when it is the same word
 - `aria-live="polite"` on word
 - `data-phase` on a halo
+- `role="meter"` on level when the app has no other, its `aria-valuenow` and its `--level`
 
 #### When your app draws the state (data-controlled)
 
@@ -293,6 +360,7 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 
 - the ring: a line, a material, a light, with no place and no size of its own
 - the type of the word and of the line
+- the level, from the foot of the ring up to `--level`, with 3:1 and with no line through the words
 - the ring under a finger, when it is a button, and its focus mark with 3:1
 - the halo: how it looks in each phase, and how long the way there is (a transition)
 - all of it with less motion: the ring still grows and shrinks, for that is what it says; nothing else moves
@@ -305,6 +373,7 @@ import { follow, phase } from './lib/instruments/breath-ring.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -316,4 +385,4 @@ https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `guide()` (the ri
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

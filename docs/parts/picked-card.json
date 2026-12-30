@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/frames.js",
   "instruments/picked-card.js",
   "lib.css",
@@ -41,10 +42,26 @@
   "states": {
    "nothing chosen": "hidden on card",
    "chosen": "data-chosen=\"<id>\" on the part; data-role on card, when the thing has one",
-   "focus": ":focus-visible on card: it can take the focus, and is no tab stop"
+   "focus": ":focus-visible on card: it can take the focus, and is no tab stop",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "{ phase: \"go\", id, from, by }: a tag; nothing changes until the app calls show(). { phase: \"act\", act, id, by }: an action. { phase: \"back\", id, by }: before the card goes; preventDefault() keeps it. by: hand, key, back (the way back of a phone)"
+  },
+  "types": {
+   "names": {
+    "CardThing": "{ id: string, kind?: string, role?: Role, name: string, line?: string, near?: { id: string, name: string, role?: Role }[], actions?: { id: string, name: string }[] }"
+   },
+   "partchange": [
+    "{ phase: 'go', id: string, from: string, by: 'hand' | 'key' }",
+    "{ phase: 'act', act: string, id: string, by: 'hand' | 'key' }",
+    "{ phase: 'back', id: string, by: 'hand' | 'key' | 'back' }"
+   ],
+   "calls": {
+    "show": "(part: Element, thing: CardThing, how?: { focus?: boolean, from?: HTMLElement }) => void",
+    "close": "(part: Element) => void",
+    "shown": "(part: Element) => string | null"
+   }
   },
   "calls": {
    "show(part, thing, { focus, from })": "the card of this thing, with no event. The focus goes to the card and the page does not move; from: what gets the focus back, else what had it. focus: false: the focus stays, and the live region says the thing; only when it was on a tag that goes, it is on the card",

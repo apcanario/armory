@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/frames.js",
   "instruments/thread.js",
   "lib.css",
@@ -40,10 +41,33 @@
    "chosen": "aria-current=\"true\" on a day",
    "nothing": "data-gap on a row, with --years",
    "focus": ":focus-visible on a year or a day",
-   "off": "aria-disabled=\"true\" on the part"
+   "off": "aria-disabled=\"true\" on the part",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"open\", year, on, by }, { phase: \"choose\", id, item, by }, { phase: \"order\", order, by }. by: hand, key"
+  },
+  "types": {
+   "names": {
+    "ThreadItem": "{ id: Id, date: string, name: string, group: Id, weight?: number }",
+    "ThreadWords": "{ lang: string, things: Plural, more: Plural, year: string, about: string, some: string, day: string, item: string, gap: Plural }"
+   },
+   "partchange": [
+    "{ phase: 'open', year: number, on: boolean, by: 'hand' | 'key' }",
+    "{ phase: 'choose', id: Id, item: ThreadItem, by: 'hand' | 'key' }",
+    "{ phase: 'order', order: 'back' | 'start', by: 'hand' | 'key' }"
+   ],
+   "calls": {
+    "WORDS": "ThreadWords",
+    "fill": "(part: Element, data: { items: ThreadItem[], groups?: { id: Id, name: string, role?: Role }[], order?: 'back' | 'start', words?: Partial<ThreadWords> }) => void",
+    "open": "(part: Element, year: number, on?: boolean) => void",
+    "select": "(part: Element, id: Id | null) => void",
+    "order": "(part: Element, way: 'back' | 'start') => void",
+    "opened": "(part: Element) => number[]"
+   },
+   "given": {
+    "fill": "{ groups: [{ id: 'trees', name: 'Trees' }], items: [{ id: 'pear', date: '2024-03-02', name: 'The pear tree', group: 'trees' }, { id: 'elder', date: '2025-09-14', name: 'The black elder', group: 'trees' }] }"
+   }
   },
   "calls": {
    "fill(part, { items, groups, order, words })": "the data; the same call again brings other data, and what is open and chosen stays",

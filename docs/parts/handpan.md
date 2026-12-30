@@ -66,7 +66,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Handpan from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Handpan from armory to build: [what you want]
 ```
 
 ## Install
@@ -83,6 +83,9 @@ python3 ../armory/ui/take.py handpan --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/handpan-ink.js`](../try/lib/draw/handpan-ink.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/handpan.js`](../try/lib/instruments/handpan.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -156,6 +159,59 @@ index.html:
 - A way to wake the sound: a hit comes when the finger goes down, and a phone lets a page sound when it goes up. The first example does it; engines/sound-start is the same for an app
 - For notes that the app plays itself: the call `play()` of the contract. It shows the note and sends no `partchange`, so nothing sounds two times
 
+Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
+
+### The plate itself is the hit
+
+**Good.** All of the field is lit to its edge and goes back, so a finger sees what it touched: `data-hit-as="plate"` on the component.
+
+handpan.plate.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/instruments/instruments.css">
+<link rel="stylesheet" href="./lib/instruments/handpan.css">
+
+<div style="height: 360px">
+<div data-part="handpan" data-el="handpan" data-hit-as="plate" aria-label="Handpan, D Kurd">
+<p data-el="tuning">D Kurd</p>
+<button data-el="field" data-centre type="button" value="50" aria-keyshortcuts="1"><span data-el="note">D</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="57" aria-keyshortcuts="2"><span data-el="note">A</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="58" aria-keyshortcuts="3"><span data-el="note">B♭</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="60" aria-keyshortcuts="4"><span data-el="note">C</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="62" aria-keyshortcuts="5"><span data-el="note">D</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="64" aria-keyshortcuts="6"><span data-el="note">E</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="65" aria-keyshortcuts="7"><span data-el="note">F</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="67" aria-keyshortcuts="8"><span data-el="note">G</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="69" aria-keyshortcuts="9"><span data-el="note">A</span><span data-el="octave">4</span></button>
+</div>
+</div>
+
+<script type="module">
+import './lib/instruments/handpan.js';
+import { mount } from './lib/core.js';
+
+const pan = document.querySelector('[data-part="handpan"]'), sound = new AudioContext();
+// a phone lets a page sound when a finger goes up, not when it comes down
+addEventListener('pointerup', () => sound.resume());
+pan.addEventListener('partchange', e => {
+  sound.resume();
+  const { value, strength } = e.detail, pitch = 440 * 2 ** ((value - 69) / 12), start = sound.currentTime;
+  // three tones over each other, each softer and shorter than the one before: steel that is struck
+  for (const [times, level, seconds] of [[1, 0.3, 3], [2, 0.12, 2], [3, 0.08, 1.2]]) {
+    const tone = new OscillatorNode(sound, { frequency: pitch * times }), fade = new GainNode(sound, { gain: 0 });
+    fade.gain.setValueAtTime(0, start);
+    fade.gain.linearRampToValueAtTime(level * strength, start + 0.005);
+    fade.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+    tone.connect(fade).connect(sound.destination);
+    tone.start(start);
+    tone.stop(start + seconds);
+  }
+});
+mount(document);
+</script>
+```
+
 **The markup alone, with no script**
 
 handpan.html:
@@ -173,6 +229,60 @@ handpan.html:
 <button data-el="field" type="button" value="67" aria-keyshortcuts="8"><span data-el="note">G</span><span data-el="octave">4</span></button>
 <button data-el="field" type="button" value="69" aria-keyshortcuts="9"><span data-el="note">A</span><span data-el="octave">4</span></button>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py handpan --react`.
+
+handpan.jsx:
+
+```jsx
+import { Handpan, HandpanField, HandpanNote, HandpanOctave, HandpanTuning } from './lib/react/handpan.js';
+
+export function Example() {
+  return (
+    <Handpan aria-label="Handpan, D Kurd">
+      <HandpanTuning>D Kurd</HandpanTuning>
+      <HandpanField data-centre value="50" aria-keyshortcuts="1">
+        <HandpanNote>D</HandpanNote>
+        <HandpanOctave>3</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="57" aria-keyshortcuts="2">
+        <HandpanNote>A</HandpanNote>
+        <HandpanOctave>3</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="58" aria-keyshortcuts="3">
+        <HandpanNote>B♭</HandpanNote>
+        <HandpanOctave>3</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="60" aria-keyshortcuts="4">
+        <HandpanNote>C</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="62" aria-keyshortcuts="5">
+        <HandpanNote>D</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="64" aria-keyshortcuts="6">
+        <HandpanNote>E</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="65" aria-keyshortcuts="7">
+        <HandpanNote>F</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="67" aria-keyshortcuts="8">
+        <HandpanNote>G</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+      <HandpanField value="69" aria-keyshortcuts="9">
+        <HandpanNote>A</HandpanNote>
+        <HandpanOctave>4</HandpanOctave>
+      </HandpanField>
+    </Handpan>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -261,6 +371,7 @@ mount(document);
 
 - **rest**: as it is
 - **hit**: `data-hit="hand"` on the field, or "app" for a note that the app plays, with `--strength`, 0 to 1. It goes after `data-ring` seconds of the component (1.4)
+- **hit, as a plate**: `data-hit-as="plate"` on the component: the base lights all of the field, to its edge, and not a ring in it. What one touches is the round field in both
 - **down**: `data-down` on the field: a finger or a key is on it
 - **focus**: `field:focus-visible`
 - **off**: `field:disabled`, or `aria-disabled="true"`
@@ -272,7 +383,7 @@ mount(document);
 #### Calls
 
 - **play(part, value, strength)**: a note of the app itself: drawn, and no event
-- **wear(part, look)**: the drawing of a theme: { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back `off()`. `frame()` that gives back false (no colours yet) is asked again in the next frame
+- **wear(part, look)**: a drawing of your own, where the base draws none or another one is wanted (`draw/handpan-ink.js`): { hit(field, note, still), frame(part, fields, still, now) }, both optional; gives back `off()`. `frame()` that gives back false (no colours yet) is asked again in the next frame
 - **`isStill(part)`**: less motion: the system, or `data-still` on the component
 
 ```js
@@ -315,6 +426,7 @@ import { isStill, wear, play } from './lib/instruments/handpan.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -323,4 +435,4 @@ https://github.com/apcanario/esc at 93614ef, `engine/main.js`: `buildPan()`, `fl
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

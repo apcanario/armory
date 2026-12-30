@@ -64,7 +64,7 @@ line.addEventListener('partchange', ({ target, detail }) => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Act on many from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Act on many from armory to build: [what you want]
 ```
 
 ## Install
@@ -82,6 +82,7 @@ Or copy these files by hand into `lib/`, those of instruments/ into `lib/instrum
 
 - [`core.js`](../try/lib/core.js)
 - [`act-on-many.js`](../try/lib/act-on-many.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
 - [`plural.js`](../try/lib/plural.js)
@@ -165,6 +166,39 @@ act-on-many.html:
 </div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py act-on-many menu toolbar --react`.
+
+act-on-many.jsx:
+
+```jsx
+import { ActOnMany, ActOnManyClear, ActOnManyEvery, ActOnManyMore, ActOnManySaid, ActOnManyTool } from './lib/react/act-on-many.js';
+import { Toolbar } from './lib/react/toolbar.js';
+import { Menu, MenuItem } from './lib/react/menu.js';
+
+export function Example() {
+  return (
+    <ActOnMany data-el="act-on-many" data-count="3" data-none="Tick rows to act on them" data-one="1 ticked" data-text={"{count} ticked"}>
+      <ActOnManySaid role="status">3 ticked</ActOnManySaid>
+      <ActOnManyClear aria-label="Take all ticks away" />
+      <ActOnManyEvery hidden>All 214</ActOnManyEvery>
+      <Toolbar aria-label="For the ticked invoices">
+        <ActOnManyTool value="remind">Remind</ActOnManyTool>
+        <ActOnManyTool value="paid">Mark as paid</ActOnManyTool>
+        <ActOnManyTool value="void">Make void</ActOnManyTool>
+        <ActOnManyMore popoverTarget="many-rest" data-away>More</ActOnManyMore>
+        <Menu data-el="menu" id="many-rest">
+          <MenuItem value="remind">Remind</MenuItem>
+          <MenuItem value="paid">Mark as paid</MenuItem>
+          <MenuItem value="void">Make void</MenuItem>
+        </Menu>
+      </Toolbar>
+    </ActOnMany>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -335,4 +369,4 @@ The line "Actions for the selected rows" of docs/plans/ar-17/README.md, the patt
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

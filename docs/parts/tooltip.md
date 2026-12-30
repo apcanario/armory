@@ -38,7 +38,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tooltip from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tooltip from armory to build: [what you want]
 ```
 
 ## Install
@@ -55,6 +55,7 @@ python3 ../armory/ui/take.py tooltip --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`tooltip.js`](../try/lib/tooltip.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -123,6 +124,31 @@ tooltip.html:
 <button type="button" data-part="button" data-el="opener" aria-describedby="when">Publish</button>
 <div data-part="tooltip" data-el="tooltip" id="put-away" popover="manual">Put away</div>
 <div data-part="tooltip" data-el="tooltip" id="when" popover="manual">It goes out at six in the evening</div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py tooltip --react`.
+
+tooltip.jsx:
+
+```jsx
+import { Tooltip, TooltipOpener } from './lib/react/tooltip.js';
+
+export function Example() {
+  return (
+    <>
+      <TooltipOpener data-part="button" data-kind="quiet" aria-labelledby="put-away">
+        <svg data-own="" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1.500 1.500h13v3h-13zM2.500 4.500v10h11v-10M6 7.500h4" />
+        </svg>
+      </TooltipOpener>
+      <TooltipOpener data-part="button" aria-describedby="when">Publish</TooltipOpener>
+      <Tooltip id="put-away">Put away</Tooltip>
+      <Tooltip id="when">It goes out at six in the evening</Tooltip>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -263,4 +289,4 @@ The line "Tooltip" of docs/plans/ar-17/README.md, the pattern tooltip of WAI-ARI
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

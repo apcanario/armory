@@ -54,7 +54,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Dialog from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Dialog from armory to build: [what you want]
 ```
 
 ## Install
@@ -71,8 +71,10 @@ python3 ../armory/ui/take.py dialog button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`dialog.js`](../try/lib/dialog.js)
+- [`markup.js`](../try/lib/markup.js)
 - [`sheet.js`](../try/lib/sheet.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`dialog.css`](../try/lib/dialog.css)
@@ -170,6 +172,58 @@ dialog.html:
 <div data-el="body"><p data-el="text">Its 41 invoices go away too, and nobody can bring them back.</p></div>
 <div data-el="foot"><button type="button" data-part="button" data-el="close">Keep it</button><button type="button" data-part="button" data-kind="danger" data-el="act">Delete it</button></div>
 </dialog>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button dialog field --react`.
+
+dialog.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Button } from './lib/react/button.js';
+import { Dialog, DialogAct, DialogBody, DialogClose, DialogFoot, DialogHead, DialogHeading, DialogText } from './lib/react/dialog.js';
+import { Field, FieldInput, FieldLabel } from './lib/react/field.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button type="button" data-el="opener" data-opens="new-customer">New customer</Button>
+      <Dialog id="new-customer" shown={open} onPartchange={e => setOpen(e.detail.open)}>
+        <DialogHead>
+          <DialogHeading>New customer</DialogHeading>
+          <DialogClose aria-label="Close" />
+        </DialogHead>
+        <DialogBody>
+          <DialogText>The number of the customer comes by itself.</DialogText>
+          <Field>
+            <FieldLabel htmlFor="customer-name">Name</FieldLabel>
+            <FieldInput id="customer-name" type="text" autoComplete="off" />
+          </Field>
+        </DialogBody>
+        <DialogFoot>
+          <DialogClose data-part="button">Cancel</DialogClose>
+          <DialogAct data-kind="main">Save</DialogAct>
+        </DialogFoot>
+      </Dialog>
+      <Button type="button" data-el="opener" data-opens="delete-customer">Delete</Button>
+      <Dialog id="delete-customer" role="alertdialog" data-wide="small">
+        <DialogHead>
+          <DialogHeading>Delete Mill Bakery?</DialogHeading>
+        </DialogHead>
+        <DialogBody>
+          <DialogText>Its 41 invoices go away too, and nobody can bring them back.</DialogText>
+        </DialogBody>
+        <DialogFoot>
+          <DialogClose data-part="button">Keep it</DialogClose>
+          <DialogAct data-kind="danger">Delete it</DialogAct>
+        </DialogFoot>
+      </Dialog>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -285,6 +339,15 @@ the focus goes first to what has autofocus; in a question to the way out in the 
 - **`partchange`**: {open: true, item: the opener} before it opens, {open: false} before it closes, by a button, Escape or a click beside it. `preventDefault()` stops it. Chrome closes at a second Escape with no other press between
 - **cancel, close**: native. close comes a moment later, and has returnValue
 
+#### Calls
+
+- **show(el, opener)**: opens it, for a person who pressed opener or for your own code
+- **`make(words)`**: a dialog from words alone, with this markup, for you to put into the page: title and close, the words of the button that changes nothing. Optional: text; act, the words of the button that does it, and danger when it destroys; question, that must be answered; cross, the name of a close button in the head; wide, as `data-wide`; id; body, elements of your own after the text. Each word goes in as text, never as HTML. The words are read one time: for others write into the element, or make a new one
+
+```js
+import { show, make } from './lib/dialog.js';
+```
+
 ### Rules
 
 #### The library never
@@ -325,6 +388,7 @@ the app opens and closes the dialog. The library sends `partchange` and keeps th
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -338,4 +402,4 @@ The line "Dialog in the middle" of docs/plans/ar-17/README.md, and the patterns 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

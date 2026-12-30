@@ -41,7 +41,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tabs from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tabs from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ python3 ../armory/ui/take.py tabs --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`tabs.js`](../try/lib/tabs.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -161,6 +162,42 @@ tabs.html:
 <div data-el="panel" id="view-year" hidden><h3 data-el="title">2027</h3><p data-el="text">Two trips and one race.</p></div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py tabs --react`.
+
+tabs.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Tabs, TabsPanel, TabsTab } from './lib/react/tabs.js';
+
+export function Example() {
+  const [value, setValue] = useState('day');
+  return (
+    <>
+      <Tabs aria-label="Views" onPartchange={e => setValue(e.detail.value)}>
+        <TabsTab value="day" aria-controls="view-day" aria-selected={value === 'day'}>Day</TabsTab>
+        <TabsTab value="week" aria-controls="view-week" aria-selected={value === 'week'}>Week</TabsTab>
+        <TabsTab value="year" aria-controls="view-year" aria-selected={value === 'year'}>Year</TabsTab>
+      </Tabs>
+      <TabsPanel id="view-day">
+        <h3 data-el="title">Thu 24 Dec</h3>
+        <p data-el="text">Stretch, write, run.</p>
+      </TabsPanel>
+      <TabsPanel id="view-week" hidden>
+        <h3 data-el="title">Week 52</h3>
+        <p data-el="text">Three days are free.</p>
+      </TabsPanel>
+      <TabsPanel id="view-year" hidden>
+        <h3 data-el="title">2027</h3>
+        <p data-el="text">Two trips and one race.</p>
+      </TabsPanel>
+    </>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -220,7 +257,11 @@ mount(document);
 
 - **tabs**: any element; it is the component, named by `aria-label`
 - **tab**: a button, 2 or more, with `aria-controls="<id of a panel>"`
-- **panel**: any element with that id, in the same root, not in the component. Tabs can share one
+- **panel**: any element with that id, in the same root, not in the component. Tabs can share one. The drawing reaches those that stand after the component, in the same parent
+
+#### Takes
+
+- **`--tabs-move`**: how the line under the open tab grows and the colours change, as a transition of scale, background-color and color: of the theme
 
 #### Order
 
@@ -277,9 +318,10 @@ the app writes the roles, `aria-selected`, tabindex, and which panel is hidden
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

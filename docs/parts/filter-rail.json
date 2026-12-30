@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/filter-rail.js",
   "instruments/frames.js",
   "lib.css",
@@ -36,10 +37,33 @@
   "states": {
    "open": "data-open on the part; :popover-open on list",
    "on": "data-on on a mark; aria-pressed=\"true\" on a row",
-   "the way of an order": "data-way=\"0\" or \"1\" on its row"
+   "the way of an order": "data-way=\"0\" or \"1\" on its row",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps it from the screen. { phase: \"set\", section, set }: set is the whole of what is on, in all sections, whatever was tapped. The app puts it on its data and stores it"
+  },
+  "types": {
+   "names": {
+    "RailItem": "{ id: Id, name: string, role?: Role, count?: number, state?: 'full' | 'ring' | 'dashed' | 'hole', ways?: [string, string] }",
+    "RailSection": "{ id: Id, name: string, kind?: 'order', items: RailItem[] }",
+    "RailOrder": "{ id: Id | null, way: 0 | 1 }",
+    "RailSet": "{ [section: string]: Id[] | RailOrder }",
+    "RailWords": "{ rail: string, count: string, every: string, all: string, none: string, which: string }"
+   },
+   "partchange": [
+    "{ phase: 'set', section: Id, set: RailSet }"
+   ],
+   "calls": {
+    "WORDS": "RailWords",
+    "fill": "(part: Element, data: { sections: RailSection[], set?: RailSet, words?: Partial<RailWords> }) => void",
+    "set": "(part: Element, set: RailSet) => void",
+    "chosen": "(part: Element) => RailSet",
+    "close": "(part: Element) => void"
+   },
+   "given": {
+    "fill": "{ sections: [{ id: 'kind', name: 'Kind', items: [{ id: 'trees', name: 'Trees', count: 4 }, { id: 'herbs', name: 'Herbs', count: 9 }] }], set: { kind: ['herbs'] } }"
+   }
   },
   "calls": {
    "fill(part, { sections, set, words })": "the data; the same call again brings other data: what a person put away stays away, what is new is on, and the focus stays on its row. It can be called while the event is heard",

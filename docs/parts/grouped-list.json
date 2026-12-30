@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "grouped-list.js",
   "lib.css"
  ],
@@ -34,6 +35,12 @@
   },
   "events": {
    "partchange": "{ open: true, value, item (the group), until } before the rows come; preventDefault() keeps them away. until: only with data-controlled, the promise that ends when the app has drawn the rows"
+  },
+  "types": {
+   "partchange": [
+    "{ open: true, value: string, item: HTMLElement }"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }"
   },
   "keys": {
    "Enter, Space": "on more: the rows come, and the focus is on the first one that can take it (native)"

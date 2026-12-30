@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "entry.js",
   "field.js",
   "hang.js",
@@ -60,6 +61,20 @@
    "partchange": "{value}, the time as \"14:30\", before the box writes it. preventDefault() leaves the field as it is. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the field",
    "input, change": "native, and the same two after a time was taken from the box",
    "sync(part)": "the app calls it after it writes value, min, max, step or readOnly in code"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string }",
+    "{ open: boolean }"
+   ],
+   "of": [
+    "field"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "native: through the hour and the minutes of the input, and to the button. In the box one stop; when the focus leaves the box, it closes",

@@ -9,6 +9,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "instruments/dial.js",
   "instruments/frames.js",
@@ -43,11 +44,22 @@
    "typing": "data-typing, for a number: it has the focus",
    "off": "input:disabled, or aria-disabled=\"true\" on the part",
    "minimum": "--at: 0",
-   "maximum": "--at: 1"
+   "maximum": "--at: 1",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "{ value, at, by, fine, item } before each change, in the task of the input; preventDefault() keeps the value. by: hand, home (the double tap), key, wheel, type, click (a screen reader). at: 0 to 1",
    "change": "native, on the input, when the change is done: a finger is up, a key, a notch of the wheel, a number that is typed"
+  },
+  "types": {
+   "partchange": [
+    "{ value: number, at: number, by: 'hand' | 'home' | 'key' | 'wheel' | 'type' | 'click', fine: boolean, item: HTMLInputElement }"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "value"
+   }
   },
   "calls": {
    "sync(part)": "of core.js: after the app wrote input.value"

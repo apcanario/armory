@@ -53,7 +53,7 @@ document.getElementById('sure').addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Small question from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Small question from armory to build: [what you want]
 ```
 
 ## Install
@@ -70,6 +70,7 @@ python3 ../armory/ui/take.py small-question --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`said.js`](../try/lib/said.js)
 - [`small-question.js`](../try/lib/small-question.js)
@@ -147,6 +148,36 @@ small-question.html:
 <button type="button" data-part="button" data-kind="danger" data-el="act">Delete it</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py small-question --react`.
+
+small-question.jsx:
+
+```jsx
+import { SmallQuestion, SmallQuestionAct, SmallQuestionAsk, SmallQuestionFailed, SmallQuestionFoot, SmallQuestionKeep, SmallQuestionOpener, SmallQuestionSaid, SmallQuestionStart, SmallQuestionText } from './lib/react/small-question.js';
+
+export function Example() {
+  return (
+    <>
+      <SmallQuestionOpener data-part="button" popoverTarget="sure" value="1042" data-name="invoice 1042">Delete</SmallQuestionOpener>
+      <SmallQuestion id="sure">
+        <SmallQuestionAsk data-text={"Delete {name}?"}>Delete this invoice?</SmallQuestionAsk>
+        <SmallQuestionText>Nobody can bring it back.</SmallQuestionText>
+        <SmallQuestionSaid role="status">
+          <SmallQuestionStart hidden>It is being deleted</SmallQuestionStart>
+          <SmallQuestionFailed hidden>It is still there. Try it again</SmallQuestionFailed>
+        </SmallQuestionSaid>
+        <SmallQuestionFoot>
+          <SmallQuestionKeep data-part="button">Keep it</SmallQuestionKeep>
+          <SmallQuestionAct data-part="button" data-kind="danger">Delete it</SmallQuestionAct>
+        </SmallQuestionFoot>
+      </SmallQuestion>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -311,6 +342,7 @@ the browser has the state of open and closed. The app writes the role, the names
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -324,4 +356,4 @@ The line "Small question before a delete" of docs/plans/ar-17/README.md, and the
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

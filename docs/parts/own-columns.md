@@ -76,7 +76,7 @@ table.addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Own columns from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Own columns from armory to build: [what you want]
 ```
 
 ## Install
@@ -93,6 +93,7 @@ python3 ../armory/ui/take.py own-columns --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
 - [`own-columns.js`](../try/lib/own-columns.js)
@@ -196,6 +197,130 @@ own-columns.html:
 <button type="button" data-el="reset">As it was</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py own-columns popover table work-table --react`.
+
+own-columns.jsx:
+
+```jsx
+import { OwnColumns, OwnColumnsBox, OwnColumnsList, OwnColumnsOpen, OwnColumnsReset, OwnColumnsSaid, OwnColumnsTop } from './lib/react/own-columns.js';
+import { WorkTable, WorkTableFoot } from './lib/react/work-table.js';
+import { Table, TableGrid } from './lib/react/table.js';
+import { PopoverHeading } from './lib/react/popover.js';
+
+export function Example() {
+  return (
+    <OwnColumns>
+      <OwnColumnsTop>
+        <OwnColumnsOpen popoverTarget="own-columns-box">Columns</OwnColumnsOpen>
+      </OwnColumnsTop>
+      <WorkTable>
+        <Table>
+          <TableGrid>
+            <caption>Invoices of this year</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-column="customer" data-stays="">
+                  <button type="button">Customer</button>
+                  <span data-bar="" aria-hidden="true" />
+                </th>
+                <th scope="col" data-column="what">
+                  For what
+                  <span data-bar="" aria-hidden="true" />
+                </th>
+                <th scope="col" data-column="day" aria-sort="descending">
+                  <button type="button">Day</button>
+                  <span data-bar="" aria-hidden="true" />
+                </th>
+                <th scope="col" data-column="price" data-number="">
+                  <button type="button">Price</button>
+                  <span data-bar="" aria-hidden="true" />
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-column="customer">Mill Bakery</th>
+                <td data-column="what">Trays</td>
+                <td data-column="day" data-value="20260304">4 Mar</td>
+                <td data-column="price" data-number="" data-value="240.00">240.00</td>
+              </tr>
+              <tr>
+                <th scope="row" data-column="customer">Harbour School</th>
+                <td data-column="what">Chairs</td>
+                <td data-column="day" data-value="20260228">28 Feb</td>
+                <td data-column="price" data-number="" data-value="75.50">75.50</td>
+              </tr>
+              <tr>
+                <th scope="row" data-column="customer">North Garage</th>
+                <td data-column="what">Paint</td>
+                <td data-column="day" data-value="20260221">21 Feb</td>
+                <td data-column="price" data-number="" data-value="118.00">118.00</td>
+              </tr>
+              <tr>
+                <th scope="row" data-column="customer">Old Mill Press</th>
+                <td data-column="what">Paper</td>
+                <td data-column="day" data-value="20260209">9 Feb</td>
+                <td data-column="price" data-number="" data-value="310.00">310.00</td>
+              </tr>
+            </tbody>
+          </TableGrid>
+        </Table>
+        <WorkTableFoot />
+      </WorkTable>
+      <OwnColumnsBox id="own-columns-box" data-from="end">
+        <PopoverHeading>Columns</PopoverHeading>
+        <OwnColumnsList>
+          <li data-line="customer">
+            <label>
+              <input type="checkbox" defaultChecked autoComplete="off" />
+              Customer
+            </label>
+            <button type="button" value="narrower" aria-label="Customer: narrower" />
+            <button type="button" value="wider" aria-label="Customer: wider" />
+            <button type="button" value="earlier" aria-label="Customer: earlier" />
+            <button type="button" value="later" aria-label="Customer: later" />
+          </li>
+          <li data-line="what">
+            <label>
+              <input type="checkbox" defaultChecked autoComplete="off" />
+              For what
+            </label>
+            <button type="button" value="narrower" aria-label="For what: narrower" />
+            <button type="button" value="wider" aria-label="For what: wider" />
+            <button type="button" value="earlier" aria-label="For what: earlier" />
+            <button type="button" value="later" aria-label="For what: later" />
+          </li>
+          <li data-line="day">
+            <label>
+              <input type="checkbox" defaultChecked autoComplete="off" />
+              Day
+            </label>
+            <button type="button" value="narrower" aria-label="Day: narrower" />
+            <button type="button" value="wider" aria-label="Day: wider" />
+            <button type="button" value="earlier" aria-label="Day: earlier" />
+            <button type="button" value="later" aria-label="Day: later" />
+          </li>
+          <li data-line="price">
+            <label>
+              <input type="checkbox" defaultChecked autoComplete="off" />
+              Price
+            </label>
+            <button type="button" value="narrower" aria-label="Price: narrower" />
+            <button type="button" value="wider" aria-label="Price: wider" />
+            <button type="button" value="earlier" aria-label="Price: earlier" />
+            <button type="button" value="later" aria-label="Price: later" />
+          </li>
+        </OwnColumnsList>
+        <OwnColumnsSaid role="status" data-moved={"{name} is column {at} of {of}"} data-sized={"{name} is {wide} px wide"} />
+        <OwnColumnsReset>As it was</OwnColumnsReset>
+      </OwnColumnsBox>
+    </OwnColumns>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -404,4 +529,4 @@ The line "Columns: width, order, away" of docs/plans/ar-17/README.md, the patter
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

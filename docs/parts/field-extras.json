@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "entry.js",
   "field-extras.js",
   "field.js",
@@ -46,6 +47,19 @@
   },
   "events": {
    "partchange": "{shown}, before the password is seen or hidden. preventDefault() leaves it as it is. Not when it is hidden because its form is sent. {valid} comes from the field"
+  },
+  "types": {
+   "partchange": [
+    "{ shown: boolean }"
+   ],
+   "of": [
+    "field"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "to the input, then to the button (native). A unit is no stop",

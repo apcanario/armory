@@ -37,7 +37,7 @@ cut-words.note.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Cut words from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Cut words from armory to build: [what you want]
 ```
 
 ## Install
@@ -54,6 +54,7 @@ python3 ../armory/ui/take.py cut-words --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`cut-words.js`](../try/lib/cut-words.js)
 - [`said.js`](../try/lib/said.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -115,6 +116,42 @@ cut-words.html:
 ```html
 <div data-part="cut-words" data-el="cut-words" data-lines="2"><p data-el="words">The bakery is closed on Monday, so bring the flour on Tuesday before seven. The door at the back is open then. Ring two times, and put the bags on the wooden boards and not on the floor, for it is wet in the morning.</p><button type="button" data-el="all"><span data-el="more">Show all</span><span data-el="less" hidden>Show less</span></button></div>
 <div data-part="cut-words" data-el="cut-words" data-lines="1"><p data-el="words"><span data-el="start">Quotation for the kitchen of the school by the river, second version, </span><span data-el="end">2026-1104.pdf</span></p><button type="button" data-el="all"><span data-el="more">Show all</span><span data-el="less" hidden>Show less</span></button></div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py cut-words --react`.
+
+cut-words.jsx:
+
+```jsx
+import { useState } from 'react';
+import { CutWords, CutWordsAll, CutWordsEnd, CutWordsLess, CutWordsMore, CutWordsStart, CutWordsWords } from './lib/react/cut-words.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <CutWords data-lines="2" data-open={open} onPartchange={e => setOpen(e.detail.open)}>
+        <CutWordsWords>The bakery is closed on Monday, so bring the flour on Tuesday before seven. The door at the back is open then. Ring two times, and put the bags on the wooden boards and not on the floor, for it is wet in the morning.</CutWordsWords>
+        <CutWordsAll>
+          <CutWordsMore>Show all</CutWordsMore>
+          <CutWordsLess hidden>Show less</CutWordsLess>
+        </CutWordsAll>
+      </CutWords>
+      <CutWords data-lines="1">
+        <CutWordsWords>
+          <CutWordsStart>{"Quotation for the kitchen of the school by the river, second version, "}</CutWordsStart>
+          <CutWordsEnd>2026-1104.pdf</CutWordsEnd>
+        </CutWordsWords>
+        <CutWordsAll>
+          <CutWordsMore>Show all</CutWordsMore>
+          <CutWordsLess hidden>Show less</CutWordsLess>
+        </CutWordsAll>
+      </CutWords>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -254,4 +291,4 @@ The line "Long words that are cut" of docs/plans/ar-17/README.md, the pattern di
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

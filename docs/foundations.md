@@ -36,7 +36,7 @@ A control is drawn for a finger: 44 px. A desktop app with long lists has a seco
 
 ## Motion
 
-A change of state is a short transition. Nothing moves at rest. When a person asks for less motion, nothing goes from place to place: a change is light only.
+A change of state is a short transition. Nothing moves at rest, but for the drawing of a wild theme behind the words. When a person asks for less motion, nothing goes from place to place: a change is light only.
 
 ## Focus
 
@@ -66,4 +66,4 @@ Small modules with no theme, for the work behind a component. An app takes them 
 - [storage](https://github.com/apcanario/armory/tree/main/engines/storage): One database of the app in IndexedDB, with its versions, and work in whole transactions.
 - [wake-lock](https://github.com/apcanario/armory/tree/main/engines/wake-lock): Keeps the screen on.
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

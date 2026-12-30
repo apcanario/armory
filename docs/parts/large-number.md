@@ -39,7 +39,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Large number from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Large number from armory to build: [what you want]
 ```
 
 ## Install
@@ -56,6 +56,7 @@ python3 ../armory/ui/take.py large-number --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`large-number.css`](../try/lib/large-number.css)
 
@@ -129,6 +130,69 @@ large-number.html:
 <li data-el="place"><div data-part="large-number" data-el="large-number" data-is="work"><p data-el="name">New customers</p><p data-el="value">On its way</p></div></li>
 <li data-el="place"><div data-part="large-number" data-el="large-number"><p data-el="name">Orders from the shop</p><p data-el="value" data-none>The shop opens in January</p></div></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py large-number --react`.
+
+large-number.jsx:
+
+```jsx
+import { LargeNumber, LargeNumberGroup, LargeNumberName, LargeNumberPlace, LargeNumberTrend, LargeNumberUnit, LargeNumberValue } from './lib/react/large-number.js';
+
+export function Example() {
+  return (
+    <LargeNumberGroup role="list" aria-label="December in numbers">
+      <LargeNumberPlace>
+        <LargeNumber>
+          <LargeNumberName>Sales</LargeNumberName>
+          <LargeNumberValue>
+            {"12,480 "}
+            <LargeNumberUnit>€</LargeNumberUnit>
+          </LargeNumberValue>
+          <LargeNumberTrend data-way="up">8 % more than in November</LargeNumberTrend>
+        </LargeNumber>
+      </LargeNumberPlace>
+      <LargeNumberPlace>
+        <LargeNumber as="a" href="#late">
+          <LargeNumberName>Late invoices</LargeNumberName>
+          <LargeNumberValue>7</LargeNumberValue>
+          <LargeNumberTrend data-way="up" data-bad>3 more than in November</LargeNumberTrend>
+        </LargeNumber>
+      </LargeNumberPlace>
+      <LargeNumberPlace>
+        <LargeNumber>
+          <LargeNumberName>Orders sent back</LargeNumberName>
+          <LargeNumberValue>4</LargeNumberValue>
+          <LargeNumberTrend data-way="down">2 fewer than in November</LargeNumberTrend>
+        </LargeNumber>
+      </LargeNumberPlace>
+      <LargeNumberPlace>
+        <LargeNumber>
+          <LargeNumberName>Time until paid</LargeNumberName>
+          <LargeNumberValue>
+            {"19 "}
+            <LargeNumberUnit>days</LargeNumberUnit>
+          </LargeNumberValue>
+          <LargeNumberTrend data-way="same">The same as in November</LargeNumberTrend>
+        </LargeNumber>
+      </LargeNumberPlace>
+      <LargeNumberPlace>
+        <LargeNumber data-is="work">
+          <LargeNumberName>New customers</LargeNumberName>
+          <LargeNumberValue>On its way</LargeNumberValue>
+        </LargeNumber>
+      </LargeNumberPlace>
+      <LargeNumberPlace>
+        <LargeNumber>
+          <LargeNumberName>Orders from the shop</LargeNumberName>
+          <LargeNumberValue data-none>The shop opens in January</LargeNumberValue>
+        </LargeNumber>
+      </LargeNumberPlace>
+    </LargeNumberGroup>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -271,4 +335,4 @@ The line "Large number with its trend" of docs/plans/ar-17/README.md. No app has
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -1,1 +1,1 @@
-{"markup":{"switch":"<div class=\"page calm even\"><button data-el=\"switch\" class=\"switch\"><i class=\"rail\"></i></button><button data-el=\"switch\" class=\"switch\"><i class=\"rail\"></i></button><button data-el=\"switch\" class=\"switch\"><i class=\"rail\"></i></button></div>"}}
+{"markup":{"switch":"<div data-place=\"switch\"><i data-el=\"switch\"></i><i data-el=\"switch\"></i><i data-el=\"switch\"></i></div>"}}

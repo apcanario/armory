@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/frames.js",
   "instruments/make.js",
   "instruments/trail-reader.js",
@@ -42,10 +43,32 @@
    "open": "data-at: the id of the page",
    "at the first page": "aria-disabled=\"true\" on back: it keeps the focus",
    "a page is on its way": "aria-busy=\"true\" on the part; the page before stays until then",
-   "a page did not load": "data-failed on the line that says so"
+   "a page did not load": "data-failed on the line that says so",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller letters, less room and lower targets, in each look that the base draws"
   },
   "events": {
    "partchange": "before the change; preventDefault() keeps the page. { id, from, by }: by is link, back, or app for open(). For a close { id: null, from, by }: by is close, or app for close()"
+  },
+  "types": {
+   "names": {
+    "TrailName": "string | { name: string, kind?: string } | void"
+   },
+   "partchange": [
+    "{ id: string, from: string | null, by: 'link' | 'back' | 'app' }",
+    "{ id: null, from: string, by: 'close' | 'app' }"
+   ],
+   "calls": {
+    "WORDS": "{ failed: string }",
+    "fill": "(part: Element, data: { draw: (id: string, body: HTMLElement) => TrailName | PromiseLike<TrailName>, words?: { failed?: string } }) => void",
+    "open": "(part: Element, id: Id, how?: { opener?: HTMLElement, quiet?: boolean }) => boolean",
+    "back": "(part: Element) => boolean",
+    "close": "(part: Element) => void",
+    "at": "(part: Element) => string | null",
+    "way": "(part: Element) => string[]"
+   },
+   "given": {
+    "fill": "{ draw: (id, body) => { body.append(`This is the page of ${id}.`); return { name: id === 'flour' ? 'Flour' : 'Leaven', kind: 'Basics' }; } }"
+   }
   },
   "calls": {
    "fill(part, { draw, words })": "how a page is drawn; the way and the page stay",

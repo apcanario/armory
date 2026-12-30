@@ -10,6 +10,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "choice.js",
   "disclosure.js",
@@ -34,6 +35,10 @@
    "body": "scrolls"
   },
   "opener": "any element with data-opens=\"<id>\"",
+  "takes": {
+   "--sheet-come": "how the sheet and what lies behind it come and go, as a transition of translate (or clip-path), opacity, display and overlay, the last two with allow-discrete: of the look",
+   "--a-sheet, --a-sheet-from, --a-sheet-what": "the time and the curve alone, from where it comes, and what of it moves"
+  },
   "states": {
    "closed": ":not([open])",
    "open": ":modal",
@@ -43,7 +48,19 @@
   },
   "events": {
    "cancel": "native: Escape and a tap on the scrim; the app can refuse",
-   "close": "native"
+   "close": "native",
+   "partchange": "only with data-controlled: {open}, before it opens and before it closes. The app does it"
+  },
+  "types": {
+   "element": "HTMLDialogElement",
+   "partchange": [
+    "{ open: boolean }"
+   ],
+   "value": {
+    "in": "sheet",
+    "name": "shown",
+    "is": "close"
+   }
   },
   "sets": [
    "aria-labelledby",
@@ -219,5 +236,5 @@
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"saved\">Save</button>\n<dialog id=\"saved\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Saved</h2>\n<div data-el=\"body\"><p data-el=\"text\">Your list is saved.</p></div>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">OK</button>\n</dialog>\n\n<script type=\"module\">\nimport './lib/button.js';\nimport './lib/sheet.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
   }
  ],
- "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"sheet\">Open sheet</button>\n<dialog id=\"sheet\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Settings</h2>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">Done</button>\n<div data-el=\"body\">\n<p data-el=\"text\">This sheet stays open when the look changes. So do the words and the focus.</p>\n<label data-el=\"label\" for=\"words\">The words</label>\n<input data-el=\"field\" id=\"words\" type=\"text\" value=\"Slow water\" autocomplete=\"off\">\n<button type=\"button\" data-part=\"button\" data-el=\"next\">Next look</button>\n</div>\n</dialog>"
+ "markup": "<button type=\"button\" data-part=\"button\" data-el=\"opener\" data-opens=\"sheet\">Open sheet</button>\n<dialog id=\"sheet\" data-part=\"sheet\" data-el=\"sheet\">\n<h2 data-el=\"heading\">Settings</h2>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">Done</button>\n<div data-el=\"body\">\n<p data-el=\"text\">This sheet stays open when the look changes. So do the words and the focus.</p>\n<label data-el=\"label\" for=\"words\">The words</label>\n<input data-el=\"field\" id=\"words\" type=\"text\" value=\"Slow water\" autocomplete=\"off\">\n<button type=\"button\" data-part=\"button\" data-el=\"next\" data-kind=\"main\">Next look</button>\n</div>\n</dialog>"
 }

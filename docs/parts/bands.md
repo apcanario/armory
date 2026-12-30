@@ -64,7 +64,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Bands from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Bands from armory to build: [what you want]
 ```
 
 ## Install
@@ -81,6 +81,7 @@ python3 ../armory/ui/take.py bands --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/bands.js`](../try/lib/instruments/bands.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -157,6 +158,59 @@ bands.html:
 <button data-el="field" type="button" value="57" aria-keyshortcuts="2"><span data-el="note">A</span><span data-el="octave">3</span></button>
 <button data-el="field" type="button" value="50" aria-keyshortcuts="1"><span data-el="note">D</span><span data-el="octave">3</span></button>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py bands --react`.
+
+bands.jsx:
+
+```jsx
+import { Bands, BandsField, BandsNote, BandsOctave } from './lib/react/bands.js';
+
+export function Example() {
+  return (
+    <Bands aria-label="Handpan, D Kurd, as a strip">
+      <BandsField value="69" aria-keyshortcuts="9">
+        <BandsNote>A</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="67" aria-keyshortcuts="8">
+        <BandsNote>G</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="65" aria-keyshortcuts="7">
+        <BandsNote>F</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="64" aria-keyshortcuts="6">
+        <BandsNote>E</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="62" aria-keyshortcuts="5">
+        <BandsNote>D</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="60" aria-keyshortcuts="4">
+        <BandsNote>C</BandsNote>
+        <BandsOctave>4</BandsOctave>
+      </BandsField>
+      <BandsField value="58" aria-keyshortcuts="3">
+        <BandsNote>B♭</BandsNote>
+        <BandsOctave>3</BandsOctave>
+      </BandsField>
+      <BandsField value="57" aria-keyshortcuts="2">
+        <BandsNote>A</BandsNote>
+        <BandsOctave>3</BandsOctave>
+      </BandsField>
+      <BandsField value="50" aria-keyshortcuts="1">
+        <BandsNote>D</BandsNote>
+        <BandsOctave>3</BandsOctave>
+      </BandsField>
+    </Bands>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -306,4 +360,4 @@ https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `buildPan()` (the
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

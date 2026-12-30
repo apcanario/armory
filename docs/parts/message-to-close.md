@@ -48,7 +48,7 @@ message-to-close.order.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Message to close from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Message to close from armory to build: [what you want]
 ```
 
 ## Install
@@ -65,6 +65,7 @@ python3 ../armory/ui/take.py message-to-close --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`message-to-close.js`](../try/lib/message-to-close.js)
 - [`message.js`](../try/lib/message.js)
 - [`said.js`](../try/lib/said.js)
@@ -143,6 +144,68 @@ message-to-close.html:
 <div data-part="message-to-close" data-el="message-to-close" id="closed"><div data-el="message" data-kind="info"><div data-el="body"><div data-el="words"><p data-el="title">Mill Bakery is closed on Monday</p></div></div><button type="button" data-el="shut" aria-label="Close"></button></div></div>
 <div data-part="message-to-close" data-el="message-to-close" id="sent"><div data-el="message" data-kind="success"><div data-el="body"><div data-el="words"><p data-el="title">The invoice is on its way</p><p data-el="text">A copy is in your mail.</p></div></div><button type="button" data-el="shut" aria-label="Close"></button></div></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py message-to-close --react`.
+
+message-to-close.jsx:
+
+```jsx
+import { MessageToClose, MessageToCloseAction, MessageToCloseAgain, MessageToCloseBody, MessageToCloseGroup, MessageToCloseMessage, MessageToCloseShut, MessageToCloseText, MessageToCloseTitle, MessageToCloseWords } from './lib/react/message-to-close.js';
+
+export function Example() {
+  return (
+    <MessageToCloseGroup>
+      <MessageToClose id="not-saved">
+        <MessageToCloseMessage data-kind="fault">
+          <MessageToCloseBody>
+            <MessageToCloseWords>
+              <MessageToCloseTitle>Order 1042 is not saved</MessageToCloseTitle>
+              <MessageToCloseText>Your changes are still here.</MessageToCloseText>
+              <MessageToCloseAgain hidden>That did not work either. Your changes are still here.</MessageToCloseAgain>
+            </MessageToCloseWords>
+            <MessageToCloseAction>Try again</MessageToCloseAction>
+          </MessageToCloseBody>
+          <MessageToCloseShut aria-label="Close" />
+        </MessageToCloseMessage>
+      </MessageToClose>
+      <MessageToClose id="price">
+        <MessageToCloseMessage data-kind="warning">
+          <MessageToCloseBody>
+            <MessageToCloseWords>
+              <MessageToCloseTitle>The price of flour has changed</MessageToCloseTitle>
+              <MessageToCloseText>This order still has the old one.</MessageToCloseText>
+            </MessageToCloseWords>
+          </MessageToCloseBody>
+          <MessageToCloseShut aria-label="Close" />
+        </MessageToCloseMessage>
+      </MessageToClose>
+      <MessageToClose id="closed">
+        <MessageToCloseMessage data-kind="info">
+          <MessageToCloseBody>
+            <MessageToCloseWords>
+              <MessageToCloseTitle>Mill Bakery is closed on Monday</MessageToCloseTitle>
+            </MessageToCloseWords>
+          </MessageToCloseBody>
+          <MessageToCloseShut aria-label="Close" />
+        </MessageToCloseMessage>
+      </MessageToClose>
+      <MessageToClose id="sent">
+        <MessageToCloseMessage data-kind="success">
+          <MessageToCloseBody>
+            <MessageToCloseWords>
+              <MessageToCloseTitle>The invoice is on its way</MessageToCloseTitle>
+              <MessageToCloseText>A copy is in your mail.</MessageToCloseText>
+            </MessageToCloseWords>
+          </MessageToCloseBody>
+          <MessageToCloseShut aria-label="Close" />
+        </MessageToCloseMessage>
+      </MessageToClose>
+    </MessageToCloseGroup>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -294,4 +357,4 @@ The line "Message in the page" of docs/plans/ar-17/README.md, the pattern alert 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

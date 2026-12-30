@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "entry.js",
   "said.js",
   "stars.js",
@@ -58,6 +59,16 @@
    "input, change": "native, and the same two after the stars were taken back",
    "partchange": "{value: \"\"}, before the stars are taken back. preventDefault() keeps them",
    "sync(part)": "the app calls it after it writes checked in code"
+  },
+  "types": {
+   "partchange": [
+    "{ value: '' }"
+   ],
+   "value": {
+    "in": "box",
+    "name": "checked",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "native: one stop, at the chosen star or at the first; then the button that takes them back",

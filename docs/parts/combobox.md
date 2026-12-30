@@ -66,7 +66,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Combobox from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Combobox from armory to build: [what you want]
 ```
 
 ## Install
@@ -83,10 +83,12 @@ python3 ../armory/ui/take.py combobox button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`combobox.js`](../try/lib/combobox.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`hang.js`](../try/lib/hang.js)
+- [`markup.js`](../try/lib/markup.js)
 - [`pick-list.js`](../try/lib/pick-list.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`combobox.css`](../try/lib/combobox.css)
@@ -249,6 +251,44 @@ combobox.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py combobox --react`.
+
+combobox.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Combobox, ComboboxBox, ComboboxError, ComboboxHint, ComboboxInput, ComboboxLabel, ComboboxList, ComboboxNone, ComboboxOpen, ComboboxOption, ComboboxSaid, ComboboxValue, ComboboxWait } from './lib/react/combobox.js';
+
+export function Example() {
+  const [value, setValue] = useState('opo');
+  return (
+    <Combobox onPartchange={e => { if (e.detail.value !== undefined) setValue(e.detail.value); }}>
+      <ComboboxLabel htmlFor="town">Town</ComboboxLabel>
+      <ComboboxInput id="town" defaultValue="Porto" required />
+      <ComboboxOpen aria-label="Show the towns" />
+      <ComboboxValue name="town" hidden value={value} />
+      <ComboboxHint>Type a few letters.</ComboboxHint>
+      <ComboboxError hidden>Choose a town from the list.</ComboboxError>
+      <ComboboxBox id="towns">
+        <ComboboxList>
+          <ComboboxOption data-value="bga">Braga</ComboboxOption>
+          <ComboboxOption data-value="evr" aria-disabled="true">Évora</ComboboxOption>
+          <ComboboxOption data-value="fao">Faro</ComboboxOption>
+          <ComboboxOption data-value="lis">Lisbon</ComboboxOption>
+          <ComboboxOption data-value="opo">Porto</ComboboxOption>
+        </ComboboxList>
+        <ComboboxSaid>
+          <ComboboxWait hidden>Looking for towns…</ComboboxWait>
+          <ComboboxNone hidden>No town has these letters</ComboboxNone>
+        </ComboboxSaid>
+      </ComboboxBox>
+    </Combobox>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -399,11 +439,12 @@ with `data-asks` the library writes `aria-busy="true"` on the list and sends {te
 
 #### Calls
 
+- `make(words)`: the field with its list from words and answers, with this markup, for you to put into the page: label, name (of the value in a form), options and none. An option is its words, or {words, value, off}; with no value, or a blank one, the words are the value. Optional: open, the name of the button; value, that of an answer in options; hint; error; required; id, of the input. Each word goes in as text, never as HTML. For answers that a server finds write the markup by hand
 - `open(el)`: open the list in code. False: the field is off
 - `sync(el)` of `core.js`, after the app wrote the value in code: the words of the field follow, when that answer is in the list. When it is not, write its words too: a value with no words is taken away
 
 ```js
-import { open } from './lib/combobox.js';
+import { open, make } from './lib/combobox.js';
 import { sync } from './lib/core.js';
 ```
 
@@ -411,7 +452,7 @@ import { sync } from './lib/core.js';
 
 #### The library never
 
-- makes a node
+- makes a node by itself: `make()` does, when your app calls it
 - writes a word of its own
 - asks a server
 - picks what a person did not name
@@ -457,6 +498,7 @@ the app writes the roles, the options and their hidden, `aria-selected`, `aria-b
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -470,4 +512,4 @@ The line "Combobox: type and pick one" of docs/plans/ar-17/README.md, and the pa
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

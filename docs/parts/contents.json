@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "contents.js",
   "lib.css"
  ],
@@ -40,6 +41,16 @@
   },
   "events": {
    "partchange": "{at, link, by: \"scroll\"}, before the change. Not when the app writes data-at"
+  },
+  "types": {
+   "partchange": [
+    "{ at: number, link: HTMLAnchorElement, by: 'scroll' }"
+   ],
+   "value": {
+    "in": "contents",
+    "name": "data-at",
+    "is": "at"
+   }
   },
   "keys": {
    "Enter": "native, on a link"

@@ -31,7 +31,7 @@ link.places.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Link from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Link from armory to build: [what you want]
 ```
 
 ## Install
@@ -108,6 +108,30 @@ link.html:
 <a data-part="link" data-el="link" href="#start" data-visited>How to start</a>
 <a data-part="link" data-el="link" href="https://www.w3.org/WAI/" rel="external">Help for all at w3.org</a>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py link --react`.
+
+link.jsx:
+
+```jsx
+import { Link, LinkGroup, LinkText } from './lib/react/link.js';
+
+export function Example() {
+  return (
+    <LinkGroup>
+      <LinkText>
+        {"Rain and a handpan for a long evening, from "}
+        <Link href="#slow-water">Slow water</Link>
+      </LinkText>
+      <Link href="#recordings">All recordings</Link>
+      <Link href="#start" data-visited>How to start</Link>
+      <Link href="https://www.w3.org/WAI/" rel="external">Help for all at w3.org</Link>
+    </LinkGroup>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -209,4 +233,4 @@ a browser lets :visited change a colour and no more, and it does not say what it
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

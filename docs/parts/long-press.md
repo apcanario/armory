@@ -41,7 +41,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Long press from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Long press from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ python3 ../armory/ui/take.py long-press --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`long-press.js`](../try/lib/long-press.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -121,6 +122,25 @@ long-press.html:
 ```html
 <button type="button" data-part="long-press" data-el="held">Letter to the bank</button>
 <button type="button" data-part="tick-row" data-hold="700" data-el="held" aria-pressed="false">Order paper</button>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py long-press --react`.
+
+long-press.jsx:
+
+```jsx
+import { LongPress } from './lib/react/long-press.js';
+
+export function Example() {
+  return (
+    <>
+      <LongPress>Letter to the bank</LongPress>
+      <button type="button" data-part="tick-row" data-hold="700" data-el="held" aria-pressed="false">Order paper</button>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -228,4 +248,4 @@ https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:97 (longPress). Of 
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

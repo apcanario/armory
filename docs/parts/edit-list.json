@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "edit-list.js",
   "lib.css"
  ],
@@ -37,6 +38,22 @@
   },
   "events": {
    "partchange": "{ what, value, item (the row), until } before the change; preventDefault() keeps it as it is. what: rename ({ text, was }), move ({ from, to }), remove ({ from, by: \"tap\" or \"empty\" }), add ({ text }, with no row). The listener sets e.detail.until to the promise of its write: when that fails, or gives false, the row goes back to its place. Words that were typed stay in their field, and are sent again with the next change of it or with commit()"
+  },
+  "types": {
+   "partchange": [
+    "{ what: 'rename', value: string, item: HTMLElement, text: string, was: string }",
+    "{ what: 'move', value: string, item: HTMLElement, from: number, to: number }",
+    "{ what: 'remove', value: string, item: HTMLElement, from: number, by: 'tap' | 'empty' }",
+    "{ what: 'add', text: string }"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }",
+   "calls": {
+    "read": "(part: Element) => { value: string, text: string }[]",
+    "undo": "(part: Element) => HTMLElement | null",
+    "commit": "(part: Element) => void",
+    "unsent": "(part: Element) => HTMLInputElement[]",
+    "wrote": "(row: Element, text: string) => void"
+   }
   },
   "calls": {
    "read(part)": "[{ value, text }] in the order of the page, for an app that writes the whole list. In a listener: after the change, so from a microtask on",

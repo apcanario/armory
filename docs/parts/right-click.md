@@ -55,7 +55,7 @@ document.getElementById('files').addEventListener('partchange', ({ detail: { thi
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Right click from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Right click from armory to build: [what you want]
 ```
 
 ## Install
@@ -72,6 +72,7 @@ python3 ../armory/ui/take.py right-click --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`long-press.js`](../try/lib/long-press.js)
 - [`menu.js`](../try/lib/menu.js)
@@ -156,6 +157,44 @@ right-click.html:
 <button type="button" data-el="item" value="bin">Put in the bin</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py menu right-click --react`.
+
+right-click.jsx:
+
+```jsx
+import { RightClick, RightClickOpener, RightClickThing } from './lib/react/right-click.js';
+import { Menu, MenuItem, MenuLine } from './lib/react/menu.js';
+
+export function Example() {
+  return (
+    <RightClick>
+      <ul data-el="things" aria-label="Files">
+        <RightClickThing>
+          <span data-el="name">Letter to the bank</span>
+          <RightClickOpener value="letter" popoverTarget="file-actions" aria-label="Actions for Letter to the bank" />
+        </RightClickThing>
+        <RightClickThing>
+          <span data-el="name">Plan of the garden</span>
+          <RightClickOpener value="plan" popoverTarget="file-actions" aria-label="Actions for Plan of the garden" />
+        </RightClickThing>
+        <RightClickThing>
+          <span data-el="name">Rent for March</span>
+          <RightClickOpener value="rent" popoverTarget="file-actions" aria-label="Actions for Rent for March" />
+        </RightClickThing>
+      </ul>
+      <Menu data-el="menu" id="file-actions">
+        <MenuItem value="open">Open</MenuItem>
+        <MenuItem value="copy">Make a copy</MenuItem>
+        <MenuLine />
+        <MenuItem value="bin">Put in the bin</MenuItem>
+      </Menu>
+    </RightClick>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -307,4 +346,4 @@ The line "Menu on right click" of docs/plans/ar-17/README.md, and of WAI-ARIA th
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

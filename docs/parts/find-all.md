@@ -64,7 +64,7 @@ part.addEventListener('partchange', e => { if (e.detail.phase === 'open') docume
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Find all from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Find all from armory to build: [what you want]
 ```
 
 ## Install
@@ -81,6 +81,7 @@ python3 ../armory/ui/take.py find-all --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`choice.js`](../try/lib/choice.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`instruments/find-all.js`](../try/lib/instruments/find-all.js)
@@ -168,6 +169,42 @@ find-all.html:
 <p data-el="trouble"></p>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py find-all --react`.
+
+find-all.jsx:
+
+```jsx
+import { useState } from 'react';
+import { FindAll, FindAllCount, FindAllFilters, FindAllGroups, FindAllInput, FindAllList, FindAllMore, FindAllSay, FindAllTrouble } from './lib/react/find-all.js';
+import { fits } from './lib/instruments/find-all.js';
+
+const DATA = { examples: ['iris'], find: words => { const rows = [{ id: 'p7', title: 'Blue iris', place: 'bed 4' }, { id: 'p4', title: 'Sage' }].filter(row => fits(words)(row.title)); return { groups: [{ id: 'plants', name: 'Plants', total: rows.length, rows }] }; } };
+
+export function Example() {
+  const [words, setWords] = useState('');
+  return (
+    <FindAll
+      aria-label="Look through the club"
+      fill={DATA}
+      seek={words}
+      onPartchange={e => { if (e.detail.words !== undefined) setWords(e.detail.words); }}
+    >
+      <FindAllInput placeholder="What am I looking for?" enterKeyHint="search" />
+      <FindAllCount role="status" />
+      <FindAllList>
+        <FindAllFilters />
+        <FindAllSay />
+        <FindAllGroups />
+        <FindAllMore hidden>30 more</FindAllMore>
+        <FindAllTrouble />
+      </FindAllList>
+    </FindAll>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -289,6 +326,7 @@ reading
 - **folded**: a group without open
 - **opened last**: `aria-current="true"` on the row
 - **filters are on**: `data-on` in the fold says how many
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -349,6 +387,7 @@ no. `preventDefault()` on "look" keeps the list, and `seek()` shows other words
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -357,4 +396,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

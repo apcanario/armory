@@ -1,0 +1,206 @@
+{
+ "part": "message-list",
+ "group": "lists",
+ "page": "parts/message-list.md",
+ "take": [
+  "message-list",
+  "message-field"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "message-field.js",
+  "message-list.js",
+  "lib.css",
+  "message-field.css",
+  "message-list.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "message-list",
+  "group": "lists",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9): shadcn/ui and @ant-design/x have chat components",
+  "elements": {
+   "message-list": "any element; it is the part",
+   "log": "in it: the box that scrolls, with role=\"log\", aria-live=\"off\" and a name (aria-label)",
+   "list": "in the log: an ol with role=\"list\"",
+   "day": "optional: in the list, where a day begins: an li with a time",
+   "message": "in the list: an li for each message, the oldest first. data-mine: it is from the person who reads. data-value: your id for it. data-is: how it stands",
+   "head": "in a message: who and when",
+   "by": "in the head: the name of the writer, also for a message of the reader (\"You\")",
+   "words": "in a message: the text. Write it with textContent",
+   "state": "optional: in a message of the reader: the line with the three words and the button",
+   "sent": "optional: in the state: the words for a message that went out",
+   "waits": "optional: in the state: the words for one that is on its way",
+   "failed": "optional: in the state: the words for one that did not go out. A screen reader hears them",
+   "again": "optional: in the state: a button that sends it again",
+   "more": "a button after the log, hidden: new messages are under what the person reads",
+   "said": "a p with role=\"status\": what a screen reader hears. It is not seen"
+  },
+  "takes": {
+   "data-is": "on a message: \"waits\", \"failed\" or \"grows\". With none it went out",
+   "data-mine": "on a message: it is from the person who reads"
+  },
+  "layout": "message-list.css: the messages one under the other, theirs at the start and mine at the end, in a box that scrolls (--message-list-high)",
+  "states": {
+   "rest": "",
+   "hover": "a button:hover",
+   "focus": "log:focus-visible, a button:focus-visible",
+   "waits": "message[data-is=\"waits\"]",
+   "failed": "message[data-is=\"failed\"]",
+   "grows": "message[data-is=\"grows\"]",
+   "new messages": "more:not([hidden])",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
+  },
+  "events": {
+   "partchange": "{does: \"again\", text, value}: send this message again. The component sets data-is=\"waits\". Set e.detail.until to the promise of your write: it ends in no words, or in \"failed\" when the promise breaks or gives false. With no promise you write data-is yourself"
+  },
+  "types": {
+   "partchange": [
+    "{ does: 'again'; text: string; value?: string; until?: Promise<unknown> }"
+   ]
+  },
+  "keys": {
+   "Tab": "to the list, then to each button in it, then to \"new messages\"",
+   "ArrowUp, ArrowDown, PageUp, PageDown, Home, End": "scroll the list that has the focus (native)",
+   "Enter, Space": "press a button (native)"
+  },
+  "rule": "the messages are in your markup, the oldest first, and you add and change them. The list stays at its end for a person who is at its end, also while a message grows and when a message of their own comes. A person who went up stays where they are, and a key says that there are new messages. A screen reader hears a message of another one when it is there, a growing one one time when it is whole, and that one of theirs did not go out. What you put in before the newest one that was there is older, and is not told; a person who is not at the end keeps what they see. Two or more that come when no known one is left are a history, or a list drawn again, and are not told. A message is known by its node or its data-value. While a person has words marked in the list, it does not move for what grows",
+  "sets": [
+   "tabindex on the log, when it is missing",
+   "the scroll of the log",
+   "hidden on sent, waits, failed, again and more",
+   "dir=\"auto\" on by and words, when it is missing",
+   "aria-busy on a message that grows",
+   "the words of said",
+   "data-is on a message that is sent again, and tabindex on it for the focus"
+  ],
+  "controlled": "the app writes hidden on sent, waits, failed and again, aria-busy and data-is. The component still writes the scroll, hidden on more, and the words of said",
+  "front_draws": [
+   "no box round the list or round a message of another one",
+   "mine told from theirs by its side, its name and a ground",
+   "who and when small over the words",
+   "a day as a quiet line",
+   "failed in more than its colour",
+   "what grows ends in a caret that stands still",
+   "44 px or more for each button, 24 or more when dense",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "sends or saves a message",
+   "reads the words of a message as HTML",
+   "writes a time",
+   "takes a message away"
+  ]
+ },
+ "guide": {
+  "part": "message-list",
+  "is": "The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.",
+  "use_when": [
+   {
+    "say": "two people, or a person and a program, write to each other in turns",
+    "seen": "docs/plans/ar-33/README.md, The cases: a shop and its customer write about an order"
+   },
+   {
+    "say": "an answer comes word by word, and the person reads it while it grows",
+    "seen": "docs/plans/ar-33/README.md, The cases: a program answers a question"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "people leave notes on a thing, and answer one of them",
+    "instead": "comments",
+    "why": "a comment has a heading, answers under it, and can be changed or taken away"
+   },
+   {
+    "say": "what happened to a thing, and nobody writes back",
+    "instead": "history",
+    "why": "nobody is mine or theirs, and nothing is sent"
+   },
+   {
+    "say": "short words that say that an act worked",
+    "instead": "toast",
+    "why": "they come and go, and are no talk"
+   },
+   {
+    "say": "what the program told, to read again",
+    "instead": "old-notes",
+    "why": "it is one voice, and it has a number of the new ones"
+   }
+  ],
+  "app_gives": [
+   "each message in the markup, the oldest first, with its words written by textContent",
+   "data-value on each, your id for it: by it the component knows a list that you draw again",
+   "data-is=\"grows\" on a message that you fill later, or add it whole: an empty one is heard by its name alone",
+   "data-mine on those of the reader, and \"You\" or their name as the writer",
+   "a time in each, in the words of your language",
+   "data-is on a message as it changes: waits, failed, grows",
+   "a listener for partchange that sends a failed one again",
+   "the sending, and the keeping: the component has neither",
+   "to get the most out of it: put older messages in before the first one; the component keeps the place of the person"
+  ],
+  "words": [
+   "the name of the log says with whom: \"Messages with Mill Bakery\"",
+   "\"Not sent\" and \"Send again\", and not \"Error\"",
+   "a day in words: \"Today\", \"Yesterday\", a date"
+  ],
+  "examples": [
+   {
+    "name": "a talk about an order",
+    "good": true,
+    "markup": "message-list.order.html",
+    "why": "a message goes out, one that fails says so and goes again, and an answer grows word by word"
+   },
+   {
+    "name": "notes on an order, as a talk",
+    "good": false,
+    "markup": "message-list.bad-notes.html",
+    "why": "nobody writes back and nobody is mine or theirs: it is a history, take history"
+   }
+  ],
+  "access": [
+   "the list is a log with a name, and a key scrolls it",
+   "a new message of another one is heard with the name of its writer",
+   "a growing message is heard one time, when it is whole",
+   "that a message did not go out is heard",
+   "mine and theirs differ by their side and their name, and not by colour alone",
+   "with forced colours mine have an edge"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "words alone: no picture, no file, no bold letters and no links in a message",
+   "each message is in the page: a talk of thousands of messages needs the app to hold back the old ones",
+   "two or more messages that come at once into a list with no known one count as a history: nobody hears them",
+   "only tried in Chromium",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "message-field",
+   "comments",
+   "history",
+   "old-notes",
+   "toast",
+   "copy"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "23e5493a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "a talk about an order",
+   "good": true,
+   "page": "try/message-list.order.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/message-list.css\">\n<link rel=\"stylesheet\" href=\"./lib/message-field.css\">\n<style>[data-part=\"message-list\"] { --message-list-high: 260px } [data-el=\"list\"] { gap: 12px } [data-el=\"head\"] { gap: 8px } [data-mine] [data-el=\"words\"] { border-inline-end: 3px solid; padding-inline-end: 8px }</style>\n\n<div data-part=\"message-list\" data-el=\"message-list\">\n<div data-el=\"log\" role=\"log\" aria-live=\"off\" aria-label=\"Messages with Mill Bakery\">\n<ol data-el=\"list\" role=\"list\">\n<li data-el=\"day\"><time datetime=\"2026-12-24\">Today</time></li>\n<li data-el=\"message\" data-value=\"m1\">\n<p data-el=\"head\"><span data-el=\"by\">Mill Bakery</span><time datetime=\"2026-12-24T08:12\">08:12</time></p>\n<p data-el=\"words\">Twelve rye loaves are on the way.</p></li>\n</ol></div>\n<button type=\"button\" data-el=\"more\" hidden>New messages</button>\n<p data-el=\"said\" role=\"status\"></p>\n</div>\n<form data-part=\"message-field\" data-el=\"message-field\">\n<label data-el=\"label\" for=\"message\">Message to Mill Bakery</label>\n<div data-el=\"box\"><textarea data-el=\"field\" id=\"message\" name=\"message\" rows=\"1\" autocomplete=\"off\"></textarea>\n<button data-el=\"send\">Send</button></div>\n<p data-el=\"hint\">Enter sends. Shift and Enter make a new line. A message with \"no\" in it does not go out the first time</p>\n</form>\n\n<template id=\"one\"><li data-el=\"message\">\n<p data-el=\"head\"><span data-el=\"by\"></span><time></time></p>\n<p data-el=\"words\"></p>\n<p data-el=\"state\"><span data-el=\"sent\">Sent</span><span data-el=\"waits\" hidden>Waits to go out</span><span data-el=\"failed\" hidden>Not sent</span><button type=\"button\" data-el=\"again\" hidden>Send again</button></p></li></template>\n\n<script type=\"module\">\nimport './lib/message-list.js';\nimport './lib/message-field.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\nconst list = document.querySelector('[data-part=\"message-list\"]'), form = document.querySelector('[data-part=\"message-field\"]');\nconst later = ms => new Promise(done => setTimeout(done, ms));\n\n// your server takes a message, and answers this\nconst failed = new Set();\nconst write = async text => {\n  await later(300);\n  if (/\\bno\\b/i.test(text) && !failed.has(text)) { failed.add(text); return false; }\n  return true;\n};\n\n// each word goes in as text, so nothing in it is run\nfunction add(by, words, mine) {\n  const li = document.getElementById('one').content.firstElementChild.cloneNode(true);\n  li.querySelector('[data-el=\"by\"]').textContent = by;\n  li.querySelector('[data-el=\"words\"]').textContent = words;\n  li.querySelector('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });\n  if (mine) li.setAttribute('data-mine', ''); else li.querySelector('[data-el=\"state\"]').remove();\n  list.querySelector('[data-el=\"list\"]').append(li);\n  return li;\n}\n\nasync function answer() {\n  const li = add('Mill Bakery', '', false), words = li.querySelector('[data-el=\"words\"]');\n  li.dataset.is = 'grows';\n  for (const word of 'Good. The driver is at your door at nine.'.split(' ')) { await later(60); words.textContent += `${word} `; }\n  li.removeAttribute('data-is');\n}\n\nform.addEventListener('partchange', async e => {\n  const li = add('You', e.detail.text, true);\n  li.dataset.is = 'waits';\n  if (await write(e.detail.text)) { li.removeAttribute('data-is'); answer(); } else li.dataset.is = 'failed';\n});\nlist.addEventListener('partchange', e => { if (e.detail.does === 'again') e.detail.until = write(e.detail.text); });\n</script>"
+  },
+  {
+   "name": "notes on an order, as a talk",
+   "good": false,
+   "page": "try/message-list.bad-notes.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/message-list.css\">\n\n<div data-part=\"message-list\" data-el=\"message-list\">\n<div data-el=\"log\" role=\"log\" aria-live=\"off\" aria-label=\"Order 1042\">\n<ol data-el=\"list\" role=\"list\">\n<li data-el=\"message\"><p data-el=\"head\"><span data-el=\"by\">System</span> <time datetime=\"2026-12-23T09:00\">23 December</time></p><p data-el=\"words\">The order was made.</p></li>\n<li data-el=\"message\"><p data-el=\"head\"><span data-el=\"by\">System</span> <time datetime=\"2026-12-24T06:00\">24 December</time></p><p data-el=\"words\">The order left the shop.</p></li>\n</ol></div>\n<button type=\"button\" data-el=\"more\" hidden>New messages</button>\n<p data-el=\"said\" role=\"status\"></p>\n</div>\n\n<script type=\"module\">\nimport './lib/message-list.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\n</script>"
+  }
+ ],
+ "markup": "<div data-part=\"message-list\" data-el=\"message-list\">\n<div data-el=\"log\" role=\"log\" aria-live=\"off\" aria-label=\"Messages with Mill Bakery\">\n<ol data-el=\"list\" role=\"list\">\n<li data-el=\"day\"><time datetime=\"2026-12-23\">Yesterday</time></li>\n<li data-el=\"message\" data-value=\"m1\">\n<p data-el=\"head\"><span data-el=\"by\" dir=\"auto\">Mill Bakery</span><time datetime=\"2026-12-23T16:05\">16:05</time></p>\n<p data-el=\"words\" dir=\"auto\">Can you take twelve rye loaves tomorrow?</p></li>\n<li data-el=\"message\" data-mine data-value=\"m2\">\n<p data-el=\"head\"><span data-el=\"by\" dir=\"auto\">You</span><time datetime=\"2026-12-23T16:20\">16:20</time></p>\n<p data-el=\"words\" dir=\"auto\">Yes, twelve. Thank you.</p>\n<p data-el=\"state\"><span data-el=\"sent\">Sent</span><span data-el=\"waits\" hidden>Waits to go out</span><span data-el=\"failed\" hidden>Not sent</span><button type=\"button\" data-part=\"button\" data-el=\"again\" hidden>Send again</button></p></li>\n<li data-el=\"day\"><time datetime=\"2026-12-24\">Today</time></li>\n<li data-el=\"message\" data-mine data-value=\"m4\" data-is=\"failed\">\n<p data-el=\"head\"><span data-el=\"by\" dir=\"auto\">You</span><time datetime=\"2026-12-24T08:15\">08:15</time></p>\n<p data-el=\"words\" dir=\"auto\">The back door is locked until ten. Come to the front.</p>\n<p data-el=\"state\"><span data-el=\"sent\" hidden>Sent</span><span data-el=\"waits\" hidden>Waits to go out</span><span data-el=\"failed\">Not sent</span><button type=\"button\" data-part=\"button\" data-el=\"again\">Send again</button></p></li>\n<li data-el=\"message\" data-value=\"m5\" data-is=\"grows\">\n<p data-el=\"head\"><span data-el=\"by\" dir=\"auto\">Mill Bakery</span><time datetime=\"2026-12-24T08:16\">08:16</time></p>\n<p data-el=\"words\" dir=\"auto\">I will tell the driver to</p></li>\n</ol></div>\n<button type=\"button\" data-part=\"button\" data-el=\"more\" hidden>New messages</button>\n<p data-el=\"said\" role=\"status\"></p>\n</div>"
+}

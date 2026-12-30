@@ -71,7 +71,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Dial from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Dial from armory to build: [what you want]
 ```
 
 ## Install
@@ -88,6 +88,7 @@ python3 ../armory/ui/take.py dial button meter --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`instruments/dial.js`](../try/lib/instruments/dial.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
@@ -229,6 +230,30 @@ dial.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py dial --react`.
+
+dial.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Dial, DialInput, DialLabel, DialSurface, DialValue } from './lib/react/dial.js';
+
+export function Example() {
+  const [value, setValue] = useState(40);
+  return (
+    <Dial data-text={"{value} %"} onPartchange={e => setValue(e.detail.value)}>
+      <DialLabel>Tone</DialLabel>
+      <DialValue>40 %</DialValue>
+      <DialSurface>
+        <DialInput type="range" min="0" max="100" value={value} />
+      </DialSurface>
+    </Dial>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -334,6 +359,7 @@ mount(document);
 - **off**: `input:disabled`, or `aria-disabled="true"` on the component
 - **minimum**: `--at`: 0
 - **maximum**: `--at`: 1
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -386,6 +412,7 @@ import { sync } from './lib/core.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -394,4 +421,4 @@ https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:13 (the
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

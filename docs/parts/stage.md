@@ -41,7 +41,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Stage from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Stage from armory to build: [what you want]
 ```
 
 ## Install
@@ -58,6 +58,7 @@ python3 ../armory/ui/take.py stage --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`stage.js`](../try/lib/stage.js)
 - [`zoom.js`](../try/lib/zoom.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -134,6 +135,51 @@ stage.html:
 <div data-el="seen" aria-hidden="true"></div><div data-el="view" role="group" tabindex="0" aria-label="The poster of the open house"><div data-el="work"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='840' viewBox='0 0 600 840'%3E%3Cpath fill='%23f4f1ea' d='M0 0h600v840H0z'/%3E%3Cpath fill='%23d9480f' d='M40 40h520v300H40z'/%3E%3Cpath fill='%231b1b1b' d='M160 120h280v220H160zM140 100h320v20H140z'/%3E%3Cpath fill='%23f4f1ea' d='M190 150h40v50h-40zM280 150h40v50h-40zM370 150h40v50h-40zM190 230h40v50h-40zM370 230h40v50h-40zM275 250h50v90h-50z'/%3E%3Cg fill='%231b1b1b' font-family='sans-serif'%3E%3Ctext x='40' y='430' font-size='72' font-weight='700'%3EOpen house%3C/text%3E%3Ctext x='40' y='480' font-size='30'%3ESaturday 16 May, ten to six%3C/text%3E%3Cpath d='M40 520h520v2H40z'/%3E%3Cg font-size='16'%3E%3Ctext x='40' y='556'%3E10:00  The shop opens, with bread from the first oven%3C/text%3E%3Ctext x='40' y='584'%3E11:30  Up the stairs: four rooms, and who lived in them%3C/text%3E%3Ctext x='40' y='612'%3E13:00  Soup in the yard%3C/text%3E%3Ctext x='40' y='640'%3E15:00  How the roof was mended, with the beams to touch%3C/text%3E%3Ctext x='40' y='668'%3E17:00  Music on the first floor%3C/text%3E%3C/g%3E%3Cpath d='M40 700h520v2H40z'/%3E%3Ctext x='40' y='730' font-size='11'%3EThe house at the corner of Mill Street. The door to the yard has no step. No ticket is needed.%3C/text%3E%3Ctext x='40' y='750' font-size='8'%3EDrawn from the plans of 1904 and the photographs of 2019. Printed on paper that was a newspaper before.%3C/text%3E%3C/g%3E%3Cpath fill='%23d9480f' d='M40 780h520v20H40z'/%3E%3C/svg%3E" alt="Poster: Open house, Saturday 16 May, ten to six, with five things to see from ten to five" width="600" height="840"></div></div>
 <div data-el="foot"><div><button type="button" data-part="button" data-el="less" data-sign="minus" aria-label="Smaller"></button><output data-el="size" data-text="{n} %">100 %</output><button type="button" data-part="button" data-el="more" data-sign="plus" aria-label="Larger"></button></div><div><button type="button" data-part="button" data-el="whole">Whole</button><button type="button" data-part="button" data-el="wide">Width</button></div><div data-el="moves" role="group" aria-label="Move the work"><button type="button" data-part="button" data-el="left" data-sign="left" aria-label="To the left"></button><button type="button" data-part="button" data-el="up" data-sign="up" aria-label="Up"></button><button type="button" data-part="button" data-el="down" data-sign="down" aria-label="Down"></button><button type="button" data-part="button" data-el="right" data-sign="right" aria-label="To the right"></button></div></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py stage --react`.
+
+stage.jsx:
+
+```jsx
+import { Stage, StageDown, StageFoot, StageLeft, StageLess, StageMore, StageMoves, StageRight, StageSeen, StageSize, StageUp, StageView, StageWhole, StageWide, StageWork } from './lib/react/stage.js';
+
+export function Example() {
+  return (
+    <Stage place={{ zoom: 1.5 }}>
+      <StageSeen aria-hidden="true" />
+      <StageView role="group" tabIndex={0} aria-label="The poster of the open house">
+        <StageWork>
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='840' viewBox='0 0 600 840'%3E%3Cpath fill='%23f4f1ea' d='M0 0h600v840H0z'/%3E%3Cpath fill='%23d9480f' d='M40 40h520v300H40z'/%3E%3Cpath fill='%231b1b1b' d='M160 120h280v220H160zM140 100h320v20H140z'/%3E%3Cpath fill='%23f4f1ea' d='M190 150h40v50h-40zM280 150h40v50h-40zM370 150h40v50h-40zM190 230h40v50h-40zM370 230h40v50h-40zM275 250h50v90h-50z'/%3E%3Cg fill='%231b1b1b' font-family='sans-serif'%3E%3Ctext x='40' y='430' font-size='72' font-weight='700'%3EOpen house%3C/text%3E%3Ctext x='40' y='480' font-size='30'%3ESaturday 16 May, ten to six%3C/text%3E%3Cpath d='M40 520h520v2H40z'/%3E%3Cg font-size='16'%3E%3Ctext x='40' y='556'%3E10:00  The shop opens, with bread from the first oven%3C/text%3E%3Ctext x='40' y='584'%3E11:30  Up the stairs: four rooms, and who lived in them%3C/text%3E%3Ctext x='40' y='612'%3E13:00  Soup in the yard%3C/text%3E%3Ctext x='40' y='640'%3E15:00  How the roof was mended, with the beams to touch%3C/text%3E%3Ctext x='40' y='668'%3E17:00  Music on the first floor%3C/text%3E%3C/g%3E%3Cpath d='M40 700h520v2H40z'/%3E%3Ctext x='40' y='730' font-size='11'%3EThe house at the corner of Mill Street. The door to the yard has no step. No ticket is needed.%3C/text%3E%3Ctext x='40' y='750' font-size='8'%3EDrawn from the plans of 1904 and the photographs of 2019. Printed on paper that was a newspaper before.%3C/text%3E%3C/g%3E%3Cpath fill='%23d9480f' d='M40 780h520v20H40z'/%3E%3C/svg%3E"
+            alt="Poster: Open house, Saturday 16 May, ten to six, with five things to see from ten to five"
+            width="600"
+            height="840"
+          />
+        </StageWork>
+      </StageView>
+      <StageFoot>
+        <div>
+          <StageLess data-sign="minus" aria-label="Smaller" />
+          <StageSize data-text={"{n} %"}>100 %</StageSize>
+          <StageMore data-sign="plus" aria-label="Larger" />
+        </div>
+        <div>
+          <StageWhole>Whole</StageWhole>
+          <StageWide>Width</StageWide>
+        </div>
+        <StageMoves role="group" aria-label="Move the work">
+          <StageLeft data-sign="left" aria-label="To the left" />
+          <StageUp data-sign="up" aria-label="Up" />
+          <StageDown data-sign="down" aria-label="Down" />
+          <StageRight data-sign="right" aria-label="To the right" />
+        </StageMoves>
+      </StageFoot>
+    </Stage>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -326,4 +372,4 @@ docs/plans/ar-23/README.md, the line "Stage", and WCAG 2.2, 2.5.1 and 2.5.7: a w
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

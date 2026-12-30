@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "instruments/bands.js",
   "instruments/frames.js",
   "strokes.js",
@@ -34,6 +35,21 @@
   },
   "events": {
    "partchange": "{ value, strength, by, item } in the task of the input, before the hit is shown; preventDefault() keeps it from the screen. by: hand (a finger comes down), slide (it comes into the next field), key or click (a screen reader). strength: .75 for all of them"
+  },
+  "types": {
+   "names": {
+    "BandsNote": "{ strength: number, by: string, time?: number }",
+    "BandsLook": "{ hit?(field: HTMLElement, note: BandsNote, still: boolean): void }"
+   },
+   "partchange": [
+    "{ value: string, strength: number, by: 'hand' | 'slide' | 'key' | 'click', item: HTMLElement }"
+   ],
+   "calls": {
+    "play": "(part: Element, value: string | Element, strength?: number) => void",
+    "wear": "(part: Element, look: BandsLook) => () => void",
+    "fieldsOf": "(part: Element) => HTMLElement[]",
+    "isStill": "(part: Element) => boolean"
+   }
   },
   "calls": {
    "play(part, value, strength)": "a note of the app itself: drawn, and no event",

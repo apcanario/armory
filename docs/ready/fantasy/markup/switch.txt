@@ -1,7 +1,3 @@
-<div data-cell="switch">
-  <div class="block sheet-of at-switch">
-    <button type="button" data-part="switch" data-el="switch" aria-checked="true" class="keep">Haptics<i class="lamp"><i class="cut"></i><i class="slide"></i></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" class="keep">Motion<i class="lamp"><i class="cut"></i><i class="slide"></i></i></button>
-    <button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled class="keep">Timer<i class="lamp"><i class="cut"></i><i class="slide"></i></i></button>
-  </div>
-</div>
+<button type="button" data-part="switch" data-el="switch" aria-checked="true">Haptics</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false">Motion</button>
+<button type="button" data-part="switch" data-el="switch" aria-checked="false" disabled>Timer</button>

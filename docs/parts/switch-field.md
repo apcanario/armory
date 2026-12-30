@@ -53,7 +53,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Switch field from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Switch field from armory to build: [what you want]
 ```
 
 ## Install
@@ -70,6 +70,7 @@ python3 ../armory/ui/take.py switch-field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`switch-field.js`](../try/lib/switch-field.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -119,6 +120,7 @@ index.html:
 - It is a setting of which one says that it is on or off, and the form saves it (Rather than [Checkbox](checkbox.md): "Messages, on" is how a person says it; a tick says that something is true or agreed)
 - It is yes or no (Rather than [Stars](stars.md): five steps ask for an answer that nobody has)
 - It is a setting that counts only after a tap on Save, or a form sends it (Rather than [Switch](switch.md): a switch acts at once and sends nothing with a form; that one is saved with the rest)
+- A setting is only on or off (Rather than [Row](row.md): its state is heard and seen with no word for it)
 
 ## How to use it
 
@@ -147,6 +149,45 @@ switch-field.html:
 <div data-part="switch-field" data-el="switch-field">
 <label data-el="item"><span data-el="words">Insure it</span><input data-el="input" type="checkbox" role="switch" name="insure" checked disabled></label>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py switch-field --react`.
+
+switch-field.jsx:
+
+```jsx
+import { useState } from 'react';
+import { SwitchField, SwitchFieldError, SwitchFieldHint, SwitchFieldInput, SwitchFieldItem, SwitchFieldWords } from './lib/react/switch-field.js';
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return (
+    <>
+      <SwitchField>
+        <SwitchFieldItem>
+          <SwitchFieldWords>Someone is at home</SwitchFieldWords>
+          <SwitchFieldInput role="switch" name="home" required checked={on} onChange={e => setOn(e.currentTarget.checked)} />
+        </SwitchFieldItem>
+        <SwitchFieldHint>The driver rings one time</SwitchFieldHint>
+        <SwitchFieldError hidden>Someone must be there to sign</SwitchFieldError>
+      </SwitchField>
+      <SwitchField>
+        <SwitchFieldItem>
+          <SwitchFieldWords>Send me a message on the way</SwitchFieldWords>
+          <SwitchFieldInput role="switch" name="message" />
+        </SwitchFieldItem>
+      </SwitchField>
+      <SwitchField>
+        <SwitchFieldItem>
+          <SwitchFieldWords>Insure it</SwitchFieldWords>
+          <SwitchFieldInput role="switch" name="insure" defaultChecked disabled />
+        </SwitchFieldItem>
+      </SwitchField>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -292,4 +333,4 @@ The line "Switch" of docs/plans/ar-17/README.md, and the switch from a native ch
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

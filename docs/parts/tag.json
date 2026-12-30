@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "tag.js",
   "lib.css"
  ],
@@ -36,6 +37,11 @@
   },
   "events": {
    "partchange": "{value, on: false, item}, before the tag goes. preventDefault() keeps it"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string, on: false, item: HTMLElement }"
+   ]
   },
   "keys": {
    "Enter, Space": "native: on the button of a tag, takes it away",

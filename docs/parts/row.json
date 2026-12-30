@@ -2,8 +2,15 @@
  "part": "row",
  "group": "lists",
  "page": "parts/row.md",
- "take": [],
+ "take": [
+  "sheet",
+  "choice"
+ ],
  "files": [
+  "core.js",
+  "art.js",
+  "choice.js",
+  "sheet.js",
   "lib.css"
  ],
  "import": "",
@@ -16,17 +23,24 @@
    "name": "the words",
    "meta": "optional: a time or a count"
   },
+  "takes": {
+   "data-el=\"value\"": "optional, in the place of meta: what a setting is now. It stands in the button of the row, after the name, so both are its name. The app writes the new one",
+   "--row-move": "how the colours of a row that acts change, as a transition of background-color and color: of the look"
+  },
   "states": {
    "rest": "",
    "current": "[aria-current=\"true\"]",
-   "when it holds an a or a button": "hover, focus, pressed and disabled as button"
+   "when it holds an a or a button": "hover, focus, pressed and disabled as button",
+   "opens": "a button with a value and aria-haspopup=\"dialog\" (or listbox, menu): a sign after the value. With no aria-haspopup a tap changes the value in the row, and there is no sign",
+   "open": "aria-expanded=\"true\" on that button",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {},
   "sets": [],
   "front_draws": [
    "the line between rows, or the space",
    "current in more than its colour",
-   "name and meta that do not meet at 320 px",
+   "name and meta, or name and value, that do not meet at 320 px",
    "a hit area of 44 by 44 px or more for a row that acts",
    "text at 4.5:1"
   ],
@@ -49,6 +63,10 @@
    {
     "say": "a word and what it means, in a long list",
     "seen": "wado-ryu site/index.html: GlossaryView(), a term over its meaning, at 5b5b03a"
+   },
+   {
+    "say": "a setting says what it is now, and a tap changes it or opens the place for it",
+    "seen": "docs/plans/tk-66/README.md, the table \"What there was\": a row of the settings"
    }
   ],
   "not_when": [
@@ -83,6 +101,11 @@
     "why": "aria-current says where a person is, and not what they picked"
    },
    {
+    "say": "a setting is only on or off",
+    "instead": "switch-field",
+    "why": "its state is heard and seen with no word for it"
+   },
+   {
     "say": "a tap on the line says that it is done",
     "instead": "tick-row",
     "why": "a row is read; that component is a button that changes at once, and goes back when the app cannot write it"
@@ -102,7 +125,8 @@
    "a native ul, or ol when the order counts, with li in it",
    "one link or one button in a line that does something: the line itself hears no tap",
    "aria-current=\"true\" on the one line that is now",
-   "a line of words in the place of the list, when it is empty"
+   "a line of words in the place of the list, when it is empty",
+   "for a setting: a button round the name and the value, the new value when it changes, and aria-haspopup when a tap opens something"
   ],
   "words": [
    "the name comes first, and its first word is the one that a person looks for",
@@ -121,9 +145,16 @@
     "good": false,
     "markup": "row.bad-table.html",
     "why": "nobody knows what 12, 3 and 40 are: that is a table with a head"
+   },
+   {
+    "name": "settings with the value of each",
+    "good": true,
+    "markup": "row.settings.html",
+    "why": "one reads all values with no tap; the first opens a sheet and says so, the second goes to its next value"
    }
   ],
   "access": [
+   "the name and the value of a setting are one name of its button: \"Length 10 min\". A value that a tap changes in the row is not said again by each screen reader",
    "it is a native list: a screen reader says how many lines it has",
    "the line that is now is heard as current",
    "Safari does not say that a ul is a list when a theme takes its bullets away: write role=\"list\" on it if the number of lines counts"
@@ -159,6 +190,12 @@
    "good": false,
    "page": "try/row.bad-table.html",
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n\n<ul data-el=\"list\" role=\"list\">\n<li data-part=\"row\" data-el=\"row\"><span data-el=\"name\">Apples</span> <span data-el=\"meta\">12 · 3 · 40</span></li>\n<li data-part=\"row\" data-el=\"row\"><span data-el=\"name\">Pears</span> <span data-el=\"meta\">8 · 5 · 25</span></li>\n<li data-part=\"row\" data-el=\"row\"><span data-el=\"name\">Plums</span> <span data-el=\"meta\">30 · 2 · 60</span></li>\n</ul>"
+  },
+  {
+   "name": "settings with the value of each",
+   "good": true,
+   "page": "try/row.settings.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the line. With no theme this one does */\n[data-part=\"row\"] > button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; }\n</style>\n\n<ul data-el=\"list\" role=\"list\">\n<li data-part=\"row\" data-el=\"row\"><button type=\"button\" id=\"length\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"length-sheet\"><span data-el=\"name\">Length</span> <span data-el=\"value\">10 min</span></button></li>\n<li data-part=\"row\" data-el=\"row\"><button type=\"button\" id=\"pace\"><span data-el=\"name\">Pace</span> <span data-el=\"value\">Slow</span></button></li>\n<li data-part=\"row\" data-el=\"row\"><button type=\"button\" disabled><span data-el=\"name\">Voice</span> <span data-el=\"value\">None</span></button></li>\n</ul>\n<dialog data-part=\"sheet\" data-el=\"sheet\" id=\"length-sheet\" aria-labelledby=\"length-title\">\n<h2 data-el=\"title\" id=\"length-title\">Length</h2>\n<div data-part=\"choice\" data-el=\"choice\" aria-label=\"Length\">\n<button type=\"button\" data-el=\"item\" value=\"5 min\">5</button>\n<button type=\"button\" data-el=\"item\" value=\"10 min\" aria-checked=\"true\">10</button>\n<button type=\"button\" data-el=\"item\" value=\"20 min\">20</button>\n</div>\n<button type=\"button\" data-part=\"button\" data-el=\"close\">Done</button>\n</dialog>\n\n<script type=\"module\">\nimport './lib/sheet.js';\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\nconst [length, pace] = document.querySelectorAll('[data-part=\"row\"] > button'), sheet = document.querySelector('dialog');\nconst write = (row, value) => { row.querySelector('[data-el=\"value\"]').textContent = value; };\n// this one opens a place to choose, and has a sign after its value\nlength.addEventListener('click', () => { sheet.showModal(); length.setAttribute('aria-expanded', 'true'); });\nsheet.addEventListener('close', () => length.setAttribute('aria-expanded', 'false'));\nsheet.addEventListener('partchange', e => { if (e.target.dataset.part === 'choice') write(length, e.detail.value); });\n// this one has three values, and each tap brings the next\nconst paces = ['Slow', 'Even', 'Fast'];\npace.addEventListener('click', () => write(pace, paces[(paces.indexOf(pace.querySelector('[data-el=\"value\"]').textContent) + 1) % 3]));\nmount(document);\n</script>"
   }
  ],
  "markup": "<ul data-el=\"list\">\n<li data-part=\"row\" data-el=\"row\"><span data-el=\"name\">Stretch</span><span data-el=\"meta\">07:30</span></li>\n<li data-part=\"row\" data-el=\"row\" aria-current=\"true\"><span data-el=\"name\">Write</span><span data-el=\"meta\">09:00</span></li>\n<li data-part=\"row\" data-el=\"row\"><span data-el=\"name\">Long run</span><span data-el=\"meta\">18:30</span></li>\n</ul>"

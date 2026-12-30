@@ -61,7 +61,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Thread from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Thread from armory to build: [what you want]
 ```
 
 ## Install
@@ -78,6 +78,7 @@ python3 ../armory/ui/take.py thread --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/thread.js`](../try/lib/instruments/thread.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -150,6 +151,30 @@ thread.html:
 <div data-el="head"><p data-el="title">Diary</p><button data-el="turn" type="button">Oldest first</button></div>
 <ol data-el="years"></ol>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py thread --react`.
+
+thread.jsx:
+
+```jsx
+import { Thread, ThreadHead, ThreadTitle, ThreadTurn, ThreadYears } from './lib/react/thread.js';
+
+const DATA = { groups: [{ id: 'trees', name: 'Trees' }], items: [{ id: 'pear', date: '2024-03-02', name: 'The pear tree', group: 'trees' }, { id: 'elder', date: '2025-09-14', name: 'The black elder', group: 'trees' }] };
+
+export function Example() {
+  return (
+    <Thread aria-label="Garden diary" data-gaps fill={DATA}>
+      <ThreadHead>
+        <ThreadTitle>Diary</ThreadTitle>
+        <ThreadTurn>Oldest first</ThreadTurn>
+      </ThreadHead>
+      <ThreadYears />
+    </Thread>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -264,6 +289,7 @@ mount(document);
 - **nothing**: `data-gap` on a row, with `--years`
 - **focus**: `:focus-visible` on a year or a day
 - **off**: `aria-disabled="true"` on the component
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -320,6 +346,7 @@ import { fill, open, select, order, opened } from './lib/instruments/thread.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -329,4 +356,4 @@ An app of the same person that is not public: the line, the stem and its length,
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

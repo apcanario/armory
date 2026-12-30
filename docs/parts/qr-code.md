@@ -45,7 +45,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Qr code from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Qr code from armory to build: [what you want]
 ```
 
 ## Install
@@ -62,6 +62,7 @@ python3 ../armory/ui/take.py qr-code --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`qr-code.js`](../try/lib/qr-code.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`qr-code.css`](../try/lib/qr-code.css)
@@ -106,6 +107,7 @@ index.html:
 **Other components send you here when**
 
 - A person wants it on the phone, and not on this computer (Rather than [Copy](copy.md): the clipboard does not reach the phone; a camera does)
+- A phone shows the code to another device (Rather than [One time code](one-time-code.md): a camera reads it, and nobody types)
 
 ## How to use it
 
@@ -129,6 +131,40 @@ qr-code.html:
 </div>
 <figcaption data-el="words"><strong data-el="name" id="menu-code">The menu on your phone</strong><span data-el="more">Point the camera of the phone at the code, or open the link.</span><a data-el="link" href="https://example.org/menu">example.org/menu</a></figcaption>
 </figure>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py qr-code --react`.
+
+qr-code.jsx:
+
+```jsx
+import { QrCode, QrCodeAgain, QrCodeCode, QrCodeDots, QrCodeLink, QrCodeLong, QrCodeMore, QrCodeName, QrCodeOld, QrCodePlace, QrCodeRead, QrCodeSaid, QrCodeWaits, QrCodeWords } from './lib/react/qr-code.js';
+
+export function Example() {
+  return (
+    <QrCode aria-labelledby="menu-code">
+      <QrCodePlace hidden>
+        <QrCodeCode role="img" aria-label="QR code with the link to the menu">
+          <QrCodeDots />
+        </QrCodeCode>
+        <QrCodeSaid role="status">
+          <QrCodeWaits hidden>The code is on its way</QrCodeWaits>
+          <QrCodeOld hidden>This code is too old</QrCodeOld>
+          <QrCodeRead hidden>A phone has read it. Go on there</QrCodeRead>
+          <QrCodeLong hidden>Too long for a code. Use the link</QrCodeLong>
+        </QrCodeSaid>
+        <QrCodeAgain data-kind="main" hidden>New code</QrCodeAgain>
+      </QrCodePlace>
+      <QrCodeWords>
+        <QrCodeName id="menu-code">The menu on your phone</QrCodeName>
+        <QrCodeMore>Point the camera of the phone at the code, or open the link.</QrCodeMore>
+        <QrCodeLink href="https://example.org/menu">example.org/menu</QrCodeLink>
+      </QrCodeWords>
+    </QrCode>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -182,7 +218,7 @@ mount(document);
 
 ### Beside it
 
-[Copy](../parts/copy.md), [Large picture](../parts/large-picture.md)
+[Copy](../parts/copy.md), [Large picture](../parts/large-picture.md), [One time code](../parts/one-time-code.md)
 
 ## Keys and access
 
@@ -310,4 +346,4 @@ The line "QR code, watermark" of docs/plans/ar-17/README.md ("QR code" in short-
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

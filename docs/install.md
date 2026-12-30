@@ -2,15 +2,15 @@
 
 You copy the components into your project, and a lock file says which version they are. There is no package, no build step and no account. The files are plain JavaScript and CSS, under the MIT licence.
 
-**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.6.0`.
+**You have the folder already?** Then you need no tag and no network: `python3 <armory>/ui/take.py tabs --look minimal --into lib` takes the files of the folder. The commands below take them from the tag `ui-v0.7.0`.
 
 ## Take a component
 
 You need Python 3.9 or newer and a browser. In an empty folder:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.6.0/ui/take.py
-python3 take.py tabs --look minimal --tag ui-v0.6.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.7.0/ui/take.py
+python3 take.py tabs --look minimal --tag ui-v0.7.0 --into lib
 ```
 
 The first line gets one file. Read it if you want: it says at its top what it does on the network. The second line takes one component, `tabs`, and one theme, `minimal`.
@@ -23,6 +23,7 @@ The files are in `lib/`. To put the component into a page: [Your first component
 |---|---|
 | `lib/core.js`, `lib/tabs.js` | what the component does |
 | `lib/lib.css` | the few rules without which a component does not work. `look.css` brings it: link it yourself only when you take no theme |
+| `lib/core.d.ts`, `lib/tabs.d.ts` | the types, for [TypeScript](frameworks.md#vite-and-typescript). A page with no TypeScript needs none of them |
 | `lib/tabs.json` | the contract: the elements, states, events and keys of the component |
 | `lib/tabs.guide.json` | when to take this component, when to take another one, and what your app must bring. |
 | `lib/look/look.css`, `lib/look/fonts/` | the theme, for the components that you took and for no other. Each typeface has its licence beside it |
@@ -33,16 +34,16 @@ The files are in `lib/`. To put the component into a page: [Your first component
 
 ## Which components there are
 
-- **Actions**: `button`, `button-group`, `copy`, `danger`, `floating-button`, `long-press`, `menu`, `right-click`, `split-button`, `toolbar`, `undo`.
-- **Inputs and selection**: `any-colour`, `at-name`, `checkbox`, `choice`, `combobox`, `date`, `date-range`, `dial`, `edit-in-place`, `facets`, `field`, `field-extras`, `filter-rail`, `find-all`, `form`, `form-steps`, `language`, `month`, `multiselect`, `number-field`, `pick-in-levels`, `queued-switch`, `radio`, `range-slider`, `search`, `select`, `signature`, `slider`, `stars`, `switch`, `switch-field`, `tag-field`, `text-editor`, `theme`, `time-field`, `two-lists`, `upload`.
-- **Navigation**: `breadcrumbs`, `commands`, `contents`, `continue`, `doors`, `drawer`, `foot-bar`, `link`, `many-tabs`, `pager`, `pagination`, `product-menu`, `side-nav`, `tabs`, `top-bar`, `trail-reader`.
-- **Layout and overlays**: `card`, `dialog`, `disclosure`, `fit`, `help-button`, `hidden-controls`, `page-head`, `picked-card`, `popover`, `sheet`, `side-panel`, `small-question`, `tiles`, `tooltip`, `tour`, `two-panes`, `wide`.
-- **Lists and data**: `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `edit-list`, `file-preview`, `filter-rules`, `grouped-list`, `history`, `huge-table`, `large-number`, `line-in-place`, `list-to-select`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `role-rows`, `row`, `sphere`, `sphere-swap`, `table`, `table-bar`, `table-in-levels`, `tag`, `task-cards`, `thread`, `tick-row`, `tree`, `work-table`.
+- **Actions**: `button`, `button-group`, `copy`, `danger`, `floating-button`, `long-press`, `menu`, `menu-bar`, `right-click`, `split-button`, `toolbar`, `undo`.
+- **Inputs and selection**: `any-colour`, `at-name`, `checkbox`, `choice`, `combobox`, `date`, `date-range`, `dial`, `edit-in-place`, `facets`, `field`, `field-extras`, `filter-rail`, `find-all`, `form`, `form-steps`, `language`, `message-field`, `month`, `multiselect`, `number-field`, `one-time-code`, `pick-in-levels`, `queued-switch`, `radio`, `range-slider`, `search`, `select`, `signature`, `slider`, `stars`, `switch`, `switch-field`, `tag-field`, `text-editor`, `theme`, `time-field`, `two-lists`, `upload`.
+- **Navigation**: `breadcrumbs`, `commands`, `contents`, `continue`, `doors`, `drawer`, `foot-bar`, `link`, `many-tabs`, `pager`, `pagination`, `product-menu`, `side-nav`, `skip-link`, `tabs`, `top-bar`, `trail-reader`.
+- **Layout and overlays**: `card`, `dialog`, `disclosure`, `fit`, `grid`, `help-button`, `hidden-controls`, `page-head`, `picked-card`, `popover`, `sheet`, `side-panel`, `small-question`, `stack`, `tiles`, `tooltip`, `tour`, `two-panes`, `wide`.
+- **Lists and data**: `act-on-many`, `cells-to-edit`, `chart`, `comments`, `cut-words`, `edit-list`, `file-preview`, `filter-rules`, `grouped-list`, `history`, `huge-table`, `large-number`, `line-in-place`, `list-to-select`, `message-list`, `move-by-hand`, `open-rows`, `own-columns`, `page-strip`, `person`, `pick-rows`, `plan`, `record-facts`, `role-rows`, `row`, `sphere`, `sphere-swap`, `table`, `table-bar`, `table-in-levels`, `tag`, `task-cards`, `thread`, `tick-row`, `tree`, `work-table`.
 - **Feedback and status**: `alert`, `app-message`, `breath-ring`, `count`, `error-page`, `grey-forms`, `ladder`, `message-to-close`, `meter`, `nothing-here`, `old-notes`, `progress`, `several-notes`, `state`, `toast`, `used-space`, `waiting`, `work-steps`.
-- **Reading and media**: `cited-answer`, `compare`, `film`, `gallery`, `glossary`, `handles`, `large-picture`, `machine-mark`, `picture-dictionary`, `picture-row`, `qr-code`, `questions`, `reader`, `scenes`, `stage`.
+- **Reading and media**: `cited-answer`, `code-block`, `compare`, `film`, `gallery`, `glossary`, `handles`, `large-picture`, `machine-mark`, `picture-dictionary`, `picture-row`, `prose`, `qr-code`, `questions`, `reader`, `scenes`, `stage`.
 - **Music**: `bands`, `bloom`, `handpan`, `radar`, `step-grid`, `strip`, `touch-pad`.
 
-`alert`, `card`, `danger`, `large-number`, `link`, `nothing-here`, `questions`, `radio`, `record-facts`, `row` and `state` have no script.
+`alert`, `card`, `danger`, `grid`, `large-number`, `link`, `nothing-here`, `prose`, `questions`, `radio`, `record-facts`, `row`, `stack` and `state` have no script.
 
 Themes to take: `academy`, `eightbit`, `esc`, `fantasy`, `grv`, `minimal`, `portfolio`, `ram`, `rcl`, `rdr`, `rlx`, `rstr`, `scifi`, `tube`, `wado`.
 
@@ -79,8 +80,8 @@ python3 take.py --into lib                         # all again, at the version t
 **An update.** Get `take.py` of the new version first: an old one does not know the files that a new version brings. Then all that you have comes at that version:
 
 ```sh
-curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.6.0/ui/take.py
-python3 take.py --tag ui-v0.6.0 --into lib
+curl -fsSO https://raw.githubusercontent.com/apcanario/armory/ui-v0.7.0/ui/take.py
+python3 take.py --tag ui-v0.7.0 --into lib
 ```
 
 - **An update** writes all files or none. Your version control shows which files are other ones. The markup in your page is yours, so no update touches it: when the markup of a component is another one, `take.py` says so. So commit `lib/` before you update, and see with `git diff lib/look/markup` what is new, often one class, and write that into your page. The [changelog](changes.md) says what else you must do.
@@ -95,7 +96,7 @@ python3 take.py --tag ui-v0.6.0 --into lib
 
 It works, and **there is no lock**: nothing tells you later which version you have, or that a file was changed. Write the version down yourself.
 
-Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.6.0/`. `tabs` and `handpan` stand for the component that you want:
+Take these files from `https://raw.githubusercontent.com/apcanario/armory/ui-v0.7.0/`. `tabs` and `handpan` stand for the component that you want:
 
 1. `LICENSE`, `ui/lib/core.js` and `ui/lib/lib.css` to `lib/`.
 2. For a standard component: `ui/lib/tabs.js` and its contract `ui/lib/parts/tabs.json` to `lib/`.
@@ -163,4 +164,4 @@ One person, Pedro Canário, who uses it in his own apps. There is no company and
 - One number for the whole library, `ui-v0.x.y`, not one for each component. A tag never moves.
 - Version 1 comes when a person outside has used a component and it worked, when the access table has no empty column for the instruments, and when the contracts did not break for two months.
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -54,7 +54,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Choice from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Choice from armory to build: [what you want]
 ```
 
 ## Install
@@ -71,6 +71,7 @@ python3 ../armory/ui/take.py choice --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`choice.js`](../try/lib/choice.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -101,6 +102,7 @@ index.html:
 - A list is made shorter by group, level or form (Seen in [wado-ryu site/index.html](https://github.com/apcanario/wado-ryu/blob/5b5b03a/site/index.html): the FilterPill rows of `KumiteDrillsLibrary()`, where the first pill of a row is "All")
 - A setting has two values, and each has a name of its own (Seen in [rstr src/app/App.tsx](https://github.com/apcanario/rstr/blob/652497f/src/app/App.tsx): modeRow, Light or Dark)
 - A form asks for one of a few short values, or for some of them, and sends them (Seen in [README.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/ar-17/README.md), the line "Choice in a row (segmented control)": its value does not go out with a form)
+- Some of a few things can be on, and a picture says faster than a word which is which (Seen in [README.md](https://github.com/apcanario/toolkit/blob/main/docs/plans/tk-66/README.md), the table "What there was": many of many with a picture)
 
 ### Not when
 
@@ -203,6 +205,7 @@ index.html:
 - `data-many` on the component, when more than one can be on
 - What the value does, in the listener of `partchange`. A tap on the one that is chosen already sends nothing
 - In a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with `getAll()`
+- For pictures: one in each item, before the word, of the same kind; the word stays, for it is the name
 
 Each example runs as you copy it: alone in an empty page, with `lib/` beside it and no theme.
 
@@ -251,6 +254,40 @@ document.querySelector('form').addEventListener('submit', e => {
 </script>
 ```
 
+### Some of three sounds, each with a picture
+
+**Good.** Equal cells, and a tick on the picture: one sees what is on with no colour.
+
+choice.pictures.html:
+
+```html
+<link rel="stylesheet" href="./lib/lib.css">
+<style>
+/* a theme draws the state and the size. With no theme these lines do */
+[data-el="picture"] { width: 64px; display: block; }
+[aria-pressed="true"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }
+</style>
+
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M8 5h1.500v6h-1.500zM16 5h1.500v6h-1.500zM24 5h1.500v6h-1.500zM32 5h1.500v6h-1.500zM12 14h1.500v6h-1.500zM20 14h1.500v6h-1.500zM28 14h1.500v6h-1.500zM8 20h1.500v6h-1.500zM16 20h1.500v6h-1.500zM24 20h1.500v6h-1.500zM32 20h1.500v6h-1.500z"/></svg><span data-el="name">Rain</span></button>
+<button type="button" data-el="item" value="wind"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M6 8h22v1.500h-22zM10 13h24v1.500h-24zM6 18h16v1.500h-16zM14 23h16v1.500h-16z"/></svg><span data-el="name">Wind</span></button>
+<button type="button" data-el="item" value="sea" aria-pressed="true"><svg data-el="picture" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M4 16h32v1.500h-32zM4 20h32v1.500h-32zM4 24h32v1.500h-32zM12 5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"/></svg><span data-el="name">Sea</span></button>
+</div>
+<p>2 on</p>
+
+<script type="module">
+import './lib/choice.js';
+import { mount } from './lib/core.js';
+
+const on = new Set(['rain', 'sea']);
+document.querySelector('[data-part="choice"]').addEventListener('partchange', e => {
+  if (e.detail.on) on.add(e.detail.value); else on.delete(e.detail.value);
+  document.querySelector('p').textContent = `${on.size} on`;
+});
+mount(document);
+</script>
+```
+
 **The markup alone, with no script**
 
 choice.html:
@@ -266,6 +303,35 @@ choice.html:
 <button type="button" data-el="item" value="wind">Wind</button>
 <button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py choice --react`.
+
+choice.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Choice, ChoiceItem } from './lib/react/choice.js';
+
+export function Example() {
+  const [value, setValue] = useState('mid');
+  return (
+    <>
+      <Choice aria-label="Level" onPartchange={e => setValue(e.detail.value)}>
+        <ChoiceItem value="low" aria-checked={value === 'low'}>Low</ChoiceItem>
+        <ChoiceItem value="mid" aria-checked={value === 'mid'}>Mid</ChoiceItem>
+        <ChoiceItem value="high" aria-checked={value === 'high'}>High</ChoiceItem>
+      </Choice>
+      <Choice data-many aria-label="Sounds">
+        <ChoiceItem value="rain" aria-pressed="true">Rain</ChoiceItem>
+        <ChoiceItem value="wind">Wind</ChoiceItem>
+        <ChoiceItem value="sea" aria-pressed="true">Sea</ChoiceItem>
+      </Choice>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -341,6 +407,9 @@ mount(document);
 
 #### Takes
 
+- **`data-el="name"`**: optional: the word of an item that has a picture
+- **`data-el="picture"`**: optional, in each item of the component or in none: an img with `alt=""` or an svg with `aria-hidden`, before the name. It is cut to 4 by 3
+- **`--choice-move`**: how the colours of an item change, as a transition of background-color, color and border-color: of the theme
 - **`data-el="value"`**: optional: a textarea in the component, with a name and with hidden: what is chosen then goes out with the form. One value on each line, the same as the state at the start; when it is empty the library writes the state into it. A value has no line break. With no name, or with none of it, the component sends nothing
 
 #### Order
@@ -402,9 +471,10 @@ the app writes the roles, `aria-checked` or `aria-pressed`, tabindex and the val
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

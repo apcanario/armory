@@ -55,7 +55,7 @@ part.addEventListener('partchange', e => { if (e.detail.phase === 'stop') { clea
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Work steps from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Work steps from armory to build: [what you want]
 ```
 
 ## Install
@@ -72,6 +72,7 @@ python3 ../armory/ui/take.py work-steps --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/make.js`](../try/lib/instruments/make.js)
@@ -150,6 +151,33 @@ work-steps.html:
 <p data-el="told" role="status"></p>
 <div data-el="answer"></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py work-steps --react`.
+
+work-steps.jsx:
+
+```jsx
+import { WorkSteps, WorkStepsAnswer, WorkStepsFold, WorkStepsHead, WorkStepsNow, WorkStepsSteps, WorkStepsStop, WorkStepsTold } from './lib/react/work-steps.js';
+
+const DATA = { steps: ['reads: map 14', { text: 'reads: map 9', failed: 'it is being repaired' }] };
+
+export function Example() {
+  return (
+    <WorkSteps role="group" aria-label="Answer of the helper" fill={DATA}>
+      <WorkStepsFold hidden>
+        <WorkStepsHead />
+        <WorkStepsSteps />
+      </WorkStepsFold>
+      <WorkStepsNow hidden />
+      <WorkStepsStop hidden>Stop</WorkStepsStop>
+      <WorkStepsTold role="status" />
+      <WorkStepsAnswer />
+    </WorkSteps>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -254,6 +282,7 @@ reading
 - **a step failed**: `data-is="failed"`, `data-failed` on the step
 - **stopped by a person**: `data-is="stopped"`
 - **open**: `details[open]`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -310,6 +339,7 @@ no: the calls are the state
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -318,4 +348,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

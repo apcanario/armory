@@ -52,7 +52,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Table from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Table from armory to build: [what you want]
 ```
 
 ## Install
@@ -69,6 +69,7 @@ python3 ../armory/ui/take.py table --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`table.js`](../try/lib/table.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`table.css`](../try/lib/table.css)
@@ -121,6 +122,7 @@ index.html:
 **Other components send you here when**
 
 - The numbers of some things are compared (Rather than [Card](card.md): in cards no two numbers stand in one column)
+- The cells have columns with names, as a price list has (Rather than [Grid](grid.md): a screen reader says the name of the column, and a grid does not)
 - It is a table (Rather than [Wide](wide.md): there the head and the names stay in view while the rows go under them; a frame moves all of it away)
 - A person looks for one number, or compares two of them exactly (Rather than [Chart](chart.md): on a line one sees about how much, and in a table how much)
 - Parts of a whole that change by a little, as shares of 24 and 26 in a hundred (Rather than [Chart](chart.md): in a pile only the one on the ground begins at 0, so a person cannot compare the others by eye)
@@ -162,6 +164,74 @@ table.html:
 </tbody>
 </table>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py table --react`.
+
+table.jsx:
+
+```jsx
+import { Table, TableGrid } from './lib/react/table.js';
+
+export function Example() {
+  return (
+    <Table>
+      <TableGrid>
+        <caption>This week</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">
+              <button type="button">Thing</button>
+            </th>
+            <th scope="col">
+              <button type="button">Day</button>
+            </th>
+            <th scope="col" data-number="">
+              <button type="button">Minutes</button>
+            </th>
+            <th scope="col" data-number="">
+              <button type="button">Times</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Long run</th>
+            <td data-value="6">Saturday</td>
+            <td data-number="">95</td>
+            <td data-number="">1</td>
+          </tr>
+          <tr>
+            <th scope="row">Read</th>
+            <td data-value="7">Sunday</td>
+            <td data-number="">40</td>
+            <td data-number="">2</td>
+          </tr>
+          <tr>
+            <th scope="row">Stretch</th>
+            <td data-value="1">Monday</td>
+            <td data-number="">15</td>
+            <td data-number="">5</td>
+          </tr>
+          <tr>
+            <th scope="row">Swim</th>
+            <td data-value="3">Wednesday</td>
+            <td data-number="">50</td>
+            <td data-number="">1</td>
+          </tr>
+          <tr>
+            <th scope="row">Write</th>
+            <td data-value="2">Tuesday</td>
+            <td data-number="">120</td>
+            <td data-number="">4</td>
+          </tr>
+        </tbody>
+      </TableGrid>
+    </Table>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -318,4 +388,4 @@ the app writes `aria-sort` and the rows
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

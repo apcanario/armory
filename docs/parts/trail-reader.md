@@ -62,7 +62,7 @@ document.querySelector('[data-el="beside"]').addEventListener('click', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Trail reader from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Trail reader from armory to build: [what you want]
 ```
 
 ## Install
@@ -79,6 +79,7 @@ python3 ../armory/ui/take.py trail-reader --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/make.js`](../try/lib/instruments/make.js)
 - [`instruments/trail-reader.js`](../try/lib/instruments/trail-reader.js)
@@ -156,6 +157,35 @@ trail-reader.html:
 <div data-el="body" tabindex="0"></div>
 </aside>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py trail-reader --react`.
+
+trail-reader.jsx:
+
+```jsx
+import { TrailReader, TrailReaderBack, TrailReaderBeside, TrailReaderBody, TrailReaderClose, TrailReaderKind, TrailReaderStage, TrailReaderTold, TrailReaderTop } from './lib/react/trail-reader.js';
+
+const DATA = { draw: (id, body) => { body.append(`This is the page of ${id}.`); return { name: id === 'flour' ? 'Flour' : 'Leaven', kind: 'Basics' }; } };
+
+export function Example() {
+  return (
+    <TrailReaderStage>
+      <TrailReaderBeside />
+      <TrailReader aria-label="Page" hidden fill={DATA}>
+        <TrailReaderTop>
+          <TrailReaderBack aria-label="Back" aria-disabled="true" />
+          <TrailReaderKind />
+          <TrailReaderClose aria-label="Close" />
+        </TrailReaderTop>
+        <TrailReaderTold role="status" />
+        <TrailReaderBody tabIndex={0} />
+      </TrailReader>
+    </TrailReaderStage>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -267,6 +297,7 @@ reading
 - **at the first page**: `aria-disabled="true"` on back: it keeps the focus
 - **a page is on its way**: `aria-busy="true"` on the component; the page before stays until then
 - **a page did not load**: `data-failed` on the line that says so
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -322,6 +353,7 @@ no: the library keeps the way. `preventDefault()` keeps a page
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -330,4 +362,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

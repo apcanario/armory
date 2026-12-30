@@ -1,9 +1,5 @@
-<div data-cell="card">
-  <div class="page pool-a">
-    <article data-part="card" data-el="card" class="need">
-
-
-
-<h3 data-el="title" class="title">Slow water</h3><p data-el="text">Rain and a handpan, for a long evening.</p><p data-el="meta" class="badge">40 min</p></article>
-  </div>
-</div>
+<article data-part="card" data-el="card">
+<h3 data-el="title">Slow water</h3>
+<p data-el="text">Rain and a handpan, for a long evening.</p>
+<p data-el="meta">40 min</p>
+</article>

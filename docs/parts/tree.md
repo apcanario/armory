@@ -79,7 +79,7 @@ tree.addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tree from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tree from armory to build: [what you want]
 ```
 
 ## Install
@@ -96,6 +96,7 @@ python3 ../armory/ui/take.py tree --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`letters.js`](../try/lib/letters.js)
 - [`tree.js`](../try/lib/tree.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -184,6 +185,67 @@ tree.html:
 </ul></li>
 <li data-el="node"><div data-el="line" data-value="notes"><span data-el="turn"></span><span data-el="name">Notes</span></div></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py tree --react`.
+
+tree.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Tree, TreeGroup, TreeLine, TreeName, TreeNode, TreeTurn, TreeWaits } from './lib/react/tree.js';
+
+export function Example() {
+  const [value, setValue] = useState('mill');
+  return (
+    <Tree aria-label="Papers" onPartchange={e => setValue(e.detail.value)}>
+      <TreeNode>
+        <TreeLine data-value="contracts" aria-expanded="true" aria-selected={value === 'contracts'}>
+          <TreeTurn />
+          <TreeName>Contracts</TreeName>
+        </TreeLine>
+        <TreeGroup>
+          <TreeNode>
+            <TreeLine data-value="mill" aria-selected={value === 'mill'}>
+              <TreeTurn />
+              <TreeName>Mill Bakery</TreeName>
+            </TreeLine>
+          </TreeNode>
+          <TreeNode>
+            <TreeLine data-value="harbour" aria-selected={value === 'harbour'}>
+              <TreeTurn />
+              <TreeName>Harbour café</TreeName>
+            </TreeLine>
+          </TreeNode>
+        </TreeGroup>
+      </TreeNode>
+      <TreeNode>
+        <TreeLine data-value="invoices" aria-expanded="false" aria-selected={value === 'invoices'}>
+          <TreeTurn />
+          <TreeName>Invoices</TreeName>
+          {" "}
+          <TreeWaits hidden>On its way</TreeWaits>
+        </TreeLine>
+        <TreeGroup>
+          <TreeNode>
+            <TreeLine data-value="december" aria-selected={value === 'december'}>
+              <TreeTurn />
+              <TreeName>December</TreeName>
+            </TreeLine>
+          </TreeNode>
+        </TreeGroup>
+      </TreeNode>
+      <TreeNode>
+        <TreeLine data-value="notes" aria-selected={value === 'notes'}>
+          <TreeTurn />
+          <TreeName>Notes</TreeName>
+        </TreeLine>
+      </TreeNode>
+    </Tree>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -368,4 +430,4 @@ The line "Tree" of docs/plans/ar-17/README.md, and of WAI-ARIA the pattern treev
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

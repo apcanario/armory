@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "calendar.js",
   "date-range.js",
   "entry.js",
@@ -76,6 +77,20 @@
    "partchange": "{from, to}, two days as \"2026-12-28\", before the calendar writes them. preventDefault() leaves the fields as they are. From the box: {open}, and preventDefault() keeps it closed. {valid} comes from the fields",
    "input, change": "native, and the same two at each field that the calendar changed, when both have their value",
    "sync(part)": "the app calls it after it writes a value, readOnly or the words in code"
+  },
+  "types": {
+   "partchange": [
+    "{ from: string, to: string }",
+    "{ open: boolean }"
+   ],
+   "of": [
+    "field"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "native: the two fields, the opener; in the box the two buttons of the month and one stop in the days. When the focus leaves the box, it closes",

@@ -134,7 +134,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Sphere swap from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Sphere swap from armory to build: [what you want]
 ```
 
 ## Install
@@ -151,6 +151,9 @@ python3 ../armory/ui/take.py sphere-swap sphere --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
+- [`draw/sphere-ink.js`](../try/lib/draw/sphere-ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/sphere-swap.js`](../try/lib/instruments/sphere-swap.js)
 - [`instruments/sphere.js`](../try/lib/instruments/sphere.js)
@@ -238,6 +241,56 @@ sphere-swap.html:
 <button data-el="swap" type="button"><span data-el="to">Kitchen</span></button>
 <p data-el="said" role="status">Garden</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py sphere sphere-swap --react`.
+
+sphere-swap.jsx:
+
+```jsx
+import { useState } from 'react';
+import { SphereSwap, SphereSwapSaid, SphereSwapSwap, SphereSwapTo } from './lib/react/sphere-swap.js';
+import { Sphere, SphereBall, SphereGrip, SphereGroups, SphereList, SphereMark, SphereNames, SphereNote, SphereStage, SphereTitle } from './lib/react/sphere.js';
+
+const DATA = { groups: [{ id: 'leaf', name: 'Leaves' }, { id: 'root', name: 'Roots' }], points: [{ id: 'basil', name: 'Basil', group: 'leaf', named: true }, { id: 'sage', name: 'Sage', group: 'leaf', named: true }, { id: 'leek', name: 'Leek', group: 'root', named: true }], links: [['basil', 'sage'], ['sage', 'leek']] };
+
+export function Example() {
+  const [to, setTo] = useState('garden');
+  return (
+    <SphereSwap to={to} onPartchange={e => { if (e.detail.to !== undefined) setTo(e.detail.to); }}>
+      <Sphere data-arcs data-value="garden" aria-label="Garden" fill={DATA}>
+        <SphereTitle>Garden</SphereTitle>
+        <SphereNote>Tap a plant</SphereNote>
+        <SphereStage>
+          <SphereBall aria-hidden="true" />
+          <SphereGrip />
+          <SphereNames aria-hidden="true" />
+          <SphereMark />
+          <SphereList />
+        </SphereStage>
+        <SphereGroups hidden />
+      </Sphere>
+      <Sphere data-arcs data-value="kitchen" aria-label="Kitchen" fill={DATA}>
+        <SphereTitle>Kitchen</SphereTitle>
+        <SphereNote>Tap a dish</SphereNote>
+        <SphereStage>
+          <SphereBall aria-hidden="true" />
+          <SphereGrip />
+          <SphereNames aria-hidden="true" />
+          <SphereMark />
+          <SphereList />
+        </SphereStage>
+        <SphereGroups hidden />
+      </Sphere>
+      <SphereSwapSwap>
+        <SphereSwapTo>Kitchen</SphereSwapTo>
+      </SphereSwapSwap>
+      <SphereSwapSaid role="status">Garden</SphereSwapSaid>
+    </SphereSwap>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -445,6 +498,7 @@ import { to, large } from './lib/instruments/sphere-swap.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.3.0 (2026-12-26)
 - Version 0.1.0 (2026-12-25)
 
@@ -454,4 +508,4 @@ An app of the same person that is not public: two worlds in one place, the small
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

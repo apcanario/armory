@@ -1,10 +1,5 @@
-<div data-cell="pager">
-  <div class="tube file">
-    <div data-part="pager" data-el="pager" data-at="2" data-count="5" data-text="{at} of {count}" aria-label="Page" class="pages">
-      <i class="cut"><i class="drawer"><i class="leaf" style="--n:5"></i><i class="leaf" style="--n:4"></i><i class="leaf" style="--n:3"></i><i class="leaf" style="--n:2"></i><i class="leaf" style="--n:1"></i></i></i>
-      <button type="button" data-el="step" data-step="-1" aria-label="Page before" class="step"><i class="arrow"></i></button>
-      <output data-el="output" class="place">2 of 5</output>
-      <button type="button" data-el="step" data-step="1" aria-label="Page after" class="step next"><i class="arrow"></i></button>
-    </div>
-  </div>
+<div data-part="pager" data-el="pager" data-at="2" data-count="5" data-text="{at} of {count}" aria-label="Page">
+<button type="button" data-el="step" data-step="-1" aria-label="Page before"></button>
+<output data-el="output">2 of 5</output>
+<button type="button" data-el="step" data-step="1" aria-label="Page after"></button>
 </div>

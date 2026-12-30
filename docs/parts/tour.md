@@ -58,7 +58,7 @@ if (!seen.get()) show(tour);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tour from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tour from armory to build: [what you want]
 ```
 
 ## Install
@@ -75,6 +75,7 @@ python3 ../armory/ui/take.py tour button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`said.js`](../try/lib/said.js)
@@ -153,6 +154,52 @@ tour.html:
 </div>
 <div data-el="foot"><button type="button" data-part="button" data-el="back">Back</button><button type="button" data-part="button" data-el="forward" data-kind="main">Next</button><button type="button" data-part="button" data-el="done" data-kind="main" hidden>Done</button></div>
 </dialog>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py tour --react`.
+
+tour.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Tour, TourBack, TourClose, TourCount, TourDone, TourFoot, TourForward, TourHead, TourHeading, TourOpener, TourStep, TourSteps, TourText, TourThing } from './lib/react/tour.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <TourOpener data-opens="round" id="show-round">Tour</TourOpener>
+      <TourThing data-kind="main" id="new-order">New order</TourThing>
+      <Tour id="round" shown={open} onPartchange={e => { if (e.detail.open !== undefined) setOpen(e.detail.open); }}>
+        <TourHead>
+          <TourCount data-text={"{at} of {all}"} />
+          <TourClose aria-label="End the tour" />
+        </TourHead>
+        <TourSteps>
+          <TourStep data-value="welcome">
+            <TourHeading>Three things to know</TourHeading>
+            <TourText>It takes less than a minute. Escape ends it.</TourText>
+          </TourStep>
+          <TourStep data-about="new-order" hidden>
+            <TourHeading>An order begins here</TourHeading>
+            <TourText>It is saved as you write, so you can leave it half done.</TourText>
+          </TourStep>
+          <TourStep data-about="show-round" hidden>
+            <TourHeading>See this again</TourHeading>
+            <TourText>The tour stays behind this button.</TourText>
+          </TourStep>
+        </TourSteps>
+        <TourFoot>
+          <TourBack>Back</TourBack>
+          <TourForward data-kind="main">Next</TourForward>
+          <TourDone data-kind="main" hidden>Done</TourDone>
+        </TourFoot>
+      </Tour>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -346,4 +393,4 @@ The line "Guided tour" of docs/plans/ar-17/README.md, and the pattern dialog-mod
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

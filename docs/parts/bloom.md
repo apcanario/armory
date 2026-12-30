@@ -74,7 +74,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Bloom from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Bloom from armory to build: [what you want]
 ```
 
 ## Install
@@ -91,6 +91,9 @@ python3 ../armory/ui/take.py bloom --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/bloom-ink.js`](../try/lib/draw/bloom-ink.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
 - [`instruments/bloom.js`](../try/lib/instruments/bloom.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -163,6 +166,30 @@ bloom.html:
 <input data-el="stage" type="range" min="0" max="6" value="0" aria-label="Stage" data-text="{value} of {max}" data-none="none">
 <input data-el="line" type="range" min="0" max="8" value="0" aria-label="Voice" data-text="{value} of {max}" data-none="all">
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py bloom --react`.
+
+bloom.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Bloom, BloomLine, BloomStage, BloomSurface } from './lib/react/bloom.js';
+
+const DATA = part => ({ w: part.clientWidth, h: part.clientHeight, turn: 2.5, length: 1, stages: 6, lines: 4, low: 45, high: 70, at: turn => [48, 55, 60, 64].map((note, i) => note + 2 * Math.sin(turn + i)) });
+
+export function Example() {
+  const [stage, setStage] = useState(-1), [line, setLine] = useState(-1);
+  return (
+    <Bloom aria-label="Six chords, one line for each voice" feed={DATA} onPartchange={e => { setStage(e.detail.stage); setLine(e.detail.line); }}>
+      <BloomSurface />
+      <BloomStage min="0" max="6" aria-label="Stage" data-text={"{value} of {max}"} data-none="none" value={stage + 1} />
+      <BloomLine min="0" max="8" aria-label="Voice" data-text={"{value} of {max}"} data-none="all" value={line + 1} />
+    </Bloom>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -276,8 +303,8 @@ mount(document);
 
 #### Calls
 
-- **feed(part, ask)**: `ask()` gives the data. It is asked at each `draw()` and at each touch, so a touch takes the line where it is at that moment
-- **wear(part, look)**: the drawing of a theme: { frame(part, view, still, now) }; gives back `off()`
+- **feed(part, ask)**: `ask(part)` gives the data. It is asked at each `draw()` and at each touch, so a touch takes the line where it is at that moment
+- **wear(part, look)**: a drawing of your own: { frame(part, view, still, now) }; gives back `off()`. With none the base draws it in the colours of the theme (`draw/bloom-ink.js`), and draws it again when these change; null: that one again
 - **draw(part, now)**: draws now, one time. The app calls it in its own frame. Nothing runs by itself
 - **choose(part, stage, line)**: the app picks, or nothing with -1; no event. The app calls it too when the number of stages is another one
 - **hit(part, x, y)**: what a tap at this place of the drawing would pick
@@ -325,6 +352,7 @@ import { isStill, chosenOf, hit, wear, feed, draw, choose } from './lib/instrume
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -333,4 +361,4 @@ https://github.com/apcanario/rdr at db0bd61: `main.js`:156 (the tap), `screen.js
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

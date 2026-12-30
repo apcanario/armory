@@ -69,7 +69,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Form from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Form from armory to build: [what you want]
 ```
 
 ## Install
@@ -86,6 +86,7 @@ python3 ../armory/ui/take.py form field select --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
 - [`form.js`](../try/lib/form.js)
@@ -142,6 +143,7 @@ index.html:
 - There are many of them that go out together, and a wrong one can be out of view (Rather than [Field](field.md): it puts the fields in groups, and has a list of what is wrong with a way to each field)
 - There are one or two steps, or all fields fit on a screen or two (Rather than [Form steps](form-steps.md): groups under each other need no press, and one sees all that is asked)
 - It has some groups of fields, or more than about seven (Rather than [Dialog](dialog.md): a page of its own has an address and room, and no key closes it by accident)
+- The things are the fields and keys of a form (Rather than [Stack](stack.md): it knows errors and the foot)
 - A person changes the facts (Rather than [Record facts](record-facts.md): a field looks like one that can be written in; this is only read)
 - A field is filled in wrong (Rather than [Error page](error-page.md): it leads to the field, and what was written stays)
 
@@ -184,6 +186,64 @@ form.html:
 </fieldset>
 <button data-part="button" data-el="send" data-kind="main">Save</button>
 </form>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py field form --react`.
+
+form.jsx:
+
+```jsx
+import { Form, FormErrors, FormFields, FormGroup, FormHeading, FormLine, FormList, FormMark, FormName, FormNote, FormSend, FormTo } from './lib/react/form.js';
+import { Field, FieldError, FieldInput, FieldLabel } from './lib/react/field.js';
+
+export function Example() {
+  return (
+    <Form aria-label="New customer">
+      <FormErrors hidden>
+        <FormHeading>Not sent: this is missing or wrong</FormHeading>
+        <FormList>
+          <FormLine hidden>
+            <FormTo href="#firm">Name: write the name of the firm</FormTo>
+          </FormLine>
+          <FormLine hidden>
+            <FormTo href="#mail">Email: write the whole address, with its @</FormTo>
+          </FormLine>
+        </FormList>
+      </FormErrors>
+      <FormNote>Fill in each field that does not say “optional”.</FormNote>
+      <FormGroup>
+        <FormName>Customer</FormName>
+        <FormFields data-columns="2">
+          <Field>
+            <FieldLabel htmlFor="firm">Name</FieldLabel>
+            <FieldInput id="firm" name="firm" type="text" required autoComplete="off" />
+            <FieldError hidden>Write the name</FieldError>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="ref">
+              {"Number "}
+              <FormMark>(optional)</FormMark>
+            </FieldLabel>
+            <FieldInput id="ref" name="ref" type="text" autoComplete="off" />
+          </Field>
+        </FormFields>
+      </FormGroup>
+      <FormGroup>
+        <FormName>Invoices</FormName>
+        <FormFields>
+          <Field>
+            <FieldLabel htmlFor="mail">Email</FieldLabel>
+            <FieldInput id="mail" name="mail" type="email" required autoComplete="off" />
+            <FieldError hidden>Write the whole address, with its @</FieldError>
+          </Field>
+        </FormFields>
+      </FormGroup>
+      <FormSend data-kind="main">Save</FormSend>
+    </Form>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -365,4 +425,4 @@ The line "Form: groups, columns, list of errors" of docs/plans/ar-17/README.md, 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

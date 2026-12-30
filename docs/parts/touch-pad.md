@@ -83,7 +83,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Touch pad from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Touch pad from armory to build: [what you want]
 ```
 
 ## Install
@@ -100,6 +100,8 @@ python3 ../armory/ui/take.py touch-pad --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/touch-pad.js`](../try/lib/instruments/touch-pad.js)
 - [`strokes.js`](../try/lib/strokes.js)
@@ -271,6 +273,34 @@ touch-pad.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py touch-pad --react`.
+
+touch-pad.jsx:
+
+```jsx
+import { useState } from 'react';
+import { TouchPad, TouchPadFinger, TouchPadSurface, TouchPadX, TouchPadXLabel, TouchPadXValue, TouchPadY, TouchPadYLabel, TouchPadYValue } from './lib/react/touch-pad.js';
+
+export function Example() {
+  const [x, setX] = useState(70), [y, setY] = useState(20);
+  return (
+    <TouchPad aria-label="Filter" data-release="stay" onPartchange={e => { setX(e.detail.x); setY(e.detail.y); }}>
+      <TouchPadSurface>
+        <TouchPadFinger />
+        <TouchPadXLabel>Tone</TouchPadXLabel>
+        <TouchPadXValue>70</TouchPadXValue>
+        <TouchPadYLabel>Edge</TouchPadYLabel>
+        <TouchPadYValue>20</TouchPadYValue>
+        <TouchPadX min="0" max="100" value={x} />
+        <TouchPadY min="0" max="100" value={y} />
+      </TouchPadSurface>
+    </TouchPad>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -395,7 +425,7 @@ of the library, the same in each theme: the surface 12 px from the edges of the 
 #### Calls
 
 - **place(part, x, y)**: a value of the app itself: drawn, and no event; while a hand is on the pad nothing happens. `place(part)`: the app is done
-- **wear(part, look)**: the drawing of a theme: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back `off()`
+- **wear(part, look)**: a drawing of your own; with none the CSS of the base draws all of it: { move(part, finger, detail, still), frame(part, fingers, still, now) }, both optional; frame gives back true while something still moves; gives back `off()`
 - **`fingersOf(part)`, `lanesOf(part)`, `isStill(part)`**: for a theme
 
 ```js
@@ -441,6 +471,7 @@ import { isStill, lanesOf, fingersOf, wear, place } from './lib/instruments/touc
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -449,4 +480,4 @@ https://github.com/apcanario/rdr at 95e9adf, `index.html`:261-288, `screen.js`:7
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -1,15 +1,12 @@
-<div data-cell="handpan" data-played>
-  <div data-part="handpan" data-el="handpan" aria-label="Handpan, D Kurd" class="tile survey-of">
-    <canvas class="ground-of" data-pan aria-hidden="true"></canvas>
-    <p data-el="tuning" class="plaque-of display">D Kurd</p>
-    <button data-el="field" data-centre type="button" value="50" aria-keyshortcuts="1" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">D</span><span data-el="octave" class="count-of">3</span></span></button>
-    <button data-el="field" type="button" value="57" aria-keyshortcuts="2" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">A</span><span data-el="octave" class="count-of">3</span></span></button>
-    <button data-el="field" type="button" value="58" aria-keyshortcuts="3" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">B♭</span><span data-el="octave" class="count-of">3</span></span></button>
-    <button data-el="field" type="button" value="60" aria-keyshortcuts="4" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">C</span><span data-el="octave" class="count-of">4</span></span></button>
-    <button data-el="field" type="button" value="62" aria-keyshortcuts="5" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">D</span><span data-el="octave" class="count-of">4</span></span></button>
-    <button data-el="field" type="button" value="64" aria-keyshortcuts="6" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">E</span><span data-el="octave" class="count-of">4</span></span></button>
-    <button data-el="field" type="button" value="65" aria-keyshortcuts="7" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">F</span><span data-el="octave" class="count-of">4</span></span></button>
-    <button data-el="field" type="button" value="67" aria-keyshortcuts="8" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">G</span><span data-el="octave" class="count-of">4</span></span></button>
-    <button data-el="field" type="button" value="69" aria-keyshortcuts="9" class="summit"><svg class="cross-of" viewBox="-12 -12 24 24" aria-hidden="true"><path class="xo" d="M-9 0H9M0-9V9"></path><path class="x" d="M-7.5 0H7.5M0-7.5V7.5"></path></svg><span class="tag-of"><span data-el="note" class="code-of">A</span><span data-el="octave" class="count-of">4</span></span></button>
-  </div>
+<div data-part="handpan" data-el="handpan" aria-label="Handpan, D Kurd">
+<p data-el="tuning">D Kurd</p>
+<button data-el="field" data-centre type="button" value="50" aria-keyshortcuts="1"><span data-el="note">D</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="57" aria-keyshortcuts="2"><span data-el="note">A</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="58" aria-keyshortcuts="3"><span data-el="note">B♭</span><span data-el="octave">3</span></button>
+<button data-el="field" type="button" value="60" aria-keyshortcuts="4"><span data-el="note">C</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="62" aria-keyshortcuts="5"><span data-el="note">D</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="64" aria-keyshortcuts="6"><span data-el="note">E</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="65" aria-keyshortcuts="7"><span data-el="note">F</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="67" aria-keyshortcuts="8"><span data-el="note">G</span><span data-el="octave">4</span></button>
+<button data-el="field" type="button" value="69" aria-keyshortcuts="9"><span data-el="note">A</span><span data-el="octave">4</span></button>
 </div>

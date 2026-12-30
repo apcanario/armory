@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "hang.js",
   "menu.js",
   "lib.css",
@@ -18,7 +19,7 @@
   "group": "actions",
   "source": "The line \"Menu of actions\" of docs/plans/ar-17/README.md, and the patterns menu-button and menubar of WAI-ARIA. No app has it yet",
   "elements": {
-   "menu": "a native popover with an id: the attribute popover, with no value. It is the part. A second one in it is the level below",
+   "menu": "a native popover with an id: the attribute popover, with no value. It is the part. A second one in it is the level below. In a `menu-bar` there can be more",
    "opener": "a button with popovertarget=\"<id>\"",
    "item": "a native button in the menu, with a value. aria-checked: it has a tick, on or off. aria-disabled=\"true\": it is off. popovertarget=\"<id>\": it opens the level below",
    "line": "optional: a native hr between two groups"
@@ -48,6 +49,15 @@
   "events": {
    "partchange": "{value, on, item} for an item that a person chose: the menu is closed and the button has the focus. on: what the tick becomes; with no tick true. preventDefault() leaves the tick to the app. And {open}, before a menu opens and before it closes; preventDefault() stops the opening. Do not take the menu out of the page in answer to {open: false}: the value comes after it"
   },
+  "types": {
+   "partchange": [
+    "{ value: string, on: boolean, item: HTMLElement }",
+    "{ open: boolean }"
+   ],
+   "calls": {
+    "openMenu": "(el: HTMLElement, at?: Place, end?: boolean) => void"
+   }
+  },
   "keys": {
    "Enter, Space": "on the button: opens it, the focus on the first item. On an item: does it, or opens its level below",
    "ArrowDown, ArrowUp": "on the button: opens it, the focus on the first item or on the last. In the menu: the next one, the one before, and round",
@@ -57,7 +67,7 @@
    "Escape": "closes the level that has the focus; the focus goes back to what opened it",
    "Tab": "closes all levels; the focus goes on from the button"
   },
-  "rule": "one level below and no more: a third one does not open. An item that is off takes the focus and does nothing, so a person can find it. The mouse gives its item the focus, and a level below opens after 200 ms",
+  "rule": "one level below and no more: a third one does not open, but in a `menu-bar`, where each level opens. An item that is off takes the focus and does nothing, so a person can find it. The mouse gives its item the focus, and a level below opens after 200 ms",
   "sets": [
    "role menu, menuitem and menuitemcheckbox",
    "tabindex -1 on the items",
@@ -134,6 +144,11 @@
     "why": "a menu has short words; the sheet has room for them, and waits"
    },
    {
+    "say": "a program has twenty or more commands of some kinds",
+    "instead": "menu-bar",
+    "why": "a row with a name for each kind, and a menu behind each"
+   },
+   {
     "say": "there are more than about twelve, or a person looks for a command by typing",
     "instead": "commands",
     "why": "a few letters find it among all of them, with no mouse"
@@ -174,7 +189,7 @@
   ],
   "limits": [
    "no app has it yet, and only the theme rcl draws it (ui/lib/undrawn.json)",
-   "one level below, and no more: a menu in three levels is lost under a hand",
+   "one level below, and no more: a menu in three levels is lost under a hand. Only in a `menu-bar` there are more",
    "no item that is one of some, as in a set of radios: take a choice in the box of a popover",
    "no key of its own beside an item (\"Ctrl D\")",
    "a menu from a button in a popover: write it into that popover. When it stands elsewhere, an older browser closes the popover; only a new Chromium was tried",
@@ -184,6 +199,7 @@
    "no person has tested it with a screen reader"
   ],
   "related": [
+   "menu-bar",
    "product-menu",
    "popover",
    "button",

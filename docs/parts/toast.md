@@ -64,7 +64,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Toast from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Toast from armory to build: [what you want]
 ```
 
 ## Install
@@ -81,6 +81,7 @@ python3 ../armory/ui/take.py toast button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`toast.js`](../try/lib/toast.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -143,6 +144,7 @@ index.html:
 - A small thing goes away, and it can come back (Rather than [Sheet](sheet.md): do it, and give a button that takes it back: no question before each tap)
 - The thing can come back (Rather than [Small question](small-question.md): do it, and offer the way back: no question before each press)
 - It tells that something was done (Rather than [Tooltip](tooltip.md): that comes by itself, and not when a mouse passes)
+- Short words that say that an act worked (Rather than [Message list](message-list.md): they come and go, and are no talk)
 - It can go away by itself after some seconds (Rather than [Alert](alert.md): an alert keeps its place, and the page is longer for it)
 - A person did something, and it worked (Rather than [App message](app-message.md): it is over in a moment, and a strip pushes the whole page down for it)
 - The page must tell a person something now (Rather than [Count](count.md): nobody hears a count, and few see one that changes)
@@ -173,9 +175,35 @@ toast.html:
 <div data-el="note" popover="manual">
 <span data-el="text">Saved</span>
 <button type="button" data-part="button" data-el="action">Undo</button>
-<button type="button" data-part="button" data-el="close" aria-label="Close"></button>
+<button type="button" data-part="button" data-el="close" data-kind="quiet" data-sign="cross" aria-label="Close"></button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button toast --react`.
+
+toast.jsx:
+
+```jsx
+import { Button } from './lib/react/button.js';
+import { Toast, ToastAction, ToastClose, ToastNote, ToastText } from './lib/react/toast.js';
+
+export function Example() {
+  return (
+    <>
+      <Button type="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday">Save</Button>
+      <Toast id="saved">
+        <ToastNote>
+          <ToastText>Saved</ToastText>
+          <ToastAction data-part="button">Undo</ToastAction>
+          <ToastClose data-part="button" data-kind="quiet" data-sign="cross" aria-label="Close" />
+        </ToastNote>
+      </Toast>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -253,6 +281,11 @@ mount(document);
 
 any element with `data-toasts="<id>"` and `data-text="<words>"`, or toast(el, words, opener) in code
 
+#### Takes
+
+- **`--toast-come`**: how the note comes and goes, as a transition of opacity, translate, display and overlay, the last two with allow-discrete: of the theme
+- **`--a-note`, `--a-note-from`, `--a-note-ink`**: the time and the curve alone, from where it comes, and how much of it is seen then
+
 #### Order
 
 - **action, close**: left to right: the close button is the last one
@@ -308,9 +341,10 @@ the app shows and closes the note and has the time; the library sends `partchang
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.5.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

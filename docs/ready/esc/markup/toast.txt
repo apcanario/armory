@@ -1,25 +1,8 @@
-<div data-cell="toast">
-  <div data-part="toast" data-el="toast" id="saved">
-    <div data-el="note" popover="manual" class="toast">
-      <i class="sweep"></i>
-      <span data-el="text" class="said">Saved</span>
-      <button type="button" data-part="button" data-el="action" class="raise pill small">Undo</button>
-      <button type="button" data-part="button" data-el="close" aria-label="Close" class="raise round"><i class="cross"></i></button>
-    </div>
-  </div>
-  <div class="page pool-a">
-    <div class="stage">
-      <svg class="pan" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="128" cy="32" r="6"></circle>
-        <circle cx="168" cy="72" r="6"></circle>
-        <circle cx="168" cy="128" r="6"></circle>
-        <circle cx="128" cy="168" r="6"></circle>
-        <circle cx="72" cy="168" r="6"></circle>
-        <circle cx="32" cy="128" r="6"></circle>
-        <circle cx="32" cy="72" r="6"></circle>
-        <circle cx="72" cy="32" r="6"></circle>
-      </svg>
-      <button type="button" data-part="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday" class="raise ding">Save<i class="ring"></i></button>
-    </div>
-  </div>
+<button type="button" data-part="button" data-el="opener" data-toasts="saved" data-text="Saved to Friday">Save</button>
+<div data-part="toast" data-el="toast" id="saved">
+<div data-el="note" popover="manual">
+<span data-el="text">Saved</span>
+<button type="button" data-part="button" data-el="action">Undo</button>
+<button type="button" data-part="button" data-el="close" data-kind="quiet" data-sign="cross" aria-label="Close"></button>
+</div>
 </div>

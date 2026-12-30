@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "hang.js",
   "menu.js",
@@ -53,6 +54,18 @@
    "partchange": "{clear: true, values, item} on the part, before all filters go; preventDefault() leaves them. One filter that goes is told by its tag ({value, on: false, item}), an emptied search by `search` ({value: \"\"}): look at e.target",
    "input, submit": "native, of the search",
    "click": "native, of a tool"
+  },
+  "types": {
+   "partchange": [
+    "{ clear: true, values: string[], item: HTMLElement }"
+   ],
+   "of": [
+    "tag",
+    "search"
+   ],
+   "tags": {
+    "instead": "div"
+   }
   },
   "keys": {
    "Tab": "the search, its button, the tools as one stop, each filter that can go, all-off",

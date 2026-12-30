@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "large-picture.js",
   "said.js",
   "sheet.js",
@@ -62,6 +63,15 @@
   },
   "events": {
    "partchange": "{open: true, value: the address of the file, item: the link}, before the window opens and before it goes to another picture; preventDefault() stops it. {open: false} when it is closed. A size and a turn send nothing"
+  },
+  "types": {
+   "partchange": [
+    "{ open: true, value: string, item: HTMLAnchorElement }",
+    "{ open: false }"
+   ],
+   "calls": {
+    "show": "(el: Element, link: HTMLAnchorElement) => void"
+   }
   },
   "calls": {
    "show(el, link)": "opens it with this picture, or goes to it. No event comes"

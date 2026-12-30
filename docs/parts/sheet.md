@@ -48,7 +48,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Sheet from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Sheet from armory to build: [what you want]
 ```
 
 ## Install
@@ -65,6 +65,7 @@ python3 ../armory/ui/take.py sheet button facets cited-answer --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`choice.js`](../try/lib/choice.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
@@ -186,9 +187,40 @@ sheet.html:
 <p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
 <label data-el="label" for="words">The words</label>
 <input data-el="field" id="words" type="text" value="Slow water" autocomplete="off">
-<button type="button" data-part="button" data-el="next">Next look</button>
+<button type="button" data-part="button" data-el="next" data-kind="main">Next look</button>
 </div>
 </dialog>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button sheet --react`.
+
+sheet.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Button } from './lib/react/button.js';
+import { Sheet, SheetBody, SheetClose, SheetHeading } from './lib/react/sheet.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button type="button" data-el="opener" aria-haspopup="dialog" onClick={() => setOpen(true)}>Open sheet</Button>
+      <Sheet id="sheet" shown={open} onClose={() => setOpen(false)}>
+        <SheetHeading>Settings</SheetHeading>
+        <SheetClose data-part="button">Done</SheetClose>
+        <SheetBody>
+          <p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
+          <label data-el="label" htmlFor="words">The words</label>
+          <input data-el="field" id="words" type="text" defaultValue="Slow water" autoComplete="off" />
+          <Button type="button" data-el="next" data-kind="main">Next look</Button>
+        </SheetBody>
+      </Sheet>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -258,6 +290,11 @@ mount(document);
 
 any element with `data-opens="<id>"`
 
+#### Takes
+
+- **`--sheet-come`**: how the sheet and what lies behind it come and go, as a transition of translate (or clip-path), opacity, display and overlay, the last two with allow-discrete: of the theme
+- **`--a-sheet`, `--a-sheet-from`, `--a-sheet-what`**: the time and the curve alone, from where it comes, and what of it moves
+
 #### What the browser does
 
 - **focus**: `showModal()` moves the focus: to the element with `autofocus`, or the first that can take it, or the dialog itself. A tap in the sheet that hits no control gives the focus to the dialog: a front end that wants no ring round it says so
@@ -277,6 +314,7 @@ any element with `data-opens="<id>"`
 
 - **cancel**: native: Escape and a tap on the scrim; the app can refuse
 - **close**: native
+- **`partchange`**: only with `data-controlled`: {open}, before it opens and before it closes. The app does it
 
 ### Rules
 
@@ -312,9 +350,10 @@ the app opens and closes the dialog; the library sends `partchange` {open} for t
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.4.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

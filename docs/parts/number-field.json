@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "entry.js",
   "field.js",
   "number-field.js",
@@ -47,6 +48,19 @@
    "partchange": "{value}, the text that comes, before a press or a key changes it. preventDefault() leaves the number as it is. {valid} comes from the field",
    "input, change": "native, and the same two after a press or a key. When a person typed before the press, the browser says one more change as the focus goes, with the same value",
    "sync(part)": "the app calls it after it writes value, readOnly or data-by in code. With no such call the two buttons look as before, and a press counts right"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string }"
+   ],
+   "of": [
+    "field"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "keys": {
    "Tab": "to the input (native). The two buttons are no stop",

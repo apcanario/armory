@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message field: an address</title>
+<meta name="tdm-reservation" content="1">
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; } body { margin: 16px; }</style>
+<script src="../js/try.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./lib/lib.css">
+<link rel="stylesheet" href="./lib/message-field.css">
+
+<form data-part="message-field" data-el="message-field">
+<label data-el="label" for="address">Your address</label>
+<div data-el="box"><textarea data-el="field" id="address" name="address" rows="1"></textarea>
+<button data-el="send">Save</button></div>
+</form>
+
+<script type="module">
+import './lib/message-field.js';
+import { mount } from './lib/core.js';
+
+mount(document);
+</script>
+</body>
+</html>

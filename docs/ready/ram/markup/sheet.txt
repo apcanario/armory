@@ -1,15 +1,11 @@
-<div data-cell="sheet">
-  <dialog id="sheet" data-part="sheet" data-el="sheet" class="sheet">
-    <header class="sheet-head"><h2 data-el="heading" class="date">Settings</h2><button type="button" data-part="button" data-el="close" class="btn">Done</button></header>
-    <div data-el="body" class="sec">
-      <p data-el="text" class="act-text">This sheet stays open when the look changes. So do the words and the focus.</p>
-      <label data-el="label" for="words" class="label">The words</label>
-      <input data-el="field" id="words" type="text" value="Slow water" autocomplete="off" class="field">
-      <button type="button" data-part="button" data-el="next" class="btn primary wide">Next look</button>
-    </div>
-  </dialog>
-  <div class="tile flush">
-    <i class="board day"><i class="work"></i><i class="personal"></i><i class="family"></i><i class="open"></i></i>
-    <button type="button" data-part="button" data-el="opener" data-opens="sheet" class="head">Open sheet<i class="on"></i></button>
-  </div>
+<button type="button" data-part="button" data-el="opener" data-opens="sheet">Open sheet</button>
+<dialog id="sheet" data-part="sheet" data-el="sheet">
+<h2 data-el="heading">Settings</h2>
+<button type="button" data-part="button" data-el="close">Done</button>
+<div data-el="body">
+<p data-el="text">This sheet stays open when the look changes. So do the words and the focus.</p>
+<label data-el="label" for="words">The words</label>
+<input data-el="field" id="words" type="text" value="Slow water" autocomplete="off">
+<button type="button" data-part="button" data-el="next" data-kind="main">Next look</button>
 </div>
+</dialog>

@@ -53,7 +53,7 @@ fill(document.querySelector('[data-part="line-in-place"]'), {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Line in place from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Line in place from armory to build: [what you want]
 ```
 
 ## Install
@@ -70,6 +70,7 @@ python3 ../armory/ui/take.py line-in-place --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/line-in-place.js`](../try/lib/instruments/line-in-place.js)
 - [`instruments/make.js`](../try/lib/instruments/make.js)
@@ -139,6 +140,31 @@ line-in-place.html:
 <p data-el="trouble"></p>
 <button data-el="more" type="button">More of the log</button>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py line-in-place --react`.
+
+line-in-place.jsx:
+
+```jsx
+import { LineInPlace, LineInPlaceLines, LineInPlaceMore, LineInPlaceScroll, LineInPlaceTold, LineInPlaceTrouble } from './lib/react/line-in-place.js';
+
+const DATA = { id: 1, lines: id => { const log = ['Wind from the west, four.', 'The horn is broken.', 'A boat came with the part.'].map(text => ({ who: 'Marta', text })), at = Number(id); return { before: log.slice(0, at), line: log[at] ?? { text: '' }, after: log.slice(at + 1), first: true, last: true }; } };
+
+export function Example() {
+  return (
+    <LineInPlace aria-label="Log of the lighthouse" fill={DATA}>
+      <LineInPlaceScroll tabIndex={0}>
+        <LineInPlaceLines />
+      </LineInPlaceScroll>
+      <LineInPlaceTold role="status" />
+      <LineInPlaceTrouble />
+      <LineInPlaceMore>More of the log</LineInPlaceMore>
+    </LineInPlace>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -235,6 +261,7 @@ reading
 - **the lines are on their way**: `aria-busy="true"` on the component, `aria-disabled="true"` on more
 - **all of it**: more is hidden
 - **the line is gone, or did not load**: `data-none` on the sentence. When lines are there already they stay, and trouble says it
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -286,6 +313,7 @@ no
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -294,4 +322,4 @@ An app of the same person that is not public; docs/plans/i11/cases.md. New here:
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

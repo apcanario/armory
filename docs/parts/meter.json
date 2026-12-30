@@ -9,6 +9,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button.js",
   "instruments/dial.js",
   "instruments/frames.js",
@@ -39,6 +40,14 @@
    "level(part, value, words)": "what sounds now, 0 to 1, as often as the app likes. It is drawn in the next frame; of more numbers in one frame the highest counts. words: what a screen reader finds, as \"-6 dB\""
   },
   "events": {},
+  "types": {
+   "calls": {
+    "level": "(part: Element, value: number, words?: string) => void"
+   },
+   "given": {
+    "level": "0.4"
+   }
+  },
   "sets": [
    "role=\"meter\" with its limits",
    "--level and --peak",

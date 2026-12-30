@@ -63,7 +63,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Number field from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Number field from armory to build: [what you want]
 ```
 
 ## Install
@@ -80,6 +80,7 @@ python3 ../armory/ui/take.py number-field field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
 - [`number-field.js`](../try/lib/number-field.js)
@@ -136,6 +137,7 @@ index.html:
 
 - It is how many of a thing, and one more or one less is a likely answer (Rather than [Field](field.md): it has a minus and a plus, and stays between the least and the most)
 - It is a number that one changes a little with minus and plus (Rather than [Field extras](field-extras.md): it counts in steps between a least and a most; a unit is then in the label)
+- How many of a thing (Rather than [One time code](one-time-code.md): a code is no number: it can begin with a zero, and one more is no answer)
 - A person knows the two numbers (Rather than [Range slider](range-slider.md): to hit 1250 on a line of 300 px takes luck. Two fields, "From" and "To")
 - It is how long something takes (Rather than [Time field](time-field.md): 45 minutes is a number and not a time of the day)
 
@@ -173,6 +175,44 @@ number-field.html:
 <button type="button" data-el="more" tabindex="-1" aria-label="Half a kilogram more"></button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py field number-field --react`.
+
+number-field.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
+import { NumberField, NumberFieldInput, NumberFieldLess, NumberFieldMore } from './lib/react/number-field.js';
+
+export function Example() {
+  const [value, setValue] = useState('3');
+  return (
+    <>
+      <Field>
+        <FieldLabel htmlFor="boxes">Boxes</FieldLabel>
+        <NumberField>
+          <NumberFieldInput id="boxes" name="boxes" min="1" max="12" required value={value} onInput={e => setValue(e.currentTarget.value)} />
+          <NumberFieldLess tabIndex={-1} aria-label="One box less" />
+          <NumberFieldMore tabIndex={-1} aria-label="One box more" />
+        </NumberField>
+        <FieldHint>1 to 12</FieldHint>
+        <FieldError hidden>Write a whole number, 1 to 12</FieldError>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="load">Weight of one in kilograms</FieldLabel>
+        <NumberField>
+          <NumberFieldInput id="load" name="load" inputMode="decimal" min="0" step="0.1" data-by="0.5" defaultValue="2.5" />
+          <NumberFieldLess tabIndex={-1} aria-label="Half a kilogram less" />
+          <NumberFieldMore tabIndex={-1} aria-label="Half a kilogram more" />
+        </NumberField>
+      </Field>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -331,4 +371,4 @@ The line "Number with minus and plus" of docs/plans/ar-17/README.md, and the pat
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

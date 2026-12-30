@@ -56,7 +56,7 @@ document.addEventListener('change', () => { document.querySelector('[role="statu
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Range slider from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Range slider from armory to build: [what you want]
 ```
 
 ## Install
@@ -73,6 +73,7 @@ python3 ../armory/ui/take.py range-slider --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`range-slider.js`](../try/lib/range-slider.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -151,6 +152,39 @@ range-slider.html:
 <input data-el="high" id="price-high" name="price-high" type="range" min="0" max="100" value="50">
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py range-slider --react`.
+
+range-slider.jsx:
+
+```jsx
+import { useState } from 'react';
+import { RangeSlider, RangeSliderHigh, RangeSliderHighLabel, RangeSliderHighSays, RangeSliderLow, RangeSliderLowLabel, RangeSliderLowSays, RangeSliderName, RangeSliderTrack, RangeSliderWords } from './lib/react/range-slider.js';
+
+export function Example() {
+  const [value, setValue] = useState('10');
+  return (
+    <RangeSlider>
+      <RangeSliderName id="price">Price</RangeSliderName>
+      <RangeSliderWords>
+        <RangeSliderLowLabel htmlFor="price-low">from</RangeSliderLowLabel>
+        {" "}
+        <RangeSliderLowSays htmlFor="price-low" data-text={"{value} €"}>10 €</RangeSliderLowSays>
+        {" "}
+        <RangeSliderHighLabel htmlFor="price-high">to</RangeSliderHighLabel>
+        {" "}
+        <RangeSliderHighSays htmlFor="price-high" data-text={"{value} €"}>50 €</RangeSliderHighSays>
+      </RangeSliderWords>
+      <RangeSliderTrack>
+        <RangeSliderLow id="price-low" name="price-low" min="0" max="100" value={value} onInput={e => setValue(e.currentTarget.value)} />
+        <RangeSliderHigh id="price-high" name="price-high" min="0" max="100" defaultValue="50" />
+      </RangeSliderTrack>
+    </RangeSlider>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -321,4 +355,4 @@ The line "Slider with two thumbs" of docs/plans/ar-17/README.md, and the pattern
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

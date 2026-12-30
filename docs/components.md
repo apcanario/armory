@@ -7,7 +7,7 @@
 - (In progress) It works, but not each theme draws it yet.
 - (Not done yet) It is planned. There is no page yet.
 
-[Actions (11)](#actions) [Inputs and selection (37)](#inputs-and-selection) [Navigation (16)](#navigation) [Layout and overlays (17)](#layout-and-overlays) [Lists and data (35)](#lists-and-data) [Feedback and status (18)](#feedback-and-status) [Reading and media (15)](#reading-and-media) [Music (7)](#music)
+[Actions (12)](#actions) [Inputs and selection (39)](#inputs-and-selection) [Navigation (17)](#navigation) [Layout and overlays (19)](#layout-and-overlays) [Lists and data (36)](#lists-and-data) [Feedback and status (18)](#feedback-and-status) [Reading and media (17)](#reading-and-media) [Music (7)](#music)
 
 ## Actions
 
@@ -32,6 +32,9 @@
 - [Menu](parts/menu.md) (In progress)
   
   A few actions for one thing, behind one button.
+- [Menu bar](parts/menu-bar.md) (In progress)
+  
+  A row of names with a menu behind each: all that a program can do, in one place.
 - [Right click](parts/right-click.md) (In progress)
   
   The menu of a thing opens where the mouse is, with a right click, a key or a hold.
@@ -98,6 +101,9 @@
 - [Language](parts/language.md) (Done)
   
   Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
+- [Message field](parts/message-field.md) (In progress)
+  
+  A field to write a message, that grows with its words and sends them in one step.
 - [Month](parts/month.md) (In progress)
   
   The days of one month in the page, to pick one from.
@@ -107,6 +113,9 @@
 - [Number field](parts/number-field.md) (In progress)
   
   A field for a number that a person types, or changes a little with minus and plus.
+- [One time code](parts/one-time-code.md) (In progress)
+  
+  A field for the short code that comes in a message or from an app.
 - [Pick in levels](parts/pick-in-levels.md) (In progress)
   
   One thing that stands under others, such as a street in a town in a country: a person goes in level by level.
@@ -200,6 +209,9 @@
 - [Side nav](parts/side-nav.md) (In progress)
   
   The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
+- [Skip link](parts/skip-link.md) (In progress)
+  
+  The first link of a page: by keyboard it leads past the navigation to the content.
 - [Tabs](parts/tabs.md) (Done)
   
   Two or more views of the same thing, one at a time, in one place of the page.
@@ -224,6 +236,9 @@
 - [Fit](parts/fit.md) (Done)
   
   A name of one line that gets smaller until it is in its box, and is cut only at the smallest size that can be read.
+- [Grid](parts/grid.md) (In progress)
+  
+  Equal columns, as many as have room.
 - [Help button](parts/help-button.md) (In progress)
   
   A small sign beside a name that opens a few words about it on a click, and keeps them there.
@@ -248,6 +263,9 @@
 - [Small question](parts/small-question.md) (In progress)
   
   A small box beside the button that was pressed: it asks one time if a person means it.
+- [Stack](parts/stack.md) (In progress)
+  
+  Things under each other, or side by side, with the same space between two.
 - [Tiles](parts/tiles.md) (Done)
   
   A few things side by side; one tap opens the whole of one in the same page, under all of them.
@@ -308,6 +326,9 @@
 - [List to select](parts/list-to-select.md) (In progress)
   
   A list in which one row is chosen, and the page shows what that row is about.
+- [Message list](parts/message-list.md) (In progress)
+  
+  The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.
 - [Move by hand](parts/move-by-hand.md) (In progress)
   
   A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
@@ -437,6 +458,9 @@
 - [Cited answer](parts/cited-answer.md) (Done)
   
   A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
+- [Code block](parts/code-block.md) (In progress)
+  
+  A piece of code with colours, which a person reads and copies.
 - [Compare](parts/compare.md) (In progress)
   
   Two states of one thing lie on each other, and a person slides the line between them.
@@ -464,6 +488,9 @@
 - [Picture row](parts/picture-row.md) (In progress)
   
   Pictures or cards in one row, some in view, and a person goes on to the rest.
+- [Prose](parts/prose.md) (In progress)
+  
+  The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
 - [Qr code](parts/qr-code.md) (In progress)
   
   A link or a short text as a code, so that a phone gets it with its camera.
@@ -504,4 +531,4 @@
   
   A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

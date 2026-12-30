@@ -8,6 +8,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "button-group.js",
   "button.js",
   "lib.css",

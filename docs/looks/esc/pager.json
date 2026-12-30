@@ -1,1 +1,1 @@
-{"markup":{"pager":"<div class=\"page pool-c\"><div data-el=\"pager\" class=\"pager\"><i class=\"breath\"><i></i><i></i></i><output data-el=\"output\"></output><button data-el=\"step\" class=\"raise round\"><i class=\"chev back\"></i></button><i class=\"lights\"><i></i><i></i><i></i><i></i><i></i></i><button data-el=\"step\" class=\"raise round\"><i class=\"chev\"></i></button></div></div>"}}
+{"markup":{"pager":"<div data-place=\"pager\"><i data-el=\"pager\"><i data-el=\"step\"></i><i data-el=\"output\"></i><i data-el=\"step\"></i></i></div>"}}

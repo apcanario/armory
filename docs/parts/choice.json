@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "choice.js",
   "lib.css"
  ],
@@ -19,6 +20,9 @@
    "item": "a button, 2 or more; its value is `value`, data-value, id or its words"
   },
   "takes": {
+   "data-el=\"name\"": "optional: the word of an item that has a picture",
+   "data-el=\"picture\"": "optional, in each item of the part or in none: an img with alt=\"\" or an svg with aria-hidden, before the name. It is cut to 4 by 3",
+   "--choice-move": "how the colours of an item change, as a transition of background-color, color and border-color: of the look",
    "data-el=\"value\"": "optional: a textarea in the part, with a name and with hidden: what is chosen then goes out with the form. One value on each line, the same as the state at the start; when it is empty the library writes the state into it. A value has no line break. With no name, or with none of it, the part sends nothing"
   },
   "states": {
@@ -37,6 +41,17 @@
    "partchange": "{value, on, item}, before the change. preventDefault() leaves the state to the app",
    "change": "native, at the textarea, when the value is there: after a tap or a key",
    "formdata": "native, at the form: the library puts one entry for each value in the place of the lines, so get(name) gives the one of many, and getAll(name) all of them. With nothing chosen there is no entry, as with native radios and checkboxes"
+  },
+  "types": {
+   "partchange": [
+    "{ value: string, on: boolean, item: HTMLElement }"
+   ],
+   "value": {
+    "in": "item",
+    "name": "aria-checked",
+    "many": "aria-pressed",
+    "is": "value"
+   }
   },
   "rule": "the value and the state say the same. After a reset, or when the app wrote the value and called sync(el), the items follow the value; when the app wrote the state, the value follows the items. A value that no item has is taken away; while there are no items at all it waits for them, and is sent. An item that is off and chosen is sent, for one sees it chosen; a part that sends nothing has `disabled` on the textarea, or on the fieldset round it",
   "keys": {
@@ -87,6 +102,10 @@
    {
     "say": "a form asks for one of a few short values, or for some of them, and sends them",
     "seen": "docs/plans/ar-17/README.md, the line \"Choice in a row (segmented control)\": its value does not go out with a form"
+   },
+   {
+    "say": "some of a few things can be on, and a picture says faster than a word which is which",
+    "seen": "docs/plans/tk-66/README.md, the table \"What there was\": many of many with a picture"
    }
   ],
   "not_when": [
@@ -172,7 +191,8 @@
    "which one is chosen at the start: aria-checked=\"true\", or with data-many aria-pressed=\"true\" on each",
    "data-many on the component, when more than one can be on",
    "what the value does, in the listener of partchange. A tap on the one that is chosen already sends nothing",
-   "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()"
+   "in a form: a textarea in the component with a name, with hidden, and with the value of the start. On the server read some of many with getAll()",
+   "for pictures: one in each item, before the word, of the same kind; the word stays, for it is the name"
   ],
   "words": [
    "one or two words for a value, of the same kind: \"Low, Mid, High\", and not \"Low, Loud, On\"",
@@ -197,6 +217,12 @@
     "good": true,
     "markup": "choice.parcel.html",
     "why": "what is on goes out with the form under its name, and the reset brings the first ones back"
+   },
+   {
+    "name": "some of three sounds, each with a picture",
+    "good": true,
+    "markup": "choice.pictures.html",
+    "why": "equal cells, and a tick on the picture: one sees what is on with no colour"
    }
   ],
   "access": [
@@ -249,6 +275,12 @@
    "good": true,
    "page": "try/choice.parcel.html",
    "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state. With no theme this line does */\n:is([aria-checked=\"true\"], [aria-pressed=\"true\"]) { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<form>\n<p id=\"when\">Bring it</p>\n<div data-part=\"choice\" data-el=\"choice\" aria-labelledby=\"when\">\n<button type=\"button\" data-el=\"item\" value=\"morning\">Morning</button>\n<button type=\"button\" data-el=\"item\" value=\"noon\" aria-checked=\"true\">Noon</button>\n<button type=\"button\" data-el=\"item\" value=\"evening\">Evening</button>\n<textarea data-el=\"value\" name=\"when\" autocomplete=\"off\" hidden>noon</textarea>\n</div>\n<p id=\"with\">With it</p>\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-labelledby=\"with\">\n<button type=\"button\" data-el=\"item\" value=\"card\">A card</button>\n<button type=\"button\" data-el=\"item\" value=\"ribbon\">A ribbon</button>\n<textarea data-el=\"value\" name=\"with\" autocomplete=\"off\" hidden></textarea>\n</div>\n<button>Send</button> <button type=\"reset\">As it was</button>\n</form>\n<p role=\"status\"></p>\n\n<script type=\"module\">\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\nmount(document);\ndocument.querySelector('form').addEventListener('submit', e => {\n  e.preventDefault();\n  // one entry for each value that is on; get() for one of many\n  const sent = new FormData(e.target);\n  document.querySelector('[role=\"status\"]').textContent = `Sent: ${[sent.get('when'), ...sent.getAll('with')].join(', ')}`;\n});\n</script>"
+  },
+  {
+   "name": "some of three sounds, each with a picture",
+   "good": true,
+   "page": "try/choice.pictures.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<style>\n/* a theme draws the state and the size. With no theme these lines do */\n[data-el=\"picture\"] { width: 64px; display: block; }\n[aria-pressed=\"true\"] { font-weight: bold; box-shadow: inset 0 0 0 2px; }\n</style>\n\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-label=\"Sounds\">\n<button type=\"button\" data-el=\"item\" value=\"rain\" aria-pressed=\"true\"><svg data-el=\"picture\" viewBox=\"0 0 40 30\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8 5h1.500v6h-1.500zM16 5h1.500v6h-1.500zM24 5h1.500v6h-1.500zM32 5h1.500v6h-1.500zM12 14h1.500v6h-1.500zM20 14h1.500v6h-1.500zM28 14h1.500v6h-1.500zM8 20h1.500v6h-1.500zM16 20h1.500v6h-1.500zM24 20h1.500v6h-1.500zM32 20h1.500v6h-1.500z\"/></svg><span data-el=\"name\">Rain</span></button>\n<button type=\"button\" data-el=\"item\" value=\"wind\"><svg data-el=\"picture\" viewBox=\"0 0 40 30\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6 8h22v1.500h-22zM10 13h24v1.500h-24zM6 18h16v1.500h-16zM14 23h16v1.500h-16z\"/></svg><span data-el=\"name\">Wind</span></button>\n<button type=\"button\" data-el=\"item\" value=\"sea\" aria-pressed=\"true\"><svg data-el=\"picture\" viewBox=\"0 0 40 30\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 16h32v1.500h-32zM4 20h32v1.500h-32zM4 24h32v1.500h-32zM12 5a5 5 0 1 0 0 10a5 5 0 1 0 0-10z\"/></svg><span data-el=\"name\">Sea</span></button>\n</div>\n<p>2 on</p>\n\n<script type=\"module\">\nimport './lib/choice.js';\nimport { mount } from './lib/core.js';\n\nconst on = new Set(['rain', 'sea']);\ndocument.querySelector('[data-part=\"choice\"]').addEventListener('partchange', e => {\n  if (e.detail.on) on.add(e.detail.value); else on.delete(e.detail.value);\n  document.querySelector('p').textContent = `${on.size} on`;\n});\nmount(document);\n</script>"
   }
  ],
  "markup": "<div data-part=\"choice\" data-el=\"choice\" aria-label=\"Level\">\n<button type=\"button\" data-el=\"item\" value=\"low\">Low</button>\n<button type=\"button\" data-el=\"item\" value=\"mid\" aria-checked=\"true\">Mid</button>\n<button type=\"button\" data-el=\"item\" value=\"high\">High</button>\n</div>\n<div data-part=\"choice\" data-el=\"choice\" data-many aria-label=\"Sounds\">\n<button type=\"button\" data-el=\"item\" value=\"rain\" aria-pressed=\"true\">Rain</button>\n<button type=\"button\" data-el=\"item\" value=\"wind\">Wind</button>\n<button type=\"button\" data-el=\"item\" value=\"sea\" aria-pressed=\"true\">Sea</button>\n</div>"

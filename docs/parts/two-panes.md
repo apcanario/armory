@@ -55,7 +55,7 @@ part.addEventListener('partchange', ({ detail: { value, open, ends } }) => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Two panes from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Two panes from armory to build: [what you want]
 ```
 
 ## Install
@@ -72,6 +72,7 @@ python3 ../armory/ui/take.py two-panes --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`two-panes.js`](../try/lib/two-panes.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`two-panes.css`](../try/lib/two-panes.css)
@@ -139,6 +140,33 @@ two-panes.html:
 <div data-el="bar" aria-valuenow="40" data-text="{value} percent" data-shut="Closed"></div>
 <div data-el="second" role="region" aria-label="The stop" data-least="100"><p data-own>40 loaves of rye, before seven</p></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py two-panes --react`.
+
+two-panes.jsx:
+
+```jsx
+import { useState } from 'react';
+import { TwoPanes, TwoPanesBar, TwoPanesFirst, TwoPanesSecond } from './lib/react/two-panes.js';
+
+export function Example() {
+  const [value, setValue] = useState(40);
+  return (
+    <TwoPanes place={value} onPartchange={e => setValue(e.detail.value)}>
+      <TwoPanesFirst id="stops" role="region" aria-label="Stops" data-least="84">
+        <p data-own="">Mill Bakery</p>
+        <p data-own="">Harbour café</p>
+      </TwoPanesFirst>
+      <TwoPanesBar aria-valuenow={40} data-text={"{value} percent"} data-shut="Closed" />
+      <TwoPanesSecond role="region" aria-label="The stop" data-least="100">
+        <p data-own="">40 loaves of rye, before seven</p>
+      </TwoPanesSecond>
+    </TwoPanes>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -314,4 +342,4 @@ The line "Two panes with a bar to move" of docs/plans/ar-17/README.md, and of WA
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

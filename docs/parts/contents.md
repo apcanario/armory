@@ -50,7 +50,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Contents from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Contents from armory to build: [what you want]
 ```
 
 ## Install
@@ -67,6 +67,7 @@ python3 ../armory/ui/take.py contents --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`contents.js`](../try/lib/contents.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -110,6 +111,7 @@ index.html:
 **Other components send you here when**
 
 - The links lead to the headings of one page (Rather than [Side nav](side-nav.md): it follows the reading, and this menu does not)
+- A list of the headings of a long text (Rather than [Skip link](skip-link.md): it is seen by all, and leads to more than one place)
 - The names are headings of one long page (Rather than [Tabs](tabs.md): all of the text stays there, and the list goes along with the scroll)
 - The links lead to the headings of one page (Rather than [Top bar](top-bar.md): it follows the reading, and this bar does not)
 - The page is read in one go (Rather than [Reader](reader.md): a list of the places is enough; steps would cut it for nothing)
@@ -133,6 +135,38 @@ contents.html:
 <h3 id="c-river">The river</h3><p>It floods in the third month of each year, and the plain is a lake for nine days.</p>
 <h3 id="c-city">The city</h3><p>Its walls are older than its name. Nobody knows who was here before.</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py contents --react`.
+
+contents.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Contents, ContentsLink, ContentsPane } from './lib/react/contents.js';
+
+export function Example() {
+  const [at, setAt] = useState(1);
+  return (
+    <>
+      <Contents data-follow aria-label="On this page" data-at={at} onPartchange={e => setAt(e.detail.at)}>
+        <ContentsLink href="#c-land">The land</ContentsLink>
+        <ContentsLink href="#c-river">The river</ContentsLink>
+        <ContentsLink href="#c-city">The city</ContentsLink>
+      </Contents>
+      <ContentsPane tabIndex={0} role="region" aria-label="The text">
+        <h3 id="c-land">The land</h3>
+        <p>Two hills and a plain between them.</p>
+        <h3 id="c-river">The river</h3>
+        <p>It floods in the third month of each year, and the plain is a lake for nine days.</p>
+        <h3 id="c-city">The city</h3>
+        <p>Its walls are older than its name. Nobody knows who was here before.</p>
+      </ContentsPane>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -260,4 +294,4 @@ https://github.com/apcanario/learning at 9daef92: `kit/shell.js`:121 (barState),
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

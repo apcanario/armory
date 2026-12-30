@@ -230,7 +230,7 @@ document.querySelector('[data-part="facets"]').addEventListener('partchange', e 
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Facets from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Facets from armory to build: [what you want]
 ```
 
 ## Install
@@ -247,6 +247,7 @@ python3 ../armory/ui/take.py facets --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`choice.js`](../try/lib/choice.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`instruments/facets.js`](../try/lib/instruments/facets.js)
@@ -335,6 +336,44 @@ facets.html:
 </dialog>
 <div data-el="results"></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py facets sheet --react`.
+
+facets.jsx:
+
+```jsx
+import { Facets, FacetsBar, FacetsChips, FacetsClear, FacetsFoot, FacetsGroups, FacetsLeft, FacetsOpener, FacetsResults, FacetsSide, FacetsTold, FacetsTop } from './lib/react/facets.js';
+import { Sheet, SheetClose, SheetHeading } from './lib/react/sheet.js';
+
+const DATA = { groups: [{ id: 'day', name: 'Day', choices: [{ id: 'mon', name: 'Monday' }, { id: 'thu', name: 'Thursday' }] }], items: [{ id: 'yoga', in: { day: 'mon' } }, { id: 'clay', in: { day: ['mon', 'thu'] } }] };
+
+export function Example() {
+  return (
+    <Facets aria-label="Find a task" fill={DATA}>
+      <FacetsBar>
+        <FacetsOpener>Filter</FacetsOpener>
+        <FacetsLeft role="status" />
+      </FacetsBar>
+      <FacetsChips aria-label="Filters that are on" />
+      <FacetsSide />
+      <Sheet>
+        <FacetsTop>
+          <SheetHeading>Filter</SheetHeading>
+          <FacetsClear>Clear all</FacetsClear>
+        </FacetsTop>
+        <FacetsGroups />
+        <FacetsFoot>
+          <FacetsTold role="status" />
+          <SheetClose>Show</SheetClose>
+        </FacetsFoot>
+      </Sheet>
+      <FacetsResults />
+    </Facets>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -499,6 +538,7 @@ tasks
 - **nothing left**: `data-none` on the component
 - **counting**: `aria-busy="true"` on left: the app has not said yet how many
 - **how many are on**: `data-on` on opener
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -557,6 +597,7 @@ no: the library draws the state. An app that keeps it for itself calls `preventD
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -565,4 +606,4 @@ wado-ryu `site/index.html`, KumiteDrillsLibrary, FilterPill and FilterSummaryPil
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

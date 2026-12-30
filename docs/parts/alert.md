@@ -42,7 +42,7 @@ document.getElementById('save').addEventListener('click', () => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Alert from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Alert from armory to build: [what you want]
 ```
 
 ## Install
@@ -128,6 +128,39 @@ alert.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py alert --react`.
+
+alert.jsx:
+
+```jsx
+import { Alert, AlertGroup, AlertText, AlertTitle } from './lib/react/alert.js';
+
+export function Example() {
+  return (
+    <AlertGroup>
+      <Alert data-kind="info">
+        <AlertTitle>Good to know</AlertTitle>
+        <AlertText>Rain plays offline.</AlertText>
+      </Alert>
+      <Alert data-kind="success">
+        <AlertTitle>Saved</AlertTitle>
+        <AlertText>It is in your list.</AlertText>
+      </Alert>
+      <Alert data-kind="warning">
+        <AlertTitle>Be careful</AlertTitle>
+        <AlertText>5 minutes are left.</AlertText>
+      </Alert>
+      <Alert data-kind="fault">
+        <AlertTitle>Not saved</AlertTitle>
+        <AlertText>No network. Try again.</AlertText>
+      </Alert>
+    </AlertGroup>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -187,6 +220,7 @@ one that is in the page from the start has none. For one that comes later the ap
 - **success**: `[data-kind="success"]`
 - **warning**: `[data-kind="warning"]`
 - **fault**: `[data-kind="fault"]`
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller, and a target of 24 by 24 px or more
 
 ### Events
 
@@ -212,10 +246,11 @@ None.
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

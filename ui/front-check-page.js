@@ -2,7 +2,7 @@
 // It judges geometry and styles here; paint is judged from pixels in front-check.mjs.
 import { mount, sync } from '/lib/core.js';
 
-const { part, bare, markup, front, lib, frame, modules, start, played, seed, unseen, own: OWN_FILE } = JSON.parse(document.getElementById('data').textContent);
+const { part, bare, markup, front, lib, frame, modules, start, draws, played, seed, unseen, own: OWN_FILE } = JSON.parse(document.getElementById('data').textContent);
 // each frame that a drawing asks for is counted: at rest there are none
 let asked = 0;
 { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { asked++; return raf(f); }; }
@@ -46,6 +46,7 @@ stamp.innerHTML = markup;
 if (played) {
   for (const at of ['field', 'lane', 'finger', 'step', 'row', 'channel'].map(name => `[data-el="${name}"]:not([data-centre])`)) {
     const one = stamp.content.querySelector(at), many = (at.includes('"step"') && cell.querySelector('[data-el="row"]') || cell).querySelectorAll(at).length;
+    if (stamp.content.querySelectorAll(at).length > 1) continue; // the one markup of the base has them all
     for (let i = 1; one && i < many; i++) one.after(one.cloneNode(true));
     if (!many) one?.remove();
   }
@@ -376,7 +377,7 @@ function find() {
 const drawnBox = el => { const s = getComputedStyle(el, '::before'), r = box(el), [x, y, w, h] = ['left', 'top', 'width', 'height'].map(n => parseFloat(s[n])); return s.content !== 'none' && [x, y, w, h].every(Number.isFinite) && w < r.w ? { x: r.x + x, y: r.y + y, w, h } : null; };
 const about = el => {
   const text = words(el).filter(w => !el.matches('input') || w.el === el);
-  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate || part === 'stars')), entry: part !== 'stars' && el.matches('input:not([type="range"]), textarea, select'), edge: ['own-columns', 'page-strip'].includes(part) && el.matches(TICK) ? drawnBox(el) : null };
+  return { box: box(el), text: text.map(plain), icon: !text.length && el.matches('button, a') && !el.matches(UNSEEN), mark: el.matches('[data-el="switch"], summary, [type="range"]') || (el.matches(TICK) && (el.checked || el.indeterminate || part === 'stars')), entry: part !== 'stars' && el.matches('input:not([type="range"]), textarea, select'), edge: ['own-columns', 'page-strip', 'pick-rows'].includes(part) && el.matches(TICK) ? drawnBox(el) : null };
 };
 
 /** What the browser moves now, but for what only fades or takes a colour. */
@@ -410,11 +411,13 @@ function painted(input, pseudo) {
   const s = getComputedStyle(input.parentElement, pseudo), i = box(input), w = parseFloat(s.width), rtl = s.direction === 'rtl', atEnd = /end$/.test(s.justifySelf);
   return { w, h: parseFloat(s.height), y: i.y + (i.h - parseFloat(s.height)) / 2, x: atEnd !== rtl ? i.x + i.w - w - parseFloat(s.marginRight) : i.x + parseFloat(s.marginLeft) };
 }
+/** Words that nobody sees, in a box of one pixel: a line that a screen reader says. */
+const forEars = el => { const s = getComputedStyle(el); return s.position === 'absolute' && s.overflowX === 'hidden' && el.offsetWidth <= 1 && el.offsetHeight <= 1; };
 function fits(limit, where) {
   const out = [], bad = (el, reason) => out.push({ name: nameOf(el), reason, box: box(el) });
   const inPane = el => ['wide', 'contents', 'reader'].includes(part) && el.closest('[data-el="wide"], [data-el="pane"], [data-part="reader"]');
   const past = (a, b) => Math.max(b.x - a.x, b.y - a.y, a.x + a.w - b.x - b.w, a.y + a.h - b.y - b.h);
-  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)); // it is cut on purpose: opened, it is asked
+  const list = words(where).filter(w => part !== 'cut-words' || !w.el.closest('[data-part="cut-words"]:not([data-open]) [data-el="words"]')).filter(w => !aside(w.el)) /* it is cut on purpose: opened, it is asked */.filter(w => !forEars(w.el)); // for a screen reader alone
   for (const w of list) {
     if (w.el.matches('select')) { if (w.full.w > w.el.clientWidth - 40) bad(w.el, `"${w.text}" is wider than its place`); continue; }
     if (TABLES.includes(part) && w.el.closest('table')) { if (w.rect.w > 2 && !w.el.closest('caption') && (!w.el.closest('[data-long]') || w.el.closest('[data-whole]')) && w.el.scrollWidth > w.el.clientWidth + 1) bad(w.el, `"${w.text}" is wider than its column`); continue; } // the box of a table scrolls
@@ -567,7 +570,7 @@ function sides() {
   // the digits of a native date stand where the browser puts them in the language of the person.
   // one box for the first line of each text: in the other direction a full stop gets a box of its own
   const lines = new Map(), inline = el => getComputedStyle(el).display === 'inline' && !!el.textContent.trim(), inText = el => [...el.children].some(inline) || inline(el) && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim()); // a sentence with a link in it: each stands where the sentence puts it
-  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2 && !inText(w.el) && !w.el.closest('[data-el="drawing"]'))) { // not what a closed box cuts away
+  for (const { el, text, full: r } of words(top).filter(w => !w.date && w.rect.w > 2 && w.rect.h > 2 && !inText(w.el) && !w.el.closest('[data-el="drawing"], [data-part="code-block"] [data-el="box"]'))) { // not what a closed box cuts away; code runs from left to right in each language
     const k = lines.get(el)?.find(l => l.text === text); if (!k) lines.set(el, [...lines.get(el) ?? [], { text, r: { ...r } }]); else if (Math.abs(k.r.y - r.y) < 3) { const right = Math.max(k.r.x + k.r.w, r.x + r.w); k.r.x = Math.min(k.r.x, r.x); k.r.w = right - k.r.x; } }
   for (const list of lines.values()) for (const { text, r } of list) say(`"${text}"`, r);
   // a drawing in a control says what the control does. One beside it is a picture, and a picture may stay where it is
@@ -874,7 +877,12 @@ const check = window.check = {
   layerFits: () => { const el = layerOf(); return fits(el, el); },
   marks: () => all(TICK).map(el => ({ ...box(el), name: nameOf(el) })),
   leader: state => { const el = cell.querySelector('[data-all]'); el.checked = state === 'on'; el.indeterminate = state === 'some'; return box(el); },
-  kinds: () => all('[data-kind]').map(el => { const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); return { kind: el.dataset.kind, sign: sign ? box(sign) : null }; }),
+  kinds: () => all('[data-kind]').map(el => {
+    const sign = [...el.children].find(c => !has(c, 'data-el') && c.getClientRects().length); if (sign) return { kind: el.dataset.kind, sign: box(sign) };
+    // the base draws it in ::before, which has no box to ask for: it stands in the box of the alert, inside its line
+    const s = getComputedStyle(el, '::before'), r = el.getBoundingClientRect(), [w, h] = [parseFloat(s.width), parseFloat(s.height)]; if (s.content === 'none' || s.display === 'none' || s.position !== 'absolute' || !(w > 4 && h > 4)) return { kind: el.dataset.kind, sign: null };
+    return { kind: el.dataset.kind, sign: { x: r.x + el.clientLeft + parseFloat(s.left), y: r.y + el.clientTop + parseFloat(s.top), w, h } };
+  }),
   links: () => {
     const inText = all('[data-el="text"] a'), sheet = (front ?? OWN[2].textContent).replace(/\s+/g, ' '), out = [];
     if (inText.some(a => !/underline/.test(getComputedStyle(a).textDecorationLine) && getComputedStyle(a).borderBottomWidth === '0px')) out.push('a link in a text has no line under it: colour alone does not say it');
@@ -945,5 +953,7 @@ if (start) {
   log.disconnect();
 }
 if (played) await import('/instruments.js');
+// what draw.js of the look draws in the place for art stands there before the first picture
+if (!['', 'none'].includes(getComputedStyle(cell.querySelector('[data-place]') ?? cell).getPropertyValue('--a-art').trim())) { await import('/lib/art.js'); if (draws) await import('/front/draw.js').catch(() => {}); await new Promise(done => setTimeout(done)); }
 await Promise.allSettled([...document.fonts].map(f => f.load()));
 window.ready = true;

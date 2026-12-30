@@ -85,7 +85,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Queued switch from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Queued switch from armory to build: [what you want]
 ```
 
 ## Install
@@ -102,6 +102,7 @@ python3 ../armory/ui/take.py queued-switch button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/queued-switch.js`](../try/lib/instruments/queued-switch.js)
@@ -185,6 +186,59 @@ queued-switch.html:
 <div data-el="channel" data-waiting="on"><button data-el="switch" type="button" aria-checked="false"><i data-lamp></i></button><p data-el="words"><span data-el="label">Keys</span><span data-el="state">Next bar</span></p></div>
 <div data-el="channel" data-waiting="off"><button data-el="switch" type="button" aria-checked="true"><i data-lamp></i></button><p data-el="words"><span data-el="label">Voice</span><span data-el="state">Next bar</span></p></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py queued-switch --react`.
+
+queued-switch.jsx:
+
+```jsx
+import { QueuedSwitch, QueuedSwitchChannel, QueuedSwitchLabel, QueuedSwitchState, QueuedSwitchSwitch, QueuedSwitchWords } from './lib/react/queued-switch.js';
+
+export function Example() {
+  return (
+    <QueuedSwitch data-words="Off|On|Next bar" aria-label="Instruments">
+      <QueuedSwitchChannel>
+        <QueuedSwitchSwitch aria-checked="true">
+          <i data-lamp="" />
+        </QueuedSwitchSwitch>
+        <QueuedSwitchWords>
+          <QueuedSwitchLabel>Drums</QueuedSwitchLabel>
+          <QueuedSwitchState>On</QueuedSwitchState>
+        </QueuedSwitchWords>
+      </QueuedSwitchChannel>
+      <QueuedSwitchChannel>
+        <QueuedSwitchSwitch aria-checked="false">
+          <i data-lamp="" />
+        </QueuedSwitchSwitch>
+        <QueuedSwitchWords>
+          <QueuedSwitchLabel>Bass</QueuedSwitchLabel>
+          <QueuedSwitchState>Off</QueuedSwitchState>
+        </QueuedSwitchWords>
+      </QueuedSwitchChannel>
+      <QueuedSwitchChannel data-waiting="on">
+        <QueuedSwitchSwitch aria-checked="false">
+          <i data-lamp="" />
+        </QueuedSwitchSwitch>
+        <QueuedSwitchWords>
+          <QueuedSwitchLabel>Keys</QueuedSwitchLabel>
+          <QueuedSwitchState>Next bar</QueuedSwitchState>
+        </QueuedSwitchWords>
+      </QueuedSwitchChannel>
+      <QueuedSwitchChannel data-waiting="off">
+        <QueuedSwitchSwitch aria-checked="true">
+          <i data-lamp="" />
+        </QueuedSwitchSwitch>
+        <QueuedSwitchWords>
+          <QueuedSwitchLabel>Voice</QueuedSwitchLabel>
+          <QueuedSwitchState>Next bar</QueuedSwitchState>
+        </QueuedSwitchWords>
+      </QueuedSwitchChannel>
+    </QueuedSwitch>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -276,6 +330,7 @@ mount(document);
 - **waiting for off**: `data-waiting="off"` on the channel; `aria-checked` is still true
 - **focus**: `:focus-visible`
 - **disabled**: `button:disabled`, or `aria-disabled="true"` on the component
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -328,6 +383,7 @@ import { sync } from './lib/core.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -336,4 +392,4 @@ https://github.com/apcanario/groovebox at 762b969: src/ui/components.tsx:398 (To
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

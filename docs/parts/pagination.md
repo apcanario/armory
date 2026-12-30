@@ -72,7 +72,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Pagination from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Pagination from armory to build: [what you want]
 ```
 
 ## Install
@@ -89,6 +89,7 @@ python3 ../armory/ui/take.py pagination --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`pagination.js`](../try/lib/pagination.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`pagination.css`](../try/lib/pagination.css)
@@ -183,6 +184,52 @@ pagination.html:
 <label data-el="rows">Rows <select data-el="size"><option>20</option><option>50</option><option>100</option></select></label>
 <output data-el="output">21 to 40 of 7,990</output>
 </nav>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py pagination --react`.
+
+pagination.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Pagination, PaginationGap, PaginationGo, PaginationInput, PaginationLabel, PaginationOutput, PaginationPage, PaginationPages, PaginationRows, PaginationSize, PaginationStep, PaginationTake } from './lib/react/pagination.js';
+
+export function Example() {
+  const [at, setAt] = useState(2);
+  return (
+    <Pagination data-count="400" aria-label="Pages of invoices" data-at={at} onPartchange={e => setAt(e.detail.at)}>
+      <PaginationStep data-step="-1" aria-label="Page before" />
+      <PaginationStep data-step="1" aria-label="Page after" />
+      <PaginationPages data-text={"Page {at}"}>
+        <PaginationPage aria-label="Page 1">1</PaginationPage>
+        <PaginationGap aria-hidden="true" hidden>…</PaginationGap>
+        <PaginationPage aria-label="Page 2" aria-current="page">2</PaginationPage>
+        <PaginationPage aria-label="Page 3">3</PaginationPage>
+        <PaginationPage aria-label="Page 4">4</PaginationPage>
+        <PaginationPage aria-label="Page 5">5</PaginationPage>
+        <PaginationPage hidden />
+        <PaginationGap aria-hidden="true">…</PaginationGap>
+        <PaginationPage aria-label="Page 400">400</PaginationPage>
+      </PaginationPages>
+      <PaginationGo>
+        <PaginationLabel htmlFor="to-page">Go to page</PaginationLabel>
+        <PaginationInput id="to-page" inputMode="numeric" min="1" max="400" />
+        <PaginationTake>Go</PaginationTake>
+      </PaginationGo>
+      <PaginationRows>
+        {"Rows "}
+        <PaginationSize>
+          <option>20</option>
+          <option>50</option>
+          <option>100</option>
+        </PaginationSize>
+      </PaginationRows>
+      <PaginationOutput>21 to 40 of 7,990</PaginationOutput>
+    </Pagination>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -352,6 +399,7 @@ the app writes all of these. The library says which page a person wants, and wri
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -365,4 +413,4 @@ The line "Pages of a list" of docs/plans/ar-17/README.md, and `aria-current="pag
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

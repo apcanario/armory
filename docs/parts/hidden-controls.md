@@ -37,7 +37,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Hidden controls from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Hidden controls from armory to build: [what you want]
 ```
 
 ## Install
@@ -54,6 +54,7 @@ python3 ../armory/ui/take.py hidden-controls --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hidden-controls.js`](../try/lib/hidden-controls.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -121,6 +122,25 @@ hidden-controls.html:
 <button type="button">Next</button>
 <div data-keep>A place that is read or played</div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py hidden-controls --react`.
+
+hidden-controls.jsx:
+
+```jsx
+import { HiddenControls } from './lib/react/hidden-controls.js';
+
+export function Example() {
+  return (
+    <HiddenControls data-armed data-after="5">
+      <button type="button">Next</button>
+      <div data-keep="">A place that is read or played</div>
+    </HiddenControls>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -240,4 +260,4 @@ https://github.com/apcanario/esc at 070c8f4, `engine/main.js`: `arm()`, `see()`,
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

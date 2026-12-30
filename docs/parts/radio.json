@@ -27,6 +27,13 @@
    "disabled": "input:disabled",
    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
+  "types": {
+   "value": {
+    "in": "box",
+    "name": "checked",
+    "is": "input"
+   }
+  },
   "events": {
    "change": "native"
   },

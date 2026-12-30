@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "entry.js",
   "field.js",
   "lib.css"
@@ -39,6 +40,16 @@
    "input": "native",
    "change": "native",
    "partchange": "{valid}, before the error shows or goes. preventDefault() leaves it to the app"
+  },
+  "types": {
+   "partchange": [
+    "{ valid: boolean }"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "rule": "a native one (required, pattern, type), or the app's own with setCustomValidity(). The error shows when the person leaves the field or sends the form, and goes while they type",
   "sets": [
@@ -114,6 +125,11 @@
     "say": "the words look for something and are not kept",
     "instead": "search",
     "why": "it has a button that empties it, and says how much was found"
+   },
+   {
+    "say": "it is a short code that came in a message or stands in an app for codes",
+    "instead": "one-time-code",
+    "why": "it stands in this component, shows a cell for each character, and takes a paste of all of it"
    },
    {
     "say": "a unit or a button that shows the password stands beside the input",
@@ -222,6 +238,7 @@
    "help-button",
    "field-extras",
    "number-field",
+   "one-time-code",
    "time-field",
    "any-colour",
    "at-name",

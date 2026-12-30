@@ -39,7 +39,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Field from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Field from armory to build: [what you want]
 ```
 
 ## Install
@@ -56,6 +56,7 @@ python3 ../armory/ui/take.py field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -107,6 +108,9 @@ index.html:
 - The words look for something and are not kept
   
   **Then: [Search](../parts/search.md)**. It has a button that empties it, and says how much was found.
+- It is a short code that came in a message or stands in an app for codes
+  
+  **Then: [One time code](../parts/one-time-code.md)**. It stands in this component, shows a cell for each character, and takes a paste of all of it.
 - A unit or a button that shows the password stands beside the input
   
   **Then: [Field extras](../parts/field-extras.md)**. It stands in this component, round the input, and the rest is the same.
@@ -151,7 +155,10 @@ index.html:
 - It is one short list, under about 30 lines (Rather than [Find all](find-all.md): all of it is in view: a field over the list makes it shorter)
 - A person writes a value, and nothing is looked for (Rather than [Find all](find-all.md): nothing has to stand under it)
 - There is one value (Rather than [Form](form.md): its error stands beside it, and a list of one line says the same again)
+- One long text in a form, sent with the other fields (Rather than [Message field](message-field.md): there a person writes lines, and nothing may go out too early)
 - It is written with digits and is no number: a phone, a card, a post code, a year of birth (Rather than [Number field](number-field.md): one more is no answer there, and a number loses the zero at its start)
+- A person chooses the word and keeps it, as a password (Rather than [One time code](one-time-code.md): it must be hidden, and a password manager fills it; a code is seen and used one time)
+- A number that one reads off a card, a bill or a parcel (Rather than [One time code](one-time-code.md): it is long and has spaces that people type, and the phone would offer a code of a message for it)
 - The words are the answer, and they are kept (Rather than [Search](search.md): a sign that empties it stands too near to what a person wrote)
 - A person knows the value and writes it faster than they find it (Rather than [Select](select.md): a year of birth is four keys, and a list of a hundred lines)
 - Only the name is needed, as text (Rather than [Signature](signature.md): a picture of a name cannot be searched or read aloud)
@@ -222,6 +229,37 @@ field.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py field --react`.
+
+field.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldInput, FieldLabel } from './lib/react/field.js';
+
+export function Example() {
+  const [value, setValue] = useState('24');
+  return (
+    <Field>
+      <FieldLabel htmlFor="day">Day</FieldLabel>
+      <FieldInput
+        id="day"
+        type="text"
+        inputMode="numeric"
+        pattern="[1-9]|[12][0-9]|3[01]"
+        required
+        autoComplete="off"
+        value={value} onInput={e => setValue(e.currentTarget.value)}
+      />
+      <FieldHint>1 to 31</FieldHint>
+      <FieldError hidden>Write 1 to 31.</FieldError>
+    </Field>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -266,7 +304,7 @@ mount(document);
 
 ### Beside it
 
-[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md), [Time field](../parts/time-field.md), [Any colour](../parts/any-colour.md), [At name](../parts/at-name.md), [Text editor](../parts/text-editor.md)
+[Choice](../parts/choice.md), [Slider](../parts/slider.md), [Sheet](../parts/sheet.md), [Form](../parts/form.md), [Help button](../parts/help-button.md), [Field extras](../parts/field-extras.md), [Number field](../parts/number-field.md), [One time code](../parts/one-time-code.md), [Time field](../parts/time-field.md), [Any colour](../parts/any-colour.md), [At name](../parts/at-name.md), [Text editor](../parts/text-editor.md)
 
 ## Keys and access
 
@@ -352,4 +390,4 @@ the app writes all of these
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

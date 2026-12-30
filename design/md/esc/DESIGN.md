@@ -59,7 +59,6 @@ typography:
   text-l:
     fontFamily: "\"Inter\", system-ui, sans-serif"
     fontSize: "15px"
-    fontWeight: 500
   font-display:
     fontFamily: "\"Instrument Serif\", serif"
 rounded:
@@ -80,7 +79,6 @@ motion:
     timingFunction: "ease"
   time-morph:
     duration: "220ms"
-    timingFunction: "ease"
   time-slide:
     duration: "280ms"
     timingFunction: "cubic-bezier(.3, .8, .3, 1)"
@@ -97,23 +95,20 @@ motion:
     timingFunction: "cubic-bezier(.3, .8, .3, 1)"
   time-sweep:
     duration: "400ms"
-    timingFunction: "ease-in-out"
   time-step:
     duration: "700ms"
 components:
   button:
-    backgroundColor: "{colors.dark.lit}"
-    textColor: "{colors.dark.on-lit}"
     rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-l}"
-  card-meta:
-    rounded: "{rounded.radius-pill}"
-  choice-item:
-    rounded: "{rounded.radius}"
-    typography: "{typography.text-m}"
-  disclosure-summary:
+  card:
+    textColor: "{colors.dark.fg}"
     rounded: "{rounded.more-radius}"
-    typography: "{typography.text-l}"
+  card-meta:
+    textColor: "{colors.dark.fg}"
+  disclosure:
+    textColor: "{colors.dark.fg}"
+  disclosure-summary:
+    rounded: "{rounded.radius}"
   field:
     textColor: "{colors.dark.fg}"
   field-label:
@@ -122,47 +117,35 @@ components:
     rounded: "{rounded.radius}"
   field-error:
     textColor: "{colors.dark.fg}"
+  pager:
+    textColor: "{colors.dark.fg}"
+  pager-step:
+    rounded: "{rounded.radius-pill}"
   row:
-    backgroundColor: "{colors.dark.slider-track}"
-    typography: "{typography.text-l}"
+    textColor: "{colors.dark.fg}"
+    rounded: "{rounded.radius}"
   row-current:
     backgroundColor: "{colors.dark.lit}"
     textColor: "{colors.dark.on-lit}"
-    typography: "{typography.text-l}"
-  sheet-opener:
-    rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-l}"
+    rounded: "{rounded.radius}"
   sheet:
     textColor: "{colors.dark.fg}"
-    typography: "{typography.text-m}"
-  sheet-heading:
-    typography: "{typography.text-l}"
-  sheet-close:
-    rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-m}"
+  sheet-label:
+    textColor: "{colors.dark.fg}"
   sheet-field:
     rounded: "{rounded.radius}"
-  sheet-next:
-    backgroundColor: "{colors.dark.lit}"
-    textColor: "{colors.dark.on-lit}"
-    rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-l}"
+  slider:
+    textColor: "{colors.dark.fg}"
+  slider-label:
+    textColor: "{colors.dark.fg}"
+  slider-output:
+    textColor: "{colors.dark.fg}"
   switch:
     rounded: "{rounded.radius}"
-    typography: "{typography.text-l}"
   tabs:
-    rounded: "{rounded.radius-pill}"
-  tabs-tab:
-    rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-m}"
+    textColor: "{colors.dark.fg}"
   toast-note:
     textColor: "{colors.dark.fg}"
-    typography: "{typography.text-m}"
-  toast-text:
-    typography: "{typography.text-l}"
-  toast-action:
-    rounded: "{rounded.radius-pill}"
-    typography: "{typography.text-m}"
 ---
 
 # esc
@@ -283,10 +266,37 @@ The tokens under `components` are only what the CSS of a part takes from a token
 
 ### Standard parts
 
-Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
+Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/markup
 
 - **bands**: The notes of one scale as a strip of wide fields, low at the foot, that a person plays with a finger that slides.
+- **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
 - **breath-ring**: A ring that grows and shrinks with a breath, with the word of the phase in its middle.
+- **cited-answer**: A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
+- **dial**: One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.
+- **facets**: A filter over a list: several groups at once, with how many things are left at each choice before one taps it.
+- **film**: A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
+- **filter-rail**: Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.
+- **find-all**: One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.
+- **glossary**: Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
+- **handpan**: A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
+- **ladder**: Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
+- **language**: Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
+- **line-in-place**: One found line of a long record with its lines round it, and a button that brings more while it stays in view.
+- **picked-card**: What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.
+- **picture-dictionary**: Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
+- **queued-switch**: On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
+- **radar**: A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
+- **role-rows**: Who does what in a thing that people do together, and how hard each one works, on one scale for all.
+- **scenes**: One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
+- **sphere-swap**: Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
+- **sphere**: A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
+- **step-grid**: Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
+- **strip**: A low ruler that shows which notes, or other values on one scale, are held now.
+- **task-cards**: A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.
+- **thread**: A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
+- **touch-pad**: A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
+- **trail-reader**: One place to read a page, go on by its links and come back, beside a list or a map that stays.
+- **work-steps**: One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
 - **act-on-many**: One line that says how many are ticked, and has what can be done with all of them at once.
 - **alert**: A short message that stays in the page: good to know, done, be careful, or it failed.
 - **any-colour**: A field for any colour: one types its code or its name, or picks it by hand in a box beside it.
@@ -300,6 +310,7 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **chart**: Numbers of a table as lines, bars or points: a person sees their shape, and reads each one.
 - **checkbox**: A thing in a form that is on or off, or some of a few things. It counts when the form is sent.
 - **choice**: A few named values, all in sight: a person picks one of them, or some of them, and it counts at once or goes with a form.
+- **code-block**: A piece of code with colours, which a person reads and copies.
 - **combobox**: One of many known answers, found by typing some letters of it.
 - **commands**: One field that finds each command and each page of an app and runs it, opened by a key from anywhere.
 - **comments**: What people said about one thing, with the answers under it, and a field to say something.
@@ -330,6 +341,7 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **form**: Many fields that go out together, in groups, with a list at the top of what is missing or wrong.
 - **gallery**: Several pictures of one thing: one is large, and a tap on a small one brings that one into the large place.
 - **grey-forms**: The shape of what comes, in grey and in its own place, until the data is there. Then nothing on the page jumps.
+- **grid**: Equal columns, as many as have room.
 - **grouped-list**: Rows under their headings, the first few of each group in view, and one button for each group that brings the older ones.
 - **handles**: A box on a stage that a person places, sizes and turns, by hand or by number: a picture, a text, or the frame of a crop.
 - **help-button**: A small sign beside a name that opens a few words about it on a click, and keeps them there.
@@ -343,7 +355,10 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **long-press**: Hold a thing for half a second to get what else can be done with it; a key does the same.
 - **machine-mark**: A mark on words or a value that a machine made. A press opens how it came to them, and how wrong they can be.
 - **many-tabs**: Tabs that are more than the row has room for: the rest is in a menu at its end, and the chosen one is always seen.
+- **menu-bar**: A row of names with a menu behind each: all that a program can do, in one place.
 - **menu**: A few actions for one thing, behind one button.
+- **message-field**: A field to write a message, that grows with its words and sends them in one step.
+- **message-list**: The messages of a talk, the newest at the end, with who wrote each, when, and how it stands.
 - **message-to-close**: A message in the page, near the thing it is about, that a person reads, acts on and closes.
 - **month**: The days of one month in the page, to pick one from.
 - **move-by-hand**: A list whose order a person makes: each row is dragged by its handle, or moved by a press or by key.
@@ -351,6 +366,7 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **nothing-here**: Words in the place where a thing would be: what is not here, why, and the one step that a person can do now.
 - **number-field**: A field for a number that a person types, or changes a little with minus and plus.
 - **old-notes**: What the app has told, to read again: a box at a button, the newest on top, with those that are new marked.
+- **one-time-code**: A field for the short code that comes in a message or from an app.
 - **open-rows**: Rows of a table that show more below them: an arrow before the name opens the row, and one stays in the table.
 - **own-columns**: The columns of a table as one person wants them: wider or narrower, in another order, and some of them away.
 - **page-head**: The top of one page: its name, how the thing on it stands, and what one can do with it.
@@ -365,6 +381,7 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **popover**: A small box that hangs on its button, with more about it or some settings, while the page stays in use.
 - **product-menu**: A button in the head of an app that leads to the other products of the same firm.
 - **progress**: How far a longer job is, and what became of it.
+- **prose**: The text of a page: headings, paragraphs, lists, a quote, code, small text, links.
 - **qr-code**: A link or a short text as a code, so that a phone gets it with its camera.
 - **questions**: Questions that a person answers in their head, and then opens the answer.
 - **radio**: One of a few answers, with all of them in sight and words beside each.
@@ -380,9 +397,11 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 - **side-nav**: The main menu of an app at its side: in full, as a rail of pictures, or over the page on a phone.
 - **side-panel**: More about one thing at the side, while the page beside it stays in use.
 - **signature**: A person writes their name by hand, or types it, and the app gets a picture of it.
+- **skip-link**: The first link of a page: by keyboard it leads past the navigation to the content.
 - **slider**: One amount between a least and a most, which a person sets on a line, in a list of settings.
 - **small-question**: A small box beside the button that was pressed: it asks one time if a person means it.
 - **split-button**: One main action, and an arrow beside it with the other ways to do the same thing.
+- **stack**: Things under each other, or side by side, with the same space between two.
 - **stage**: One piece of work lies in a place of the page, and a person moves it and comes nearer.
 - **stars**: One to five stars: a person gives them, or reads what others gave.
 - **state**: How a thing stands, in one or two words with a sign: open, late, done.
@@ -416,35 +435,9 @@ Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/markup
 
 ### Instruments
 
-Markup: https://github.com/apcanario/armory/tree/main/ui/fronts/esc/instruments
+Markup: https://github.com/apcanario/toolkit/tree/main/ui/fronts/esc/instruments
 
-- **bloom**: Lines that move through stages of time, past a playhead in the middle; a tap picks a stage, and a line when one is near.
-- **cited-answer**: A text with small numbers after its facts: a tap on one opens the source that the fact comes from, over the text.
-- **dial**: One amount that a finger drags up and down while something sounds or moves: a knob, a number that one can type too, or a fader.
-- **facets**: A filter over a list: several groups at once, with how many things are left at each choice before one taps it.
-- **film**: A film beside its text: a still picture until a tap, then the film in the same place, and words that say where it comes from.
-- **filter-rail**: Which groups are seen, in one short row of marks; a tap opens the list in which one turns them on and off.
-- **find-all**: One field that looks through different kinds of things, and shows what fits in groups by kind while a person types.
-- **glossary**: Words with their reading and their meaning, in groups or from A to Z, with a search that marks what it finds.
-- **handpan**: A round instrument, one field in the middle and a ring of fields round it, that a person hits to play the notes of one scale.
-- **ladder**: Stages in a fixed order: one sees all of them, where one stands, and what the next one asks.
-- **language**: Two to five languages of one page: a tap changes all words at once, and the line that a person reads stays where it is.
-- **line-in-place**: One found line of a long record with its lines round it, and a button that brings more while it stays in view.
-- **picked-card**: What one of many things is, in a card beside them: its kind, name and line, what is near it, and what one can do.
-- **picture-dictionary**: Finds a sign by how it looks: small pictures in groups, a search, and a large view with back and next.
-- **queued-switch**: On or off, but not yet: a tap chooses, one sees that it waits, and it turns at the next bar (measure) of the music.
-- **radar**: A round loop with dots that turn on rings, and marks on the rim that a person turns on and off to say where a dot sounds.
-- **role-rows**: Who does what in a thing that people do together, and how hard each one works, on one scale for all.
-- **scenes**: One canvas that shows one of many slow pictures of the app, fades from one set of colours to the next, and goes on when one picture fails.
-- **sphere-swap**: Two balls of linked things in one place: one is large, the other waits small in a corner, and a tap changes them.
-- **sphere**: A ball of linked things in a few groups, that a person turns by hand to walk from one thing to the next.
-- **step-grid**: Rows of the same steps in the order of time: a person taps or draws what comes when. A clock of the app can play them.
-- **strip**: A low ruler that shows which notes, or other values on one scale, are held now.
-- **task-cards**: A list of things to do: closed, a card says what it is and how long it takes; open, it says how to do it.
-- **thread**: A line of years down the page: it shows which were full and which were empty, and each year opens in its place.
-- **touch-pad**: A surface on which a finger sets two amounts at the same time, or slides over lanes, one for each note.
-- **trail-reader**: One place to read a page, go on by its links and come back, beside a list or a map that stays.
-- **work-steps**: One line that says what a machine does now for an answer, and after it a fold with the steps that it took.
+
 
 ### Other tokens
 

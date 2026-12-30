@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "table.js",
   "lib.css",
   "table.css"
@@ -41,6 +42,11 @@
   "events": {
    "click": "native",
    "partchange": "{column, order}, before the rows move. preventDefault() leaves the order to the app: for rows that are not all in the page"
+  },
+  "types": {
+   "partchange": [
+    "{ column: number, order: 'ascending' | 'descending' }"
+   ]
   },
   "keys": {
    "the arrows": "scroll the box when it has the focus (native)",

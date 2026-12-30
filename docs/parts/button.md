@@ -45,7 +45,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Button from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Button from armory to build: [what you want]
 ```
 
 ## Install
@@ -62,6 +62,7 @@ python3 ../armory/ui/take.py button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -161,10 +162,33 @@ index.html:
 button.html:
 
 ```html
-<button type="button" data-part="button" data-el="button">Start</button>
+<button type="button" data-part="button" data-el="button" data-kind="main">Start</button>
 <button type="button" data-part="button" data-el="button" aria-pressed="true">Repeat</button>
 <button type="button" data-part="button" data-el="button" disabled>Later</button>
-<button type="button" data-part="button" data-el="button" aria-pressed="false" aria-label="Play"></button>
+<button type="button" data-part="button" data-el="button" data-sign="play" aria-pressed="false" aria-label="Play"></button>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button --react`.
+
+button.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Button } from './lib/react/button.js';
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return (
+    <>
+      <Button type="button" data-el="button" data-kind="main">Start</Button>
+      <Button type="button" data-el="button" aria-pressed={on} onPartchange={e => setOn(e.detail.on)}>Repeat</Button>
+      <Button type="button" data-el="button" disabled>Later</Button>
+      <Button type="button" data-el="button" data-sign="play" aria-pressed="false" aria-label="Play" />
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -217,7 +241,12 @@ mount(document);
 
 ### Elements
 
-- **button**: one button or a; it is the component. A variant (main, quiet, icon) is the front end's own class: the library does not read it
+- **button**: one button or a; it is the component. `data-kind="main"` goes on, "danger" costs something, "quiet" is less than the rest; `data-sign` puts a sign before the words, or in the place of them. The drawing reads them, the library does not
+
+#### Takes
+
+- **`--button-move`**: how the colours change under a hand and a press, as a transition of background, color and border-color: of the theme. With none the time and the curve that the theme has for all
+- **`--button-work`**: how the point goes while it works, as an animation: of the theme. With none it goes along the foot and back, `--a-busy` long
 
 #### Order
 
@@ -271,8 +300,9 @@ the app writes `aria-pressed`
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

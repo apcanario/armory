@@ -68,7 +68,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Field extras from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Field extras from armory to build: [what you want]
 ```
 
 ## Install
@@ -85,6 +85,7 @@ python3 ../armory/ui/take.py field-extras field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field-extras.js`](../try/lib/field-extras.js)
 - [`field.js`](../try/lib/field.js)
@@ -181,6 +182,57 @@ field-extras.html:
 <button type="button" data-el="show" aria-pressed="false" aria-label="Show the password"></button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py field field-extras --react`.
+
+field-extras.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
+import { FieldExtras, FieldExtrasAfter, FieldExtrasBefore, FieldExtrasInput, FieldExtrasShow } from './lib/react/field-extras.js';
+
+export function Example() {
+  const [value, setValue] = useState('240.00');
+  return (
+    <>
+      <Field>
+        <FieldLabel htmlFor="cost">Price in euros</FieldLabel>
+        <FieldExtras>
+          <FieldExtrasBefore aria-hidden="true">€</FieldExtrasBefore>
+          <FieldExtrasInput
+            id="cost"
+            type="text"
+            inputMode="decimal"
+            pattern={"[0-9]+([.,][0-9]{1,2})?"}
+            required
+            autoComplete="off"
+            value={value} onInput={e => setValue(e.currentTarget.value)}
+          />
+        </FieldExtras>
+        <FieldHint>With or without cents</FieldHint>
+        <FieldError hidden>Write a price, as 12.50</FieldError>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="mass">Weight in kilograms</FieldLabel>
+        <FieldExtras>
+          <FieldExtrasInput id="mass" type="text" inputMode="decimal" defaultValue="18" autoComplete="off" />
+          <FieldExtrasAfter aria-hidden="true">kg</FieldExtrasAfter>
+        </FieldExtras>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="secret">Password</FieldLabel>
+        <FieldExtras>
+          <FieldExtrasInput id="secret" type="password" defaultValue="quiet-river" autoComplete="current-password" />
+          <FieldExtrasShow aria-pressed="false" aria-label="Show the password" />
+        </FieldExtras>
+      </Field>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -333,4 +385,4 @@ The line "Field with unit, icon, eye or counter" of docs/plans/ar-17/README.md, 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

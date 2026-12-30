@@ -56,7 +56,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Side panel from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Side panel from armory to build: [what you want]
 ```
 
 ## Install
@@ -73,6 +73,7 @@ python3 ../armory/ui/take.py side-panel button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`sheet.js`](../try/lib/sheet.js)
 - [`side-panel.js`](../try/lib/side-panel.js)
@@ -164,6 +165,43 @@ side-panel.html:
 <div data-el="foot"><button type="button" data-part="button" data-el="act">Write to them</button></div>
 </dialog>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py button side-panel --react`.
+
+side-panel.jsx:
+
+```jsx
+import { useState } from 'react';
+import { SidePanel, SidePanelAct, SidePanelBody, SidePanelClose, SidePanelFoot, SidePanelFrame, SidePanelHead, SidePanelHeading, SidePanelPage, SidePanelText } from './lib/react/side-panel.js';
+import { Button } from './lib/react/button.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <SidePanelFrame>
+      <SidePanelPage>
+        <Button type="button" data-el="opener" id="row-mill" data-opens="about-one">Mill Bakery</Button>
+        <Button type="button" data-el="opener" id="row-north" data-opens="about-one">North Garage</Button>
+        <Button type="button" data-el="opener" id="row-lake" data-opens="about-one">Lake School</Button>
+      </SidePanelPage>
+      <SidePanel id="about-one" data-side="(min-width: 900px)" shown={open} onPartchange={e => setOpen(e.detail.open)}>
+        <SidePanelHead>
+          <SidePanelHeading>Mill Bakery</SidePanelHeading>
+          <SidePanelClose aria-label="Close" />
+        </SidePanelHead>
+        <SidePanelBody>
+          <SidePanelText>A customer since 2019. 41 invoices, 2 not paid.</SidePanelText>
+        </SidePanelBody>
+        <SidePanelFoot>
+          <SidePanelAct>Write to them</SidePanelAct>
+        </SidePanelFoot>
+      </SidePanel>
+    </SidePanelFrame>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -316,6 +354,7 @@ the app opens, closes and moves it, and writes `aria-expanded`. The library send
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -329,4 +368,4 @@ The line "Panel at the right that leaves the page in use" of docs/plans/ar-17/RE
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

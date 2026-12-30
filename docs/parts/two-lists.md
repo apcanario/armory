@@ -75,7 +75,7 @@ document.getElementById('report').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Two lists from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Two lists from armory to build: [what you want]
 ```
 
 ## Install
@@ -92,6 +92,7 @@ python3 ../armory/ui/take.py two-lists --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`letters.js`](../try/lib/letters.js)
 - [`plural.js`](../try/lib/plural.js)
 - [`said.js`](../try/lib/said.js)
@@ -196,6 +197,90 @@ two-lists.html:
 <p data-el="said" role="status"></p>
 <input type="hidden" data-el="value" name="columns">
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py two-lists --react`.
+
+two-lists.jsx:
+
+```jsx
+import { TwoLists, TwoListsAdd, TwoListsCount, TwoListsDown, TwoListsFrom, TwoListsHead, TwoListsItem, TwoListsList, TwoListsLists, TwoListsName, TwoListsNone, TwoListsNothing, TwoListsOrder, TwoListsSaid, TwoListsSearch, TwoListsTake, TwoListsTo, TwoListsUp, TwoListsValue, TwoListsWays, TwoListsWords } from './lib/react/two-lists.js';
+
+export function Example() {
+  return (
+    <TwoLists role="group" aria-label="Columns of the invoice list">
+      <TwoListsLists>
+        <TwoListsFrom>
+          <TwoListsHead>
+            <TwoListsName>Not in the list</TwoListsName>
+            <TwoListsCount data-none={"{all} in all"} data-text={"{count} of {all} ticked"}>2 of 5 ticked</TwoListsCount>
+          </TwoListsHead>
+          <TwoListsSearch aria-label="Find one that is not in the list" placeholder="Find" data-text={"{count} found"} />
+          <TwoListsList>
+            <TwoListsItem data-value="address">
+              <TwoListsWords>Address</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="due" aria-selected="true">
+              <TwoListsWords>Due date</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="tax">
+              <TwoListsWords>Tax</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="phone">
+              <TwoListsWords>Phone</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="order" aria-selected="true">
+              <TwoListsWords>Order number</TwoListsWords>
+            </TwoListsItem>
+          </TwoListsList>
+          <TwoListsNone hidden>All of them are in the list</TwoListsNone>
+          <TwoListsNothing hidden>Nothing has these letters</TwoListsNothing>
+        </TwoListsFrom>
+        <TwoListsWays>
+          <TwoListsAdd data-part="button" data-sign="plus" data-text={"{count} added"}>Add</TwoListsAdd>
+          <TwoListsTake data-part="button" data-sign="minus" data-text={"{count} taken out"}>Take out</TwoListsTake>
+          <TwoListsOrder>
+            <TwoListsUp data-part="button" data-sign="up" aria-label="Up" data-one={"{name} is number {at} of {all}"} data-text={"{count} went up"} />
+            <TwoListsDown
+              data-part="button"
+              data-sign="down"
+              aria-label="Down"
+              data-one={"{name} is number {at} of {all}"}
+              data-text={"{count} went down"}
+            />
+          </TwoListsOrder>
+        </TwoListsWays>
+        <TwoListsTo>
+          <TwoListsHead>
+            <TwoListsName>In the list</TwoListsName>
+            <TwoListsCount data-none={"{all} in all"} data-text={"{count} of {all} ticked"}>4 in all</TwoListsCount>
+          </TwoListsHead>
+          <TwoListsSearch aria-label="Find one that is in the list" placeholder="Find" data-text={"{count} found"} />
+          <TwoListsList>
+            <TwoListsItem data-value="number" aria-disabled="true">
+              <TwoListsWords>Invoice number</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="customer">
+              <TwoListsWords>Customer</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="sum">
+              <TwoListsWords>Sum</TwoListsWords>
+            </TwoListsItem>
+            <TwoListsItem data-value="state">
+              <TwoListsWords>State</TwoListsWords>
+            </TwoListsItem>
+          </TwoListsList>
+          <TwoListsNone hidden>Nothing is in the list yet</TwoListsNone>
+          <TwoListsNothing hidden>Nothing has these letters</TwoListsNothing>
+        </TwoListsTo>
+      </TwoListsLists>
+      <TwoListsSaid role="status" />
+      <TwoListsValue name="columns" />
+    </TwoLists>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -401,4 +486,4 @@ docs/plans/ar-17/README.md, the line "Two lists, move between them", and of WAI-
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

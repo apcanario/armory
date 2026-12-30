@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "slider.js",
   "lib.css"
  ],
@@ -39,6 +40,16 @@
    "input": "native",
    "change": "native",
    "partchange": "only with data-ticks: { tick, from, value } after the value came into another step, in the task of the native input event and after the listeners on the range itself. tick and from: 0 to data-ticks; value: of the range. No tick for a value that the app writes. preventDefault() changes nothing: the value is native"
+  },
+  "types": {
+   "partchange": [
+    "{ tick: number, from: number, value: string }"
+   ],
+   "value": {
+    "in": "input",
+    "name": "value",
+    "is": "input"
+   }
   },
   "sets": [
    "--at on the part, 0 to 1: the one custom property of the library",

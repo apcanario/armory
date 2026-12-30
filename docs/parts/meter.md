@@ -90,7 +90,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Meter from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Meter from armory to build: [what you want]
 ```
 
 ## Install
@@ -107,6 +107,7 @@ python3 ../armory/ui/take.py meter button dial --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`instruments/dial.js`](../try/lib/instruments/dial.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
@@ -170,7 +171,7 @@ index.html:
 
 - It shows how loud something is, and nobody sets it (Rather than [Dial](dial.md): a dial asks for a finger)
 - It shows how loud something is, and nobody sets it (Rather than [Slider](slider.md): a line with a thumb asks for a finger)
-- It shows a level of sound (Rather than [Breath ring](breath-ring.md): a meter holds a peak and is never said aloud)
+- It shows a level of sound that jumps (Rather than [Breath ring](breath-ring.md): a meter holds a peak and is never said aloud)
 - It shows how loud a thing is (Rather than [Progress](progress.md): a job goes one way, to its end; a level goes up and falls)
 - It shows how loud it is now (Rather than [Used space](used-space.md): that one moves many times in a second and keeps the peak)
 - It is a level that moves with the sound (Rather than [Scenes](scenes.md): a meter costs no canvas and has a value that a screen reader finds)
@@ -193,6 +194,25 @@ meter.html:
 
 ```html
 <div data-part="meter" data-el="meter" aria-label="Level"><i data-el="level"></i><i data-el="peak"></i></div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py meter --react`.
+
+meter.jsx:
+
+```jsx
+import { Meter, MeterLevel, MeterPeak } from './lib/react/meter.js';
+
+export function Example() {
+  return (
+    <Meter aria-label="Level" level={0.4}>
+      <MeterLevel />
+      <MeterPeak />
+    </Meter>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -317,4 +337,4 @@ https://github.com/apcanario/groovebox at 617f681: src/ui/components.tsx:360 and
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

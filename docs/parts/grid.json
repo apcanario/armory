@@ -1,0 +1,134 @@
+{
+ "part": "grid",
+ "group": "layout",
+ "page": "parts/grid.md",
+ "take": [
+  "grid"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "lib.css",
+  "grid.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "grid",
+  "group": "layout",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9), and the row AR-32: Ant Design (Grid, Masonry) and MUI (Grid) have it",
+  "elements": {
+   "grid": "any element; it is the part. Each child is a cell: any element or component. data-wide on a child: it takes the whole width"
+  },
+  "takes": {
+   "data-min": "optional: \"small\" (a column of 10em or more) or \"large\" (24em or more); else 16em",
+   "data-gap": "optional: \"small\" or \"large\""
+  },
+  "layout": "grid.css: as many equal columns as have room; data-min says how narrow one can be. No size of the window in it",
+  "states": {
+   "rest": "",
+   "cell widths": "[data-min]",
+   "gap": "[data-gap]",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller gaps"
+  },
+  "events": {},
+  "roles": "those of what is in it: it is no table and no ARIA grid",
+  "sets": [],
+  "front_draws": [
+   "the space between two cells, the same across and down"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file and its layout",
+   "changes the order of what is in it",
+   "cuts what is in it"
+  ],
+  "types": {}
+ },
+ "guide": {
+  "part": "grid",
+  "is": "Equal columns, as many as have room.",
+  "use_when": [
+   {
+    "say": "cards or tiles of one kind stand in equal columns on a page or in a panel",
+    "seen": "docs/plans/ar-32/README.md, Cases: grid"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "the cells have columns with names, as a price list has",
+    "instead": "table",
+    "why": "a screen reader says the name of the column, and a grid does not"
+   },
+   {
+    "say": "the facts of one thing, as names and values",
+    "instead": "record-facts",
+    "why": "it ties each value to its name"
+   },
+   {
+    "say": "a few buttons side by side",
+    "instead": "stack",
+    "why": "equal columns would pull them apart"
+   },
+   {
+    "say": "the content is pictures that open large",
+    "instead": "gallery",
+    "why": "it has that, and the keys for it"
+   }
+  ],
+  "app_gives": [
+   "the cells in the order that one reads them",
+   "what a cell looks like: the grid draws no box"
+  ],
+  "words": [
+   "none: it has no words of its own"
+  ],
+  "examples": [
+   {
+    "name": "cards of one kind",
+    "good": true,
+    "markup": "grid.cards.html",
+    "why": "three equal cards and one over the whole width; on a phone all stand under each other"
+   },
+   {
+    "name": "a table made of a grid",
+    "good": false,
+    "markup": "grid.bad-table.html",
+    "why": "nobody hears which column a number is in, and on a phone the columns fall apart; take a table"
+   }
+  ],
+  "access": [
+   "a screen reader reads the cells in the order of the markup, which is the order on the screen",
+   "it has no role: it is not a table and not an ARIA grid"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "no fixed number of columns, and no cell that spans two of three",
+   "only tried in Chromium",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "stack",
+   "table",
+   "record-facts"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "dff6b89a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "cards of one kind",
+   "good": true,
+   "page": "try/grid.cards.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/grid.css\">\n<style>\n.card { padding: 16px; border: 1px solid; }\n</style>\n\n<div data-part=\"grid\" data-el=\"grid\">\n<section class=\"card\"><h2>Rye</h2><p>12 loaves</p></section>\n<section class=\"card\"><h2>Wheat</h2><p>30 loaves</p></section>\n<section class=\"card\"><h2>Oats</h2><p>8 loaves</p></section>\n<section class=\"card\" data-wide><h2>Rolls</h2><p>140, in two boxes</p></section>\n</div>"
+  },
+  {
+   "name": "a table made of a grid",
+   "good": false,
+   "page": "try/grid.bad-table.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/grid.css\">\n\n<div data-part=\"grid\" data-el=\"grid\" data-min=\"small\">\n<div>Bread</div><div>Count</div><div>Price</div>\n<div>Rye</div><div>12</div><div>3.20</div>\n</div>"
+  }
+ ],
+ "markup": "<div data-part=\"grid\" data-el=\"grid\" data-min=\"small\">\n<div>Rye: 12 loaves</div>\n<div>Wheat: 30 loaves</div>\n<div>Oats: 8 loaves</div>\n<div>Rolls: 140</div>\n<div data-wide>All of it goes out at 6 in the morning</div>\n</div>"
+}

@@ -48,7 +48,7 @@ document.getElementById('send').addEventListener('click', () => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Progress from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Progress from armory to build: [what you want]
 ```
 
 ## Install
@@ -65,6 +65,7 @@ python3 ../armory/ui/take.py progress --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`progress.js`](../try/lib/progress.js)
 - [`said.js`](../try/lib/said.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -197,6 +198,43 @@ progress.html:
 <progress data-el="bar" id="year-bar"></progress>
 <p data-el="said" role="status"><span data-el="start">Making the report</span><span data-el="done" hidden>The report is there</span><span data-el="failed" hidden>The report was not made. Try it again</span></p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py progress --react`.
+
+progress.jsx:
+
+```jsx
+import { Progress, ProgressBar, ProgressDone, ProgressFailed, ProgressLabel, ProgressSaid, ProgressStart, ProgressValue } from './lib/react/progress.js';
+
+export function Example() {
+  return (
+    <>
+      <Progress data-is="work">
+        <ProgressLabel htmlFor="files-bar">Files for July</ProgressLabel>
+        <ProgressValue>3 of 12</ProgressValue>
+        <ProgressBar id="files-bar" max={12} value="3" />
+        <ProgressSaid role="status">
+          <ProgressStart>Sending 12 files</ProgressStart>
+          <ProgressDone hidden>12 files are sent</ProgressDone>
+          <ProgressFailed hidden>Stopped after 3 files. The others are still here</ProgressFailed>
+        </ProgressSaid>
+      </Progress>
+      <Progress data-is="work">
+        <ProgressLabel htmlFor="year-bar">Report for the year</ProgressLabel>
+        <ProgressValue />
+        <ProgressBar id="year-bar" />
+        <ProgressSaid role="status">
+          <ProgressStart>Making the report</ProgressStart>
+          <ProgressDone hidden>The report is there</ProgressDone>
+          <ProgressFailed hidden>The report was not made. Try it again</ProgressFailed>
+        </ProgressSaid>
+      </Progress>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -346,4 +384,4 @@ The line "Progress bar" of docs/plans/ar-17/README.md, the roles progressbar and
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -32,6 +32,11 @@
   "events": {
    "partchange": "of the part disclosure on an answer: {open}"
   },
+  "types": {
+   "of": [
+    "disclosure"
+   ]
+  },
   "keys": {
    "Enter, Space": "native, on a summary"
   },

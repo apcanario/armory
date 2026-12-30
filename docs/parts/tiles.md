@@ -65,7 +65,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tiles from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tiles from armory to build: [what you want]
 ```
 
 ## Install
@@ -82,6 +82,7 @@ python3 ../armory/ui/take.py tiles --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`tiles.js`](../try/lib/tiles.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -164,6 +165,67 @@ tiles.html:
 </div>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py tiles --react`.
+
+tiles.jsx:
+
+```jsx
+import { Tiles, TilesClose, TilesName, TilesPanel, TilesPlace, TilesText, TilesTile, TilesTitle } from './lib/react/tiles.js';
+
+export function Example() {
+  return (
+    <Tiles>
+      <TilesTile value="tent" aria-controls="tile-tent" aria-expanded="false">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 8 6'%3E%3Cpath fill='%23d3e4ea' d='M0 0h8v6h-8z'/%3E%3Cpath fill='%236d8052' d='M0 4.5h8v1.5h-8z'/%3E%3Ccircle cx='6.6' cy='1.3' r='0.5' fill='%23f6edd2'/%3E%3Cpath fill='%23c2641d' d='M4 1.4L6.4 5H1.6z'/%3E%3Cpath fill='%238f430f' d='M4 1.4L6.4 5H4z'/%3E%3C/svg%3E"
+          alt=""
+          width="800"
+          height="800"
+        />
+        <TilesName>Tent</TilesName>
+      </TilesTile>
+      <TilesTile value="stove" aria-controls="tile-stove" aria-expanded="true">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 6 8'%3E%3Cpath fill='%23dfe3e0' d='M0 0h6v8h-6z'/%3E%3Cpath fill='%235b6770' d='M1.5 5.4h3v1h-3z'/%3E%3Cpath fill='%23a9b4b8' d='M2 3h2v2.2H2z'/%3E%3Cpath fill='%23c2641d' d='M3 5.3l.4-.5h-.8z'/%3E%3Cpath fill='%235b6770' d='M1.8 2.7h2.4v0.3h-2.4z'/%3E%3C/svg%3E"
+          alt=""
+          width="800"
+          height="800"
+        />
+        <TilesName>Stove</TilesName>
+      </TilesTile>
+      <TilesTile value="lamp" aria-controls="tile-lamp" aria-expanded="false">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 6 6'%3E%3Cpath fill='%232d3a52' d='M0 0h6v6h-6z'/%3E%3Ccircle cx='3' cy='3.1' r='1.7' fill='%234a5570'/%3E%3Cpath fill='%23f0b75e' d='M2.2 2.2h1.6v2H2.2z'/%3E%3Cpath fill='%23e2dccf' d='M2 1.8h2v0.4h-2z'/%3E%3Cpath fill='%23e2dccf' d='M2 4.2h2v0.5h-2z'/%3E%3C/svg%3E"
+          alt=""
+          width="800"
+          height="800"
+        />
+        <TilesName>Lamp</TilesName>
+      </TilesTile>
+      <TilesPlace data-open>
+        <TilesPanel id="tile-tent" aria-labelledby="tile-tent-title" hidden>
+          <TilesTitle id="tile-tent-title">Tent</TilesTitle>
+          <TilesText>For two, 1.4 kg. It stands in five minutes.</TilesText>
+          <TilesClose>Close</TilesClose>
+        </TilesPanel>
+        <TilesPanel id="tile-stove" aria-labelledby="tile-stove-title">
+          <TilesTitle id="tile-stove-title">Stove</TilesTitle>
+          <TilesText>Boils a litre in four minutes.</TilesText>
+          <TilesClose>Close</TilesClose>
+        </TilesPanel>
+        <TilesPanel id="tile-lamp" aria-labelledby="tile-lamp-title" hidden>
+          <TilesTitle id="tile-lamp-title">Lamp</TilesTitle>
+          <TilesText>Forty hours of light, and a hook.</TilesText>
+          <TilesClose>Close</TilesClose>
+        </TilesPanel>
+      </TilesPlace>
+    </Tiles>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -232,6 +294,10 @@ mount(document);
 - **text**: optional: what is in the panel; the app writes it
 - **close**: optional: a button in a panel, after its words
 
+#### Takes
+
+- **`--tiles-open`**: how the place under the tiles opens, as a transition of grid-template-rows, and how a tile changes its colours: of the theme
+
 #### What the browser does
 
 - **fold**: a front end can fold the place with a transition of its own. When the last panel closes it stays in the place until that has ended, with inert, and is hidden then. With no transition, and when another panel takes its place, it is hidden at once. An animation that is over, that stands or that never ends is no fold
@@ -298,6 +364,7 @@ the app writes `aria-expanded`, hidden and `data-open`; the library sends `partc
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.1.0 (2026-12-25)
 
@@ -307,4 +374,4 @@ https://github.com/apcanario/shomen-sports at ff30b81: `docs/plans/sport-1/lib/t
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -62,7 +62,7 @@ document.querySelector('[data-part="toolbar"]').addEventListener('click', ({ tar
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Toolbar from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Toolbar from armory to build: [what you want]
 ```
 
 ## Install
@@ -79,6 +79,7 @@ python3 ../armory/ui/take.py toolbar button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
@@ -138,6 +139,7 @@ index.html:
 - There are three or more tools for one thing, side by side (Rather than [Button](button.md): the keyboard passes them in one step, and what has no room goes into a menu)
 - There are four tools or more for one thing (Rather than [Button group](button-group.md): the keyboard passes them in one step, and what has no room goes into a menu)
 - A person takes them again and again, and there is a row for them (Rather than [Menu](menu.md): a tool in the row is one click; only what does not fit stands in its menu)
+- The same few tools are used again and again (Rather than [Menu bar](menu-bar.md): one press and not two, and each tool is seen)
 - A person marks many things first, and then acts on all of them (Rather than [Right click](right-click.md): the menu here is of one thing alone)
 - The actions are different things, as print and delete (Rather than [Split button](split-button.md): a person looks for another thing under its own name, and not behind an arrow of this one)
 - An app has five commands (Rather than [Commands](commands.md): all of them are seen, and nobody has to learn a key)
@@ -181,6 +183,43 @@ toolbar.html:
 <button type="button" data-el="item" value="print">Print</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py menu toolbar --react`.
+
+toolbar.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Toolbar, ToolbarLine, ToolbarMore, ToolbarTool } from './lib/react/toolbar.js';
+import { Menu, MenuItem, MenuLine } from './lib/react/menu.js';
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return (
+    <Toolbar aria-label="Tools for the plan">
+      <ToolbarTool data-part="button" value="new">New</ToolbarTool>
+      <ToolbarTool data-part="button" value="grid" aria-pressed={on} onPartchange={e => { if (e.detail.on !== undefined) setOn(e.detail.on); }}>Grid</ToolbarTool>
+      <ToolbarLine />
+      <ToolbarTool data-part="button" value="undo">Undo</ToolbarTool>
+      <ToolbarTool data-part="button" value="redo" aria-disabled="true">Redo</ToolbarTool>
+      <ToolbarLine />
+      <ToolbarTool data-part="button" value="print">Print</ToolbarTool>
+      <ToolbarMore data-part="button" popoverTarget="rest" data-away>More</ToolbarMore>
+      <Menu data-el="menu" id="rest">
+        <MenuItem value="new">New</MenuItem>
+        <MenuItem value="grid" aria-checked="true">Grid</MenuItem>
+        <MenuLine />
+        <MenuItem value="undo">Undo</MenuItem>
+        <MenuItem value="redo" aria-disabled="true">Redo</MenuItem>
+        <MenuLine />
+        <MenuItem value="print">Print</MenuItem>
+      </Menu>
+    </Toolbar>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -235,7 +274,7 @@ mount(document);
 
 ### Beside it
 
-[Button](../parts/button.md), [Button group](../parts/button-group.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md), [Text editor](../parts/text-editor.md), [Undo](../parts/undo.md)
+[Button](../parts/button.md), [Button group](../parts/button-group.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Choice](../parts/choice.md), [Act on many](../parts/act-on-many.md), [Table bar](../parts/table-bar.md), [Split button](../parts/split-button.md), [Text editor](../parts/text-editor.md), [Undo](../parts/undo.md), [Menu bar](../parts/menu-bar.md)
 
 ## Keys and access
 
@@ -336,6 +375,7 @@ the app writes all of these, and so it decides what is in the menu. The library 
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -349,4 +389,4 @@ The line "Toolbar" of docs/plans/ar-17/README.md, and the pattern toolbar of WAI
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -37,7 +37,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Grouped list from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Grouped list from armory to build: [what you want]
 ```
 
 ## Install
@@ -54,6 +54,7 @@ python3 ../armory/ui/take.py grouped-list --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`grouped-list.js`](../try/lib/grouped-list.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -121,6 +122,50 @@ grouped-list.html:
 <section data-el="group" data-value="house"><h3 data-el="heading">House</h3><ul data-el="rows"><li data-el="row"><button type="button">Fix the tap</button></li><li data-el="row"><button type="button">Paint the door</button></li><li data-el="row"><button type="button">Oil the hinge</button></li><li data-el="row"><button type="button">Clean the lamp</button></li></ul><button type="button" data-el="more" data-text="+{n} older">+2 older</button></section>
 <section data-el="group" data-value="post"><h3 data-el="heading">Post</h3><ul data-el="rows"><li data-el="row"><button type="button">Answer the letter</button></li></ul><button type="button" data-el="more" data-text="+{n} older" hidden>+0 older</button></section>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py grouped-list --react`.
+
+grouped-list.jsx:
+
+```jsx
+import { GroupedList, GroupedListGroup, GroupedListHeading, GroupedListMore, GroupedListRow, GroupedListRows } from './lib/react/grouped-list.js';
+
+export function Example() {
+  return (
+    <GroupedList data-show="2">
+      <GroupedListGroup data-value="house">
+        <GroupedListHeading>House</GroupedListHeading>
+        <GroupedListRows>
+          <GroupedListRow>
+            <button type="button">Fix the tap</button>
+          </GroupedListRow>
+          <GroupedListRow>
+            <button type="button">Paint the door</button>
+          </GroupedListRow>
+          <GroupedListRow>
+            <button type="button">Oil the hinge</button>
+          </GroupedListRow>
+          <GroupedListRow>
+            <button type="button">Clean the lamp</button>
+          </GroupedListRow>
+        </GroupedListRows>
+        <GroupedListMore data-text={"+{n} older"}>+2 older</GroupedListMore>
+      </GroupedListGroup>
+      <GroupedListGroup data-value="post">
+        <GroupedListHeading>Post</GroupedListHeading>
+        <GroupedListRows>
+          <GroupedListRow>
+            <button type="button">Answer the letter</button>
+          </GroupedListRow>
+        </GroupedListRows>
+        <GroupedListMore data-text={"+{n} older"} hidden>+0 older</GroupedListMore>
+      </GroupedListGroup>
+    </GroupedList>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -242,4 +287,4 @@ https://github.com/apcanario/ram at 95a79eb: `www/js/app.js`:672 (parkedGroup), 
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

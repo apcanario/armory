@@ -46,7 +46,7 @@ box.addEventListener('change', () => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Popover from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Popover from armory to build: [what you want]
 ```
 
 ## Install
@@ -63,6 +63,7 @@ python3 ../armory/ui/take.py popover --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`popover.js`](../try/lib/popover.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -141,6 +142,29 @@ popover.html:
 <p data-el="text">Sent on 3 December. Due in 12 days.</p>
 <button type="button" data-part="button" data-el="close" popovertarget="invoice" popovertargetaction="hide">Done</button>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py popover --react`.
+
+popover.jsx:
+
+```jsx
+import { Popover, PopoverClose, PopoverHeading, PopoverOpener, PopoverText } from './lib/react/popover.js';
+
+export function Example() {
+  return (
+    <>
+      <PopoverOpener data-part="button" popoverTarget="invoice">Invoice 118</PopoverOpener>
+      <Popover id="invoice">
+        <PopoverHeading>Invoice 118</PopoverHeading>
+        <PopoverText>Sent on 3 December. Due in 12 days.</PopoverText>
+        <PopoverClose popoverTarget="invoice" popoverTargetAction="hide">Done</PopoverClose>
+      </Popover>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -296,4 +320,4 @@ The line "Popover" of docs/plans/ar-17/README.md, and the popover of HTML. No ap
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

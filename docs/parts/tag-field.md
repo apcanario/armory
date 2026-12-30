@@ -82,7 +82,7 @@ document.querySelector('form').addEventListener('submit', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Tag field from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Tag field from armory to build: [what you want]
 ```
 
 ## Install
@@ -99,6 +99,7 @@ python3 ../armory/ui/take.py tag-field button tag multiselect --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`hang.js`](../try/lib/hang.js)
@@ -204,6 +205,64 @@ opo</textarea>
 <div data-el="said"><p data-el="none" hidden>No stop has these letters</p></div>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py multiselect tag tag-field --react`.
+
+tag-field.jsx:
+
+```jsx
+import { Multiselect, MultiselectBox, MultiselectError, MultiselectHint, MultiselectLabel, MultiselectList, MultiselectNone, MultiselectOption, MultiselectSaid, MultiselectValue } from './lib/react/multiselect.js';
+import { TagField, TagFieldCount, TagFieldInput, TagFieldOpen, TagFieldTags, TagFieldTold } from './lib/react/tag-field.js';
+import { Tag, TagRemove, TagWords } from './lib/react/tag.js';
+
+export function Example() {
+  return (
+    <Multiselect data-text={"{count} picked"}>
+      <MultiselectLabel htmlFor="stops">Stops</MultiselectLabel>
+      <TagField data-says={"{words} is gone"}>
+        <TagFieldTags aria-label="Stops that are picked">
+          <Tag data-value="bga" hidden>
+            <TagWords>Braga</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+          <Tag data-value="evr" hidden>
+            <TagWords>Évora</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+          <Tag data-value="fao">
+            <TagWords>Faro</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+          <Tag data-value="opo">
+            <TagWords>Porto</TagWords>
+            <TagRemove aria-label="Remove" />
+          </Tag>
+        </TagFieldTags>
+        <TagFieldInput id="stops" />
+        <TagFieldOpen aria-label="Show the stops" />
+        <TagFieldCount>2 picked</TagFieldCount>
+        <TagFieldTold />
+      </TagField>
+      <MultiselectValue name="stops" hidden defaultValue={"fao\nopo"} />
+      <MultiselectHint>An arrow key goes to the tags</MultiselectHint>
+      <MultiselectError hidden>Choose stops from the list.</MultiselectError>
+      <MultiselectBox>
+        <MultiselectList>
+          <MultiselectOption data-value="bga">Braga</MultiselectOption>
+          <MultiselectOption data-value="evr">Évora</MultiselectOption>
+          <MultiselectOption data-value="fao">Faro</MultiselectOption>
+          <MultiselectOption data-value="opo">Porto</MultiselectOption>
+        </MultiselectList>
+        <MultiselectSaid>
+          <MultiselectNone hidden>No stop has these letters</MultiselectNone>
+        </MultiselectSaid>
+      </MultiselectBox>
+    </Multiselect>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -392,4 +451,4 @@ The line "Chosen things as tags in the field" of docs/plans/ar-17/README.md: Bac
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

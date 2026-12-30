@@ -67,7 +67,7 @@ document.querySelector('#find').addEventListener('submit', e => { e.preventDefau
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Top bar from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Top bar from armory to build: [what you want]
 ```
 
 ## Install
@@ -84,8 +84,10 @@ python3 ../armory/ui/take.py top-bar menu --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
+- [`skip.js`](../try/lib/skip.js)
 - [`top-bar.js`](../try/lib/top-bar.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`hang.css`](../try/lib/hang.css)
@@ -136,11 +138,13 @@ index.html:
 
 **Other components send you here when**
 
+- The entries are the pages of a site or an app (Rather than [Menu bar](menu-bar.md): a page is a link: one opens it in a new window, and it says which one is open. It folds by itself where there is no room)
 - There are seven pages or less (Rather than [Drawer](drawer.md): a row of links in the top bar is seen; a menu is not)
 - It is a window with a mouse (Rather than [Foot bar](foot-bar.md): the foot is near to a thumb, and far from a mouse)
 - Each view is a page with its own address (Rather than [Many tabs](many-tabs.md): those are links; its pages fold too when there is no room)
 - The links lead to the pages of this app (Rather than [Product menu](product-menu.md): pages are seen all the time; what is behind a button is found by few)
 - There are seven main pages or less, and no groups (Rather than [Side nav](side-nav.md): a row takes no width from the page)
+- The page has a `top-bar` (Rather than [Skip link](skip-link.md): that bar has such a link in it as one of its elements, and two would say the same)
 - It is for the whole app: its name, its pages, the search (Rather than [Page head](page-head.md): that one is the same on each page, and stays in view)
 - The tools are for the whole app (Rather than [Table bar](table-bar.md): it stays on each page; this one goes with its table)
 
@@ -175,6 +179,41 @@ top-bar.html:
 <button type="button" data-el="tool" aria-label="Help">?</button>
 </div>
 </header>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py top-bar --react`.
+
+top-bar.jsx:
+
+```jsx
+import { TopBar, TopBarEnd, TopBarFold, TopBarInput, TopBarLink, TopBarName, TopBarNow, TopBarOpen, TopBarSkip, TopBarTool } from './lib/react/top-bar.js';
+
+export function Example() {
+  return (
+    <TopBar>
+      <TopBarSkip href="#content">To the content</TopBarSkip>
+      <TopBarName href="#home">Tern</TopBarName>
+      <TopBarOpen popoverTarget="pages" data-away>
+        {"Pages: "}
+        <TopBarNow>Invoices</TopBarNow>
+      </TopBarOpen>
+      <TopBarFold id="pages" aria-label="Pages">
+        <TopBarLink href="#today">Today</TopBarLink>
+        <TopBarLink href="#invoices" aria-current="page">Invoices</TopBarLink>
+        <TopBarLink href="#people">People</TopBarLink>
+      </TopBarFold>
+      <TopBarOpen data-sign="lens" popoverTarget="find" aria-label="Search" data-away />
+      <TopBarFold as="form" id="find" role="search" aria-label="All of Tern">
+        <TopBarInput name="words" aria-label="Search" />
+      </TopBarFold>
+      <TopBarEnd>
+        <TopBarTool aria-label="Help">?</TopBarTool>
+      </TopBarEnd>
+    </TopBar>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -229,7 +268,7 @@ mount(document);
 
 ### Beside it
 
-[Product menu](../parts/product-menu.md), [Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md), [Foot bar](../parts/foot-bar.md)
+[Product menu](../parts/product-menu.md), [Page head](../parts/page-head.md), [Side nav](../parts/side-nav.md), [Breadcrumbs](../parts/breadcrumbs.md), [Drawer](../parts/drawer.md), [Menu](../parts/menu.md), [Tooltip](../parts/tooltip.md), [Search](../parts/search.md), [Foot bar](../parts/foot-bar.md), [Skip link](../parts/skip-link.md)
 
 ## Keys and access
 
@@ -255,11 +294,11 @@ mount(document);
 - **name**: a link home with the name of the app
 - **open**: optional: a native button with `popovertarget="<id>"` of a fold, and `data-away` in the markup. It is there when its fold is folded
 - **now**: optional: a span in the button of the pages. The library writes the words of the current page into it
-- **fold**: optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with `role="search"` for the search. A child of the bar. With no button of its own it stays in the row
+- **fold**: optional, 1 or 2: what may leave the row, with an id: a nav with a name for the pages, a form with `role="search"` for the search. A child of the bar. With no button of its own it stays in the row. `data-menu="<id of a side-nav>"`: while that menu lies over the page the fold and its button are away, for the menu holds the same places (`data-over`), and there is one way to navigate
 - **link**: optional: a link in the fold of the pages. `aria-current="page"` on the one that is open: the app writes it
 - **input**: optional: a native search input in the fold of the search, with a name (`aria-label` or a label)
 - **end**: optional: what stands at the end of the row and never folds: tools and the account
-- **tool**: optional: a native button or a link in it. With a picture only it has a name (`aria-label`), and a tooltip. popovertarget: it opens a menu, as that of the account
+- **tool**: optional: a native button or a link in it. With a picture only it has a name (`aria-label`), and a tooltip. popovertarget: it opens a menu, as that of the account. `data-sign="menu"`, with `data-away` and the popovertarget of a side-nav: the button of three lines, a child of the bar before the name
 
 #### Layout
 
@@ -271,7 +310,7 @@ mount(document);
 
 #### The rule
 
-the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault). A search that a person opens has the focus
+the last fold folds first, so the pages stay in the row longer than the search. A fold is one element in both places, so each link stands in the page one time; with `data-menu` a place stands in the bar and in the menu, and one of the two is there. When what has the focus is folded, the focus goes to its button, and back when there is room. An open box closes when the bar gets another width, and when a person takes a link in it, also when the app takes the click (preventDefault). A search that a person opens has the focus
 
 ### States
 
@@ -302,7 +341,7 @@ the last fold folds first, so the pages stay in the row longer than the search. 
 
 - `data-row` on the bar
 - popover on a fold that has no room
-- `data-away` on the button of a fold that has room
+- `data-away` on the button of a fold that has room, and on a fold with `data-menu` and its button while that menu lies over the page
 - `aria-expanded` on the buttons of the folds
 - the text of now
 - tabindex -1 on the content, when a person goes there with the link
@@ -310,7 +349,7 @@ the last fold folds first, so the pages stay in the row longer than the search. 
 
 #### When your app draws the state (data-controlled)
 
-the app writes all of these, and so it decides what is folded. The library brings the focus to the content, finds the place of an open box, hears Escape and gives the focus back
+the app writes all of these, `data-away` on a fold with `data-menu` too, and so it decides what is folded. The library brings the focus to the content, finds the place of an open box, hears Escape and gives the focus back
 
 #### A theme draws
 
@@ -334,6 +373,7 @@ the app writes all of these, and so it decides what is folded. The library bring
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 - Version 0.4.0 (2026-12-28)
 
@@ -347,4 +387,4 @@ The line "Bar at the top of the app" of docs/plans/ar-17/README.md, and the land
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

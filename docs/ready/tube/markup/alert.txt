@@ -1,34 +1,6 @@
-<div data-cell="alert">
-  <div class="p-ground tube">
-    <div data-el="group" class="plain p-alerts">
-      <div data-part="alert" data-el="alert" data-kind="info" class="p-alert p-info">
-        <svg class="p-sign" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.5a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19zM12 10.500v7M12 6.500v.6"></path>
-        </svg>
-        <p data-el="title" class="p-title">Good to know</p>
-        <p data-el="text">Rain plays offline.</p>
-      </div>
-      <div data-part="alert" data-el="alert" data-kind="success" class="p-alert p-success">
-        <svg class="p-sign" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 3H2.500v18H7M17 3h4.500v18H17M7 12.500l3.700 3.700L17 8"></path>
-        </svg>
-        <p data-el="title" class="p-title">Saved</p>
-        <p data-el="text">It is in your list.</p>
-      </div>
-      <div data-part="alert" data-el="alert" data-kind="warning" class="p-alert p-warning">
-        <svg class="p-sign" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.500 1.500 21h21zM12 9v6M12 17.700v.5"></path>
-        </svg>
-        <p data-el="title" class="p-title">Be careful</p>
-        <p data-el="text">5 minutes are left.</p>
-      </div>
-      <div data-part="alert" data-el="alert" data-kind="fault" class="p-alert p-fault">
-        <svg class="p-sign" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 2.500h8L21.500 8v8L16 21.500H8L2.500 16V8zM8.500 8.500l7 7M15.500 8.500l-7 7"></path>
-        </svg>
-        <p data-el="title" class="p-title">Not saved</p>
-        <p data-el="text">No network. Try again.</p>
-      </div>
-    </div>
-  </div>
+<div data-el="group">
+<div data-part="alert" data-el="alert" data-kind="info"><p data-el="title">Good to know</p><p data-el="text">Rain plays offline.</p></div>
+<div data-part="alert" data-el="alert" data-kind="success"><p data-el="title">Saved</p><p data-el="text">It is in your list.</p></div>
+<div data-part="alert" data-el="alert" data-kind="warning"><p data-el="title">Be careful</p><p data-el="text">5 minutes are left.</p></div>
+<div data-part="alert" data-el="alert" data-kind="fault"><p data-el="title">Not saved</p><p data-el="text">No network. Try again.</p></div>
 </div>

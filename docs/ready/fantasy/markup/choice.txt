@@ -1,14 +1,10 @@
-<div data-cell="choice">
-  <div class="block sheet-of at-choice">
-    <div data-part="choice" data-el="choice" aria-label="Level" class="arches">
-      <button type="button" data-el="item" value="low" class="arch">Low<i class="ribs"><i class="rib"></i></i></button>
-      <button type="button" data-el="item" value="mid" aria-checked="true" class="arch">Mid<i class="ribs"><i class="rib"><i class="rib"></i></i></i></button>
-      <button type="button" data-el="item" value="high" class="arch">High<i class="ribs"><i class="rib"><i class="rib"><i class="rib"></i></i></i></i></button>
-    </div>
-    <div data-part="choice" data-el="choice" data-many aria-label="Sounds" class="course">
-      <button type="button" data-el="item" value="rain" aria-pressed="true" class="plate">Rain<i class="cut"></i></button>
-      <button type="button" data-el="item" value="wind" class="plate">Wind<i class="cut"></i></button>
-      <button type="button" data-el="item" value="sea" aria-pressed="true" class="plate">Sea<i class="cut"></i></button>
-    </div>
-  </div>
+<div data-part="choice" data-el="choice" aria-label="Level">
+<button type="button" data-el="item" value="low">Low</button>
+<button type="button" data-el="item" value="mid" aria-checked="true">Mid</button>
+<button type="button" data-el="item" value="high">High</button>
+</div>
+<div data-part="choice" data-el="choice" data-many aria-label="Sounds">
+<button type="button" data-el="item" value="rain" aria-pressed="true">Rain</button>
+<button type="button" data-el="item" value="wind">Wind</button>
+<button type="button" data-el="item" value="sea" aria-pressed="true">Sea</button>
 </div>

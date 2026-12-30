@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "disclosure.js",
   "lib.css"
  ],
@@ -20,6 +21,8 @@
    "body": "what it shows"
   },
   "takes": {
+   "--disclosure-open": "how the sign turns and the words come, as a transition of rotate and opacity: of the look",
+   "--a-fold-ink": "how much of the words is seen when they begin to come: 0 with none",
    "a button with data-el=\"head\"": "optional, for a button at any place, under the text too. Then the part is an element that is no details and has no summary: a button with data-el=\"head\" and the body, side by side in any order. aria-expanded=\"true\" when it begins open. Open is [data-open] on the part; the closed body has inert. The app changes its words in the listener; when it writes aria-expanded itself it calls sync(part)"
   },
   "states": {
@@ -33,6 +36,17 @@
   "events": {
    "partchange": "{open}, before the change, when a person opens or closes it. Not for one that the browser closes for its `name`. A listener that folds the body first sets e.detail.until to a promise (`body.animate(…).finished`): `open` goes when the promise ends, also when it fails; a tap before that sends {open: true} and the body stays. Until then a screen reader hears \"expanded\". A front end that folds in CSS alone needs none of this: ::details-content with transition-behavior: allow-discrete",
    "toggle": "native, after each change"
+  },
+  "types": {
+   "partchange": [
+    "{ open: boolean }"
+   ],
+   "listener": "{ until?: PromiseLike<unknown> }",
+   "value": {
+    "in": "disclosure",
+    "name": "open",
+    "is": "open"
+   }
   },
   "keys": {
    "Enter, Space": "open and close (native)"

@@ -49,7 +49,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Scenes from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Scenes from armory to build: [what you want]
 ```
 
 ## Install
@@ -66,6 +66,9 @@ python3 ../armory/ui/take.py scenes --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
+- [`draw/ink.js`](../try/lib/draw/ink.js)
+- [`draw/scenes-ink.js`](../try/lib/draw/scenes-ink.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/scenes.js`](../try/lib/instruments/scenes.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -132,6 +135,23 @@ scenes.html:
 
 ```html
 <canvas data-part="scenes" data-el="scenes" aria-hidden="true"></canvas>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py scenes --react`. The engine: `take.py stage --engines --into src/engines`.
+
+scenes.jsx:
+
+```jsx
+import { Scenes } from './lib/react/scenes.js';
+import { stage } from './engines/stage.js';
+
+export function Example() {
+  return (
+    <Scenes aria-hidden="true" scenes={{ stage, read: () => ({ level: 0.6 }) }} />
+  );
+}
 ```
 
 ## Get the most out of it
@@ -208,14 +228,16 @@ None.
 
 #### Calls
 
-- **scenes(canvas, how)**: how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine `stage` of the toolkit, which the app gives. `read()`: a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. drawings: { name: (g, frame) => … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, stats, failed }, or null where there is no canvas to draw on
+- **`coloursOf(canvas)`**: the ink, a line, what is loud and the ground of the theme of now, each [r, g, b]
+- **scenes(canvas, how)**: how: { stage, read, drawings, under, fade, failed, scale, fps, box }. stage: the engine `stage` of the toolkit, which the app gives. `read()`: a new object for each frame, { name, colours, and what the drawings need }; colours are lists of numbers. With no name the base draws a disc that fills with `level` (0 to 1), and with no colours the scene has those of the theme, and is drawn again when they change. drawings: { name: (g, frame) => … }. under: drawings that lie under each scene. fade: seconds from the old colours to the new, 2.5. failed(name, error): told one time. It gives back { run, draw, cut, off, stats, failed }, or null where there is no canvas to draw on
 - **run(shown, live)**: what the canvas does now
 - **`draw(now)`**: one frame at once: for a tool that records
 - **`cut()`**: the next colours come at once
+- **`off()`**: the canvas goes for good: nothing is drawn, and the window is let go of
 - **stats**: { frames, ms, times }: the script time of the frames, for a measure
 
 ```js
-import { scenes } from './lib/instruments/scenes.js';
+import { coloursOf, scenes } from './lib/instruments/scenes.js';
 ```
 
 ### Rules
@@ -249,6 +271,7 @@ import { scenes } from './lib/instruments/scenes.js';
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 **Where it comes from**
@@ -259,4 +282,4 @@ https://github.com/apcanario/esc at 070c8f4, `engine/visual.js`: Visual (run, co
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

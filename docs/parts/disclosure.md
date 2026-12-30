@@ -49,7 +49,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Disclosure from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Disclosure from armory to build: [what you want]
 ```
 
 ## Install
@@ -66,6 +66,7 @@ python3 ../armory/ui/take.py disclosure --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`disclosure.js`](../try/lib/disclosure.js)
 - [`lib.css`](../try/lib/lib.css)
 
@@ -191,6 +192,33 @@ disclosure.html:
 </details>
 ```
 
+## React
+
+[How to take it](../frameworks.md#react): `take.py disclosure --react`.
+
+disclosure.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Disclosure, DisclosureBody, DisclosureSummary } from './lib/react/disclosure.js';
+
+export function Example() {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Disclosure name="more" open={open} onPartchange={e => setOpen(e.detail.open)}>
+        <DisclosureSummary>Sound</DisclosureSummary>
+        <DisclosureBody>Rain, wind and the sea, in any mix.</DisclosureBody>
+      </Disclosure>
+      <Disclosure name="more">
+        <DisclosureSummary>Motion</DisclosureSummary>
+        <DisclosureBody>The light moves with each note.</DisclosureBody>
+      </Disclosure>
+    </>
+  );
+}
+```
+
 ## Get the most out of it
 
 ### Words
@@ -255,6 +283,8 @@ mount(document);
 
 #### Takes
 
+- **`--disclosure-open`**: how the sign turns and the words come, as a transition of rotate and opacity: of the theme
+- **`--a-fold-ink`**: how much of the words is seen when they begin to come: 0 with none
 - **a button with `data-el="head"`**: optional, for a button at any place, under the text too. Then the component is an element that is no details and has no summary: a button with `data-el="head"` and the body, side by side in any order. `aria-expanded="true"` when it begins open. Open is `[data-open]` on the component; the closed body has inert. The app changes its words in the listener; when it writes `aria-expanded` itself it calls `sync(part)`
 
 ### States
@@ -305,8 +335,9 @@ the app writes `open`; with a button `aria-expanded`, `data-open` and inert
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.1.0 (2026-12-25)
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

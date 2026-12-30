@@ -7,6 +7,9 @@
  ],
  "files": [
   "core.js",
+  "art.js",
+  "draw/ink.js",
+  "draw/strip-ink.js",
   "instruments/frames.js",
   "instruments/strip.js",
   "lib.css",
@@ -41,9 +44,25 @@
    "one state": "a strip only shows"
   },
   "events": {},
+  "types": {
+   "names": {
+    "StripData": "{ w: number, h: number, low: number, high: number, notes: number[], on?(step: number): boolean, name?(step: number): string }",
+    "StripView": "{ w: number, h: number, ticks: { step: number, x: number, on: boolean }[], notes: { value: number, i: number, x: number }[] }",
+    "StripLook": "{ frame?(part: Element, view: StripView, still: boolean, now: number): void }"
+   },
+   "calls": {
+    "feed": "(part: Element, ask: (part: Element) => StripData | null | undefined) => void",
+    "wear": "(part: Element, look: StripLook | null) => () => void",
+    "draw": "(part: Element, now?: number) => void",
+    "isStill": "(part: Element) => boolean"
+   },
+   "given": {
+    "feed": "part => ({ w: part.clientWidth, h: part.clientHeight, low: 45, high: 62, notes: [48, 52, 57, 62, 45], name: step => `${['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][step % 12]}${Math.floor(step / 12) - 1}` })"
+   }
+  },
   "calls": {
-   "feed(part, ask)": "ask() gives the data. It is asked at each draw()",
-   "wear(part, look)": "the drawing of a look: { frame(part, view, still, now) }; gives back off()",
+   "feed(part, ask)": "ask(part) gives the data. It is asked at each draw()",
+   "wear(part, look)": "a drawing of your own: { frame(part, view, still, now) }; gives back off(). With none the base draws it in the colours of the theme (draw/strip-ink.js), and draws it again when these change; null: that one again",
    "draw(part, now)": "draws now, one time, and writes the words that are new. The app calls it in its own frame. Nothing runs by itself",
    "isStill(part)": "for a look"
   },

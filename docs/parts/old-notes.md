@@ -58,7 +58,7 @@ past.addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Old notes from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Old notes from armory to build: [what you want]
 ```
 
 ## Install
@@ -75,6 +75,7 @@ python3 ../armory/ui/take.py old-notes count toast --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`count.js`](../try/lib/count.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`old-notes.js`](../try/lib/old-notes.js)
@@ -128,6 +129,7 @@ index.html:
 
 **Other components send you here when**
 
+- What the program told, to read again (Rather than [Message list](message-list.md): it is one voice, and it has a number of the new ones)
 - A person looked away, and wants to read it again (Rather than [Several notes](several-notes.md): it keeps what the notes said, in a box at a button)
 
 ## How to use it
@@ -160,6 +162,76 @@ old-notes.html:
 <template data-el="new"><li data-el="note"><p data-el="text"></p><p data-el="about"><span data-el="fresh">New</span><time data-el="when"></time></p></li></template>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py count old-notes --react`.
+
+old-notes.jsx:
+
+```jsx
+import { OldNotes, OldNotesAbout, OldNotesBox, OldNotesFresh, OldNotesGo, OldNotesHeading, OldNotesList, OldNotesNew, OldNotesNone, OldNotesNote, OldNotesOpener, OldNotesSettings, OldNotesText, OldNotesWhen } from './lib/react/old-notes.js';
+import { Count, CountNumber, CountWords } from './lib/react/count.js';
+
+export function Example() {
+  return (
+    <OldNotes>
+      <OldNotesOpener data-part="button" popoverTarget="notes-kept">
+        {"Notes "}
+        <Count data-count="2" data-one="1 new" data-text={"{count} new"}>
+          <CountNumber aria-hidden="true">2</CountNumber>
+          <CountWords>2 new</CountWords>
+        </Count>
+      </OldNotesOpener>
+      <OldNotesBox id="notes-kept">
+        <OldNotesHeading>Notes</OldNotesHeading>
+        <OldNotesNone hidden>No notes yet. What the app tells you stands here.</OldNotesNone>
+        <OldNotesList role="list" tabIndex={0}>
+          <OldNotesNote data-kind="fault" data-value="1042" data-new>
+            <OldNotesText>The reminder for invoice 1042 did not go out</OldNotesText>
+            <OldNotesAbout>
+              <OldNotesFresh>New</OldNotesFresh>
+              <OldNotesWhen dateTime="2026-12-28T14:05">28 Dec, 14:05</OldNotesWhen>
+            </OldNotesAbout>
+            <OldNotesGo href="#1042">Open the invoice</OldNotesGo>
+          </OldNotesNote>
+          <OldNotesNote data-kind="success" data-value="backup" data-new>
+            <OldNotesText>All customers are saved in a file</OldNotesText>
+            <OldNotesAbout>
+              <OldNotesFresh>New</OldNotesFresh>
+              <OldNotesWhen dateTime="2026-12-28T09:12">28 Dec, 09:12</OldNotesWhen>
+            </OldNotesAbout>
+          </OldNotesNote>
+          <OldNotesNote data-value="milk">
+            <OldNotesText>Milk is off the list</OldNotesText>
+            <OldNotesAbout>
+              <OldNotesFresh hidden>New</OldNotesFresh>
+              <OldNotesWhen dateTime="2026-12-23T17:40">23 Dec, 17:40</OldNotesWhen>
+            </OldNotesAbout>
+          </OldNotesNote>
+          <OldNotesNote data-kind="warning" data-value="space">
+            <OldNotesText>Nearly full: 9 of 10 GB are used</OldNotesText>
+            <OldNotesAbout>
+              <OldNotesFresh hidden>New</OldNotesFresh>
+              <OldNotesWhen dateTime="2026-12-21T08:30">21 Dec, 08:30</OldNotesWhen>
+            </OldNotesAbout>
+          </OldNotesNote>
+        </OldNotesList>
+        <OldNotesSettings href="#settings">Choose what you hear of</OldNotesSettings>
+        <OldNotesNew>
+          <OldNotesNote>
+            <OldNotesText />
+            <OldNotesAbout>
+              <OldNotesFresh>New</OldNotesFresh>
+              <OldNotesWhen />
+            </OldNotesAbout>
+          </OldNotesNote>
+        </OldNotesNew>
+      </OldNotesBox>
+    </OldNotes>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -349,4 +421,4 @@ The line "List of past notes" of docs/plans/ar-17/README.md: in the order of tim
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

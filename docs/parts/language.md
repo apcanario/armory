@@ -100,7 +100,7 @@ mount(document);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Language from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Language from armory to build: [what you want]
 ```
 
 ## Install
@@ -117,6 +117,7 @@ python3 ../armory/ui/take.py language --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`instruments/frames.js`](../try/lib/instruments/frames.js)
 - [`instruments/language.js`](../try/lib/instruments/language.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -180,6 +181,30 @@ language.html:
 <div data-el="bar"><div data-el="choices"></div><p data-el="said" role="status"></p></div>
 <div data-el="page"></div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py language --react`.
+
+language.jsx:
+
+```jsx
+import { Language, LanguageBar, LanguageChoices, LanguagePage, LanguageSaid } from './lib/react/language.js';
+
+const DATA = { at: 'en', words: null, languages: [{ id: 'en', name: 'English', group: 'Language', said: 'The page is in English.' }, { id: 'pt', name: 'Português', group: 'Língua', said: 'A página está em português.' }] };
+
+export function Example() {
+  return (
+    <Language fill={DATA}>
+      <LanguageBar>
+        <LanguageChoices />
+        <LanguageSaid role="status" />
+      </LanguageBar>
+      <LanguagePage />
+    </Language>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -288,6 +313,7 @@ two switches for the same text, at the head and at the foot, say the same after 
 - **the language that is on**: `aria-checked="true"`
 - **words are on their way**: `aria-busy="true"` on the button that was tapped; the page is whole in the old language
 - **a word that is not there in this language**: `data-t-other` and lang on its element: it stays in the language that has it
+- **dense**: optional: inside `[data-size="dense"]`, for a mouse: smaller letters, less room and lower targets, in each theme that the base draws
 
 ### Events
 
@@ -339,6 +365,7 @@ no: the library draws the state
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.5.0 (2026-12-28)
 - Version 0.1.0 (2026-12-25)
 
@@ -348,4 +375,4 @@ wado-ryu `site/index.html`, LanguageToggle and setLang at 5b5b03a: one tap, and 
 
 ## Themes
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

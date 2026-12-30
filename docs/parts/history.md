@@ -59,7 +59,7 @@ document.querySelector('[data-part="history"]').addEventListener('partchange', e
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use History from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use History from armory to build: [what you want]
 ```
 
 ## Install
@@ -76,6 +76,7 @@ python3 ../armory/ui/take.py history button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`history.js`](../try/lib/history.js)
 - [`said.js`](../try/lib/said.js)
@@ -127,6 +128,7 @@ index.html:
 
 - One wants to read who changed what last week (Rather than [Undo](undo.md): the steps here are gone when the page is closed)
 - It is what happened, and nobody answers (Rather than [Comments](comments.md): a line for each thing that happened, with no field)
+- What happened to a thing, and nobody writes back (Rather than [Message list](message-list.md): nobody is mine or theirs, and nothing is sent)
 - All is in one month or one day, and the hour matters (Rather than [Thread](thread.md): one year is one disc: there is nothing to compare. A history has the time of each event)
 - It is about one record: who changed it, and when (Rather than [Old notes](old-notes.md): that stands at the record, and all people see the same)
 - One wants to read next week what was done (Rather than [Several notes](several-notes.md): a note that is closed is gone)
@@ -161,6 +163,70 @@ history.html:
 <button type="button" data-part="button" data-el="more">Show earlier</button>
 <p data-el="said"><span data-el="start" hidden>The earlier ones are on their way</span><span data-el="failed" hidden>The earlier ones did not come. Try it again.</span></p>
 </section>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py history --react`.
+
+history.jsx:
+
+```jsx
+import { History, HistoryDay, HistoryEvent, HistoryEvents, HistoryFailed, HistoryLine, HistoryMore, HistoryNote, HistorySaid, HistoryStart, HistoryTitle, HistoryWhat, HistoryWhen, HistoryWho } from './lib/react/history.js';
+
+export function Example() {
+  return (
+    <History aria-labelledby="history-title">
+      <HistoryTitle id="history-title">History of invoice 1042</HistoryTitle>
+      <HistoryDay>Today, 28 December</HistoryDay>
+      <HistoryEvents>
+        <HistoryEvent data-kind="work">
+          <HistoryWhen dateTime="2026-12-28T14:05">14:05</HistoryWhen>
+          <HistoryWhat>
+            <HistoryLine>The bank checks the payment</HistoryLine>
+          </HistoryWhat>
+        </HistoryEvent>
+        <HistoryEvent>
+          <HistoryWhen dateTime="2026-12-28T09:12">09:12</HistoryWhen>
+          <HistoryWhat>
+            <HistoryLine>
+              <HistoryWho>Mill Bakery</HistoryWho>
+              {" paid 240.00"}
+            </HistoryLine>
+            <HistoryNote>By bank, with the number of the invoice</HistoryNote>
+          </HistoryWhat>
+        </HistoryEvent>
+      </HistoryEvents>
+      <HistoryDay>Monday, 21 December</HistoryDay>
+      <HistoryEvents>
+        <HistoryEvent data-kind="fault">
+          <HistoryWhen dateTime="2026-12-21T08:30">08:30</HistoryWhen>
+          <HistoryWhat>
+            <HistoryLine>
+              {"The reminder did not reach "}
+              <HistoryWho>Mill Bakery</HistoryWho>
+            </HistoryLine>
+            <HistoryNote>The address of the office is wrong</HistoryNote>
+          </HistoryWhat>
+        </HistoryEvent>
+        <HistoryEvent>
+          <HistoryWhen dateTime="2026-12-21T08:29">08:29</HistoryWhen>
+          <HistoryWhat>
+            <HistoryLine>
+              <HistoryWho>The office</HistoryWho>
+              {" sent a reminder"}
+            </HistoryLine>
+          </HistoryWhat>
+        </HistoryEvent>
+      </HistoryEvents>
+      <HistoryMore>Show earlier</HistoryMore>
+      <HistorySaid>
+        <HistoryStart hidden>The earlier ones are on their way</HistoryStart>
+        <HistoryFailed hidden>The earlier ones did not come. Try it again.</HistoryFailed>
+      </HistorySaid>
+    </History>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -326,4 +392,4 @@ The line "What happened, in order" of docs/plans/ar-17/README.md, and "History" 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

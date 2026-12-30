@@ -36,18 +36,74 @@
 
 'use strict';
 {
+const $art = (() => {
+// The place for art: an <i data-art> as the last child of each part that the look names in --a-art, as `--a-art: sheet, button[data-kind="main"]`. The look fills it with CSS, or with its draw.js.
+// It is inert: nobody hears it, no key goes into it and no press ends on it. The base takes it out of the layout (art.css). core.js asks for this file when a look names the first part, and not before.
+// What the look draws, as { sheet(place, part, { signal }) { ... } }: ui/docs/pages/make-a-look.md, "A wild theme". take.py writes the next line anew for a look that has a draw.js.
+const load = async () => ({});
+const LISTS = new Map(), ARTS = new WeakMap();
+let files, drawings;
+const file = () => files ??= load();
+/** The drawings of the look for the instruments: `export const instruments = { radar: { frame(…) {} } }` in its draw.js. draw/ink.js asks, when the look says --a-ink-by: theme. */
+const instruments = async () => (await file()).instruments ?? {};
+/** The list of a look as a selector. One that is written wrong says so, and the page works with no art. */
+function listOf(names) {
+  if (!LISTS.has(names)) {
+    let of = names.replace(/(^|,)\s*([\w-]+)/g, '$1[data-part="$2"]');
+    try { document.documentElement.matches(of); } catch (error) { reportError(error); of = ''; }
+    LISTS.set(names, of);
+  }
+  return LISTS.get(names);
+}
+/** The part goes, or its look asks no more. */
+function unart(el) {
+  const own = ARTS.get(el);
+  if (own) { own.off.abort(); own.art.remove(); el.removeAttribute('data-with-art'); ARTS.delete(el); }
+}
+/** Give the part its place, or take it away. names: what stands in --a-art, "" for none. */
+function adorn(el, names) {
+  const list = names && listOf(names);
+  let own = ARTS.get(el);
+  if (!list && !own) return;
+  // an old markup in its cell is drawn by hand, and has no such place
+  const cell = el.closest('[data-cell]');
+  if (!list || !el.matches(list) || el.matches('dialog[data-el="view"]') /* the large picture is a sheet too: a drawing would cover it */ || cell && !el.closest('[data-place]') && !cell.querySelector(':scope > [data-place]')) return unart(el);
+  if (own?.art.parentNode !== el) {
+    unart(el);
+    for (const one of [...el.children]) if (one.hasAttribute('data-art')) one.remove(); // the part is a copy of another one, with its art
+    const art = document.createElement('i'), off = new AbortController();
+    art.inert = true;
+    art.setAttribute('aria-hidden', 'true');
+    ARTS.set(el, own = { art, off, again: null });
+    el.setAttribute('data-with-art', ''); // for the CSS: a :has() would be asked of each part of a page, also where nobody has art
+    drawings ??= file().then(file => file.default ?? {}, error => { console.error(error); return {}; });
+    drawings.then(all => { if (!off.signal.aborted) own.again = drawn(() => all[el.dataset.part]?.(art, el, { signal: off.signal })); });
+  } else drawn(own.again);
+  // "alone": nothing else is in the part, as in a button that has a sign for its words
+  const alone = [...el.childNodes].some(n => n !== own.art && (n.nodeType === 1 || n.data?.trim())) ? '' : 'alone';
+  if (own.art.getAttribute('data-art') !== alone) own.art.setAttribute('data-art', alone);
+  if (el.lastChild !== own.art) el.append(own.art);
+}
+/** A drawing that breaks says so, and the part goes on. */
+const drawn = draw => { try { const again = draw?.(); return typeof again === 'function' ? again : null; } catch (error) { reportError(error); } };
+return { instruments, unart, adorn };
+})();
 const $core = (() => {
 // toolkit parts, core 1: finds parts by data-part, elements by data-el, and puts the listeners of each part on one root.
-// It makes no element, sets no class, reads no token. State is in ARIA and native attributes.
+// It sets no class. It makes no element: the one that a look can ask for (--a-art) is made by art.js. State is in ARIA and native attributes.
 // data-controlled on a part: the app draws the state. The library then writes nothing there; it sends partchange and moves the focus.
 //   import './button.js'; import { mount } from './core.js'; mount(document);
 const PARTS = new Map(), KEY = Symbol.for('toolkit.lib.roots');
 const EACH = '[data-part]';
 const STATE = ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-controls', 'disabled', 'aria-busy', 'hidden', 'min', 'max', 'data-text', 'data-at', 'data-count', 'data-is', 'data-controlled', 'src'];
+const JOIN = new Set(); // for each root that is mounted: what lets a part in whose file comes later, as in an app that loads a page of its own when a person goes there
 let ids = 0;
 
-/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el): it is out of the page. */
-function define(name, part) { PARTS.set(name, part); }
+/** A part file calls this one time. sync(el, root): bring one part in line with its markup. strokes(el): a finger draws on it, so it calls noThrow() of strokes.js; this runs with data-controlled too. on: {event: handler(e, root)}; opens(el, root): more to sync in el; gone(el, root): it is out of the page, and root is where it was. */
+function define(name, part) {
+  if (!PARTS.has(name)) for (const join of JOIN) join(part);
+  PARTS.set(name, part);
+}
 
 const all = (el, selector) => [...el.querySelectorAll(selector)];
 // all in el, and el itself
@@ -127,11 +183,30 @@ function afterReset(e, run) { const one = { e, run }; owed.add(one); setTimeout(
 /** All that is owed is done now. A reset whose event still runs has not put its values back, so it waits. */
 const resetDone = () => { for (const one of owed) if (!one.e.eventPhase) pay(one); };
 
-const look = (el, root) => { const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
+// The place for art: art.js puts it into each part that the look names in --a-art. A look that names none loads no such file, and a part costs one question.
+const ASKED = new WeakMap(), waits = new Set();
+let art, coming;
+/** What the look asks for: read one time for a root, and again with sync(document). In a shadow root the names stand on the place of a part, which can come later. */
+function asked(root) {
+  const at = root.documentElement ?? root.querySelector?.('[data-place]'), names = at && getComputedStyle(at).getPropertyValue('--a-art').trim();
+  if (at) ASKED.set(root, names === 'none' ? '' : names);
+}
+function adorn(el, root) {
+  if (!ASKED.has(root)) asked(root);
+  const names = ASKED.get(root);
+  if (art) art.adorn(el, names);
+  else if (names) {
+    waits.add(root);
+    coming ??= Promise.resolve($art).then(file => { art = file; for (const one of waits) for (const el of all(one, EACH)) adorn(el, one); waits.clear(); }, error => { console.error(error); coming = undefined; }); // it did not come: the next look at a part asks again
+  }
+}
+
+const look = (el, root) => { adorn(el, root); const part = PARTS.get(el.dataset.part); part?.strokes?.(el); if (!isControlled(el)) part?.sync?.(el, root); };
 /** Bring `el`, and every part in it, in line with its markup. An app calls it after it sets the value of a range in code. */
 function sync(el) {
   resetDone();
   const root = el.getRootNode();
+  if (el === root) asked(root);
   for (const one of within(el, EACH)) look(one, root);
   for (const part of PARTS.values()) part.opens?.(el, root);
 }
@@ -159,12 +234,16 @@ function mount(root = document) {
   if (roots.has(root)) throw new Error('toolkit parts: this root is mounted already (are two copies of the library in the page?)');
   roots.add(root);
   const off = new AbortController(), { signal } = off;
-  // before any part hears it
-  for (const type of new Set([...PARTS.values()].flatMap(part => Object.keys(part.on ?? {})))) root.addEventListener(type, resetDone, { signal, capture: true });
-  for (const part of PARTS.values()) for (const [type, handler] of Object.entries(part.on ?? {})) {
+  const hear = part => { for (const [type, handler] of Object.entries(part.on ?? {})) {
+    root.addEventListener(type, resetDone, { signal, capture: true }); // before any part hears it; the browser keeps one of these
     // these do not bubble, or must be heard before the app hears them (submit): on the way down
     root.addEventListener(type, e => handler(e, root), { signal, capture: ['close', 'cancel', 'invalid', 'submit', 'beforetoggle', 'toggle', 'load', 'error'].includes(type) });
-  }
+  } };
+  PARTS.forEach(hear);
+  // a part that comes later: its file is still being read, so its elements wait until that is done
+  let soon = false;
+  const join = part => { hear(part); if (!soon) queueMicrotask(() => { soon = false; if (!signal.aborted) sync(root); }); soon = true; };
+  JOIN.add(join);
   root.addEventListener('keydown', turned, { signal });
   sync(root);
   // a reset, and the way back: the browser puts values in after it, and says no input
@@ -179,10 +258,12 @@ function mount(root = document) {
     // an output outside the part: its words are of the part that has its `for`
     const spoken = out => { if (out) round(root.getElementById(out.getAttribute('for'))); };
     for (const r of records) {
+      // what a look draws is no change of the part
+      if (ASKED.get(root) && ((r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest('[data-art]') || r.addedNodes.length && [...r.addedNodes].every(node => /** @type {any} */ (node).hasAttribute?.('data-art')))) continue;
       const at = /** @type {any} */ (r.target.nodeType === 1 ? r.target : r.target.parentElement);
       round(at);
       spoken(at?.closest('output[for]'));
-      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) PARTS.get(el.dataset.part)?.gone?.(el);
+      for (const node of r.removedNodes) if (node.nodeType === 1) for (const el of within(node, EACH)) if (!el.isConnected) { art?.unart(el); PARTS.get(el.dataset.part)?.gone?.(el, root); }
       for (const node of r.addedNodes) if (node.nodeType === 1) { added.add(node); within(node, 'output[for]').forEach(spoken); }
     }
     // sync goes down: what is in an added element is done with it
@@ -191,7 +272,7 @@ function mount(root = document) {
     for (const el of changed) if (el.isConnected && !inAdded(el)) look(el, root);
   });
   seen.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: STATE });
-  return () => { off.abort(); seen.disconnect(); roots.delete(root); };
+  return () => { off.abort(); JOIN.delete(join); seen.disconnect(); waits.delete(root); if (art) for (const el of all(root, EACH)) art.unart(el); roots.delete(root); };
 }
 return { define, all, within, named, set, give, partOf, idOf, isSeen, holdTop, isOff, isControlled, send, write, turn, redrawn, chosen, rove, pick, arrows, afterReset, resetDone, sync, mount };
 })();
@@ -392,6 +473,25 @@ const listens = (name, refuses = () => false, more = _ => ({})) => ({
 });
 return { openersOf, boxOf, isOpen, place, usedBy, hang, show, hide, listens };
 })();
+const $skip = (() => {
+// Skip: the way of a link to the content, and no part of its own. It is for skip-link and top-bar.
+const { give } = $core;
+
+/** The focus to what the link names, and the page goes there: a link alone does neither in a shadow root, and moves no focus. A click with a key held, or one that the app took, stays with the browser. */
+function skip(e, link) {
+  const [page, id] = link?.getAttribute('href')?.split('#') ?? [], root = link?.getRootNode();
+  // a link to another page is the browser's, also when this one has that id too
+  if (!id || page && link.href.split('#')[0] !== location.href.split('#')[0]) return;
+  let goal = root.getElementById(id);
+  try { goal ??= root.getElementById(decodeURIComponent(id)); } catch { /* a % that stands for itself */ }
+  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  give(goal, 'tabindex', -1);
+  goal.focus({ preventScroll: true });
+  goal.scrollIntoView({ block: 'start' });
+}
+return { skip };
+})();
 const $tooltip = (() => {
 // Tooltip: a few words about a control, while the mouse or the focus is on it. The control names it with aria-describedby (more about it) or aria-labelledby (its name, for a button with a picture only), so the words are there with no script too.
 // It never has the focus, and stays while the mouse is on it. The rule: parts/tooltip.json. The pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/ and WCAG 1.4.13.
@@ -477,6 +577,8 @@ const shared = listens(BODY);
 const isSide = el => !el.dataset.side || matchMedia(el.dataset.side).matches;
 const isRail = el => el.hasAttribute(RAIL) && !el.hasAttribute('popover');
 const groups = el => all(el, '[data-el="group"]').flatMap(group => { const head = named(group, 'head'), body = named(group, 'body'); return head && body ? [[head, body]] : []; });
+/** The places of a bar that the menu holds while it lies over the page (data-menu). The bar itself puts them away. */
+const besideOf = (el, root) => all(root, `[data-menu="${el.id}"]`);
 const drop = (one, ...names) => { for (const name of names) one.removeAttribute(name); };
 /** What hang.js wrote on a box that is none any more. The rest of its style is of the app. */
 function unhang(box) { for (const name of ['left', 'top', '--hang-wide', '--hang-high', '--hang-at']) box.style.removeProperty(name); drop(box, 'data-hangs', ...box.getAttribute('style') ? [] : ['style']); }
@@ -488,7 +590,7 @@ function stand(el, root) {
   const side = isSide(el), openers = openersOf(el, root), at = root.activeElement, held = !!at && el.contains(at), turns = el.hasAttribute('popover') === side;
   if (turns) { if (side) el.removeAttribute('popover'); else el.setAttribute('popover', ''); }
   for (const button of openers) { if (button.hasAttribute(AWAY) !== side) button.toggleAttribute(AWAY, side); set(button, 'aria-expanded', !side && isOpen(el)); }
-  if (!turns || !held && !openers.includes(at)) return;
+  if (!turns || !held && ![...openers, ...besideOf(el, root).flatMap(one => [one, ...openersOf(one, root)])].some(one => one.contains(at))) return;
   const goal = side ? held && isSeen(at) ? at : startOf(el) : openers.find(isSeen);
   if (goal !== root.activeElement) goal?.focus({ preventScroll: true });
 }
@@ -550,6 +652,8 @@ define(PART, {
     draw(el, root);
     watch(el);
   },
+  // its places are in the bar again
+  gone(el, root) { for (const one of besideOf(el, root)) drop(one, AWAY); },
   // a button of the menu that came after it
   opens(el, root) { for (const button of within(el, '[popovertarget]')) { const nav = root.getElementById(button.getAttribute('popovertarget')); if (nav?.matches(NAV) && !nav.contains(button) && !isControlled(nav)) stand(nav, root); } },
   on: {
@@ -597,8 +701,9 @@ const $top_bar = (() => {
 // Top bar: the head of an app, with its name, its pages, a search, some tools. What does not fit folds into its own button: the same element is a part of the row, or a box that its button opens, so each link stands in the page one time.
 // The library folds and unfolds, says at the button which page is the current one, and brings the focus to the content for the link that goes there. The box is of hang.js: its place, Escape, the focus back.
 // Read on 2026-12-27: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/ (banner) and G1 of WCAG 2.2. The rule: parts/top-bar.json.
-const { all, define, give, isControlled, named, partOf, set } = $core;
+const { all, define, isControlled, named, partOf, set } = $core;
 const { hide, isOpen, listens } = $hang;
+const { skip } = $skip;
 
 const PART = 'top-bar', BAR = `[data-part="${PART}"]`, FOLD = `${BAR} [data-el="fold"]`, AWAY = 'data-away', CAN = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 const widths = new WeakMap(), shared = listens(FOLD);
@@ -621,9 +726,12 @@ function isOver(el) {
     return a < left - .5 || b > right + .5;
   });
 }
+/** Does the menu of the app hold these places just now, over the page? Then they are not in the bar (side-nav, data-menu). */
+const inMenu = box => { const side = box.getRootNode().getElementById(box.dataset.menu)?.dataset.side; return !!side && !matchMedia(side).matches; };
 /** What is folded, the last one first. All of it in one go, before the browser draws: nobody sees a step of it. */
 function fit(el) {
   if (isControlled(el) || !el.getClientRects().length) return;
+  for (const box of all(el, FOLD)) put(box, inMenu(box));
   const list = pairs(el), wide = el.clientWidth;
   // with a box open and the same room nothing is asked: to ask is to close it. It is asked when the box is closed
   if (list.some(([box]) => box.hasAttribute('popover') && isOpen(box)) && widths.get(el) === wide) return;
@@ -631,7 +739,7 @@ function fit(el) {
   el.toggleAttribute('data-row', true); // from now on it is one row: with no script it is as many as it needs
   const at = el.getRootNode().activeElement, held = at && list.find(([box, button]) => box.contains(at) || button.contains(at));
   for (const [box, button] of list) fold(box, button, false);
-  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, true); }
+  for (const [box, button] of list.toReversed()) { if (!isOver(el)) break; fold(box, button, !inMenu(box)); }
   // the focus stays with the pages, or with the search
   if (held) { const [box, button] = held, on = box.hasAttribute('popover'); if (on !== button.contains(at)) (on ? button : box.querySelector(NOW) ?? box.querySelector(CAN))?.focus({ preventScroll: true }); }
 }
@@ -643,16 +751,6 @@ function tell(el) {
     if (now) { const words = current?.textContent.trim().replace(/\s+/g, ' ') ?? ''; if (now.textContent !== words) now.textContent = words; }
   }
 }
-/** The focus to the content, and the page goes there: a link alone does neither in a shadow root, and moves no focus. */
-function skip(e) {
-  const link = partOf(e, PART) && e.target.closest('[data-el="skip"]'), id = link?.getAttribute('href')?.split('#')[1], goal = id && link.getRootNode().getElementById(decodeURIComponent(id));
-  if (!goal || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  give(goal, 'tabindex', -1);
-  goal.focus({ preventScroll: true });
-  goal.scrollIntoView({ block: 'start' });
-}
-
 const seen = new WeakSet(), waits = new Set();
 let sizes, marks, frame = 0;
 /** A new width of the bar, or of something in it: a face that comes in, the dense size. In the next frame, for a new size inside this answer would be a second one, and the browser says so as an error. */
@@ -662,19 +760,21 @@ function watch(el) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => { for (const one of waits) if (one?.isConnected) fit(one); waits.clear(); });
   });
-  // an app that draws its pages itself says with aria-current alone that another one is the current one
-  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) tell(one); });
-  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  // an app that draws its pages itself says with aria-current alone that another one is the current one, or with data-menu that the menu holds them
+  marks ??= new MutationObserver(records => { for (const one of new Set(records.map(r => r.target.closest(BAR)))) if (one && !isControlled(one)) draw(one); });
+  if (!seen.has(el)) marks.observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-menu'] });
   for (const one of [el, ...el.children]) if (!seen.has(one)) { seen.add(one); sizes.observe(one); }
 }
 
+const draw = el => { tell(el); fit(el); watch(el); };
+
 define(PART, {
-  sync(el) { tell(el); fit(el); watch(el); },
+  sync: draw,
   on: {
     ...shared,
     click(e, root) {
       shared.click(e, root);
-      skip(e);
+      skip(e, partOf(e, PART) && e.target.closest('[data-el="skip"]'));
       // a link goes to another place: the box is out of its way, also when the router of an app took the click
       const box = e.target.closest?.(`${FOLD}[popover]`);
       if (box && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('a[href]')) hide(box);
@@ -859,7 +959,7 @@ const { all, define, give, idOf, isControlled, isSeen, named, partOf, send, set,
 
 const LIGHT = 'closedBy' in (globalThis.HTMLDialogElement?.prototype ?? {});
 // Chrome before 105, Safari before 15.6 and Firefox before 103 know the dialog and not `:modal`: matches() throws
-const MODAL = CSS.supports('selector(:modal)') ? ':modal' : '[open]';
+const MODAL = globalThis.CSS?.supports('selector(:modal)') ? ':modal' : '[open]';
 const FOCUS = 'a[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]';
 // what the Tab key can reach: of the radios of one name, the browser stops at the checked one only
 const stopsIn = sheet => {
@@ -1589,8 +1689,13 @@ const LOOKS = {
   rlx: { no: ['surface', 'blend', 'lean'] },
   rstr: { corner: 10, face: ['sans'], line: ['edge-width'], space: ['gap'], no: ['main', 'turn'] },   // black and white with the posters: no part has the main colour
   wado: { corner: 14, face: ['sans'] },
+  // from values alone: the base draws each component, and no drawing by hand carries an effect. The last one, for the seeds count the themes before it
+  own: { corner: 0, no: ['turn', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'face:eightbit'] },
 };
-const MORE = { starter: ['lead', 'knob', 'title', 'line', 'space', 'face'] };
+const SEEDED = Object.keys(LOOKS).filter(name => name !== 'own');
+/** A theme that is values alone. */
+const bareValues = kit => kit.look === 'own';
+const MORE = { own: ['lead', 'knob', 'title', 'line', 'space', 'face'], starter: ['lead', 'knob', 'title', 'line', 'space', 'face'] };
 
 /** What one can choose, in the order of the address. A number has [least, most, step]; a word has its list, and the first one is "as drawn" or "none". */
 const FIELDS = {
@@ -1607,7 +1712,7 @@ const FIELDS = {
 };
 const BASE = { main: '', turn: 'all', ground: 0, contrast: 0, lead: 'words', corner: 0, knob: 'round', line: 1, space: 100, face: 'own', size: 100, title: 'normal', depth: 'flat', light: 7, height: 4, shadow: 'none', strength: 5, tilt: 0, thick: 0, lean: 0, surface: 'matt', blend: 'none', second: 'e0457b', angle: 1, edge: 0, motion: 'own' };
 /** The kit that is this look and nothing more. */
-const start = name => ({ look: name, ...BASE, corner: LOOKS[name].corner ?? 0, ...name === 'starter' ? { contrast: 6 } : {} });
+const start = name => ({ look: name, ...BASE, corner: LOOKS[name].corner ?? 0, ...['starter', 'own'].includes(name) ? { contrast: 6 } : {} });
 const STARTER = start('starter');
 /** The fields that this look can carry. */
 const carries = (look, field, value) => !LOOKS[look].no?.some(n => n === field || n === `${field}:${value}`) && (field in LOOKS[look] || (MORE[look] ?? []).includes(field) || !['lead', 'knob', 'title', 'corner', 'line', 'space', 'face'].includes(field) && !(field === 'size' && ['eightbit', 'rlx'].includes(look)));
@@ -1658,7 +1763,7 @@ const MIXES = [
 /** The same five letters give the same kit, on each machine. Do not change the order of the lines: each one takes the next number. */
 function fromSeed(seed) {
   const r = rng(numberOf(seed)), from = (a, b) => a + r.next() * (b - a), often = (chance, value, other) => r.next() < chance ? value : other;
-  const look = pick(r, FIELDS.look), own = start(look), hue = from(0, 360);
+  const look = pick(r, SEEDED), own = start(look), hue = from(0, 360);
   const some = { look, main: often(look === 'starter' ? 1 : .65, hexOf(fit([from(.42, .78), from(.08, .24), hue])), ''), turn: often(.75, 'all', 'main'), ground: often(.35, pick(r, [-1, 1]) * from(2, 10), 0), contrast: often(.3, from(2, 10), own.contrast) };
   const corner = pick(r, [0, 4, 8, 12, 16, 22]), line = pick(r, [1, 2, 3]), space = pick(r, FIELDS.space[0] === 75 ? [75, 100, 125, 150] : [100]), face = pick(r, FIELDS.face), size = pick(r, [100, 105, 110]);
   Object.assign(some, { corner: often(.4, corner, own.corner), line: often(.25, line, 1), space: often(.3, space, 100), face: often(look === 'starter' ? 1 : .2, face, 'own'), size: often(.2, size, 100), title: pick(r, FIELDS.title), lead: pick(r, FIELDS.lead) });
@@ -1672,6 +1777,7 @@ const pixels = value => /^-?[\d.]+px$/.test(value) ? parseFloat(value) : null;
 /** The custom properties of a kit: { light: {name: value}, dark: {…}, four: the colours of the roles }. Light has all, dark has what differs. `look` is the look as build.py collected it. */
 function tokens(kit, look) {
   if (kit.look === 'starter') return starter(kit);
+  if (bareValues(kit)) return named(kit, look);
   const { light, dark, four } = repaint(kit, look), able = LOOKS[kit.look], both = [light, dark];
   const scale = (names, by) => { if (by !== 1) for (const name of names ?? []) for (const set of both) { const px = pixels(set[name] ?? ''); if (px !== null) set[name] = `${Math.round(px * by * 10) / 10}px`; } };
   scale(able.line, 1 + (kit.line - 1) / 2);
@@ -1699,12 +1805,32 @@ function starter(kit) {
   };
 }
 
+/** The names of the base (ui/lib/draw/names.css) that a person sets. `light` and `dark`: the colours; `all`: what is the same in both. What is as the base has it is not in here, so the file of the theme is short. */
+function named(kit, look) {
+  const four = colours({ ...kit, main: kit.main || '1d57c4' }), face = FACES[kit.face === 'own' ? 'inter' : kit.face], px = v => `${Math.round(v * 10) / 10}px`, all = {}, by = kit.size / 100;
+  const colour = ({ ground, text, accent, line }) => ({ 'a-ground': ground, 'a-ink': text, 'a-loud': accent, 'a-edge': line });
+  const loud = 'var(--a-loud)', on = 'var(--a-ground)';
+  // the edge of a tick and of a radio stays the ink: it stands on a picked row too, where the line of a field has no 3:1
+  Object.assign(all, { 'a-accent': kit.lead === 'main' ? loud : 'var(--a-ink)', 'a-on-accent': on, 'a-mark': loud, 'a-link': loud, 'a-picked': loud, 'a-on-picked': on, 'a-chosen': loud, 'a-on-chosen': on, 'a-chosen-over': loud, 'a-way-full': loud, 'a-used': loud,
+    'a-mark-main': on, 'a-field-edge': 'var(--a-edge)', 'a-thumb-edge': 'var(--a-edge)', 'a-way': 'var(--a-edge)', 'a-font': face.css });
+  if (kit.corner) { all['a-corner'] = px(kit.corner); }
+  if (kit.knob === 'corner') all['a-corner-thumb'] = all['a-corner-now'] = px(kit.corner);
+  if (kit.line > 1) for (const name of ['a-hair', 'a-control-line', 'a-field-line', 'a-mark-line', 'a-thumb-line', 'a-way-high', 'a-head-line']) all[name] = `${kit.line}px`;
+  if (kit.space !== 100) all['a-unit'] = `${kit.space / 100}px`;
+  const heads = ['a-size-head', 'a-size-title', 'a-size-number', 'a-size-large', 'a-size-sheet'], loudly = { quiet: .82, normal: 1, loud: 1.4 }[kit.title];
+  for (const [name, value] of Object.entries(look.sizes)) { const more = by * (heads.includes(name) ? loudly : 1); if (more !== 1) all[name] = value.replace(/\d+(?=px)/g, n => Math.round(n * more * 10) / 10); }
+  if (kit.title === 'loud') all['a-weight-head'] = all['a-weight-number'] = '700';
+  if (['still', 'slow'].includes(kit.motion)) for (const [name, value] of Object.entries(look.times)) all[name] = kit.motion === 'still' ? '1ms' : `${Math.round(parseFloat(value) * 1.9)}ms`;
+  if (kit.motion === 'springy') all['a-ease'] = all['a-slide-ease'] = 'cubic-bezier(.3, 1.5, .5, 1)';
+  return { four, light: colour(four.light), dark: colour(four.dark), all };
+}
+
 /** What was not done as it was asked, one short sentence each. `made`: tokens(kit, look). */
 function said(kit, made) {
   const { light, dark } = made.four, out = [], wish = kit.main && `#${kit.main}`;
   if (wish) {
     const other = mode => mode.accent.toLowerCase() !== wish;
-    if (kit.look === 'starter') {
+    if (kit.look === 'starter' || bareValues(kit)) {
       if (other(light) && other(dark)) out.push(`So that one can read it, your colour is ${light.accent} by day and ${dark.accent} by night.`);
       else if (other(light)) out.push(`By day your colour is ${light.accent}, so that one can read it.`);
       else if (other(dark)) out.push(`By night your colour is ${dark.accent}, so that one can read it.`);
@@ -1716,7 +1842,7 @@ function said(kit, made) {
   if (made.four.held) out.push('This theme has little contrast to give, so the ground takes less colour than you asked.');
   return out;
 }
-return { FACES, LOOKS, FIELDS, start, STARTER, carries, whole, write, seedOf, read, newSeed, MIXES, fromSeed, tokens, said };
+return { FACES, LOOKS, bareValues, FIELDS, start, STARTER, carries, whole, write, seedOf, read, newSeed, MIXES, fromSeed, tokens, said };
 })();
 const $effects = (() => {
 // The effects of a kit as CSS: depth, shadow, 3D, surface, two colours, an edge that glows, and how it moves. All of it is in look.css; only the tilt needs tilt.js, and without it a kit is whole.
@@ -1851,12 +1977,12 @@ return { effective, unmark, effects, ground };
 const $pack = (() => {
 // A kit as files: the parts of the library as they are, the look that was made, a page that opens, and one zip. No page here: the same file runs in Node (make.mjs).
 // `data` is what build.py collected through take.py: the files, the markup, and the CSS of the starter in pieces with the classes that each piece needs.
-const { FACES, LOOKS, start, tokens, write } = $kit;
+const { FACES, LOOKS, bareValues, start, tokens, write } = $kit;
 const { mix, ratio } = $colour;
 const { effective, effects, ground, unmark } = $effects;
 
 /** What a page of a kit has round its parts: for a real look a step away from the tile, so that one sees where it ends. */
-const pageOf = (four, kit) => kit.look === 'starter' && !effective(kit) ? four.ground : mix(four.text, 8, mix(four.ground, 45, ratio(four.text, '#ffffff') > ratio(four.text, '#000000') ? '#ffffff' : '#000000'));
+const pageOf = (four, kit) => ['starter', 'own'].includes(kit.look) && !effective(kit) ? four.ground : mix(four.text, 8, mix(four.ground, 45, ratio(four.text, '#ffffff') > ratio(four.text, '#000000') ? '#ffffff' : '#000000'));
 
 const utf8 = new TextEncoder();
 const sorted = list => [...new Set(list)].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
@@ -1892,6 +2018,10 @@ function drawing(data, look, parts) {
   for (const f of forms) if (look.own[f]) css += `${look.own[f].pages}${pieces(look.own[f].rules).trim()}\n`;
   return look.name === 'starter' ? `${css}${pieces(data.more.rules, words).trim()}\n` : css;
 }
+/** All that the page knows, with what the theme "own" brings: its parts are not in the first load. */
+const joined = data => { const more = data.looks.own; return more ? Object.assign(data, { parts: { ...more.parts, ...data.parts }, lib: { ...more.lib, ...data.lib } }) : data; };
+/** Does this theme draw the part? */
+const draws = (look, part) => Object.values(look.forms).some(f => [f.of].flat().includes(part));
 const block = values => Object.entries(values).map(([name, value]) => `  --${name}: ${value};\n`).join('');
 /** The values of a kit: all that changes when a person moves something, but the effects. `made`: tokens(kit, look). */
 const values = made => `:where([data-cell]) {\n  color-scheme: light;\n${block(made.light)}}\n:where([data-mode="dark"]) :where([data-cell]) {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
@@ -1900,8 +2030,10 @@ function basis(look, parts) {
   const forms = formsOf(look, parts).filter(f => look.base.of?.[f]), own = new Set(forms.flatMap(f => look.base.of[f]));
   return forms.length ? `${look.base.names}${Object.entries(look.base.draw).filter(([name]) => own.has(name)).map(([, css]) => css).join('')}${look.base.theme}` : '';
 }
+/** The parts that the look gives art, at the root of the page: core.js asks there, and in a kit the names of the look stand on the box of a part. */
+const artOf = (look, parts) => { const names = basis(look, parts) && /--a-art:\s*([^;}]+)/.exec(look.base.theme)?.[1].trim(); return names && names !== 'none' ? `:root { --a-art: ${names}; }\n` : ''; };
 /** The drawing as this kit needs it: with an effect its marks are variables. */
-const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts); return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
+const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts) + data.forced; return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
 function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);
@@ -1910,39 +2042,75 @@ function cellOf(data, look, kit) {
 }
 /** The lines that name the faces: those of the look, and the one that a person chose. `from` gives the address of a file. */
 function faceRules(data, look, kit, from) {
-  const id = kit.face === 'own' ? look.name === 'starter' ? 'inter' : '' : kit.face, own = data.faces[id];
+  const id = kit.face === 'own' ? ['starter', 'own'].includes(look.name) ? 'inter' : '' : kit.face, own = data.faces[id];
   const mine = own ? own.files.map(([weight, file, body]) => `@font-face { font-family: "kit/${FACES[id].word}"; font-weight: ${weight}; font-display: swap; src: url(${from(file, body)}) format("woff2"); }\n`).join('') : '';
   return (look.name === 'starter' ? '' : look.faces.replace(/url\((fonts\/[^)]+)\)/g, (_, file) => `url(${from(file.slice(6), look.files[file][1])})`)) + mine;
 }
 const underCss = (data, parts) => under(data, parts).map(n => data.lib[n]).join('\n');
 
-/** The library as one classic script, for a page that is opened from the disk: a browser loads no module from there. */
-function oneScript(data, parts, look) {
+/** The library as one classic script, for a page that is opened from the disk: a browser loads no module from there. `root`: the name of what it works in; when that is not the page, the script gives back what stops it. */
+function oneScript(data, parts, look, root = 'document') {
   const order = [], add = path => {
     if (order.includes(path) || !(path in data.lib)) return;
     for (const [, to] of data.lib[path].matchAll(/^import (?:[^'"]* from )?'([^']+)';/gm)) add(new URL(to, `http://x/${path}`).pathname.slice(1));
     order.push(path);
   };
+  // the place for art, for a look that asks for it: core.js and ink.js take it by an import() when they need it, and from the disk there is none
+  if (/--a-art:(?! *none)/.test(look.base?.theme ?? '')) add('art.js');
   for (const p of parts) add(isPlayed(data, p) ? `instruments/${p}.js` : `${p}.js`);
   add('core.js');
   const name = path => `$${path.split('/').pop().replace('.js', '').replaceAll('-', '_')}`;
   const wrap = (id, text) => {
-    const code = text.replace(/^import '[^']+';\n/gm, '').replace(/^import (\{[^}]*\}) from '([^']+)';/gm, (_, what, from) => `const ${what.replaceAll(' as ', ': ')} = ${name(from)};`).replace(/^import \* as (\w+) from '([^']+)';/gm, (_, as, from) => `const ${as} = ${name(from)};`);
+    const code = (order.includes('art.js') ? text.replace(/import\('\.\.?\/art\.js'\)/g, 'Promise.resolve($art)') : text).replace(/^import '[^']+';\n/gm, '').replace(/^import (\{[^}]*\}) from '([^']+)';/gm, (_, what, from) => `const ${what.replaceAll(' as ', ': ')} = ${name(from)};`).replace(/^import \* as (\w+) from '([^']+)';/gm, (_, as, from) => `const ${as} = ${name(from)};`);
     const names = [...code.matchAll(/^export (?:const|let|function|async function) (\w+)/gm)].map(m => m[1]);
     return `const ${id} = (() => {\n${code.replace(/^export /gm, '')}\nreturn { ${names.join(', ')} };\n})();\n`;
   };
   const worn = formsOf(look, parts).filter(f => look.scripts[f]);
-  return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}$core.mount(document);\n${worn.map(f => {
+  const gives = parts.filter(p => look.given?.[p]).map(p => `for (const el of ${root}.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${name(p)}; ${look.given[p].map(code => code.replace(/\$\./g, () => `${name(p)}.`)).join(' ')} }\n`).join('');
+  return `'use strict';\n{\n${order.map(p => wrap(name(p), data.lib[p])).join('')}${worn.map(f => wrap(`$look_${name(f).slice(1)}`, look.scripts[f])).join('')}${root === 'document' ? '' : 'const stop = '}$core.mount(${root});\n${worn.map(f => {
     const part = look.forms[f].of[0];
     return `for (const el of document.querySelectorAll('[data-cell="${f}"] [data-part="${part}"]')) ${name(part)}.wear(el, $look_${name(f).slice(1)}.look);\n`;
-  }).join('')}}\n`;
+  }).join('')}${gives ? `${gives.includes('$scenes.') ? `${wrap('$engine', look.stage)}const { stage } = $engine;\n` : ''}// an example, so that each shows something. Your app gives its own\n${gives}` : ''}${root === 'document' ? '' : 'return stop;\n'}}\n`;
 }
 
+/** The same of a theme from values alone. Each form stands in a data-cell for who measures, and in a data-place, for the base draws nothing in a cell alone. */
+const ownBare = (data, kit, shown, css) => {
+  const look = data.looks.own, parts = madeOf(data, shown), forms = formsOf(look, parts), html = together(look, forms);
+  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${underCss(data, parts)}${based(look, forms)}${data.forced}${themeCss(kit, tokens(kit, look), faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`))}
+body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); } [data-cell] { min-width: 0; container-type: inline-size; }${css}</style>${forms.map((f, i) => `<div data-cell="${f}"><div data-place${look.forms[f].played ? ` style="${ROOM}"` : ''}>${html[i]}</div></div>`).join('')}<script>${oneScript(data, parts, look)}</script>`;
+};
 /** A page of one kit with all in it, for the tools (plates.mjs, sweep.mjs) and the tests. */
 function bare(data, kit, shown = Object.keys(data.parts), css = '') {
+  if (bareValues(kit)) return ownBare(joined(data), kit, shown, css);
   const look = data.looks[kit.look], parts = madeOf(data, shown), forms = formsOf(look, parts).sort((a, b) => look.forms[a].played - look.forms[b].played);
-  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${drawn(data, look, parts, kit)}${effects(kit, look)}
+  return `<!doctype html><meta name="viewport" content="width=device-width"><style>${faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`)}${underCss(data, parts)}${cellOf(data, look, kit)}${values(tokens(kit, look))}${artOf(look, parts)}${drawn(data, look, parts, kit)}${effects(kit, look)}
 body { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px; align-items: start; }${css}</style>${forms.map(f => look.forms[f].html).join('')}<script>${oneScript(data, parts, look)}</script>`;
+}
+
+// ---- a theme from values alone ----
+/** The whole theme of a person, one file: put another one in its place, and nothing else changes. A box that picks a mode or a size again works the names out again. */
+const themeCss = (kit, made, faces = '') => `/* A theme from values alone. Another one takes the place of this file, and nothing else changes.
+   Made with: ${write(kit)} */
+${faces}:root, [data-mode], [data-size] {\n${block(made.all)}}
+:root, [data-mode] {\n  color-scheme: light;\n${block(made.light)}}
+[data-mode="dark"] {\n  color-scheme: dark;\n${block(made.dark)}}\n`;
+/** What the base draws of these forms, with no value of a person in it. In the order of base_of() in take.py. */
+function based(look, forms) {
+  const own = new Set(forms.flatMap(f => look.forms[f].draw));
+  return look.names + Object.entries(look.draw).filter(([name]) => own.has(name)).map(([, css]) => css.replaceAll('¤', look.apart)).join('');
+}
+/** An instrument fills its box, so a page gives it one with a height. */
+const ROOM = 'display: grid; grid-template: minmax(300px, auto) / minmax(0, 1fr); align-items: stretch;';
+/** The markup of these forms on one page: an id that stands in two of them gets the name of its form in the second one. */
+function together(look, forms) {
+  const seen = new Set();
+  return forms.map(f => {
+    let html = look.forms[f].html;
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), twice = new Set(ids.filter(id => seen.has(id)));
+    if (twice.size) html = html.replace(/\s(id|for|list|form|href|popovertarget|commandfor|data-opens|data-for|aria-[a-z]+)="([^"]*)"/g, (all, name, value) => ` ${name}="${value.split(' ').map(v => twice.has(v.replace(/^#/, '')) && (name !== 'href' || v[0] === '#') ? `${v}-${f}` : v).join(' ')}"`);
+    for (const id of ids) seen.add(id);
+    return html;
+  });
 }
 
 // ---- the texts ----
@@ -1950,7 +2118,7 @@ const FOLLOW = `// light and dark, as the system says. For one of them always: w
 const dark = matchMedia('(prefers-color-scheme: dark)'), follow = () => { document.documentElement.dataset.mode = dark.matches ? 'dark' : 'light'; };
 dark.addEventListener('change', follow); follow();`;
 const grounds = (kit, { four }) => `background: ${pageOf(four.light, kit)}; }\n[data-mode="dark"] body { background: ${pageOf(four.dark, kit)}; }`;
-const faceOf = (kit, made, look) => kit.look === 'starter' ? made.light.face : made.light[(LOOKS[kit.look].face ?? [])[0]] ?? Object.values(look.tokens.light).find(v => /^"[\w-]+\//.test(v)) ?? 'sans-serif';
+const faceOf = (kit, made, look) => bareValues(kit) ? made.all['a-font'] : kit.look === 'starter' ? made.light.face : made.light[(LOOKS[kit.look].face ?? [])[0]] ?? Object.values(look.tokens.light).find(v => /^"[\w-]+\//.test(v)) ?? 'sans-serif';
 const page = (kit, made, look, cells) => `<!doctype html>
 <html lang="en">
 <head>
@@ -1998,9 +2166,9 @@ ${FOLLOW}
 </html>
 `;
 
-const nameOf = kit => kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
+const nameOf = kit => bareValues(kit) ? 'values alone' : kit.look === 'starter' ? 'the starter' : `the theme ${kit.look}`;
 const facesOf = (data, kit, look) => [...Object.keys(look.files).filter(f => f.endsWith('.txt') && kit.look !== 'starter').map(f => `look/${f}`), ...licenceOf(data, kit) ? [`look/fonts/${licenceOf(data, kit)[0]}`] : []];
-const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face]?.licence;
+const licenceOf = (data, kit) => data.faces[kit.face === 'own' ? ['starter', 'own'].includes(kit.look) ? 'inter' : '' : kit.face]?.licence;
 const readme = (data, kit, look, parts) => `# My kit
 
 1. Open \`index.html\`: ${parts.length} components, drawn from ${nameOf(kit)}, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
@@ -2013,6 +2181,19 @@ const readme = (data, kit, look, parts) => `# My kit
 8. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
 9. To change the kit, open "Make your kit" with this after the address: \`#${write(kit)}\`
 10. MIT licence, in \`lib/LICENSE\`. ${facesOf(data, kit, look).length ? `These have their own, and it stays with them: ${facesOf(data, kit, look).map(f => `\`${f}\``).join(', ')}.` : ''}${Object.values(look.forms).some(f => f.html.includes('data-credit')) ? ' Keep the attribute `data-credit` on a drawing: it names who made it.' : ''}
+`;
+
+const ownReadme = (data, kit, parts) => `# My kit
+
+1. Open \`index.html\`: ${parts.length} components in your theme, light and dark as your system says. It opens from your disk, with \`parts.js\`: that is \`lib/\` in one file.
+2. In a page of your own: link \`look/look.css\` and then \`look/theme.css\`, copy the markup of a component from \`look/markup/\`, and import its module from \`lib/\`, or from \`lib/instruments/\`. \`own-page.html\` shows it with one. Modules need a server: \`python3 -m http.server\` here, then open http://localhost:8000/own-page.html An instrument fills its box: give that one a height, as \`.room\` in \`index.html\`.
+3. **Another theme:** make it on the page, and put its \`look/theme.css\` in the place of this one, with its \`look/fonts/\`. Nothing else changes.
+4. The words are a demo. Change them, and keep each \`data-part\` and \`data-el\`: the script finds the elements by them.
+5. \`lib/\` is the library. Do not edit it. In a clone of https://github.com/${data.repo} this names each file that is not as it was: \`python3 ui/take.py --check <this folder>/lib\`
+6. A component makes no sound and stores nothing: your page listens to \`partchange\`.
+7. \`DESIGN.md\` tells a coding agent your colours, sizes and rules.
+8. To change this theme, open "Make your kit" with this after the address: \`#${write(kit)}\`
+9. MIT licence, in \`lib/LICENSE\`.${licenceOf(data, kit) ? ` The typeface has its own, and it stays with it: \`look/fonts/${licenceOf(data, kit)[0]}\`.` : ''}
 `;
 
 function design(data, kit, look, made, parts) {
@@ -2055,7 +2236,7 @@ components:
 
 ## Overview
 
-${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} The drawing is that of the theme ${kit.look}, with the values of this kit.`} All values are custom properties at the top of \`look/look.css\`.
+${plain ? 'One drawing, that of the starter of the library, with the values above.' : `${look.line} ${bareValues(kit) ? 'The library draws, and the values are of this kit.' : `The drawing is that of the theme ${kit.look}, with the values of this kit.`}`} All values are custom properties ${bareValues(kit) ? 'in \`look/theme.css\`' : 'at the top of \`look/look.css\`'}.
 
 ## Colors
 
@@ -2064,7 +2245,7 @@ ${plain ? 'One drawing, that of the starter of the library, with the values abov
 - **on-surface** is \`text\`: the words.
 - **outline** is \`line\`: rules and edges.
 
-Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
+Words on the ground have ${ratio(four.light.text, four.light.ground).toFixed(1)}:1 by day and ${ratio(four.dark.text, four.dark.ground).toFixed(1)}:1 by night.${plain || bareValues(kit) ? '' : ' The theme has more colours than these: they are in `look/look.css`, by their names.'}
 
 ## Typography
 
@@ -2097,6 +2278,7 @@ ${parts.map(p => `- **${p}**: ${data.parts[p].what}`).join('\n')}
 const bytesOf = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 /** All files of a kit: Map of name -> bytes. The same kit and the same parts give the same bytes. */
 function files(data, kit, chosen) {
+  if (bareValues(kit)) return ownFiles(joined(data), kit, chosen);
   const look = data.looks[kit.look], parts = madeOf(data, chosen), named = parts.filter(p => p in data.parts), made = tokens(kit, look), out = new Map(), put = (name, body) => out.set(name, typeof body === 'string' ? utf8.encode(body) : body);
   const forms = formsOf(look, parts), hashes = {}, markup = f => look.forms[f].html;
   const shown = [...forms.filter(f => !look.forms[f].played), ...forms.filter(f => look.forms[f].played)], title = f => f[0].toUpperCase() + f.slice(1).replaceAll('-', ' ');
@@ -2106,14 +2288,70 @@ function files(data, kit, chosen) {
   put('own-page.html', own(kit, made, markup(one), one, needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join(''), worn ? `import { wear } from './lib/instruments/${worn}.js';\nimport { look } from './look/${one}.js';\nwear(document.querySelector('[data-part="${worn}"]'), look);\n` : ''));
   put('parts.js', oneScript(data, parts, look));
   put('DESIGN.md', design(data, kit, look, made, named));
-  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}/* My kit: ${write(kit)} */\n${faceRules(data, look, kit, file => `fonts/${file}`)}${cellOf(data, look, kit)}${values(made)}${drawn(data, look, parts, kit)}${effects(kit, look) ? `/* The effects */\n${effects(kit, look)}\n` : ''}`);
+  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}/* My kit: ${write(kit)} */\n${faceRules(data, look, kit, file => `fonts/${file}`)}${cellOf(data, look, kit)}${values(made)}${artOf(look, parts)}${drawn(data, look, parts, kit)}${effects(kit, look) ? `/* The effects */\n${effects(kit, look)}\n` : ''}`);
   if (kit.tilt) put('look/tilt.js', data.tilt);
   for (const f of forms) put(`look/markup/${f}.html`, markup(f));
   // a script of the look that belongs to no form draws in all of them (the posters of rstr)
-  for (const [name, body] of Object.entries(look.scripts)) if (forms.includes(name) || !(name in look.forms)) put(`look/${name}.js`, body);
+  for (const [name, body] of Object.entries(look.scripts)) if (forms.includes(name) || !(name in look.forms)) { put(`look/${name}.js`, body); if (look.types[name]) put(`look/${name}.d.ts`, look.types[name]); }
   // the typefaces with their licences, and the licence of a drawing by somebody else
   if (kit.look !== 'starter') for (const [name, [plain, body]] of Object.entries(look.files)) put(`look/${name}`, plain ? body : bytesOf(body));
-  const face = data.faces[kit.face === 'own' ? kit.look === 'starter' ? 'inter' : '' : kit.face];
+  const face = data.faces[kit.face === 'own' ? ['starter', 'own'].includes(kit.look) ? 'inter' : '' : kit.face];
+  if (face) { put(`look/fonts/${face.licence[0]}`, face.licence[1]); for (const [, file, body] of face.files) put(`look/fonts/${file}`, bytesOf(body)); }
+  for (const name of sorted(chosen.flatMap(p => data.parts[p].files))) { put(`lib/${name}`, data.lib[name]); hashes[name] = sha256(out.get(`lib/${name}`)); }
+  put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, ...data.tag ? { tag: data.tag } : {}, commit: data.commit, files: hashes }, null, 2)}\n`);
+  return out;
+}
+
+/** The kit of a theme from values alone. The markup has no box and no class, so it goes into a page as it is; `look/theme.css` is all that is of the person. */
+function ownFiles(data, kit, chosen) {
+  const look = data.looks.own, parts = madeOf(data, chosen), named = parts.filter(p => p in data.parts), made = tokens(kit, look), out = new Map(), put = (name, body) => out.set(name, typeof body === 'string' ? utf8.encode(body) : body), hashes = {};
+  const forms = formsOf(look, parts), title = f => f[0].toUpperCase() + f.slice(1).replaceAll('-', ' '), face = data.faces[kit.face === 'own' ? 'inter' : kit.face], tops = look.groups.map(([name, of]) => [name, of.filter(f => forms.includes(f))]).filter(([, of]) => of.length);
+  const html = new Map(), all = tops.flatMap(([, of]) => of); together(look, all).forEach((text, i) => html.set(all[i], text));
+  const head = title => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<link rel="stylesheet" href="look/look.css">
+<link rel="stylesheet" href="look/theme.css">
+<style>
+body { margin: 0; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); }
+main { max-width: 1160px; margin: 0 auto; padding: 24px; }`;
+  const mode = `<script>\n${FOLLOW}\n</script>\n</head>\n<body>\n`;
+  put('README.md', ownReadme(data, kit, named));
+  put('index.html', `${head('My kit')}
+main > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 32px; align-items: start; }
+section { min-width: 0; container-type: inline-size; contain: layout; }
+/* an instrument fills its box, so the box has a height */
+.room { ${ROOM} }
+/* and what an app has at the edge of its window stands at the edge of its box here */
+section:is([data-form="floating-button"], [data-form="foot-bar"]) { min-height: 160px; } section[data-form="side-nav"] { min-height: 420px; }
+h2 { margin: 64px 0 24px; font: 600 var(--a-size-head)/1.2 var(--a-font-head); }
+h3 { margin: 0 0 12px; font: var(--a-size-small)/1.4 var(--a-font); color: var(--a-quiet); }
+</style>
+${mode}<main>
+${tops.map(([name, of]) => `<h2>${name}</h2>\n<div>\n${of.map(f => `<section data-form="${f}">\n<h3>${title(f)}</h3>\n${look.forms[f].played ? `<div class="room">\n${html.get(f)}</div>\n` : html.get(f)}</section>\n`).join('')}</div>\n`).join('')}</main>
+<script src="parts.js"></script>
+</body>
+</html>
+`);
+  const one = all[0], needs = [look.forms[one].of].flat();
+  const box = look.forms[one].played, gives = needs.filter(p => look.given[p] && p !== 'scenes');     // the frames of scenes come from an engine of the app
+  put('own-page.html', `${head('My page')}${box ? `\n/* an instrument fills its box, so the box has a height */\n.room { ${ROOM} }` : ''}\n</style>\n${mode}<main>\n<!-- from look/markup/${one}.html -->\n${box ? `<div class="room">\n${look.forms[one].html}</div>\n` : look.forms[one].html}</main>
+<script type="module">
+${needs.filter(p => isPlayed(data, p) || `${p}.js` in data.lib).map(p => `import './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}import { mount } from './lib/core.js';
+${gives.map(p => `import * as ${p.replaceAll('-', '_')} from './lib/${isPlayed(data, p) ? 'instruments/' : ''}${p}.js';\n`).join('')}mount(document);
+${gives.map(p => `// an example, so that it shows something. Your app gives its own\nfor (const el of document.querySelectorAll('[data-part="${p}"]')) { const { fits } = ${p.replaceAll('-', '_')}; ${look.given[p].map(code => code.replaceAll('$.', `${p.replaceAll('-', '_')}.`)).join(' ')} }\n`).join('')}document.addEventListener('partchange', e => console.log(e.target.dataset.part, e.detail));
+</script>
+</body>
+</html>
+`);
+  put('parts.js', oneScript(data, parts, look));
+  put('DESIGN.md', design(data, kit, look, made, named));
+  put('look/theme.css', themeCss(kit, made, faceRules(data, look, kit, file => `fonts/${file}`)));
+  put('look/look.css', `${under(data, parts).map(n => `@import "../lib/${n}";\n`).join('')}${based(look, forms)}${data.forced}`);
+  for (const f of forms) put(`look/markup/${f}.html`, look.forms[f].html);
   if (face) { put(`look/fonts/${face.licence[0]}`, face.licence[1]); for (const [, file, body] of face.files) put(`look/fonts/${file}`, bytesOf(body)); }
   for (const name of sorted(chosen.flatMap(p => data.parts[p].files))) { put(`lib/${name}`, data.lib[name]); hashes[name] = sha256(out.get(`lib/${name}`)); }
   put('lib/lock.json', `${JSON.stringify({ repo: data.repo, path: data.path, ...data.tag ? { tag: data.tag } : {}, commit: data.commit, files: hashes }, null, 2)}\n`);
@@ -2159,14 +2397,14 @@ function zip(all, folder) {
   for (const piece of [...parts, ...list, new Uint8Array(end.buffer)]) { out.set(piece, to); to += piece.length; }
   return out;
 }
-return { pageOf, madeOf, formsOf, drawing, values, basis, drawn, cellOf, faceRules, underCss, oneScript, bare, files, sha256, zip };
+return { pageOf, madeOf, formsOf, drawing, joined, draws, values, basis, artOf, drawn, cellOf, faceRules, underCss, oneScript, bare, themeCss, based, ROOM, together, files, sha256, zip };
 })();
 const $maker = (() => {
 // The page "Make your kit". The kit is one object (kit.js); each control writes one field of it, and draw() brings all in line: the parts, the controls, the sentence, the address.
 const { mount, sync } = $core;
-const { FACES, FIELDS, LOOKS, carries, fromSeed, newSeed, read, said, seedOf, start, tokens, whole, write } = $kit;
+const { FACES, FIELDS, LOOKS, bareValues, carries, fromSeed, newSeed, read, said, seedOf, start, tokens, whole, write } = $kit;
 const { effective, effects } = $effects;
-const { cellOf, drawn, faceRules, files, madeOf, pageOf, underCss, values, zip } = $pack;
+const { ROOM, based, cellOf, draws, drawn, faceRules, files, joined, madeOf, oneScript, pageOf, themeCss, together, underCss, values, zip } = $pack;
 
 const $ = id => document.getElementById(id), data = window.kitData ?? JSON.parse($('k-data').textContent);
 const make = (tag, props = {}, ...inside) => { const el = Object.assign(document.createElement(tag), props); el.append(...inside); return el; };
@@ -2178,9 +2416,10 @@ const packed = data.looks, waits = {};
 data.looks = {};
 const open = name => waits[name] ??= (async () => {
   // in the documentation each look is a file of its own; in the page that is one file it is packed
-  if (!packed[name].pack) { const got = await fetch(`make/${name}.json`); if (!got.ok) throw new Error(got.status); data.looks[name] = await got.json(); return; }
+  if (!packed[name].pack) { const got = await fetch(`make/${name}.json`); if (!got.ok) throw new Error(got.status); data.looks[name] = await got.json(); if (name === 'own') joined(data); return; }
   const bytes = Uint8Array.from(atob(packed[name].pack), c => c.charCodeAt(0));
   data.looks[name] = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+  if (name === 'own') joined(data);
 })();
 
 // ---- the parts, live: one shadow root for light and one for dark, with the CSS that the kit will have ----
@@ -2193,7 +2432,36 @@ for (const host of document.querySelectorAll('.host')) {
 }
 const write_ = (el, css) => { if (el.textContent !== css) el.textContent = css; };
 let shown = '', drawnFor = '';
+/** A theme from values alone: one group of the components at a time. The drawing is made once for a group, and a change of a value writes the short file of the theme alone. */
+let group = '';
+function showOwn(made) {
+  const look = data.looks.own, forms = group ? look.groups.find(([name]) => name === group)[1] : ['button', 'choice', 'field', 'work-table', 'card', 'switch', 'slider', 'tabs', 'alert', 'month', 'dial', 'chart'], key = `own ${group}`;
+  if (!faced.has(`own${kit.face}`)) { faced.add(`own${kit.face}`); document.head.append(make('style', { textContent: faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`) })); }
+  const css = themeCss(kit, made), used = madeOf(data, forms.flatMap(f => look.forms[f].of)), text = key === drawnFor ? '' : `${based(look, forms)}${data.forced}`.replaceAll(':root:root ', '.page.page ');
+  // the script of the kit, with the example that an instrument needs: what one sees here is what goes into the zip
+  const run = key === drawnFor ? null : new Function('root', oneScript(data, used, look, 'root'));
+  for (const [mode, host] of Object.entries(hosts)) {
+    write_(host.look, css); write_(host.more, '');
+    host.page.style.background = '';
+    if (key === drawnFor) continue;
+    write_(host.under, `${underCss(data, used)}\n.page { --a-dense: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 32px; align-items: start; padding: 24px 16px 40px; background: var(--a-page); color: var(--a-ink); font: var(--a-size)/1.5 var(--a-font); } .page > section { min-width: 0; container-type: inline-size; contain: layout; } .room { ${ROOM} } section:is([data-form="floating-button"], [data-form="foot-bar"]) { min-height: 160px; } section[data-form="side-nav"] { min-height: 420px; }`);
+    host.still.textContent = text;
+    host.stop?.();
+    const html = together(look, forms);
+    host.page.innerHTML = forms.map((f, i) => `<section role="group" data-form="${f}" aria-label="${upper(f.replaceAll('-', ' '))}">${look.forms[f].played ? `<div class="room">${html[i]}</div>` : html[i]}</section>`).join('');
+    host.stop = run(host.root);
+    // each place that a screen reader lists stands here two times, so its name says which one it is
+    host.page.append(make('span', { id: 'k-mode', hidden: true, textContent: upper(mode) }));
+    for (const el of host.page.querySelectorAll('[role="region"], section:not([role]), nav, aside, header, footer, main, form, search, [role="navigation"], [role="complementary"], [role="search"]')) {
+      if (el.hasAttribute('aria-labelledby')) el.setAttribute('aria-labelledby', `${el.getAttribute('aria-labelledby')} k-mode`);
+      else if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', `${el.getAttribute('aria-label')}, ${mode}`);
+    }
+  }
+  drawnFor = key; shown = 'own'; document.documentElement.dataset.kit = write(kit);
+}
 function show(made) {
+  $('k-group').closest('p').hidden = !bareValues(kit);
+  if (bareValues(kit)) return showOwn(made);
   const look = data.looks[kit.look], css = values(made), fx = effects(kit, look), forms = data.shown.filter(f => look.forms[f]), key = `${kit.look} ${effective(kit)}`;
   // a face is loaded when it is first used
   if (!faced.has(kit.look + kit.face)) { faced.add(kit.look + kit.face); document.head.append(make('style', { textContent: faceRules(data, look, kit, (_, body) => `data:font/woff2;base64,${body}`) })); }
@@ -2237,6 +2505,7 @@ async function turnTo(next, done, from) {
   draw();
   if (done) settle();
 }
+$('k-group').addEventListener('change', e => { group = e.target.value; draw(); });
 const change = (some, done = true, from = seed) => become(whole({ ...coming ?? kit, ...some }), done || !!coming, from);
 function undo() {
   if (coming) { asked++; coming = null; draw(); return; }             // the look that is on its way does not come
@@ -2254,7 +2523,7 @@ function address() { try { history.replaceState(null, '', `#${write(kit)}`); } c
 
 // ---- the controls ----
 const part = (v, none) => v === 0 ? none : `${v}`;
-const words = { ground: v => v === 0 ? 'as drawn' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => v === start(kit.look).corner && kit.look !== 'starter' ? 'as drawn' : `${v} px`, line: v => `${v} of 3`, space: v => `${v} %`, size: v => `${v} %`, height: v => v, strength: v => v, tilt: v => part(v, 'none'), lean: v => part(v, 'none'), thick: v => v ? `${v} px` : 'flat', edge: v => part(v, 'none') };
+const words = { ground: v => v === 0 ? 'as drawn' : `${v < 0 ? 'cool' : 'warm'} ${Math.abs(v)}`, contrast: v => v, corner: v => v === start(kit.look).corner && kit.look !== 'starter' && !bareValues(kit) ? 'as drawn' : `${v} px`, line: v => `${v} of 3`, space: v => `${v} %`, size: v => `${v} %`, height: v => v, strength: v => v, tilt: v => part(v, 'none'), lean: v => part(v, 'none'), thick: v => v ? `${v} px` : 'flat', edge: v => part(v, 'none') };
 /** Many moves of a finger are one drawing in a frame. */
 let next = null;
 const soon = some => { if (!next) requestAnimationFrame(() => { const all = next; next = null; change(all, false); }); next = { ...next, ...some }; };
@@ -2293,7 +2562,7 @@ for (const box of document.querySelectorAll('[data-wheel]')) {
 for (const name of Object.keys(LOOKS)) {
   const dots = make('span', { className: 'dots' });
   for (const c of packed[name].dots) dots.append(attrs(make('i'), { style: `background:${c}` }));
-  $('k-start').append(attrs(make('button', { type: 'button', value: name }, dots, upper(name)), { 'data-el': 'item' }));
+  $('k-start')[name === 'own' ? 'prepend' : 'append'](attrs(make('button', { type: 'button', value: name }, dots, name === 'own' ? 'Your own' : upper(name)), { 'data-el': 'item' }));
 }
 // another look keeps the colour and the effects: so one sees the same kit in another drawing
 const KEPT = ['main', 'turn', 'ground', 'depth', 'light', 'height', 'shadow', 'strength', 'tilt', 'thick', 'lean', 'surface', 'blend', 'second', 'angle', 'edge', 'motion'];
@@ -2351,14 +2620,28 @@ function draw() {
   $('k-main').value = nowMain(); $('k-second').value = `#${kit.second}`;
   if (document.activeElement !== $('k-hex')) $('k-hex').value = nowMain();
   $('k-seed').hidden = !(seed && write(fromSeed(seed)) === write(kit)); $('k-seed').textContent = `Seed ${seed}`;
+  list();
+  $('k-again').textContent = bareValues(kit) ? 'Back to the first values' : 'Back to the theme as drawn';
   told = said(kit, made).join(' ');
   if ($('k-said').textContent !== told) tell(told, false);
 }
 function choose(box, value) { for (const item of box.children) item.setAttribute('aria-checked', String(item.value === value)); sync(box); }
 
 // ---- take it ----
-const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked).map(b => b.value);
-for (const [name, part] of Object.entries(data.parts)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+const boxes = () => [...$('k-take').querySelectorAll('input')], wanted = () => boxes().filter(b => b.checked && !b.disabled).map(b => b.value);
+let listed_ = null;
+const ticks = {};
+/** The parts that this theme draws. Those of "Your own" come with it, and all of them are ticked there. */
+function list() {
+  const all = Object.entries(data.parts), look = data.looks[kit.look];
+  for (const [name, part] of all) if (!$(`t-${name}`)) $(part.played ? 'k-instruments-list' : 'k-standard').append(make('label', { title: part.what }, make('input', { type: 'checkbox', id: `t-${name}`, value: name, checked: data.shown.includes(name) }), upper(name.replaceAll('-', ' '))));
+  const own = bareValues(kit);
+  for (const b of boxes()) { b.disabled = b.parentElement.hidden = !draws(look, b.value); }
+  // two lists of ticks: a visit to "Your own" leaves those of the other themes as they were
+  if (own !== listed_) { if (listed_ !== null) ticks[listed_] = new Set(boxes().filter(b => b.checked).map(b => b.value)); for (const b of boxes()) b.checked = ticks[own] ? ticks[own].has(b.value) : own || data.shown.includes(b.value); }
+  listed_ = own;
+  count();
+}
 function count() {
   const list = wanted(), all = madeOf(data, list).filter(p => p in data.parts), more = all.length - list.length;
   $('k-zip').disabled = !list.length;
@@ -2373,15 +2656,14 @@ $('k-zip').addEventListener('click', async () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   $('k-sum').textContent = `my-kit.zip, ${Math.round(body.length / 1024)} kB. Unpack it and open index.html.`;
 });
-count();
 
-const first = read(location.hash), begin = first ?? start('starter');
+const first = read(location.hash), begin = first ?? start('own');
 if (first) seed = settledSeed = seedOf(location.hash);
 settled = write(begin);
 if (!globalThis[Symbol.for('toolkit.lib.roots')]?.has(document)) mount(document);   // the frame of the documentation did it already
 become(begin, false, seed).then(() => {
   if (location.hash) address();
-  if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the starter.');
+  if (location.hash.length > 1 && !first) tell('The address had no kit in it. This is the first theme.');
   document.documentElement.dataset.ready = '';
 });
 return {  };
@@ -2392,7 +2674,8 @@ const $page = (() => {
 const { isSeen, mount } = $core;
 
 const KEY = Symbol.for('toolkit.lib.roots');
-if (!globalThis[KEY]?.has(document)) mount(document); // the board did it already where there is one
+// the board did it already where there is one
+if (!globalThis[KEY]?.has(document)) mount(document);
 
 // an old address names a place that stands on another page now, or under another name: the page has a link with that id, and the way goes on
 const onward = () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && 'moved' in to.dataset) location.replace(to.href); };
@@ -2405,7 +2688,8 @@ const make = (tag, more = {}, ...inside) => { const el = Object.assign(document.
 const heard = make('p', { className: 'hush', role: 'status' });
 document.body.append(heard);
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* no permission, or no https */ }
+  // it stops with no permission, or no https
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
   const box = make('textarea', { value: text, className: 'hush' });
   document.body.append(box);
   box.select();
@@ -2472,7 +2756,8 @@ if (document.activeElement === query) bring();
 
 // ---- the menu: what a person opens and closes stays so on the next page (the line after the menu in build.py puts it back)
 const menu = document.querySelector('.side'), own = menu?.querySelector('[aria-current="page"]'), marks = [...document.querySelectorAll('.side a[href^="#"]')];
-const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch { /* private: it stays for this page */ } };
+// in a private window it stays for this page
+const keep = (id, open) => { try { sessionStorage.setItem('library menu', JSON.stringify({ ...JSON.parse(sessionStorage.getItem('library menu')), [id]: open })); } catch {} };
 menu?.addEventListener('partchange', e => { if (e.target.dataset.el === 'body') keep(e.target.id, e.detail.open); });
 menu?.addEventListener('click', e => {
   const link = e.target.closest('a[data-el="link"]');
@@ -2493,9 +2778,9 @@ if (own && !menu.hasAttribute('popover')) {
   // where its group is closed, the name of that
   const now = [...menu.querySelectorAll('[data-el="head"][aria-current]'), own].findLast(isSeen);
   if (now) menu.scrollTop += now.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientHeight / 3;
-  // no row lies half under the name of its group, which stays at the head: 4 px of the 32 at most, for then each piece of a row that is left has the 24 px of WCAG 2.5.8
+  // no row lies half under the name of its group, which stays at the head: 6 px of the 32, for then each piece of a row that is left, over the name too, has the 24 px of WCAG 2.5.8 with 2 px to spare for a browser that rounds
   const name = menu.querySelector('h2'), foot = menu.getBoundingClientRect().top + name.offsetHeight + parseFloat(getComputedStyle(name).top), half = [...menu.querySelectorAll('a')].filter(isSeen).map(a => a.getBoundingClientRect()).find(r => r.top <= foot && r.bottom > foot);
-  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 4;
+  if (half && menu.scrollTop) menu.scrollTop += half.top - foot + 6;
 }
 if (marks.length) {
   const at = [...new Set(marks.map(a => a.hash.slice(1)))].map(id => document.getElementById(id));

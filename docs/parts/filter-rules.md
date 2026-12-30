@@ -66,7 +66,7 @@ show([[{ what: 'town', test: 'is', value: 'Porto' }]]);
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Filter rules from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Filter rules from armory to build: [what you want]
 ```
 
 ## Install
@@ -83,6 +83,7 @@ python3 ../armory/ui/take.py filter-rules --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`filter-rules.js`](../try/lib/filter-rules.js)
 - [`said.js`](../try/lib/said.js)
 - [`lib.css`](../try/lib/lib.css)
@@ -181,6 +182,137 @@ filter-rules.html:
 <template data-el="kind" data-value="state"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="not">is not</option></select><select data-el="value" autocomplete="off" aria-label="State"><option>open</option><option>paid</option><option>late</option></select></template>
 <template data-el="kind" data-value="customer"><select data-el="test" autocomplete="off" aria-label="How"><option value="is">is</option><option value="has">has in its name</option><option value="none" data-alone>has no name</option></select><input data-el="value" autocomplete="off" type="text" aria-label="Customer"></template>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py filter-rules --react`.
+
+filter-rules.jsx:
+
+```jsx
+import { FilterRules, FilterRulesAnd, FilterRulesFirst, FilterRulesFoot, FilterRulesGroup, FilterRulesGroups, FilterRulesKind, FilterRulesMore, FilterRulesNew, FilterRulesOr, FilterRulesOther, FilterRulesRemove, FilterRulesRest, FilterRulesRule, FilterRulesSentence, FilterRulesTest, FilterRulesValue, FilterRulesWhat, FilterRulesWhere } from './lib/react/filter-rules.js';
+
+export function Example() {
+  return (
+    <FilterRules role="group" aria-label="Filter the invoices">
+      <FilterRulesSentence role="status" data-text={"Invoices where {rules}"} data-none="All invoices">Invoices where the price is more than 100 and the state is open, or the customer is Mill Bakery</FilterRulesSentence>
+      <FilterRulesGroups>
+        <FilterRulesGroup>
+          <FilterRulesOr hidden>or</FilterRulesOr>
+          <FilterRulesRule>
+            <FilterRulesWhere>Where</FilterRulesWhere>
+            <FilterRulesAnd hidden>and</FilterRulesAnd>
+            <FilterRulesWhat aria-label="What" defaultValue="price">
+              <option value="price" data-say="the price">Price</option>
+              <option value="state" data-say="the state">State</option>
+              <option value="customer" data-say="the customer">Customer</option>
+            </FilterRulesWhat>
+            <FilterRulesRest>
+              <FilterRulesTest aria-label="How">
+                <option value="more">is more than</option>
+                <option value="less">is less than</option>
+              </FilterRulesTest>
+              <FilterRulesValue type="number" min="0" step="any" aria-label="Price" defaultValue="100" />
+            </FilterRulesRest>
+            <FilterRulesRemove data-part="button" data-sign="cross" aria-label="Take away" />
+          </FilterRulesRule>
+          <FilterRulesRule>
+            <FilterRulesWhere hidden>Where</FilterRulesWhere>
+            <FilterRulesAnd>and</FilterRulesAnd>
+            <FilterRulesWhat aria-label="What" defaultValue="state">
+              <option value="price" data-say="the price">Price</option>
+              <option value="state" data-say="the state">State</option>
+              <option value="customer" data-say="the customer">Customer</option>
+            </FilterRulesWhat>
+            <FilterRulesRest>
+              <FilterRulesTest aria-label="How">
+                <option value="is">is</option>
+                <option value="not">is not</option>
+              </FilterRulesTest>
+              <FilterRulesValue as="select" aria-label="State">
+                <option>open</option>
+                <option>paid</option>
+                <option>late</option>
+              </FilterRulesValue>
+            </FilterRulesRest>
+            <FilterRulesRemove data-part="button" data-sign="cross" aria-label="Take away" />
+          </FilterRulesRule>
+          <FilterRulesMore data-part="button">And one more</FilterRulesMore>
+        </FilterRulesGroup>
+        <FilterRulesGroup>
+          <FilterRulesOr>or</FilterRulesOr>
+          <FilterRulesRule>
+            <FilterRulesWhere>Where</FilterRulesWhere>
+            <FilterRulesAnd hidden>and</FilterRulesAnd>
+            <FilterRulesWhat aria-label="What" defaultValue="customer">
+              <option value="price" data-say="the price">Price</option>
+              <option value="state" data-say="the state">State</option>
+              <option value="customer" data-say="the customer">Customer</option>
+            </FilterRulesWhat>
+            <FilterRulesRest>
+              <FilterRulesTest aria-label="How">
+                <option value="is">is</option>
+                <option value="has">has in its name</option>
+                <option value="none" data-alone="">has no name</option>
+              </FilterRulesTest>
+              <FilterRulesValue type="text" aria-label="Customer" defaultValue="Mill Bakery" />
+            </FilterRulesRest>
+            <FilterRulesRemove data-part="button" data-sign="cross" aria-label="Take away" />
+          </FilterRulesRule>
+          <FilterRulesMore data-part="button">And one more</FilterRulesMore>
+        </FilterRulesGroup>
+      </FilterRulesGroups>
+      <FilterRulesFoot>
+        <FilterRulesOther data-part="button">Or something else</FilterRulesOther>
+        <FilterRulesFirst data-part="button" hidden>Add a rule</FilterRulesFirst>
+      </FilterRulesFoot>
+      <FilterRulesNew>
+        <FilterRulesGroup>
+          <FilterRulesOr>or</FilterRulesOr>
+          <FilterRulesRule>
+            <FilterRulesWhere>Where</FilterRulesWhere>
+            <FilterRulesAnd hidden>and</FilterRulesAnd>
+            <FilterRulesWhat aria-label="What">
+              <option value="price" data-say="the price">Price</option>
+              <option value="state" data-say="the state">State</option>
+              <option value="customer" data-say="the customer">Customer</option>
+            </FilterRulesWhat>
+            <FilterRulesRest />
+            <FilterRulesRemove data-part="button" data-sign="cross" aria-label="Take away" />
+          </FilterRulesRule>
+          <FilterRulesMore data-part="button">And one more</FilterRulesMore>
+        </FilterRulesGroup>
+      </FilterRulesNew>
+      <FilterRulesKind data-value="price">
+        <FilterRulesTest aria-label="How">
+          <option value="more">is more than</option>
+          <option value="less">is less than</option>
+        </FilterRulesTest>
+        <FilterRulesValue type="number" min="0" step="any" aria-label="Price" />
+      </FilterRulesKind>
+      <FilterRulesKind data-value="state">
+        <FilterRulesTest aria-label="How">
+          <option value="is">is</option>
+          <option value="not">is not</option>
+        </FilterRulesTest>
+        <FilterRulesValue as="select" aria-label="State">
+          <option>open</option>
+          <option>paid</option>
+          <option>late</option>
+        </FilterRulesValue>
+      </FilterRulesKind>
+      <FilterRulesKind data-value="customer">
+        <FilterRulesTest aria-label="How">
+          <option value="is">is</option>
+          <option value="has">has in its name</option>
+          <option value="none" data-alone="">has no name</option>
+        </FilterRulesTest>
+        <FilterRulesValue type="text" aria-label="Customer" />
+      </FilterRulesKind>
+    </FilterRules>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -365,4 +497,4 @@ docs/plans/ar-17/short-list.md, the line "Filter rules": with "and" and "or". No
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -45,7 +45,7 @@ person.order.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Person from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Person from armory to build: [what you want]
 ```
 
 ## Install
@@ -62,6 +62,7 @@ python3 ../armory/ui/take.py person --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`person.js`](../try/lib/person.js)
 - [`lib.css`](../try/lib/lib.css)
 - [`person.css`](../try/lib/person.css)
@@ -129,6 +130,95 @@ person.html:
 <li data-el="entry"><span data-part="person" data-el="person" data-alone><span data-el="face" aria-hidden="true"><span data-el="letters">FD</span></span><span data-el="text"><span data-el="name">Front Desk</span></span></span></li>
 <li data-el="entry"><button type="button" data-el="rest" aria-label="+3, show all 6">+3</button></li>
 </ul>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py person --react`.
+
+person.jsx:
+
+```jsx
+import { Person, PersonEntry, PersonFace, PersonGroup, PersonLetters, PersonMore, PersonName, PersonPicture, PersonRest, PersonText } from './lib/react/person.js';
+
+export function Example() {
+  return (
+    <>
+      <Person>
+        <PersonFace aria-hidden="true">
+          <PersonLetters>P</PersonLetters>
+          <PersonPicture
+            alt=""
+            width="88"
+            height="88"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath fill='%23d8433f' d='M0 0h88v88H0z'/%3E%3Cpath fill='%23101014' d='M60 30a19 19 0 1 1-38 0a19 19 0 0 1 38 0zM6 88V60h70v28z'/%3E%3C/svg%3E"
+          />
+        </PersonFace>
+        <PersonText>
+          <PersonName>Pedro</PersonName>
+          <PersonMore>Owner of the shop</PersonMore>
+        </PersonText>
+      </Person>
+      <Person>
+        <PersonFace aria-hidden="true">
+          <PersonLetters>MB</PersonLetters>
+        </PersonFace>
+        <PersonText>
+          <PersonName>Mill Bakery</PersonName>
+          <PersonMore>Customer</PersonMore>
+        </PersonText>
+      </Person>
+      <Person data-nobody>
+        <PersonFace aria-hidden="true" />
+        <PersonText>
+          <PersonName>Nobody yet</PersonName>
+          <PersonMore>Who takes this order?</PersonMore>
+        </PersonText>
+      </Person>
+      <PersonGroup role="list" aria-label="On this order">
+        <PersonEntry>
+          <Person data-alone>
+            <PersonFace aria-hidden="true">
+              <PersonLetters>P</PersonLetters>
+              <PersonPicture
+                alt=""
+                width="88"
+                height="88"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath fill='%23d8433f' d='M0 0h88v88H0z'/%3E%3Cpath fill='%23101014' d='M60 30a19 19 0 1 1-38 0a19 19 0 0 1 38 0zM6 88V60h70v28z'/%3E%3C/svg%3E"
+              />
+            </PersonFace>
+            <PersonText>
+              <PersonName>Pedro</PersonName>
+            </PersonText>
+          </Person>
+        </PersonEntry>
+        <PersonEntry>
+          <Person data-alone>
+            <PersonFace aria-hidden="true">
+              <PersonLetters>NS</PersonLetters>
+            </PersonFace>
+            <PersonText>
+              <PersonName>Night Shift</PersonName>
+            </PersonText>
+          </Person>
+        </PersonEntry>
+        <PersonEntry>
+          <Person data-alone>
+            <PersonFace aria-hidden="true">
+              <PersonLetters>FD</PersonLetters>
+            </PersonFace>
+            <PersonText>
+              <PersonName>Front Desk</PersonName>
+            </PersonText>
+          </Person>
+        </PersonEntry>
+        <PersonEntry>
+          <PersonRest aria-label="+3, show all 6">+3</PersonRest>
+        </PersonEntry>
+      </PersonGroup>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -273,4 +363,4 @@ The line "Person as a small picture" of docs/plans/ar-17/README.md: the name as 
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

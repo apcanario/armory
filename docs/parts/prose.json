@@ -1,0 +1,137 @@
+{
+ "part": "prose",
+ "group": "reading",
+ "page": "parts/prose.md",
+ "take": [
+  "prose"
+ ],
+ "files": [
+  "core.js",
+  "art.js",
+  "lib.css",
+  "prose.css"
+ ],
+ "import": "",
+ "contract": {
+  "part": "prose",
+  "group": "reading",
+  "source": "The comparison with other kits of 28 December 2026 (AR-24.9), and the row AR-32: Ant Design (Typography), MUI (Typography) and shadcn/ui (Typography) have it",
+  "elements": {
+   "prose": "an article, a section or a div; it is the part. In it native h1 to h6, p, ul, ol, li, blockquote, code, pre, small, a, hr, figure and img, with no data-el: they are the app's text. A component in it keeps its own drawing"
+  },
+  "takes": {
+   "data-wide": "optional: the whole width, and not a line of 40em at most"
+  },
+  "layout": "prose.css: a line is never longer than 40em, a long word breaks, pre wraps, an img is never wider than the text",
+  "states": {
+   "rest": "",
+   "a link": "an a in the text: with a line under it, and the focus mark of the theme by key",
+   "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller"
+  },
+  "events": {},
+  "roles": "those of the native elements. The app writes the levels of the headings in one order: the library changes none",
+  "sets": [],
+  "front_draws": [
+   "a heading so that its level is told by its size",
+   "a quote so that it is told from the text around it in more than its colour",
+   "a link in a line of text: told from the words in more than its colour, and a focus mark",
+   "text at 4.5:1"
+  ],
+  "library_never": [
+   "has code for it: the contract is this file and its layout",
+   "changes the level of a heading",
+   "draws an element of a component that stands in the text"
+  ],
+  "types": {}
+ },
+ "guide": {
+  "part": "prose",
+  "is": "The text of a page: headings, paragraphs, lists, a quote, code, small text, links.",
+  "use_when": [
+   {
+    "say": "a page of help, terms or a story that a person reads from the top",
+    "seen": "docs/plans/ar-32/README.md, Cases: prose"
+   },
+   {
+    "say": "text comes from a file or a database as plain HTML with no names",
+    "seen": "docs/plans/ar-32/README.md, Cases: prose"
+   }
+  ],
+  "not_when": [
+   {
+    "say": "a piece of code of many lines that a person copies",
+    "instead": "none",
+    "why": "prose only wraps it: there is no colour and no button to copy"
+   },
+   {
+    "say": "a person writes the text",
+    "instead": "text-editor",
+    "why": "this only shows it"
+   },
+   {
+    "say": "the facts of one thing, as names and values",
+    "instead": "record-facts",
+    "why": "it ties each value to its name"
+   }
+  ],
+  "app_gives": [
+   "native elements, with no class and no data-el",
+   "one h1 on a page, and no level that is jumped over",
+   "for a wide table the component table, inside the text"
+  ],
+  "words": [
+   "headings that say what stands under them",
+   "a link says where it goes, and not \"here\""
+  ],
+  "examples": [
+   {
+    "name": "the terms of a shop",
+    "good": true,
+    "markup": "prose.terms.html",
+    "why": "plain HTML, and the levels of the headings go down one at a time"
+   },
+   {
+    "name": "a level is jumped",
+    "good": false,
+    "markup": "prose.bad-levels.html",
+    "why": "a fourth level under a first one says that two are missing, to a person who goes through a page by its headings; take h2"
+   }
+  ],
+  "access": [
+   "the elements are native, so a screen reader hears headings, lists and a quote",
+   "a link in the text has a line under it, and is told from the words by more than its colour"
+  ],
+  "limits": [
+   "no app has it yet, and four themes draw it: rcl, esc, portfolio and grv",
+   "a native table is left as the browser draws it, and a wide one makes the page wider: take the component table",
+   "a definition list and a picture with words under it have no drawing of their own",
+   "only tried in Chromium",
+   "no person has tested it with a screen reader"
+  ],
+  "related": [
+   "contents",
+   "record-facts",
+   "text-editor"
+  ],
+  "status": {
+   "state": "progress",
+   "since": "dff6b89a",
+   "reviewed": null
+  }
+ },
+ "examples": [
+  {
+   "name": "the terms of a shop",
+   "good": true,
+   "page": "try/prose.terms.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/prose.css\">\n\n<article data-part=\"prose\" data-el=\"prose\">\n<h1>Orders</h1>\n<p>An order is ours when you have the number. Keep it: <code>A-114</code>.</p>\n<h2>Days</h2>\n<ol>\n<li>Order until 18:00.</li>\n<li>We bake at night.</li>\n<li>You fetch it from 7:00.</li>\n</ol>\n<blockquote><p>What is not fetched goes to the food bank.</p></blockquote>\n<h2>Price</h2>\n<p>The list is <a href=\"#list\">in the shop</a>. <small>With tax.</small></p>\n</article>"
+  },
+  {
+   "name": "a level is jumped",
+   "good": false,
+   "page": "try/prose.bad-levels.html",
+   "code": "<link rel=\"stylesheet\" href=\"./lib/lib.css\">\n<link rel=\"stylesheet\" href=\"./lib/prose.css\">\n\n<article data-part=\"prose\" data-el=\"prose\">\n<h1>Orders</h1>\n<h4>Days</h4>\n<p>We bake at night.</p>\n</article>"
+  }
+ ],
+ "markup": "<article data-part=\"prose\" data-el=\"prose\">\n<h2>How we take an order</h2>\n<p>Write to us <a href=\"#form\">with the form</a> until <code>18:00</code>. What comes later is baked a day later.</p>\n<h3>What we need</h3>\n<ul>\n<li>Your name</li>\n<li>The day</li>\n</ul>\n<blockquote><p>Bread that is ordered is baked.</p></blockquote>\n<hr>\n<p><small>Prices are on the list in the shop.</small></p>\n</article>"
+}

@@ -32,7 +32,7 @@ radio.remind.html:
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Radio from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Radio from armory to build: [what you want]
 ```
 
 ## Install
@@ -107,6 +107,38 @@ radio.html:
 <label data-el="item"><input data-el="box" type="radio" name="when" value="10" checked><span data-el="words">10 minutes before</span></label>
 <label data-el="item"><input data-el="box" type="radio" name="when" value="60"><span data-el="words">1 hour before</span></label>
 </fieldset>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py radio --react`.
+
+radio.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Radio, RadioBox, RadioItem, RadioLabel, RadioWords } from './lib/react/radio.js';
+
+export function Example() {
+  const [value, setValue] = useState('10');
+  return (
+    <Radio>
+      <RadioLabel>Remind me</RadioLabel>
+      <RadioItem>
+        <RadioBox name="when" value="0" checked={value === '0'} onChange={() => setValue('0')} />
+        <RadioWords>When it starts</RadioWords>
+      </RadioItem>
+      <RadioItem>
+        <RadioBox name="when" value="10" checked={value === '10'} onChange={() => setValue('10')} />
+        <RadioWords>10 minutes before</RadioWords>
+      </RadioItem>
+      <RadioItem>
+        <RadioBox name="when" value="60" checked={value === '60'} onChange={() => setValue('60')} />
+        <RadioWords>1 hour before</RadioWords>
+      </RadioItem>
+    </Radio>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -211,4 +243,4 @@ radio.bad-name.html:
 
 - **Drawn in**: minimal, esc, ram, wado, rdr, academy, rstr, rlx, grv, portfolio, rcl, fantasy, scifi, eightbit, tube
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

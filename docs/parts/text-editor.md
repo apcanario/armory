@@ -83,7 +83,7 @@ part.querySelector('[data-el="area"]').addEventListener('input', () => { state.t
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Text editor from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Text editor from armory to build: [what you want]
 ```
 
 ## Install
@@ -100,6 +100,7 @@ python3 ../armory/ui/take.py text-editor field --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`entry.js`](../try/lib/entry.js)
 - [`field.js`](../try/lib/field.js)
@@ -156,6 +157,8 @@ index.html:
 **Other components send you here when**
 
 - It is one text that a person writes (Rather than [Undo](undo.md): the browser takes back the typing there, letter by letter, and knows the place in the words)
+- A text with headings, lists or links (Rather than [Message field](message-field.md): a message is words alone)
+- A person writes the text (Rather than [Prose](prose.md): this only shows it)
 
 ## How to use it
 
@@ -212,6 +215,69 @@ text-editor.html:
 <p data-el="hint">For the next shift</p>
 <p data-el="error" hidden>Write what the next shift must know</p>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py field menu text-editor toolbar --react`.
+
+text-editor.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Field, FieldError, FieldHint, FieldLabel } from './lib/react/field.js';
+import { TextEditor, TextEditorAddress, TextEditorArea, TextEditorBox, TextEditorInput, TextEditorLost, TextEditorMore, TextEditorPut, TextEditorRefused, TextEditorRemove, TextEditorTool } from './lib/react/text-editor.js';
+import { Toolbar, ToolbarLine } from './lib/react/toolbar.js';
+import { Menu, MenuItem, MenuLine } from './lib/react/menu.js';
+
+export function Example() {
+  const [html, setHtml] = useState('<h3>Morning shift</h3><p>The new oven is <strong>two degrees too hot</strong>. Bake ten minutes less.</p><ul><li>Rye bread: sold out at ten</li><li>Oat rolls: <a href="https://mill.example/oats">order more flour</a></li></ul>');
+  return (
+    <Field>
+      <FieldLabel htmlFor="report">Report of the day</FieldLabel>
+      <TextEditor onPartchange={e => { if (e.detail.html !== undefined) setHtml(e.detail.html); }}>
+        <TextEditorInput id="report" name="report" required value={html} />
+        <Toolbar aria-label="Form of the text">
+          <TextEditorTool value="bold" aria-pressed="false">Bold</TextEditorTool>
+          <TextEditorTool value="italic" aria-pressed="false">Italic</TextEditorTool>
+          <ToolbarLine />
+          <TextEditorTool value="heading" aria-pressed="false">Heading</TextEditorTool>
+          <TextEditorTool value="bullets" aria-pressed="false">List</TextEditorTool>
+          <TextEditorTool value="numbers" aria-pressed="false">Numbers</TextEditorTool>
+          <TextEditorTool value="link" aria-pressed="false">Link</TextEditorTool>
+          <ToolbarLine />
+          <TextEditorTool value="undo" aria-disabled="true">Undo</TextEditorTool>
+          <TextEditorTool value="redo" aria-disabled="true">Redo</TextEditorTool>
+          <TextEditorMore popoverTarget="report-more" data-away>More</TextEditorMore>
+          <Menu data-el="menu" id="report-more">
+            <MenuItem value="italic" aria-checked="false">Italic</MenuItem>
+            <MenuLine />
+            <MenuItem value="heading" aria-checked="false">Heading</MenuItem>
+            <MenuItem value="bullets" aria-checked="false">List</MenuItem>
+            <MenuItem value="numbers" aria-checked="false">Numbers</MenuItem>
+            <MenuItem value="link" aria-checked="false">Link</MenuItem>
+            <MenuLine />
+            <MenuItem value="undo" aria-disabled="true">Undo</MenuItem>
+            <MenuItem value="redo" aria-disabled="true">Redo</MenuItem>
+          </Menu>
+        </Toolbar>
+        <TextEditorArea />
+        <TextEditorLost hidden>Pictures were left out. Only the words came in.</TextEditorLost>
+        <TextEditorBox id="report-link" aria-label="Link">
+          <label data-el="asks" htmlFor="report-address">Address of the link</label>
+          <TextEditorAddress id="report-address" inputMode="url" autoCapitalize="off" spellCheck="false" />
+          <TextEditorRefused hidden>Write a web address or an email address</TextEditorRefused>
+          <div data-el="answers">
+            <TextEditorPut data-kind="main">Set link</TextEditorPut>
+            <TextEditorRemove hidden>Remove link</TextEditorRemove>
+          </div>
+        </TextEditorBox>
+      </TextEditor>
+      <FieldHint>For the next shift</FieldHint>
+      <FieldError hidden>Write what the next shift must know</FieldError>
+    </Field>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -405,6 +471,7 @@ with `data-controlled` on the component the library puts no value of the app int
 
 **In the changelog**
 
+- Version 0.7.0 (2026-12-30)
 - Version 0.6.0 (2026-12-29)
 
 **Where it comes from**
@@ -417,4 +484,4 @@ The line "Text editor with a toolbar" of docs/plans/ar-17/README.md, and the pat
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

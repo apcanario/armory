@@ -7,6 +7,7 @@
  ],
  "files": [
   "core.js",
+  "art.js",
   "fit.js",
   "lib.css"
  ],
@@ -25,6 +26,12 @@
    "dense": "optional: inside [data-size=\"dense\"], for a mouse: smaller, and a target of 24 by 24 px or more"
   },
   "events": {},
+  "types": {
+   "calls": {
+    "fitAll": "(root?: ParentNode, selector?: string) => void",
+    "fit": "(el: HTMLElement, floor?: number) => void"
+   }
+  },
   "calls": {
    "fitAll(root, selector)": "each one in `root` again, also `root` itself. The app calls it when it wrote other words, when the width changes, when a hidden view is shown, and when document.fonts is ready. selector: another mark than [data-fit]",
    "fit(el, floor)": "one element"

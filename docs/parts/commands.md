@@ -66,7 +66,7 @@ document.getElementById('commands').addEventListener('partchange', e => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Commands from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Commands from armory to build: [what you want]
 ```
 
 ## Install
@@ -83,6 +83,7 @@ python3 ../armory/ui/take.py commands button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`button.js`](../try/lib/button.js)
 - [`commands.js`](../try/lib/commands.js)
 - [`hang.js`](../try/lib/hang.js)
@@ -139,6 +140,7 @@ index.html:
 **Other components send you here when**
 
 - There are more than about twelve, or a person looks for a command by typing (Rather than [Menu](menu.md): a few letters find it among all of them, with no mouse)
+- A person knows what the command is called (Rather than [Menu bar](menu-bar.md): a few letters find it at any depth)
 - One looks for a thing to go there (Rather than [At name](at-name.md): the list opens with a key from everywhere, and nothing is written)
 - A person looks for a command, as in a menu (Rather than [Find all](find-all.md): a row says where a thing is, and a command does something)
 
@@ -169,6 +171,78 @@ commands.html:
 </div>
 <div data-el="said"><p data-el="wait" hidden>Looking for customers</p><p data-el="none" hidden>Nothing has these words</p><p data-el="found" data-one="{count} found" data-text="{count} found"></p></div>
 </dialog>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py commands --react`.
+
+commands.jsx:
+
+```jsx
+import { useState } from 'react';
+import { Commands, CommandsClose, CommandsFound, CommandsGroup, CommandsHead, CommandsInput, CommandsKeys, CommandsLabel, CommandsList, CommandsName, CommandsNone, CommandsOpener, CommandsOption, CommandsSaid, CommandsWait, CommandsWhy, CommandsWord } from './lib/react/commands.js';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <CommandsOpener data-opens="commands">
+        {"Commands "}
+        <CommandsKeys>Ctrl K</CommandsKeys>
+      </CommandsOpener>
+      <Commands id="commands" data-key="k" shown={open} onPartchange={e => { if (e.detail.open !== undefined) setOpen(e.detail.open); }}>
+        <CommandsHead>
+          <CommandsLabel htmlFor="command">Find a command or a page</CommandsLabel>
+          <CommandsInput id="command" />
+          <CommandsClose aria-label="Close" />
+        </CommandsHead>
+        <CommandsList>
+          <CommandsGroup data-recent>
+            <CommandsName>Used last</CommandsName>
+            <CommandsOption type="button" value="invoice">
+              <CommandsWord>New invoice</CommandsWord>
+              {" "}
+              <CommandsKeys>Ctrl I</CommandsKeys>
+            </CommandsOption>
+          </CommandsGroup>
+          <CommandsGroup>
+            <CommandsName>Do</CommandsName>
+            <CommandsOption type="button" value="order" data-words="add create">
+              <CommandsWord>New order</CommandsWord>
+              {" "}
+              <CommandsKeys>Ctrl O</CommandsKeys>
+            </CommandsOption>
+            <CommandsOption type="button" value="invoice" data-words="add create bill">
+              <CommandsWord>New invoice</CommandsWord>
+              {" "}
+              <CommandsKeys>Ctrl I</CommandsKeys>
+            </CommandsOption>
+            <CommandsOption type="button" value="send" aria-disabled="true">
+              <CommandsWord>Send the invoice</CommandsWord>
+              {" "}
+              <CommandsWhy>No invoice is open</CommandsWhy>
+            </CommandsOption>
+          </CommandsGroup>
+          <CommandsGroup>
+            <CommandsName>Go to</CommandsName>
+            <CommandsOption as="a" href="#orders">
+              <CommandsWord>Orders</CommandsWord>
+            </CommandsOption>
+            <CommandsOption as="a" href="#customers">
+              <CommandsWord>Customers</CommandsWord>
+            </CommandsOption>
+          </CommandsGroup>
+        </CommandsList>
+        <CommandsSaid>
+          <CommandsWait hidden>Looking for customers</CommandsWait>
+          <CommandsNone hidden>Nothing has these words</CommandsNone>
+          <CommandsFound data-one={"{count} found"} data-text={"{count} found"} />
+        </CommandsSaid>
+      </Commands>
+    </>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -388,4 +462,4 @@ The line "Command list on a key" of docs/plans/ar-17/README.md, and the patterns
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).

@@ -49,7 +49,7 @@ document.getElementById('ways').addEventListener('partchange', ({ detail }) => {
 Give your AI this address and tell it what you want.
 
 ```
-Read https://apcanario.github.io/portfolio/systems/library/llms.txt and use Split button from armory to build: [what you want]
+Read https://armory-kit.com/llms.txt and use Split button from armory to build: [what you want]
 ```
 
 ## Install
@@ -66,6 +66,7 @@ python3 ../armory/ui/take.py split-button --into lib
 Or copy these files by hand into `lib/`, those of instruments/ into `lib/instruments/`. Then you have no lock.
 
 - [`core.js`](../try/lib/core.js)
+- [`art.js`](../try/lib/art.js)
 - [`hang.js`](../try/lib/hang.js)
 - [`menu.js`](../try/lib/menu.js)
 - [`split-button.js`](../try/lib/split-button.js)
@@ -141,6 +142,32 @@ split-button.html:
 <button type="button" data-el="item" value="draft">Keep as a draft</button>
 </div>
 </div>
+```
+
+## React
+
+[How to take it](../frameworks.md#react): `take.py menu split-button --react`.
+
+split-button.jsx:
+
+```jsx
+import { SplitButton, SplitButtonMain, SplitButtonMore } from './lib/react/split-button.js';
+import { Menu, MenuItem, MenuLine } from './lib/react/menu.js';
+
+export function Example() {
+  return (
+    <SplitButton>
+      <SplitButtonMain data-part="button" data-kind="main">Send</SplitButtonMain>
+      <SplitButtonMore data-part="button" data-kind="main" popoverTarget="ways" aria-label="Other ways to send" />
+      <Menu data-el="menu" id="ways">
+        <MenuItem value="later">Send tomorrow</MenuItem>
+        <MenuItem value="copy">Send with a copy to me</MenuItem>
+        <MenuLine />
+        <MenuItem value="draft">Keep as a draft</MenuItem>
+      </Menu>
+    </SplitButton>
+  );
+}
 ```
 
 ## Get the most out of it
@@ -295,4 +322,4 @@ The line "Split button" of docs/plans/ar-17/README.md, and the pattern menu-butt
 - **From its values alone, with take.py and not on this page**: minimal, ram, wado, rdr, academy, rlx, fantasy, scifi, eightbit, tube
 - **Not drawn yet in**: rstr
 
-Version 0.6.0. Commit [39b248f](https://github.com/apcanario/toolkit/commit/39b248fc906f0363df6fdc79e8f08b2638ebb2f5).
+Version 0.7.0. Commit [54cbd45](https://github.com/apcanario/toolkit/commit/54cbd45558d109dd10e74f45948dc639cb8e256a).
